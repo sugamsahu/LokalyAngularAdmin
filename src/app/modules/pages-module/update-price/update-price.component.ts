@@ -197,7 +197,6 @@ export class UpdatePriceComponent implements OnInit {
                 imageObject.push(obj)
               }
               item.ImageObject = imageObject;
-              console.log(item)
               this.category_grid.push(item);
             } else {
               for (
@@ -254,7 +253,6 @@ export class UpdatePriceComponent implements OnInit {
                   imageObject.push(obj)
                 }
                 item.ImageObject = imageObject;
-                console.log(item)
                 this.category_grid.push(item);
               }
             }

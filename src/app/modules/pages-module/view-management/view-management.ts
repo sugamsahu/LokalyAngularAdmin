@@ -131,7 +131,6 @@ export class ViewManagementComponent implements OnInit {
   }
 
   duplicateView(duplicate_id:any){
-    console.log(duplicate_id);
     this.is_duplicate_view = true
     localStorage.setItem("isDuplicateView", this.is_duplicate_view);
     var obj = {

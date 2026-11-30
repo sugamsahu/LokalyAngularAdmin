@@ -151,7 +151,6 @@ export class customerDetailComponent implements OnInit {
   }
 
   viewCustomerOrderDetail(details: any, flag) {
-    console.log(details);
     this.viewOrder = flag;
     var data = {
       order_id: details.order_id,

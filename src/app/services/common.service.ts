@@ -249,7 +249,6 @@ export class CommonService {
 
   //ask lokaly list
   askLokalyList(data: any): Observable<any> {
-    console.log("248",data)
     return this.ajaxService.getwithdata(data ,"python/api/master/list");
   }
 
@@ -275,7 +274,6 @@ export class CommonService {
   }
 
   searchHistoryList(data:{}): Observable<any> {
-    console.log("data",data)
     return this.ajaxService.getwithdata3(data, 'python/api/search/history')
 
   }

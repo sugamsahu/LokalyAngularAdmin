@@ -40,7 +40,6 @@ export class WalletReportListComponent implements OnInit {
       "--css_button_business_default": this.generalSetting.css_button_business_default,
       "--css_button_business_font": this.generalSetting.css_button_business_font
     }
-    console.log(this.page);
 
     this.GetWalletReportforParticular(this.page);
   }

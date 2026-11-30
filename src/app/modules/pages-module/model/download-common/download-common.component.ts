@@ -51,7 +51,6 @@ export class DownloadCommonComponent implements OnInit {
             window.open(response.data.zipFileUrl)
           this.spinner.hide()
           }, 5000);
-          console.log(response)
           this.toastr.success(response.message)
           this.spinner.show()
         }else{
@@ -63,7 +62,6 @@ export class DownloadCommonComponent implements OnInit {
         this.spinner.hide()
       },
       complete: () => { 
-        console.log("completed")
       },
     });
   }

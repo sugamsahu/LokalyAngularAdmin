@@ -1215,7 +1215,6 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
       } else {
         fd.append("is_khata", "0");
       }
-      console.log('zipcode2')
       this.customerService.addEditCustomer(fd).subscribe({
         next: (response: any) => {
           if (response.status == 1) {

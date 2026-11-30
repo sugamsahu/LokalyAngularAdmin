@@ -32,7 +32,6 @@ export class proofOfDeliveryListComponent implements OnInit {
       "--css_button_business_default": this.generalSetting.css_button_business_default,
       "--css_button_business_font": this.generalSetting.css_button_business_font
     }
-    console.log(this.page);
     if(this.orderdetail.pod_images){
       this.no_data = false;
     }

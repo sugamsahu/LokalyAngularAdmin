@@ -138,8 +138,6 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
       end_date: moment(this.store_service_form.value.enddate).format(this.main.DateFormate.split(' ')[0]) + ' ' + this.store_service_form.value.timepickerTo + ':00',
       stop: value
     };
-    console.log(this.store_service_form)
-    console.log(this.store_service_form.valid)
     if (this.store_service_form.valid) {
       this.usersService.submitStoreServiceDetails(data).subscribe({
         next: (response: any) => {
@@ -214,15 +212,9 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
 
   updateMinTime() {
     // this.minTime = newMinTime;
-    console.log(this.store_service_form.value.startdate)
-    console.log(this.store_service_form.value.enddate)
-    console.log(this.store_service_form.value.timepickerFrom)
-    console.log(this.store_service_form.value.timepickerTo)
     this.minTime = this.store_service_form.value.timepickerFrom;
     if (this.store_service_form.controls["timepickerTo"].invalid){
-      console.log('test')
       if(moment(this.store_service_form.value.startdate).format(this.main.DateFormate.split(' ')[0])< moment(this.store_service_form.value.enddate).format(this.main.DateFormate.split(' ')[0])){
-        console.log("date test");
         this.store_service_form.controls["timepickerTo"].clearValidators();
         this.store_service_form.controls['timepickerTo'].updateValueAndValidity();
       }
@@ -232,7 +224,6 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
 
   // Custom validator for minimum time
   minTimeValidator(control: any): { [s: string]: boolean } {
-    console.log(control)
     if (!this.minTime || !control.value) return null;
 
     const selectedTime = control.value;
@@ -243,7 +234,6 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
       (selectedTimeParts[0] < minTimeParts[0] ||
         (selectedTimeParts[0] === minTimeParts[0] && selectedTimeParts[1] < minTimeParts[1])
       )) {
-      console.log(true)
       return { 'minTime': true };
     }
     return null;

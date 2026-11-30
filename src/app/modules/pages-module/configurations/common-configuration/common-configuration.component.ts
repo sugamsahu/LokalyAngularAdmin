@@ -4432,7 +4432,6 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
         this.spinner.hide()
       },
       complete: () => {
-        console.log("completed")
       },
     });
   }

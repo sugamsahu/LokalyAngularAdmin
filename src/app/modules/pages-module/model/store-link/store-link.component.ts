@@ -248,7 +248,6 @@ export class StoreLinkComponent implements OnInit {
       if (result.value) {
         this.Confirm();
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        // console.log("cancelled");
       }
     });
   }

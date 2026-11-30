@@ -192,7 +192,6 @@ export class KhataReportComponent implements OnInit {
     this.KhataService.getCustomerList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          console.log(response.data);
 
           this.customerList = [{ label: "All", value: 0, phone: "" }];
           response.data.forEach((element) => {
@@ -202,7 +201,6 @@ export class KhataReportComponent implements OnInit {
               phone: element.phone
             });
           });
-          console.log(this.customerList);
 
           this.selectedCustomer = this.customerList[0];
         } else {

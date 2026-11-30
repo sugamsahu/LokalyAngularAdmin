@@ -172,14 +172,11 @@ export class AuditLogReportComponent implements OnInit {
 
     // Compare the dates
     if (date1.isBefore(date2)) {
-      console.log(`${date1} is before ${date2}`);
       return true;
     } else if (date1.isAfter(date2)) {
-      console.log(`${date1} is after ${date2}`);
       this.toastr.error(this.translate.instant('TO_DATE_MUST_BE_GREATER_THAN_FROM_DATE'));
       return false;
     } else {
-      console.log(`${date1} is equal to ${date2}`);
       return true;
     }
   }

@@ -121,7 +121,6 @@ export class AddViewComponent implements OnInit {
   }
 
   GetCardData() {
-    console.log(this.view_card_data.chart_display);
 
 
     this.add_view_form.patchValue({
@@ -159,7 +158,6 @@ export class AddViewComponent implements OnInit {
     if (this.view_card_data?.coloumns_to_view) {
       var validselected = this.view_card_data.coloumns_to_view.split(",")
       this.add_view_form.get('columns_view').patchValue(validselected);
-      console.log(this.add_view_form.value.columns_view);
 
     }
   }
@@ -325,7 +323,6 @@ export class AddViewComponent implements OnInit {
         invalid.push(name);
       }
     }
-    console.log(invalid);
     return invalid;
   }
 
@@ -457,7 +454,6 @@ export class AddViewComponent implements OnInit {
         if (this.view_card_data && !this.is_duplicate) {
           obj.master_view_detail_id = this.view_card_data?.master_view_detail_id
         }
-        console.log(obj);
 
 
         this.view_table_details.emit(obj);

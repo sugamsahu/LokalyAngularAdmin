@@ -163,7 +163,6 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
       if (result.value) {
         this.deleteItemConfirm(itemId);
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        console.log("cancelled");
       }
     });
   }

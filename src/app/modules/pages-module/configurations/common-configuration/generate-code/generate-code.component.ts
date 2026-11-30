@@ -128,7 +128,6 @@ export class GenerateCodeComponent implements OnInit {
   @Output() modalCodeData: EventEmitter<any> = new EventEmitter();
 
   changeDateFormatOrderCode(item: any) {
-    console.log(this.generateCode.value.selectedDateFormatOrderCode)
   }
 
   changeDateFormatRefundCode(item: any) {

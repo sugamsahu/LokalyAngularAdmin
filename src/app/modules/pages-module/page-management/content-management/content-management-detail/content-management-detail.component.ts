@@ -244,14 +244,11 @@ export class ContentManagementDetailComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.pageContentDetails = response.data;
-          console.log(this.pageContentDetails)
           if (isPrimary) {
             this.contentDetails = response.data.rows[0];
-            console.log(this.contentDetails, "1");
             
           }
           else {
-            console.log(this.contentDetails, "2");
             this.contentDetails = response.data.rows.filter(
               (item) => item.language_id == this.languageDetail.language_id
             )[0];

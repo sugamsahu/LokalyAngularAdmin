@@ -278,8 +278,6 @@ export class PageManagementAddComponent implements OnInit {
   }
 
   ngOnDestroy(): void {
-    console.log("AAAAAAAAAAAAAAAAAAAAAAAAAA");
-    console.log(window.location.pathname);
     
   }
 }

@@ -158,8 +158,6 @@ export class OrderDetailsModalComponent implements OnInit {
       if (this.sellerDetails=="") {
         this.sellerDetails = {};
       }
-      console.log(typeof this.sellerDetails)
-      console.log(this.sellerDetails)
       this.sellerDetails.fullAddress = [
         this.orderdetail.store.store_address,
         this.orderdetail.store.store_address2,
@@ -377,7 +375,6 @@ export class OrderDetailsModalComponent implements OnInit {
           doc.forEach((change: any) => {
             if (data.order_id == change.payload.doc.id) {
               const data = change.payload.doc.data() as any;
-              console.log(data);
 
               if (data) {
                 observer.next(data);

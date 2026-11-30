@@ -28,19 +28,16 @@ export class SnackbarService {
   @HostListener('mouseenter') onEnter() {
     this.config = new MatSnackBarConfig();
     this.config.panelClass = ["mat-snack-bar-container"];
-    console.log("mouse Enter");
     
     this.config.duration=11111111111;
   }
 
   @HostListener('mouseleave') onLeave() {
-    console.log("mouse leave");
 
     this.config.duration=2000
   }
 
   @HostListener('mouseover') onHover() {
-    console.log("mouse leave");
 
     // this.config.duration=2000
   }
@@ -48,13 +45,11 @@ export class SnackbarService {
   @HostListener('mouseenter') onMouseEnter() {
     // this.hover = true;
     // this.elementRef.nativeElement.addClass = 'edit';
-    console.log("mouse leave");
   }
 
   @HostListener('mouseleave') onMouseLeave() {
     // this.hover = false;
     // this.elementRef.nativeElement.addClass = 'un-edit';
-    console.log("mouse leave");
   }
 
   error(message: string) {

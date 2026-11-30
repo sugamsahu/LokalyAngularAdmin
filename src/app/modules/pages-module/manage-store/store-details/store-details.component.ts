@@ -375,10 +375,8 @@ export class StoreDetailsComponent implements OnInit {
             if (results[0]) {
               this.store_detail_mgmt.controls["LocatationData"].setValue(results[0].formatted_address)
             } else {
-              console.log("Location not found");
             }
           } else {
-            console.log('Geocoder failed due to: ' + status);
           }
         });
       });

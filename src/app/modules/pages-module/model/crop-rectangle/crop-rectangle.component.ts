@@ -95,7 +95,6 @@ export class crop_rectangleComponent implements OnInit, OnChanges {
   }
 
   fileChangeEvent(event: any): void {
-    console.log(event)
     this.keepSpectRatio = false;
     var file = event.target.files[0];
     if (file.name.indexOf('.') > -1) {

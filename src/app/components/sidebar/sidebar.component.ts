@@ -177,7 +177,6 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   ngOnInit() {
-    console.log("this.userRoleEnum.Admin",this.userRoleEnum.Admin)
     this.subscriptionDetails = JSON.parse(localStorage.getItem("subscriptionDetails"));
     this.generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
 

@@ -42,9 +42,7 @@ export class AskLokalyComponent implements OnInit {
     { label: 'Not Available', value: 3 },
   ];
   ChangeOrderStatus(item: any) {
-    console.log("45", item);
     // this.selectedOrderItem = item;
-    console.log("this.selectedOrderItem", this.selectedOrderItem);
     this.getLokalyList(this.page);
   }
 
@@ -105,7 +103,6 @@ export class AskLokalyComponent implements OnInit {
     } else {
       this.selectedOrderItem = this.orderStatusList[0].label;
     }
-    console.log("filterObject", filterObject)
     this.getLokalyList(this.page);
   }
 
@@ -179,7 +176,6 @@ export class AskLokalyComponent implements OnInit {
 
   //edit by id
   editView(id) {
-    console.log("id", id);
     localStorage.removeItem("isDuplicateView")
     //localStorage.setItem("selected_orderItem_status", JSON.stringify(this.selectedOrderItem));
     var obj = {

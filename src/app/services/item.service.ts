@@ -161,7 +161,6 @@ export class ItemService {
 
   //Get Item Details
   getItemDetails(data: {}): Observable<any> {
-    console.log(this.userData)
     if (this.userData.role_id == 1) {
       // supper admin
       return this.ajaxService.formData(data, "admin/store_item_details");

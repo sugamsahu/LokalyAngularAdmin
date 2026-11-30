@@ -418,7 +418,6 @@ export class PickOrderProcessComponent implements OnInit {
       size: "w-1300",
       centered: true,
     });
-    console.log(this.selecteditems)
     modalRef.componentInstance.main = this.main;
     modalRef.componentInstance.SelectedItems = cloneDeep(this.selecteditems);
     modalRef.componentInstance.picker = 1;
@@ -749,7 +748,6 @@ export class PickOrderProcessComponent implements OnInit {
       this.taxPrice
     );
     this.orderdetail.item_total = Number(item_total).toFixed(2);
-    console.log(this.selecteditems)
   }
 
   cancelClick() {

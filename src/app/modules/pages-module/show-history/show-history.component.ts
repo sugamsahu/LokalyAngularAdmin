@@ -97,15 +97,12 @@ export class ShowHistoryComponent implements OnInit {
     if (!this.generalSetting.visualization_module) {
       this.router.navigate(['/dashboard']);
     }
-    console.log(" this.main.LoggedUserInfo.role_id ", this.main.LoggedUserInfo.role_id)
     // var superAdmin =this.main.LoggedUserInfo.role_id == 6 ? true : false
     // if (!superAdmin || !this.generalSetting.visualization_module) {
     //   this.router.navigate(['/dashboard']);
     // }
     this.getHelpDetails();
     this.loginUserId = this.main.LoggedUserInfo.user_id;
-    console.log("this.loginUserId", this.loginUserId);
-    console.log("store id ngon init 108", this.main.LoggedUserStoreInfo.store_id);
     this.store_id = this.main.LoggedUserStoreInfo.store_id ? this.main.LoggedUserStoreInfo.store_id : ''
 
 
@@ -117,7 +114,6 @@ export class ShowHistoryComponent implements OnInit {
         distinctUntilChanged(),
         tap(() => {
           this.search = this.searchbox.nativeElement.value;
-          console.log("this.search ", this.search)
           this.GetViewList();
         })
       )
@@ -132,10 +128,8 @@ export class ShowHistoryComponent implements OnInit {
   }
 
   clearSearch() {
-    console.log("87", this.search);
     if (this.search !== '') {
       this.question = this.search;
-      console.log("this.question", this.question);
       this.showGrid = true;
       this.GetViewList();
     }
@@ -144,9 +138,7 @@ export class ShowHistoryComponent implements OnInit {
 
   searchAndUpdate(): void {
     if (this.search !== '') {
-      console.log("searchAndUpdate", this.search);
       this.question = this.search;
-      console.log("this.question 140", this.question);
       this.GetViewList();
     }
   }
@@ -161,10 +153,8 @@ export class ShowHistoryComponent implements OnInit {
     modalRef.componentInstance.isVoiceSearch = true;
     modalRef.componentInstance.Voice.subscribe((voice) => {
       if (voice) {
-        console.log("voice", voice);
         this.gridDataPage = [];
         this.search = voice;
-        console.log("this.search", this.search);
 
         // Check if the input element exists before setting its value
         const inputElement = document.getElementById("searchevt") as HTMLInputElement;
@@ -211,7 +201,6 @@ export class ShowHistoryComponent implements OnInit {
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
-    console.log("121 this.loginUserId", this.loginUserId)
 
     let data = {
       created_by_id: this.loginUserId,
@@ -230,16 +219,13 @@ export class ShowHistoryComponent implements OnInit {
         if (response.status == true) {
           this.searchHistoryQuestion = response.data.items;
           // this.showGrid=true;
-          console.log("this.searchHistoryQuestion", this.searchHistoryQuestion);
         } else {
           if (response.status == false) {
             if (response) {
               this.showHistoryRecord = response;
               this.showGrid=false;
-              console.log("Error Message: ", this.showHistoryRecord);
               this.cdr.detectChanges();
             } else {
-              console.log("Unexpected response format: ", response);
             }
           }
         }
@@ -264,9 +250,7 @@ export class ShowHistoryComponent implements OnInit {
       error: () => { },
       next: (response: any) => {
         if (response.status == true) {
-          console.log("response commonAskQuestion", response)
           this.commonHistoryQuestion = response.data;
-          console.log("this.commonHistoryQuestion", this.commonHistoryQuestion);
           
           // Assign the questions to the question variable
         //  this.question = response.data.map((item: any) => item.questions);
@@ -275,10 +259,8 @@ export class ShowHistoryComponent implements OnInit {
           if (response.status === false) {
             if (response) {
               this.showCommandRecordError = response;
-              console.log("Error Message:showCommandRecordError ", this.showCommandRecordError);
               this.cdr.detectChanges();
             } else {
-              console.log("Unexpected response format: ", response);
             }
           }
         }
@@ -307,7 +289,6 @@ export class ShowHistoryComponent implements OnInit {
   GetViewList() {
     const keywords = ['store', 'item', 'customer', 'order'];
     if (!this.containsAnyKeyword(this.question, keywords)) {
-      console.log("4277", this.question)
       this.toastr.error("Please ensure the question contains at least one of the keywords: Customer, Store, Item, Order.");
       this.showGrid = false;
       return;
@@ -338,26 +319,20 @@ export class ShowHistoryComponent implements OnInit {
             this.all_card_details.items.cardDatas = []
             this.all_card_details.items.forEach((element: any) => {
               let columns_data = Object.values(element);
-              // console.log(columns_data);
               ask_data.push(columns_data);
               this.all_card_details.items.cardDatas.push(columns_data);
-              // console.log("columns_data", columns_data)
 
             });
-            console.log("this.all_card_details", this.all_card_details);
             // this.all_card_details.items.cardDatas.push(ask_data);
             this.searchHistory();
           } else {
             if (response.status === false) {
               this.showGrid = false;
-              console.log("  this.showGrid ",this.showGrid)
               if (response.data && response.data.message) {
                 this.erroMessage = response.data.message;
-                console.log("Error Message: ", this.erroMessage);
                 this.searchHistory();
                 this.cdr.detectChanges();
               } else {
-                console.log("Unexpected response format: ", response);
               }
             }
           }

@@ -1079,7 +1079,6 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.subscriptionHistoryList = response.data;
-          console.log(this.subscriptionHistoryList, "this.subscriptionHistoryList");
           
           this.subscriptionHistoryList.forEach((subsc) => {
             subsc.isFuture = false;

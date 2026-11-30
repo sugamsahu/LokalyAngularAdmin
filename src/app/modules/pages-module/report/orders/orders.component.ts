@@ -431,7 +431,6 @@ export class OrdersComponent implements OnInit {
     } else {
       this.orderitemdetail = itemdetails;
     }
-    console.log(this.orderitemdetail);
 
     this.orderitemdetail = itemdetails;
   }

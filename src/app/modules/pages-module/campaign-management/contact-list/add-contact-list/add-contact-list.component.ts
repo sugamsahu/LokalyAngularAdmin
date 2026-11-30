@@ -240,7 +240,6 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
       if (result.value) {
         this.deleteContactConfirm(item);
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        console.log("cancelled");
       }
     });
   }
@@ -281,7 +280,6 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
       if (result.value) {
         this.deleteConfirm(item);
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        console.log("cancelled");
       }
     });
   }

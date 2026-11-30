@@ -33,7 +33,6 @@ export class RearrangeCollectionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.collectionList);
     
     $(
       "<style>.modal-dialog { max-width: 500px ;}</style>"

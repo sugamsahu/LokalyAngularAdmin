@@ -245,7 +245,6 @@ export class SelectSubCategoryComponent implements OnInit {
         if (result.value) {
           this.removeAllValueConfirm();
         } else if (result.dismiss === Swal.DismissReason.cancel) {
-          console.log("cancelled");
         }
       });
     } else {

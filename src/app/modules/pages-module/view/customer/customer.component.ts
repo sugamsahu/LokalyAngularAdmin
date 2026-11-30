@@ -139,7 +139,6 @@ export class CustomerComponent implements OnInit {
   }
 
   onSearchBoxValue(event: any) {
-    console.log(event);
     this.search_text_box_data = event;
     this.searchBoxData.next(this.search_text_box_data);
     // this.GetViewVisualization();   
@@ -180,8 +179,6 @@ export class CustomerComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.view_details = response.data;
-          console.log(this.view_details);
-          console.log(this.view_details == window.location.pathname.split('/')[2]);
           if (this.view_details.url_path == window.location.pathname.split('/')[2]) {
 
           } else {
@@ -261,7 +258,6 @@ export class CustomerComponent implements OnInit {
                 }
               }
             });
-            console.log(this.all_card_details);
             setTimeout(() => {
               this.createMultipleCharts();
               this.createMultipleLineCharts();
@@ -285,7 +281,6 @@ export class CustomerComponent implements OnInit {
           });
         });
 
-        console.log(this.all_card_details);
 
         // Create chart options
         this.options = {
@@ -398,7 +393,6 @@ export class CustomerComponent implements OnInit {
           label_list.push(data[0]);
         });
 
-        console.log(this.all_card_details);
 
         // Create chart options
         this.options = {
@@ -592,7 +586,6 @@ export class CustomerComponent implements OnInit {
   }
 
   clearSearchBox() {
-    console.log(this.search_text_box_data);
 
     this.search_text_box_data = null;
     this.GetViewVisualization();

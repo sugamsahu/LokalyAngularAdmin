@@ -156,7 +156,6 @@ export class ManageStocksSelectItemComponent implements OnInit {
       category_id: this.selectedCategory ? this.selectedCategory.value : 0,
       search_query: this.search
     };
-    console.log('data')
     this._stockInwardService.getItemsListForStock(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {

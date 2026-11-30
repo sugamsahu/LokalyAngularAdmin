@@ -402,7 +402,6 @@ export class CityAreaModelComponent implements OnInit {
       if (result.value) {
         this.deleteCityArea(0);
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        console.log("cancelled");
       }
     });
   }

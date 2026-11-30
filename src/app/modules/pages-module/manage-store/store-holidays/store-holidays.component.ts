@@ -155,7 +155,6 @@ export class StoreholidaysComponent implements OnInit {
       if (result.value) {
         this.deleteholidayConfirm(seller_holiday_id);
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        console.log("cancelled");
       }
     });
   }

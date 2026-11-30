@@ -191,7 +191,6 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         next: (response: any) => {
           if (response.status == 1) {
             this.settings = response.data;
-            console.log(response.data)
             this.storedeliverysettings = response.data;
             this.processPaymentMethods(this.storedeliverysettings.store_payments);
           } else {

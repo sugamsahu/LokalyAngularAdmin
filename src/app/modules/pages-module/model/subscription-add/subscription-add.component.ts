@@ -123,7 +123,6 @@ export class subscriptionAddComponent implements OnInit {
   }
 
   ngOnInit() {    
-    console.log(this.storeManage_Behalf);
     
     this.style_obj_subsciption_add = {
       "--css_button_business_default": this.generalSetting.css_button_business_default,

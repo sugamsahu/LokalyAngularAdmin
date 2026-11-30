@@ -108,10 +108,8 @@ export class EditAskLokalyComponent implements OnInit {
     let data = {
       question_id: this.lokaly_id,
     };
-    console.log("data", data)
     this.commonService.editListAskLokaly(this.lokaly_id).subscribe({
       next: (response: any) => {
-        console.log("response", response)
         if (response.status == true) {
           this.lokaly_form.setValue({
             question: response.data.questions,
@@ -152,7 +150,6 @@ export class EditAskLokalyComponent implements OnInit {
   //     const containsKeyword = keywords.some(keyword =>
   //       question.toLowerCase().includes(keyword.toLowerCase())
   //     );
-  //     console.log("question",question)
   //     return containsKeyword ? null : { missingKeyword: true };
   //   };
   // }
@@ -394,7 +391,6 @@ if (this.lokaly_form.hasError('missingKeyword', 'question')) {
       next: (response: any) => {
         this.check_status = response.status
         this.lokaly_column = response.data;
-        console.log(" this.lokaly_column", this.lokaly_column)
         if (response.status == 1) {
           if (!label) {
             this.toastr.success(response.message);

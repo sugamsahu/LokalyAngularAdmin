@@ -189,7 +189,6 @@ export class PaymentSettingComponent implements OnInit {
       if (result.value) {
         this.deleteConfirm(id);
       } else if (result.dismiss === Swal.DismissReason.cancel) {
-        console.log("cancelled");
       }
     });
   }

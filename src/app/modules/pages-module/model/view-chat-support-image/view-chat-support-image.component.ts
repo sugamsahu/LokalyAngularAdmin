@@ -23,7 +23,6 @@ export class ViewChatSupportImageComponent implements OnInit {
       "--css_button_business_default": this.generalSetting.css_button_business_default,
       "--css_button_business_font": this.generalSetting.css_button_business_font
     }
-    console.log(this.images);
     // $(
     //   "<style>.owl-theme .owl-nav [class*=owl-]{  background: #e6d39e !important;}</style>"
     // ).appendTo("body");

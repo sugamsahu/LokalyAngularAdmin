@@ -784,7 +784,6 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   }
 
   ApplyWallateAmount(isChecked) {
-    console.log("pay")
     this.newSellerOrder.apply_Wallet = isChecked;
     if (this.newSellerOrder.apply_Wallet) {
       if (this.walletMaxValue == 0) {
@@ -801,9 +800,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       this.wallet_amount = 0.00;
     }
     this.order_amount = Number(Number(this.grandtotal) - Number(this.wallet_amount)).toFixed(2);
-    console.log(this.order_amount)
     if (this.order_amount == 0) { // When all amount pay through wallet, Payment method will undefined
-      console.log("in")
       this.paymentMethod = undefined;
       this.paymentM.selected = null;
     }
