@@ -239,6 +239,11 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       }
 
       var offerde = JSON.parse(offerdetails);
+      if (!offerde) {
+        // Opened directly, without picking an offer type on the Offers list first.
+        this.router.navigate(["/manage-offer"]);
+        return;
+      }
       this.formGroup.controls['offertypename'].setValue(offerde.offer_name)
       this.formGroup.controls['suboffertypename'].setValue(offerde.suboffer_name)
       this.formGroup.controls['title'].setValue(offerde.offer_name + '(' + offerde.suboffer_name + ')')
@@ -2030,7 +2035,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.cursor.nativeElement.focus();
+    this.cursor?.nativeElement.focus(); // no form (and no cursor) when admin is redirected away
   }
   DateFormateFromServerSide() {
     return this.main.DateFormate;

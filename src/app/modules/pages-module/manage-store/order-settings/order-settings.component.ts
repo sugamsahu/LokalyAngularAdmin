@@ -2483,7 +2483,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.cursor.nativeElement.focus();
+    this.cursor?.nativeElement.focus(); // no form (and no cursor) when admin is redirected away
   }
 
   cancelClick() {

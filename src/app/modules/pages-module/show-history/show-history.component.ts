@@ -224,6 +224,8 @@ export class ShowHistoryComponent implements OnInit {
       store_id: this.store_id
     }
     this.commonService.searchHistoryList(data).subscribe({
+      // If the assistant (Python) service is unreachable, the list stays empty.
+      error: () => { },
       next: (response: any) => {
         if (response.status == true) {
           this.searchHistoryQuestion = response.data.items;
@@ -258,6 +260,8 @@ export class ShowHistoryComponent implements OnInit {
 
   commonAskQuestion() {
     this.commonService.commonAskedQuestion(this.main.LoggedUserInfo.role_id).subscribe({
+      // If the assistant (Python) service is unreachable, the list stays empty.
+      error: () => { },
       next: (response: any) => {
         if (response.status == true) {
           console.log("response commonAskQuestion", response)

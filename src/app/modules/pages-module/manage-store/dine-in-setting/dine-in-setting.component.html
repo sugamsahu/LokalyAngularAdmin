@@ -21,7 +21,7 @@
             </h3>
           </div>
 
-          <form class="possetting-form-class" [formGroup]="formGroup" (ngSubmit)="submit()">
+          <form *ngIf="formGroup" class="possetting-form-class" [formGroup]="formGroup" (ngSubmit)="submit()">
             <div class="col-md-12">
               <br />
               <!-- DINE_IN_ALLOWED -->

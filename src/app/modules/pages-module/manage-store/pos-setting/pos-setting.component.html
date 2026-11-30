@@ -20,7 +20,7 @@
             </h3>
           </div>
 
-          <form class="possetting-form-class" [formGroup]="formGroup" (ngSubmit)="submit()">
+          <form *ngIf="formGroup" class="possetting-form-class" [formGroup]="formGroup" (ngSubmit)="submit()">
             <br />
             <!-- POS_ALLOWED -->
             <div class="row margin-bottom-1rem">

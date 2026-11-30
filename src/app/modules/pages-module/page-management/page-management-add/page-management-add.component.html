@@ -37,7 +37,7 @@
           </a>
         </div>
         <br />
-        <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+        <form *ngIf="formGroup" [formGroup]="formGroup" (ngSubmit)="onSubmit()">
           <div class="col-md-12">
             <div class="form-group row clearfix">
               <div class="col-md-2">

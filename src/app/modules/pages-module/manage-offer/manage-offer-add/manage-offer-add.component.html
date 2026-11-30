@@ -36,7 +36,7 @@
               </svg>
             </a>
           </div>
-          <form class="add-manage-offer-form" [formGroup]="formGroup" (ngSubmit)="onSubmit()" [ngClass]="{ disableddiv: !is_offer_setting_platForm }">
+          <form *ngIf="formGroup" class="add-manage-offer-form" [formGroup]="formGroup" (ngSubmit)="onSubmit()" [ngClass]="{ disableddiv: !is_offer_setting_platForm }">
             <br />
               <div class="row margin-bottom-15px">
                 <div class="col-xl-2 col-lg-2 col-md-2 col-12">

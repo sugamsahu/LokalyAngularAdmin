@@ -38,7 +38,7 @@
           </div>
           <div *ngIf="deliverydetails.is_business_hours_set != 0" class="panel-body"
             [ngClass]="{disableddiv:this.disabledData}">
-            <form class="order-setting-form-main" [formGroup]="delivery_form" (ngSubmit)="submitDeliverySettings()"
+            <form *ngIf="delivery_form" class="order-setting-form-main" [formGroup]="delivery_form" (ngSubmit)="submitDeliverySettings()"
               novalidate>
               <div class="" *ngIf="isSuperAdmin">
                 <div class="row mb-3">

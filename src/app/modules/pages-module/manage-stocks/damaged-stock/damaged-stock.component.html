@@ -79,7 +79,7 @@
           </div>
         </div>
 
-        <form [formGroup]="damagedStockForm" (ngSubmit)="onSubmit()">
+        <form *ngIf="damagedStockForm" [formGroup]="damagedStockForm" (ngSubmit)="onSubmit()">
           <div class="col-12 row pr-0">
             <div class="text-right pr-0 ml-auto">
               <button type="button" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage"
