@@ -53,7 +53,7 @@ export class ChangePasswordComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.loadform();
     this.getHelpDetails();
@@ -109,14 +109,14 @@ export class ChangePasswordComponent implements OnInit, AfterViewInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("password", this.formGroup.value.new_password);
       formData.append(
         "confirm_password",
         this.formGroup.value.confirm_password
       );
-      var data = formData;
+      const data = formData;
       this.SettingsService.addEditProfile(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
@@ -175,7 +175,7 @@ export class ChangePasswordComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

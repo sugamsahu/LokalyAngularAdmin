@@ -96,7 +96,7 @@ export class SelectCityAreaComponent implements OnInit {
       this.areaListRecord();
     } else {
       if (item[item.length - 1].value == 0) {
-        var list = [];
+        const list = [];
         this.formGroup.controls["city"].setValue(null);
         this.cityList.forEach((status) => {
           if (status.value != 0) {
@@ -110,7 +110,7 @@ export class SelectCityAreaComponent implements OnInit {
 
   ChangeArea(item) {
     if (item[item.length - 1].value == 0) {
-      var list = [];
+      const list = [];
       this.formGroup.controls["area"].setValue(null);
       this.areaList.forEach((status) => {
         if (status.value != 0) {
@@ -128,13 +128,13 @@ export class SelectCityAreaComponent implements OnInit {
         if (response.status == 1) {
           this.spinner.hide();
           this.countryList = [];
-          var commonCountry =
+          const commonCountry =
             this.generalSetting.country != undefined
               ? this.generalSetting.country.split(",")
               : null;
           if (commonCountry) {
             commonCountry.forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country)
               )[0];
               if (this.offerZone == 2) {
@@ -149,7 +149,7 @@ export class SelectCityAreaComponent implements OnInit {
             });
           } else {
             this.main.country.split(",").forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -240,7 +240,7 @@ export class SelectCityAreaComponent implements OnInit {
           } else {
             this.cityList = [{ label: "All", value: 0 }];
             response.data.forEach((city) => {
-              var data = { label: city.name, value: city.id };
+              const data = { label: city.name, value: city.id };
               this.cityList.push(data);
             });
           }
@@ -262,7 +262,7 @@ export class SelectCityAreaComponent implements OnInit {
         if (response.status == 1) {
           this.areaList = [{ label: "All", value: 0 }];
           response.data.forEach((area) => {
-            var data = { label: area.name, value: area.id };
+            const data = { label: area.name, value: area.id };
             this.areaList.push(data);
           });
         }
@@ -277,8 +277,8 @@ export class SelectCityAreaComponent implements OnInit {
   submitAreaDetails() { }
   /** Submit city area */
   onSubmit() {
-    var areaIds = [];
-    var cityIds = [];
+    const areaIds = [];
+    const cityIds = [];
 
     if (this.offerZone == 2) {
       if (
@@ -314,7 +314,7 @@ export class SelectCityAreaComponent implements OnInit {
     this.areaIds = areaIds.toString();
 
     if (!(this.offerZone == 2)) cityIds.forEach((idName) => {
-        var filterData;
+        let filterData;
         if (this.offerZone == 2) {
           if (
             this.deliveryareas.length > 0 ||
@@ -341,7 +341,7 @@ export class SelectCityAreaComponent implements OnInit {
         }
 
         if (filterData) {
-          var data: any = {
+          const data: any = {
             state_id: this.formGroup.value.state.id,
             state_name: this.formGroup.value.state.name,
             city_id:
@@ -372,7 +372,7 @@ export class SelectCityAreaComponent implements OnInit {
 
     if (this.offerZone == 2) {
       areaIds.forEach((idName) => {
-        var filterData;
+        let filterData;
         if (
           this.deliveryareas?.filter(
             (elem) => elem.area_id == idName.toString()
@@ -385,7 +385,7 @@ export class SelectCityAreaComponent implements OnInit {
         }
 
         if (filterData) {
-          var data = {
+          const data = {
             state_id: this.formGroup.value.state.id,
             state_name: this.formGroup.value.state.name,
             city_id:

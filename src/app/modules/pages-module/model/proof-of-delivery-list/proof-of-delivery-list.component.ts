@@ -8,8 +8,8 @@ import { environment } from "src/environments/environment";
   styleUrls: ["./proof-of-delivery-list.component.scss"],
 })
 export class proofOfDeliveryListComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   no_data = true;
   orderdetail:any

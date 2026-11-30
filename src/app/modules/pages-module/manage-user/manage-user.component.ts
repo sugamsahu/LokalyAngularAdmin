@@ -23,8 +23,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./manage-user.component.scss"],
 })
 export class ManageUserComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -38,7 +38,7 @@ export class ManageUserComponent implements OnInit {
 
   show_price_same_font = this.general_setting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   is_super_admin: boolean;
   delivery_model: any;
@@ -99,9 +99,9 @@ export class ManageUserComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin && this.platform_setting.delivery_model == 2) {
       this.router.navigate(['/dashboard']);
       return;
@@ -144,7 +144,7 @@ export class ManageUserComponent implements OnInit {
     );
     this.is_delivery_model_platform = this.delivery_model != 1 ? false : true;
     this.condition();
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -287,13 +287,13 @@ export class ManageUserComponent implements OnInit {
   }
 
   UserList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
     if (this.is_super_admin == false) {
       data = {
         page: this.page,
@@ -342,19 +342,19 @@ export class ManageUserComponent implements OnInit {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "18px Arial";
     context.fillStyle = "#FFFFFF";
     context.textAlign = "center";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -362,7 +362,7 @@ export class ManageUserComponent implements OnInit {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -393,7 +393,7 @@ export class ManageUserComponent implements OnInit {
   }
 
   deleteuserConfirm(item) {
-    var data = {};
+    let data = {};
     if (this.isstoremanager == 1) {
       data = {
         store_manager_id: item.store_manager_id,
@@ -452,7 +452,7 @@ export class ManageUserComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

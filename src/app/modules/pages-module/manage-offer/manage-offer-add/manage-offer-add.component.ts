@@ -50,7 +50,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   is_offer_setting_platForm = true
   @ViewChild('search')
   public searchElementRef: ElementRef;
-  is_super_admin: boolean = false;
+  is_super_admin = false;
   store_id: string | Blob;
   is_confirm: any;
   verify: any;
@@ -96,7 +96,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   customer: any;
   selectdCustomerlist: any;
   itemlist: any;
-  selected_items_count: number = 0;
+  selected_items_count = 0;
   selected_items: any = [];
   send_notification: boolean;
   notify: number;
@@ -153,7 +153,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -164,7 +164,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
     );
     this.type = this.allow_alphanumeric_pincode == 1 ? "text" : "number"
     this.is_area_show = false;
-    var commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(',') : null;
+    const commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(',') : null;
     if (commonCountry) {
       commonCountry.forEach(country => {
         if (country == '101') {
@@ -172,7 +172,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         }
       })
     }
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.main.LoggedUserStoreInfo = JSON.parse(session.getSessionLoginUserStore());
     if (this.main.LoggedUserStoreInfo) {
@@ -225,7 +225,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
 
       this.maxOfUserAppendData();
 
-      var offerdetails: any;
+      let offerdetails: any;
       if (typeof (Storage) !== "undefined") {
         offerdetails = localStorage.getItem('offerdetail');
       }
@@ -238,7 +238,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         this.pincode_range.push({ from_pincode: "", to_pincode: "" });
       }
 
-      var offerde = JSON.parse(offerdetails);
+      const offerde = JSON.parse(offerdetails);
       if (!offerde) {
         // Opened directly, without picking an offer type on the Offers list first.
         this.router.navigate(["/manage-offer"]);
@@ -423,9 +423,9 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   getCookie(cname) {
-    var ca = document.cookie.split(";");
-    for (var i = 0; i < ca.length; i++) {
-      var c = ca[i];
+    const ca = document.cookie.split(";");
+    for (let i = 0; i < ca.length; i++) {
+      let c = ca[i];
       while (c.charAt(0) == " ") {
         c = c.substring(1);
       }
@@ -440,7 +440,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
     await this.offerService.getOfferTimePeriods().subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var data = { id: 0, name: "Period of Use(Frequency)" };
+          const data = { id: 0, name: "Period of Use(Frequency)" };
           response.data.unshift(data);
           this.frequency_list = response.data
         }
@@ -457,7 +457,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
  * get offer code using service
  */
   async getOfferCode() {
-    var data = { store_id: this.seller_details.store_id };
+    const data = { store_id: this.seller_details.store_id };
     await this.offerService.getOfferCode(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -475,12 +475,12 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   async getPlatformPaymentMethods() {
-    var data = {};
+    const data = {};
     await this.offerService.getPlatformPaymentMethods(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach(element => {
-            var payoption = {
+            const payoption = {
               id: element.payment_method_id,
               name: element.method_name
             };
@@ -503,7 +503,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
 
   async getOfferDetails() {
 
-    var data = { offer_id: this.offerId };
+    const data = { offer_id: this.offerId };
     await this.offerService.getOfferDetailsById(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -723,7 +723,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
           day.isActive = true;
         }
         else {
-          var result = dayVals?.filter(elem => elem == day.value.toString());
+          const result = dayVals?.filter(elem => elem == day.value.toString());
           if (result?.length == 0) {
             day.isActive = false;
           }
@@ -767,7 +767,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         this.order_type = data.order_type
       }
       var dayVals = data.order_type?.split(',');
-      var oeder_applicable = this.orderApplicableOnList.filter((x) => x.isShow)
+      const oeder_applicable = this.orderApplicableOnList.filter((x) => x.isShow)
 
       this.orderApplicableOnList.forEach(day => {
         if (dayVals?.length == oeder_applicable.length - 1) {
@@ -782,7 +782,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
           if (day.isShow == true) {
             day.isShow = (day.value == 3 || day.value == 4) ? false : true;
           }
-          var data = this.orderApplicableOnList.filter((item, index) => index != 0 && item.isActive == true && item.isShow == true)
+          const data = this.orderApplicableOnList.filter((item, index) => index != 0 && item.isActive == true && item.isShow == true)
           if (data.length == (this.orderApplicableOnList.length - 1)) {
             this.orderApplicableOnList[0].isActive = true
           }
@@ -818,7 +818,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   getSelectedCustomer(item) {
     this.customer = item;
     this.getCustomerOrderList(0);
-  };
+  }
 
   getSelectedOrder(item) {
     this.orderList.forEach(element => {
@@ -826,13 +826,13 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         this.formGroup.controls['ordervalue'].setValue(element.amount)
       }
     });
-  };
+  }
 
   async getCustomerOrderList(orderid) {
 
     this.formGroup.controls['customerorder'].setValue(null)
 
-    var data: any = {
+    const data: any = {
       store_id: this.seller_details.store_id,
       is_offer: 1,
     };
@@ -871,12 +871,12 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   async getPaymentMethods() {
-    var data = { store_id: this.seller_details.store_id };
+    const data = { store_id: this.seller_details.store_id };
     await this.offerService.getPaymentMethods(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           response.data.store_payments.forEach(value => {
-            var payoption = {
+            const payoption = {
               id: value.payment_method_id,
               name: value.method_name
             };
@@ -899,7 +899,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   async getCustomerList(sellerId) {
-    var data = { store_id: this.is_super_admin == true ? sellerId : this.seller_details.store_id };
+    const data = { store_id: this.is_super_admin == true ? sellerId : this.seller_details.store_id };
     await this.offerService.getCustomerListForOffers(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -907,7 +907,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
 
           if (this.offerId) {
 
-            var selectedCustomer = [];
+            const selectedCustomer = [];
             if (this.custIds.length > 0) {
 
               this.customer_list.forEach(element => {
@@ -943,7 +943,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   async getStoreList() {
-    var data = { user_id: this.main.LoggedUserInfo.user_id };
+    const data = { user_id: this.main.LoggedUserInfo.user_id };
     await this.offerService.getUserStoreRoles(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -953,7 +953,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
                 st.label = st.store_name + '(' + st.name + ')';
 
                 if (this.seller_details.store_id == st.store_id) {
-                  var data = {
+                  const data = {
                     store_id: st.store_id,
                     store_name: st.store_name,
                     area_name: st.area_name,
@@ -986,7 +986,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
           this.store_list = cloneDeep(uniqueStoreList);
 
           if ((this.suboffertype == 4 || this.suboffertype == 8) && this.offerId) {
-            var storeData = this.store_list.filter(x => x.store_id == this.storeIdForSuperAdmin)
+            const storeData = this.store_list.filter(x => x.store_id == this.storeIdForSuperAdmin)
             if (storeData?.length == 1) {
               this.formGroup.controls["SelectedStore"].setValue(storeData[0].store_name)
             }
@@ -1006,14 +1006,14 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
   getSelectedStore() {
     if (this.formGroup.value.SelectedStore != undefined) {
-      var exist = this.stores.filter((x) => x.store_id == this.formGroup.value.SelectedStore.store_id)[0];
+      const exist = this.stores.filter((x) => x.store_id == this.formGroup.value.SelectedStore.store_id)[0];
       if (exist != null && exist != undefined) {
         this._snackbarService.error('Store already exists')
         this.formGroup.controls['SelectedStore'].setValue(null)
         return;
       }
 
-      var data = {
+      const data = {
         store_id: this.formGroup.value.SelectedStore.store_id,
         store_name: this.formGroup.value.SelectedStore.store_name,
         area_name: this.is_super_admin == false ? this.formGroup.value.SelectedStore.area_name : this.formGroup.value.SelectedStore.store_area_name,
@@ -1050,7 +1050,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   async getSellerList() {
-    var data: any = {
+    const data: any = {
       market_type: 2,
       is_verified: 2,
       khata_user: 0,
@@ -1116,7 +1116,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       }
     }
 
-  };
+  }
 
   validateFloatNumber(price) {
     if (price.split('.').length > 1 && price.split('.')[0] == '') {
@@ -1242,7 +1242,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       if (this.offerId != undefined) {
         fd.append('offer_id', this.offerId);
       }
@@ -1288,10 +1288,10 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         fd.append('use_restriction', this.formGroup.value.selectedMaxofuse);
         fd.append('max_uses', this.formGroup.value.max_uses);
       }
-      var sdate;
+      let sdate;
 
       if (this.formGroup.value.startdate == undefined) {
-        var today = new Date();
+        const today = new Date();
         sdate = moment(today).format(this.main.DateFormate.split(' ')[0])
       }
       else {
@@ -1300,7 +1300,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       fd.append('start_date', sdate);
 
       if (this.formGroup.value.enddate != undefined) {
-        var edate = moment(this.formGroup.value.enddate).format(this.main.DateFormate.split(' ')[0])
+        const edate = moment(this.formGroup.value.enddate).format(this.main.DateFormate.split(' ')[0])
         fd.append('end_date', edate);
       }
       //
@@ -1343,7 +1343,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       if (this.suboffertype == 10) {
         fd.append('discount', '0');
         fd.append('period_of_use', '1');
-        var customerIdlist = '';
+        let customerIdlist = '';
         if (this.formGroup.value.selectdCustomerlist?.length >= 1) {
           customerIdlist = this.formGroup.value.selectdCustomerlist.join(',');
         } else {
@@ -1354,9 +1354,9 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         fd.append('customer_id', customerIdlist);
       }
       if (this.suboffertype == 12) {
-        var selectedItems = []
+        const selectedItems = []
         this.item_variants.forEach(element => {
-          var data = {
+          const data = {
             item_id: element.item_id,
             item_variants_id: element.item_variants_id,
             quantity: element.quantity
@@ -1400,7 +1400,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
               return;
             }
 
-            var storeselection = [];
+            const storeselection = [];
             for (var i = 0; i < this.stores?.length; i++) {
               storeselection.push(this.stores[i].store_id);
             }
@@ -1438,7 +1438,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       }
 
       if (this.suboffertype == 4 || this.suboffertype == 5 || this.suboffertype == 15) {
-        var ordertypeIdslist = [];
+        const ordertypeIdslist = [];
 
         this.orderApplicableOnList.forEach(day => {
 
@@ -1454,7 +1454,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       }
 
       if (this.suboffertype == 4 || this.suboffertype == 5 || this.suboffertype == 12 || this.suboffertype == 13 || this.suboffertype == 15) {
-        var dayIdlist = [];
+        const dayIdlist = [];
         this.daysList.forEach(day => {
           if (day.value != 7 && day.isActive == true) {
             dayIdlist.push(day.value);
@@ -1476,7 +1476,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         if (this.show_zone_applicable == true || this.show_applicable == true) {
           fd.append('offer_zone', this.formGroup.value.offerZone);
           if (this.formGroup.value.offerZone == 1) {
-            var cityIds = [];
+            const cityIds = [];
             for (var i = 0; i < this.selected_city_list?.length; i++) {
               cityIds.push(parseInt(this.selected_city_list[i].city_id));
             }
@@ -1487,7 +1487,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
             fd.append('city_ids', cityIds.toString());
           }
           else if (this.formGroup.value.offerZone == 2) {
-            var areaIds = [];
+            const areaIds = [];
             for (var i = 0; i < this.selected_areas_list?.length; i++) {
               areaIds.push(parseInt(this.selected_areas_list[i].area_id));
             }
@@ -1514,7 +1514,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
             }
 
             if (this.formGroup.value.pincode_type == 2) {
-              var slotpin = 1;
+              let slotpin = 1;
               for (var i = 0; i < this.formArr.value?.length; i++) {
                 if (
                   this.formArr.value[i].from_pincode == undefined ||
@@ -1547,7 +1547,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
         fd.append('on_item_type', this.formGroup.value.on_item_type);
 
         if (this.formGroup.value.on_item_type == 1) {
-          var catIds = [];
+          const catIds = [];
           for (var i = 0; i < this.categories?.length; i++) {
             catIds.push(parseInt(this.categories[i].category_id));
           }
@@ -1559,7 +1559,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
           fd.append('category_ids', catIds.toString());
         }
         else if (this.formGroup.value.on_item_type == 2) {
-          var subcatIds = [];
+          const subcatIds = [];
           for (var i = 0; i < this.sub_categories?.length; i++) {
             subcatIds.push(parseInt(this.sub_categories[i].sub_category_id));
           }
@@ -1571,7 +1571,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
           fd.append('sub_category_ids', subcatIds.toString());
         }
         else if (this.formGroup.value.on_item_type == 3) {
-          var itemIds = [];
+          const itemIds = [];
           this.items.forEach(value => {
             itemIds.push(value.item_id);
           });
@@ -1582,7 +1582,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
           fd.append('item_ids', itemIds.toString());
         }
         else if (this.formGroup.value.on_item_type == 4) {
-          var variantIds = [];
+          const variantIds = [];
           this.item_variants.forEach(value => {
             variantIds.push(value.item_variants_id);
           });
@@ -1668,12 +1668,12 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   openSelectItemPopup() {
-    var data = []
+    const data = []
     if (this.offer_details?.items?.length > 0) {
       this.offer_details.items.forEach(category => {
         category.item_variants.forEach((varient, index) => {
           if (varient.is_added) {
-            var itemdata = {
+            const itemdata = {
               item_images: category?.item_images,
               unit_quantity: parseFloat(varient.unit_quantity),
               quantity: parseFloat(varient.quantity),
@@ -1744,12 +1744,12 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
   /** Open SelectItemsComponent modal. */
   openSelectApplicableOnItem(label) {
-    var data = []
+    const data = []
     if (this.offer_details?.item_variants?.length > 0) {
       this.offer_details.item_variants.forEach(category => {
         category.item_variants.forEach((varient, index) => {
           if (varient.Selected) {
-            var itemdata = {
+            const itemdata = {
               item_images: category?.item_images, //may be change
               unit_quantity: parseFloat(varient.unit_quantity),
               Selected: 1,
@@ -1836,12 +1836,12 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
   /** Open SelectItemsComponent modal */
   openSelectItem() {
-    var data = []
+    const data = []
     if (this.offer_details.items.length > 0) {
       this.offer_details.items.forEach(category => {
         category.item_variants.forEach((varient, index) => {
           if (varient.Selected) {
-            var itemdata = {
+            const itemdata = {
               item_images: category?.item_images, //may be change
               unit_quantity: parseFloat(varient.unit_quantity),
               Selected: 1,
@@ -1909,7 +1909,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       }
     }
     else {
-      var InActiveDays = [];
+      const InActiveDays = [];
       this.daysList.forEach(element => {
         if (element.isActive == false) {
           InActiveDays.push(element)
@@ -1955,7 +1955,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
       }
     }
     else {
-      var InActiveDays = [];
+      const InActiveDays = [];
       this.orderApplicableOnList.forEach(element => {
         if (element.isActive == false) {
           InActiveDays.push(element)
@@ -2008,7 +2008,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   deleteConfirm(id) {
-    for (var i = 0; i < this.stores?.length; i++) {
+    for (let i = 0; i < this.stores?.length; i++) {
       if (this.stores[i].store_id == id) {
         this.stores.splice(i, 1);
         break;
@@ -2027,7 +2027,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
 
   restrictNumeric(e) {
     if (this.type == "number") {
-      var charCode = e.keyCode;
+      const charCode = e.keyCode;
       if ((charCode < 48 || charCode > 57) && charCode != 46) {
         event.preventDefault();
       }
@@ -2089,7 +2089,7 @@ export class ManageOfferAddComponent implements OnInit, AfterViewInit {
   }
 
   omit_special_char(event) {
-    var k;
+    let k;
     k = event.charCode;  //         k = event.keyCode;  (Both can be used)
     return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57));
   }

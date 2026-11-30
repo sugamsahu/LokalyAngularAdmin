@@ -19,20 +19,20 @@ export class BulkEditItemModelComponent implements OnInit, OnDestroy {
   @Input() store_id: any;
   @Input() script_type: any;
   @Input() category_id: any;
-  openAccordion: boolean = false;
+  openAccordion = false;
   tableSize = environment.tableSize;
-  total_count: number = 0;
+  total_count = 0;
   SelectedZipFile: any;
   NewExcelRows = [];
   SelectedFile: any;
   file: any;
   no_data = true;
-  count: number = 0;
-  SelectedFileImport: boolean = true;
-  importFileforReset: boolean = false;
-  resetFileforImport: boolean = true;
+  count = 0;
+  SelectedFileImport = true;
+  importFileforReset = false;
+  resetFileforImport = true;
   IsVisible = true
-  page: number = 1;
+  page = 1;
   listForUpdation = [];
   tempExcelData;
   selectedPerPage: any;
@@ -186,8 +186,8 @@ export class BulkEditItemModelComponent implements OnInit, OnDestroy {
 
   submitItemImport() {
     this.listForUpdation = [];
-    for (var i = 0; i < this.NewExcelRows.length; i++) {
-      var item = {
+    for (let i = 0; i < this.NewExcelRows.length; i++) {
+      const item = {
         item_variants_id: parseInt(this.NewExcelRows[i].Variant_ID),
         item_price: parseInt(this.NewExcelRows[i].item_price),
         discounted_price: parseInt(this.NewExcelRows[i].discounted_price)
@@ -195,7 +195,7 @@ export class BulkEditItemModelComponent implements OnInit, OnDestroy {
       this.listForUpdation.push(item);
     }
 
-    var data = {
+    const data = {
       user_id: this.userData.user_id,
       store_id: this.store_id,
       category_id: this.category_id,

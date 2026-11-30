@@ -22,8 +22,8 @@ import { ToastrService } from "ngx-toastr";
 
 export class CommunicationLogReportComponent implements OnInit {
     main: any;
-    page: number = 1;
-    count: number = 0;
+    page = 1;
+    count = 0;
     tableSize: number = environment.tableSize;
     auditLogForm: UntypedFormGroup;
     generalSetting: any = JSON.parse(localStorage.getItem("LoggedUserSettings"));
@@ -56,7 +56,7 @@ export class CommunicationLogReportComponent implements OnInit {
     pos: any;
     helpDetails: any;
     language_id = localStorage.getItem("select_lan_id") || "1";
-    isOrderBy: boolean = true;
+    isOrderBy = true;
     category_list: any = [];
     is_super_admin: boolean;
     moment: any = moment();
@@ -139,7 +139,7 @@ export class CommunicationLogReportComponent implements OnInit {
                 ];
                 if (this.dienIn == 0) {
                     this.orderStatusList = this.orderStatusList.filter((x) => x.value != 9 && x.value != 10)
-                    var Ids = [1, 2];
+                    const Ids = [1, 2];
                     this.auditLogForm.controls.order_status.setValue(Ids);
                 }
                 if (this.pos == 0) {
@@ -221,7 +221,7 @@ export class CommunicationLogReportComponent implements OnInit {
                         this.auditLogForm.patchValue({
                             related_to: 'All'
                         });
-                        let storeIds: any = [];
+                        const storeIds: any = [];
                         if (response.data.length > 0) {
                             response.data.forEach((element: any) => {
                                 storeIds.push(element.store_id)
@@ -245,15 +245,15 @@ export class CommunicationLogReportComponent implements OnInit {
 
     /** Get item wise order from-date using form */
     getDate(date) {
-        let date1: any = moment(date).format('ddd MMM DD YYYY');
-        let date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
+        const date1: any = moment(date).format('ddd MMM DD YYYY');
+        const date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
         this.compareDates(date1, date2)
     }
 
     /** Get item wise order to-date using form */
     getToDate(todate) {
-        let date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
-        let date2: any = moment(todate).format('ddd MMM DD YYYY');
+        const date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
+        const date2: any = moment(todate).format('ddd MMM DD YYYY');
         this.compareDates(date1, date2)
     }
 
@@ -263,7 +263,7 @@ export class CommunicationLogReportComponent implements OnInit {
 
     changesendTo(event: any) {
         this.allSellerIds = [];
-        let seller_ids: any = [];
+        const seller_ids: any = [];
         this.role_Id = ''
         this.sentToList.forEach((element: any) => {
             if (element.user_id == event) {
@@ -276,16 +276,16 @@ export class CommunicationLogReportComponent implements OnInit {
 
     getCommunicationLogReport() {
         this.page = 1;
-        let date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
-        let date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
+        const date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
+        const date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
         if (this.compareDates(date1, date2)) {
             this.getCommunicationLogList(this.page);
         }
     }
 
     compareDates(fromDate: any, toDate: any) {
-        let date1 = moment(fromDate, "ddd MMM DD YYYY");
-        let date2 = moment(toDate, "ddd MMM DD YYYY");
+        const date1 = moment(fromDate, "ddd MMM DD YYYY");
+        const date2 = moment(toDate, "ddd MMM DD YYYY");
         // Compare the dates
         if (date1.isBefore(date2)) {
             return true;
@@ -309,7 +309,7 @@ export class CommunicationLogReportComponent implements OnInit {
     }
 
     getTableList() {
-        var data: any = {};
+        const data: any = {};
 
         this.auditLogReportService.auditLogTableList(data).subscribe({
             next: (response: any) => {
@@ -327,7 +327,7 @@ export class CommunicationLogReportComponent implements OnInit {
     getCommunicationLogList(page) {
         this.spinner.show();
         this.page = page;
-        let data: any = {
+        const data: any = {
             communication_type: this.auditLogForm.value.communication_type == 'All' ? '' : this.auditLogForm.value.communication_type,
             send_to_category: this.auditLogForm.value.category == 'All' ? '' : this.auditLogForm.value.category,
             from_date: moment(new Date(this.auditLogForm.value.fromDate)).format(this.dateFormateFromServerSideOnlyDateReturn()),
@@ -383,7 +383,7 @@ export class CommunicationLogReportComponent implements OnInit {
     /** Export item wise order report using service  */
     exportData() {
         this.spinner.show();
-        var data: any = {
+        const data: any = {
             communication_type: this.auditLogForm.value.communication_type == 'All' ? '' : this.auditLogForm.value.communication_type,
             send_to_category: this.auditLogForm.value.category == 'All' ? '' : this.auditLogForm.value.category,
             from_date: moment(new Date(this.auditLogForm.value.fromDate)).format(this.dateFormateFromServerSideOnlyDateReturn()),
@@ -421,7 +421,7 @@ export class CommunicationLogReportComponent implements OnInit {
     }
 
     getHelpDetails(): void {
-        let data: any = {
+        const data: any = {
             language_id: this.language_id
         };
         if (this.main.LoggedUserInfo.role_id == 1) {

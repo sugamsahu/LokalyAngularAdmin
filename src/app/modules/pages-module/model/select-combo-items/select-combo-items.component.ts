@@ -35,8 +35,8 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
   ItemsDetails: any = [];
   comboItemsMenu: any = [];
   selectedCombo: any = [];
-  selectedComboItemIndex: number = 0;
-  AllowManageItem: boolean = true;
+  selectedComboItemIndex = 0;
+  AllowManageItem = true;
   style_obj_select_combo_items: any;
 
   constructor(
@@ -61,7 +61,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
     const data = {
       item_id: this.SelectedItems.item_id,
     };
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("item_id", this.SelectedItems.item_id);
 
     this.itemService
@@ -70,7 +70,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (response: any) => {
           if (response.status == 1) {
-            var index = 1;
+            let index = 1;
             this.ItemsDetails = response.data;
             this.SelectedItems.item_variants = response.data.item_variants;
 
@@ -87,8 +87,8 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
               });
 
               if (item.quantity > 1) {
-                for (var i = 0; i < item.quantity; i++) {
-                  var data = {
+                for (let i = 0; i < item.quantity; i++) {
+                  const data = {
                     id: index,
                     comboDetailName: item.combo_item_name + " ( 1 of 1 )",
                     comboVarients: item.combo_variants,
@@ -96,13 +96,13 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
                     maxQuantity: item.quantity,
                     comboItemId: item.combo_item_id,
                   };
-                  var abc = {};
+                  let abc = {};
                   abc = cloneDeep(data);
                   this.comboItemsMenu.push(abc);
                   index++;
                 }
               } else {
-                var datas = {
+                const datas = {
                   id: index,
                   comboDetailName: item.combo_item_name + " ( 1 of 1 )",
                   comboVarients: item.combo_variants,
@@ -129,7 +129,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
   }
 
   editItemDetail(itemDetail) {
-    var filterData: any = []
+    let filterData: any = []
     filterData = this.selectedCombo.comboVarients.filter(
       (item) => item.quantity === 1
     );
@@ -174,7 +174,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
       );
     }
 
-    var menuData: any = []
+    let menuData: any = []
     menuData = this.comboItemsMenu.filter(
       (x) => x.selectedCategoryItem == false
     )[0];
@@ -191,7 +191,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach((choice) => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(
@@ -207,7 +207,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach((addon) => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         });
@@ -238,7 +238,7 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
   }
   /** For selected item  combo variants */
   okCombo() {
-    var filterData = this.comboItemsMenu.filter(
+    const filterData = this.comboItemsMenu.filter(
       (item) => item.selectedCategoryItem == false
     )[0];
     if (filterData) {
@@ -248,11 +248,11 @@ export class SelectComboItemsComponent implements OnInit, OnDestroy {
     } else {
       this.SelectedItems.combo_variants = [];
       this.comboItemsMenu.forEach((comboItem) => {
-        var filterData = comboItem.comboVarients.filter(
+        const filterData = comboItem.comboVarients.filter(
           (item) => item.is_added === true
         )[0];
 
-        var data = {
+        const data = {
           combo_variant_name:
             filterData.quantity + " X " + filterData.item_name,
           combo_item_id: comboItem.comboItemId,

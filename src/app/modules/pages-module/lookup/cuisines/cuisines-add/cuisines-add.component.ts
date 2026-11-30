@@ -48,9 +48,9 @@ export class CuisinesAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -70,7 +70,7 @@ export class CuisinesAddComponent implements OnInit, AfterViewInit {
   /** Get cuisine data by cuisineId */
   getData() {
 
-    let data = {
+    const data = {
       cuisine_id: this.cuisine_id,
     };
     this.cuisinesService.get(data).subscribe({
@@ -90,7 +90,7 @@ export class CuisinesAddComponent implements OnInit, AfterViewInit {
       },
       complete: () => {
 
-        ;
+        
       },
     });
   }
@@ -112,7 +112,7 @@ export class CuisinesAddComponent implements OnInit, AfterViewInit {
     } else {
 
 
-      let formData = new FormData()
+      const formData = new FormData()
 
       formData.append("user_id", this.main.LoggedUserInfo.user_id)
       formData.append("cuisine_name", this.formGroup.value.cuisine_name)
@@ -144,7 +144,7 @@ export class CuisinesAddComponent implements OnInit, AfterViewInit {
         },
         complete: () => {
 
-          ;
+          
         },
       });
     }

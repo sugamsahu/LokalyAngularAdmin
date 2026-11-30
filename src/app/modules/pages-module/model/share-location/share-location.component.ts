@@ -12,7 +12,7 @@ import {
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: 'share-location',
@@ -43,7 +43,7 @@ export class ShareLocationModelComponent implements OnInit {
   allow_alphanumeric_pincode: any;
   pincode_length: any;
   use_google_map: any;
-  loading: boolean = false;
+  loading = false;
   getaddressdetails: any;
   changeTagOption: any = 'home';
   data: any;
@@ -122,15 +122,15 @@ export class ShareLocationModelComponent implements OnInit {
    * To saw the google map
    */
   initMap() {
-    let that = this;
-    var latLng: any = new google.maps.LatLng(that.latitude, that.longitude);
-    var mapOptions: any = {
+    const that = this;
+    const latLng: any = new google.maps.LatLng(that.latitude, that.longitude);
+    const mapOptions: any = {
       zoom: 17,
       center: latLng,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       draggable: true,
     };
-    var temp: any = document.getElementById('google-maps');
+    const temp: any = document.getElementById('google-maps');
     that.map = new google.maps.Map(temp, mapOptions);
     that.infoWindow = new google.maps.InfoWindow();
     that.marker = new google.maps.Marker({
@@ -151,14 +151,14 @@ export class ShareLocationModelComponent implements OnInit {
       that.geocodePosition(that.marker.getPosition());
     });
 
-    var input: any = document.getElementById('pac-input');
-    var autocomplete = new google.maps.places.Autocomplete(input);
+    const input: any = document.getElementById('pac-input');
+    const autocomplete = new google.maps.places.Autocomplete(input);
     autocomplete.bindTo('bounds', that.map);
-    var locationButton: any = document.getElementById('currentLocation');
+    const locationButton: any = document.getElementById('currentLocation');
     // Work while place changed and search other location
     google.maps.event.addListener(autocomplete, 'place_changed', function () {
       that.marker.setVisible(false);
-      var place = autocomplete.getPlace();
+      const place = autocomplete.getPlace();
       if (!place.geometry) {
         window.alert("No details available for input: '" + place.name + "'");
         return;
@@ -218,16 +218,16 @@ export class ShareLocationModelComponent implements OnInit {
    */
   autoComplete() {
     this.mapsAPILoader.load().then(() => {
-      let autocomplete = new google.maps.places.Autocomplete(
+      const autocomplete = new google.maps.places.Autocomplete(
         this.searchElementRef.nativeElement
       );
       autocomplete.addListener('place_changed', () => {
         this.ngZone.run(() => {
-          let place = autocomplete.getPlace();
+          const place = autocomplete.getPlace();
           if (place.geometry === undefined || place.geometry === null) {
             return;
           }
-          var data = {
+          const data = {
             lat: place.geometry.location.lat(),
             lng: place.geometry.location.lng(),
           };
@@ -246,7 +246,7 @@ export class ShareLocationModelComponent implements OnInit {
    */
   geocodePosition(pos?: any, isAllow?: any) {
     this.geocoder = new google.maps.Geocoder();
-    let that = this;
+    const that = this;
     this.geocoder.geocode(
       {
         latLng: pos,
@@ -288,7 +288,7 @@ export class ShareLocationModelComponent implements OnInit {
           if (position) {
             this.latitude = position.coords.latitude
             this.longitude = position.coords.longitude
-            var data = {
+            const data = {
               lat: position.coords.latitude,
               lng: position.coords.longitude,
             };
@@ -298,7 +298,7 @@ export class ShareLocationModelComponent implements OnInit {
         (error: any) => {
           this.latitude = Number(this.globalSetting?.default_location_lat);
           this.longitude = Number(this.globalSetting?.default_location_long);
-          var data = {
+          const data = {
             lat: this.latitude,
             lng: this.longitude,
           };
@@ -311,7 +311,7 @@ export class ShareLocationModelComponent implements OnInit {
   }
 
   sendLocation() {
-    var locationURL = 'https://maps.google.com/maps?q=' + this.latitude + ',' + this.longitude + '&hl=en&z=14&output=embed'
+    const locationURL = 'https://maps.google.com/maps?q=' + this.latitude + ',' + this.longitude + '&hl=en&z=14&output=embed'
     this.shareLocation.emit(locationURL);
     this.activeModal.dismiss()
   }

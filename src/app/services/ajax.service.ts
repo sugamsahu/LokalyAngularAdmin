@@ -33,7 +33,7 @@ export class AjaxService {
 
   createAuthorizationHeader() {
     let headers: HttpHeaders = new HttpHeaders();
-    var token = localStorage.getItem('accessToken')
+    const token = localStorage.getItem('accessToken')
     headers = headers.append("Content-Type", "application/json; charset=utf-8");
     headers = headers.append("token", token ? token : '' );
     headers = headers.append("App-Version", "2.2.1");
@@ -44,7 +44,7 @@ export class AjaxService {
 
   createAuthorizationHeaderFormData() {
     let headers: HttpHeaders = new HttpHeaders();
-    var token = localStorage.getItem('accessToken')
+    const token = localStorage.getItem('accessToken')
     headers = headers.append("token", token ? token : '');
     headers = headers.append("App-Version", "2.2.1");
     headers = headers.append("Language-Code", "en");

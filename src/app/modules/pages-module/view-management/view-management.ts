@@ -28,7 +28,7 @@ export class ViewManagementComponent implements OnInit {
   tableSize = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
-  count: number = 0; 
+  count = 0; 
   main: any;
   no_data = true;
   helpDetails: any;
@@ -54,7 +54,7 @@ export class ViewManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin || !this.generalSetting.visualization_module) {
       this.router.navigate(['/dashboard']);
     }
@@ -64,7 +64,7 @@ export class ViewManagementComponent implements OnInit {
     this.cryptoService.clearCookie(
       "duplicate_view_management_id" + this.main.LoggedUserInfo.role_id.toString()
     );
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;  
@@ -99,12 +99,12 @@ export class ViewManagementComponent implements OnInit {
   } 
 
   GetViewList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {
+    const data = {
       search_query: search,
       page: this.page
     };
@@ -133,7 +133,7 @@ export class ViewManagementComponent implements OnInit {
   duplicateView(duplicate_id:any){
     this.is_duplicate_view = true
     localStorage.setItem("isDuplicateView", this.is_duplicate_view);
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.tableSize,
@@ -159,7 +159,7 @@ export class ViewManagementComponent implements OnInit {
 
   editView(id) {
     localStorage.removeItem("isDuplicateView")
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.tableSize,
@@ -222,7 +222,7 @@ export class ViewManagementComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 2) {

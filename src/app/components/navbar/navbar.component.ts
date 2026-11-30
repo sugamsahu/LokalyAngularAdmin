@@ -39,14 +39,14 @@ export class NavbarComponent implements OnInit, OnDestroy {
   loginStore = JSON.parse(localStorage.getItem("loginUserStore"));
   closeResult: string;
   moment: any = moment;
-  storeServiceOpen: boolean = true;
+  storeServiceOpen = true;
   isSuperAdmin: boolean;
   userRoleEnum = UserRoles;
   roleChange = 6;
   sidebar_open: any = false;
   view_validate: any;
   lngCodeWithId: any = [];
-  temp: boolean = false
+  temp = false
   savingItemList: any = [];
   selected_show_save_item: any;
 
@@ -89,7 +89,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
         ? this.main.platform_setting
         : this.PlatformSetting;
     this.business_model = this.PlatformSetting.business_model;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.main.LoggedUserStoreInfo = JSON.parse(
       session.getSessionLoginUserStore()
@@ -125,7 +125,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   dtectChanges() {
     this.sidebar_open = this.sidebar_open == false ? true : false;
     localStorage.setItem('sidebarOpen', this.sidebar_open);
-    var temp: any = this.sidebar_open;
+    const temp: any = this.sidebar_open;
     this.commonService.AClicked(temp);
     this.eventBus.cast('onCollapse');
     if (this.sidebar_open == true) {
@@ -156,7 +156,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   getLoggedUserList() {
-    var data = {
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id,
       is_pos: this.main.LoggedUserInfo.role_id == 7 ? "1" : "",
       is_store_login: 1
@@ -199,7 +199,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   NotificationCountReturn(count) {
-    var notification = "";
+    let notification = "";
     if (Number(count) > 99) {
       notification = "99+";
     } else {
@@ -209,18 +209,18 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "16px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name?.split(" ");
-    var initials = "";
+    const nameArray = name?.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -228,13 +228,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
 
   GetStoreSubscriptionDetailsForSwitchUser(user) {
-    var data = {
+    const data = {
       store_id: user.store_id,
     };
     this.usersService.getStoreSubscriptionDetails(data).subscribe({
@@ -282,7 +282,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   editSellerDetail() {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     session.encryptIdValue(
       this.main.LoggedUserInfo.user_id.toString(),
       "storeManage_sellerid" + this.main.LoggedUserInfo.role_id.toString(),
@@ -300,7 +300,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   submitChangeUser(user) {
 
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     session.setSessionLoginUserStore(user == undefined ? "" : user);
     this.GetStoreSubscriptionDetailsForSwitchUser(user);
     localStorage.removeItem("setup_steps");
@@ -327,7 +327,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   /**get store data using user service */
   storeServiceModule() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
     };
     this.usersService.getStoreServiceDetails(data).subscribe({
@@ -399,7 +399,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     } else {
       this.savingItemList = ["en"];
     }
-    var language_label = localStorage.getItem("select_lan");
+    const language_label = localStorage.getItem("select_lan");
     if (language_label) {
       this.selected_show_save_item = language_label;
     } else {
@@ -411,9 +411,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   changeLanguage(item: any) {
     if (this.savingItemList.length > 1) {
-      let lng_ids = this.generalSetting.languages.split(",");
+      const lng_ids = this.generalSetting.languages.split(",");
       this.savingItemList.forEach((code: any, i: number) => {
-        let codeWithId: any = { "language_code": code, 'language_id': lng_ids[i] }
+        const codeWithId: any = { "language_code": code, 'language_id': lng_ids[i] }
         this.lngCodeWithId.push(codeWithId)
       });
     }

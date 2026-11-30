@@ -75,11 +75,11 @@ export class PickerOrderDetailsComponent implements OnInit {
     this.pick_completed =
       this.orderdetail.is_picker_complete == 1 ? "yes" : "No";
     this.number_of_box = this.orderdetail.no_of_box_packed;
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: Item.item_remark,
@@ -105,7 +105,7 @@ export class PickerOrderDetailsComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -126,7 +126,7 @@ export class PickerOrderDetailsComponent implements OnInit {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (addonsPrice.is_added == true) {
                         addonName =
@@ -158,17 +158,17 @@ export class PickerOrderDetailsComponent implements OnInit {
 
   PrintDIV(divId: any) {
     this.printCurrantDateTime = new Date();
-    var contents = document.getElementById(divId).innerHTML;
-    var body = document.getElementsByTagName("BODY")[0];
+    const contents = document.getElementById(divId).innerHTML;
+    const body = document.getElementsByTagName("BODY")[0];
 
     //Create a dynamic IFRAME.
-    var frame1: any = document.createElement("IFRAME");
+    const frame1: any = document.createElement("IFRAME");
     frame1.name = "frame1";
     frame1.setAttribute("style", "position:absolute;top:-1000000px");
     body.appendChild(frame1);
 
     //Create a Frame Document.
-    var frameDoc = frame1.contentWindow
+    const frameDoc = frame1.contentWindow
       ? frame1.contentWindow
       : frame1.contentDocument.document
       ? frame1.contentDocument.document

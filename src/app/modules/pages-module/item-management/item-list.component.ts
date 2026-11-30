@@ -63,23 +63,23 @@ export class ItemListComponent implements OnInit, OnDestroy {
   tabGroup;
   @ViewChild('sub_cat_tabGroup')
   sub_cat_tabGroup;
-  scrolling: boolean = false;
-  atBottom: boolean = false;
-  scroll_timeout: number = 100;
+  scrolling = false;
+  atBottom = false;
+  scroll_timeout = 100;
   scrollTop: number;
   scrollHeight: number;
   elementHeight: number;
   private destroy$ = new Subject();
-  page: number = 1;
-  count: number = 0;
-  table_size: number = 20;
+  page = 1;
+  count = 0;
+  table_size = 20;
   tableSizes: any = [3, 6, 9, 12];
   tile_view: any = false;
   search = "";
   no_data = true;
   main: any;
   is_superAdmin: boolean;
-  is_item_approval: boolean = false;
+  is_item_approval = false;
   userRoleEnum = UserRoles;
   @ViewChild("search", { static: true }) searchbox: ElementRef;
   seller_list: any = [];
@@ -93,7 +93,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   userId: any;
   storeId: any;
   CategoryGridData: any = [];
-  total_count: number = 0;
+  total_count = 0;
   show_price_same_font: any;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
@@ -113,10 +113,10 @@ export class ItemListComponent implements OnInit, OnDestroy {
   init_filter_data: any;
   filters: any;
   clearFilter: any = true;
-  showFilters: boolean = false;
+  showFilters = false;
   session_store_id = localStorage.getItem("adminselectedstore");
-  AllowManageItem: boolean = false;
-  isStoreManager: boolean = false;
+  AllowManageItem = false;
+  isStoreManager = false;
   swipeLimitWidth = 80;
   connectEdges = true;
   //recent search
@@ -152,17 +152,17 @@ export class ItemListComponent implements OnInit, OnDestroy {
   checkall = false;
   selected_store_id: any;
   sorted: any = 1
-  show_combine: boolean = true;
-  changeEditItemId: boolean = false;
+  show_combine = true;
+  changeEditItemId = false;
   adminStoreId: any
   is_subcat_visible = 0;
-  selectedCategoryTab: number = 0;
-  selectedSubCategoryTab: number = 0;
+  selectedCategoryTab = 0;
+  selectedSubCategoryTab = 0;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   checkCategoryData = '';
   spinner = false;
-  postDataFilter: boolean = false;
+  postDataFilter = false;
   categoryListLocal: any;
   initialcat: any = [];
   editCategoryId: any;
@@ -170,10 +170,10 @@ export class ItemListComponent implements OnInit, OnDestroy {
   comboval = 0;
   closeResult: any;
   amount_seperator: any;
-  dropdown_position: string = 'top'
-  mob_view: boolean = false;
+  dropdown_position = 'top'
+  mob_view = false;
   lastScrollTop = 0;
-  is_variant_display: boolean = false;
+  is_variant_display = false;
 
   constructor(
     private itemService: ItemService,
@@ -211,7 +211,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var variant_grid_display: any = localStorage.getItem("item_grid_display");
+    const variant_grid_display: any = localStorage.getItem("item_grid_display");
     if (variant_grid_display != null && variant_grid_display != undefined) {
       this.tile_view = variant_grid_display == 'true' ? true : false;
     }
@@ -221,7 +221,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     if (location.href.indexOf("/items/masteritems") > -1) {
       this.masterList = true;
     } else {
-      var variant_display: any = localStorage.getItem("item_variant_display");
+      const variant_display: any = localStorage.getItem("item_variant_display");
       if (variant_display != null && variant_display != undefined) {
         this.showCombineVarient = variant_display == 'true' ? true : false;
       }
@@ -235,7 +235,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     ).appendTo("body");
     this.loadForm();
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin && window.location.pathname == "/items/masteritems") {
       this.router.navigate(['/dashboard']);
     }
@@ -266,11 +266,11 @@ export class ItemListComponent implements OnInit, OnDestroy {
         .filter((x) => x == this.main.LoggedUserStoreInfo?.category_id)?.length >
       0;
     this.iseatery = this.main.LoggedUserStoreInfo?.iseatery;
-    var filterObject: any;
+    let filterObject: any;
     this.page = 1;
     this.search = "";
     this.count = 0;
-    var categoryIndex: any;
+    let categoryIndex: any;
     if (
       localStorage.getItem("seller_Order_obj") != null &&
       localStorage.getItem("seller_Order_obj") != undefined
@@ -349,7 +349,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     }
     this.commonService.getStoreSetting(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -368,23 +368,23 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   getOfferPercentage(item) {
-    var itemPrice = Number(item.item_price);
-    var discountedPrice = Number(item.discounted_price);
-    var a: any = Number(((itemPrice - discountedPrice) / itemPrice) * 100).toFixed(0);
+    const itemPrice = Number(item.item_price);
+    const discountedPrice = Number(item.discounted_price);
+    const a: any = Number(((itemPrice - discountedPrice) / itemPrice) * 100).toFixed(0);
     return a
   }
 
   getItemOffer(item: any) {
-    var offerValue: any = Number(Number(item.item_price) - Number(item.discounted_price)).toFixed(0);
+    const offerValue: any = Number(Number(item.item_price) - Number(item.discounted_price)).toFixed(0);
     return offerValue
   }
 
   getSearchHistory() {
-    var cookies =
+    const cookies =
       this.is_superAdmin == true
         ? this.cookieService.get("recentsearch2")
         : this.cookieService.get("recentsearch");
-    var data: any = cookies.split(",");
+    let data: any = cookies.split(",");
     if (data == "") {
       data = [];
     }
@@ -393,10 +393,10 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   setCookie(search) {
     if (this.options.length > 4) {
-      var first = this.options[0];
-      var newNum = search;
+      let first = this.options[0];
+      const newNum = search;
       for (let i = 1; i < this.options.length; i++) {
-        var temp = null;
+        let temp = null;
         temp = this.options[i];
         this.options[i] = first;
         first = temp;
@@ -407,7 +407,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     } else {
       this.options.unshift(search)
     }
-    var data: any = this.options;
+    const data: any = this.options;
     if (this.is_superAdmin == true) {
       this.cookieService.set("recentsearch2", data);
     } else {
@@ -425,7 +425,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   searchFun() {
-    var value = this.myControl.value;
+    const value = this.myControl.value;
     this.options.forEach((el) => {
       if (value == el) {
         this.search = el;
@@ -493,12 +493,12 @@ export class ItemListComponent implements OnInit, OnDestroy {
     }
     if (!this.spinner) {
       this.spinner = true;
-      var search = "";
+      let search = "";
       if (this.search != "" && this.search != undefined && this.search != null) {
         search = this.search;
       }
       if (search != "") {
-        var temp = false;
+        let temp = false;
         this.options.forEach((element) => {
           if (element == search) {
             temp = true;
@@ -509,7 +509,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
         }
       }
       this.page = page;
-      var data: any;
+      let data: any;
       data = {
         page: this.page,
         search_query: search,
@@ -543,10 +543,10 @@ export class ItemListComponent implements OnInit, OnDestroy {
         data.min_price = this.filters.priceValue ? this.filters.priceValue : 0;
 
         if (this.filters.item_avaibility) {
-          let inStock = this.filters?.item_avaibility?.filter(
+          const inStock = this.filters?.item_avaibility?.filter(
             (x) => x.value == 0
           )[0];
-          let outOfStock = this.filters?.item_avaibility?.filter(
+          const outOfStock = this.filters?.item_avaibility?.filter(
             (x) => x.value == 1
           )[0];
 
@@ -703,16 +703,16 @@ export class ItemListComponent implements OnInit, OnDestroy {
                   Item.SelectedItem = false;
                 }
 
-                var varientInitialcount = 0;
+                let varientInitialcount = 0;
                 Item.item_variants.forEach((varients) => {
                   varients.unit_quantity = parseFloat(varients.unit_quantity);
                   if (varients.item_image_ids) {
-                    var imageObject: any = [];
-                    var img = varients.item_image_ids.split(',');
+                    const imageObject: any = [];
+                    const img = varients.item_image_ids.split(',');
                     img.forEach((vraiant_image: any) => {
-                      var found = Item.item_images.filter((item: any) => item.item_image_id == vraiant_image)[0];
+                      const found = Item.item_images.filter((item: any) => item.item_image_id == vraiant_image)[0];
                       if (found) {
-                        let obj: any = {
+                        const obj: any = {
                           image: found.image,
                           thumbImage: found.image,
                           type: found.type
@@ -770,7 +770,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   //last 5 elements should get the css as false
   applyCss() {
-    let countTotal = this.CategoryGridData[0]?.items?.length;
+    const countTotal = this.CategoryGridData[0]?.items?.length;
     let applyUntill = null;
     if (countTotal > 5) {
       applyUntill = countTotal - 5;
@@ -786,7 +786,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   getSellerList() {
-    let data: any = {
+    const data: any = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -798,7 +798,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
           this.seller_list = response.data;
 
           this.seller_list = this.seller_list.sort((a, b) => a.store_name.localeCompare(b.store_name));
-          var selected_store: any = JSON.parse(localStorage.getItem("selected_store_item_list"));
+          const selected_store: any = JSON.parse(localStorage.getItem("selected_store_item_list"));
           if (selected_store != undefined && selected_store != null) {
             this.selectedSeller = selected_store;
             this.iseatery = this.selectedSeller.iseatery;
@@ -825,10 +825,10 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   async getCategoryList(label?: any) {
-    var categoryList = [];
-    var preSearchCats: any = cloneDeep(this.category_list);
+    let categoryList = [];
+    const preSearchCats: any = cloneDeep(this.category_list);
     this.category_list = [];
-    let data: any = {
+    const data: any = {
       store_id:
         this.is_superAdmin == true
           ? this.selectedSeller.store_id
@@ -848,7 +848,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
             this.postSearch(response, preSearchCats);
           } else {
             categoryList = cloneDeep(response.data);
-            for (var i = 0; i < response.data?.length; i++) {
+            for (let i = 0; i < response.data?.length; i++) {
               if (response.data[i].count == 0 || response.data[i].category_id == 1 || response.data[i].category_id == 2) {
                 response.data.splice(i, 1);
                 i--;
@@ -858,17 +858,17 @@ export class ItemListComponent implements OnInit, OnDestroy {
             this.categoryListLocal = response.data;
             this.category_list_for_rearrange = response.data;
             if (categoryList?.length > 0) {
-              var allCategory = {
+              const allCategory = {
                 label: "All (0)", value: 0
               }
-              var allCatCount = 0;
-              var variantAllCatCount = 0;
+              let allCatCount = 0;
+              let variantAllCatCount = 0;
               this.category_list.push(allCategory);
 
               categoryList.forEach(item => {
-                var categoryLable = item.category_name + ' (' + item.count + ')';
-                var variantCategoryLable = item.category_name + ' (' + item.variants_count + ')';
-                var data = { label: categoryLable, variantLabel: variantCategoryLable, value: item.category_id, image: item.category_id == 2 ? this.general_setting.combo_category_image : item.category_id == 1 ? this.general_setting.best_seller_category_image : item.category_image, sub_categories: item.sub_categories, count: item.count, variants_count: item.variants_count };
+                const categoryLable = item.category_name + ' (' + item.count + ')';
+                const variantCategoryLable = item.category_name + ' (' + item.variants_count + ')';
+                const data = { label: categoryLable, variantLabel: variantCategoryLable, value: item.category_id, image: item.category_id == 2 ? this.general_setting.combo_category_image : item.category_id == 1 ? this.general_setting.best_seller_category_image : item.category_image, sub_categories: item.sub_categories, count: item.count, variants_count: item.variants_count };
                 if (item.count > 0) {
                   allCatCount += item.category_id == 1 ? 0 : item.count;
                   variantAllCatCount += item.category_id == 1 ? 0 : item.variants_count;
@@ -893,7 +893,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
               modalRef.componentInstance.categoryList = this.category_list_for_rearrange;
               if (this.is_superAdmin == true) {
-                var storeId: any = {
+                const storeId: any = {
                   store_id: this.selectedSeller.store_id
                 }
                 modalRef.componentInstance.storeId = storeId;
@@ -914,7 +914,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   async getInitialCategoryList() {
-    let data: any = {
+    const data: any = {
       store_id: 199,
     };
 
@@ -940,7 +940,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     if (!this.masterList) {
       this.subCategoryList = [];
 
-      let data: any = {
+      const data: any = {
         store_id:
           this.is_superAdmin == true
             ? this.selectedSeller.store_id
@@ -954,20 +954,20 @@ export class ItemListComponent implements OnInit, OnDestroy {
       this.subCategoryService.get(data).pipe(takeUntil(this.destroy$)).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
-            let subCategoryListLocal = response.data;
+            const subCategoryListLocal = response.data;
 
-            var allsubCategory = {
+            const allsubCategory = {
               label: "All (0)",
               value: 0,
             };
-            var allCatCount = 0;
+            let allCatCount = 0;
             this.subCategoryList.push(allsubCategory);
             if (this.comboval != 2) {
               subCategoryListLocal.forEach((item, count) => {
 
-                var categoryLable =
+                const categoryLable =
                   item.sub_category_name + " (" + item.count + ")";
-                var data = {
+                const data = {
                   label: categoryLable,
                   value: item.sub_category_id,
                   category_id: item.category_id,
@@ -1013,7 +1013,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   localStorageSetData() {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       listdataBySearch: this.filters,
@@ -1096,7 +1096,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
       size: "md",
       centered: true
     });
-    var data: any = {};
+    const data: any = {};
     if (this.is_superAdmin == true) {
       data.store_id = this.selectedSeller.store_id;
       data.user_id = this.main.LoggedUserInfo.user_id;
@@ -1114,15 +1114,15 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   openfilter() {
-    var hide_sub_category = true;
+    let hide_sub_category = true;
     if (this.selectedSubCategory) {
       if (this.selectedSubCategory.value == 0) {
         hide_sub_category = false;
       }
     }
 
-    var tempcat: any
-    var hide_cat = true
+    let tempcat: any
+    let hide_cat = true
     if (this.selectedCategory.value != 0 && this.init_filter_data?.categories != null) {
       tempcat = this.categoryListLocal.filter((x) => x.category_id == this.selectedCategory.value)
       if (this.filters) {
@@ -1151,7 +1151,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     modalRef.componentInstance.filters = cloneDeep(this.filters);
     modalRef.componentInstance.selectedsort = this.sorted;
 
-    var itemFlagData = true
+    const itemFlagData = true
     modalRef.componentInstance.itemFlag = itemFlagData
 
     modalRef.componentInstance.appliedFilters.pipe(takeUntil(this.destroy$)).subscribe((filterData) => {
@@ -1199,10 +1199,10 @@ export class ItemListComponent implements OnInit, OnDestroy {
       '' : this.item_approval_shop_type_string;
 
     if (item.iseatery == 0) {
-      var itemApprovalShopType = this.item_approval_shop_type_string
+      const itemApprovalShopType = this.item_approval_shop_type_string
         .toString()
         .split(",");
-      var filterSubcategory = itemApprovalShopType.filter(
+      const filterSubcategory = itemApprovalShopType.filter(
         (shopType) => shopType == item.store_category_id
       );
 
@@ -1228,7 +1228,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     this.is_subcat_visible = event.index;
     this.selectedSubCategoryTab = 0;
     localStorage.setItem("seller_Order_obj", JSON.stringify(this.is_subcat_visible))
-    var category: any = this.category_list[event.index];
+    const category: any = this.category_list[event.index];
     this.changeCategory(category);
   }
 
@@ -1253,22 +1253,22 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
     // this.getSubCategoryList();
 
-    let subCategoryListLocal = cloneDeep(this.subCategoryList);
+    const subCategoryListLocal = cloneDeep(this.subCategoryList);
     this.subCategoryList = [];
-    var allsubCategory = {
+    const allsubCategory = {
       label: "All (0)",
       value: 0,
     };
-    var allCatCount = 0;
-    var variantAllCatCount = 0;
+    let allCatCount = 0;
+    let variantAllCatCount = 0;
     this.subCategoryList.push(allsubCategory);
     if (this.comboval != 2) {
       subCategoryListLocal.forEach((item, count) => {
 
-        var categoryLable = item.sub_category_name + " (" + item.count + ")";
-        var variantSubCategoryLable = item.sub_category_name + ' (' + item.variants_count + ')';
+        const categoryLable = item.sub_category_name + " (" + item.count + ")";
+        const variantSubCategoryLable = item.sub_category_name + ' (' + item.variants_count + ')';
 
-        var data = {
+        const data = {
           label: categoryLable,
           variantLabel: variantSubCategoryLable,
           value: item.sub_category_id,
@@ -1303,7 +1303,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   tabChanged_sub(event) {
-    var subcat: any = this.subCategoryList[event.index];
+    const subcat: any = this.subCategoryList[event.index];
     this.changeSubCategory(subcat);
   }
 
@@ -1321,7 +1321,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   shareUrl(itemDetail) {
-    var Url = this.general_setting.website_url;
+    const Url = this.general_setting.website_url;
     this.UrL =
       Url +
       "/store/" +
@@ -1372,7 +1372,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   outOfStokeAPICall(Item, flag) {
     this.spinnerService.show()
-    var FormArrayData = [
+    const FormArrayData = [
       {
         item_id: Item.item_id,
         item_variants_id: Item.SelectedItemVarient.item_variants_id,
@@ -1380,7 +1380,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
       },
     ];
 
-    let fd = new FormData();
+    const fd = new FormData();
     fd.append("is_combo", "1");
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_array", JSON.stringify(FormArrayData));
@@ -1395,7 +1395,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
           : this.session_store_id
       );
     }
-    var newData = fd;
+    const newData = fd;
 
     this.itemService.outOfStockItem(newData).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response: any) => {
@@ -1419,7 +1419,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   manageFeaturedType(item, flag) {
-    let fd = new FormData();
+    const fd = new FormData();
     fd.append("featured_type", flag ? "1" : "0");
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_id", item.item_id);
@@ -1473,8 +1473,8 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   manageMaskPrice(Item, flag) {
-    let data: any = {};
-    var FormArrayData = [
+    const data: any = {};
+    const FormArrayData = [
       {
         item_id: Item.item_id,
         item_variants_id: Item.SelectedItemVarient.item_variants_id,
@@ -1493,7 +1493,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     }
     data.store_id = storeId;
 
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_array", JSON.stringify(FormArrayData));
     fd.append("store_id", storeId);
@@ -1536,7 +1536,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   deleteItemConfirm(itemId) {
-    let fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_id", itemId);
 
@@ -1630,19 +1630,19 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "18px Arial";
     context.fillStyle = "#FFFFFF";
     context.textAlign = "left";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials?.length > 1) {
@@ -1650,7 +1650,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -1676,7 +1676,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     this.scrollHeight = e.srcElement.scrollHeight;
     this.elementHeight = e.srcElement.clientHeight;
 
-    var temp = this.scrollHeight - (this.elementHeight + this.scrollTop);
+    const temp = this.scrollHeight - (this.elementHeight + this.scrollTop);
     if (temp < 5) {
       this.atBottom = true;
       this.handleScrollBottom();
@@ -1688,7 +1688,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   handleScrollBottom() {
     if (this.total_count !== this.CategoryGridData[0]?.items?.length) {
-      var nextPage = this.page + 1;
+      const nextPage = this.page + 1;
       if (this.total_count >= 30) {
         this.getItemList(nextPage);
       } else {
@@ -1705,7 +1705,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
       filter: new UntypedFormControl(0),
       checkall_grid: new UntypedFormControl(false)
     });
-    var variant_display: any = localStorage.getItem("item_variant_display_master");
+    let variant_display: any = localStorage.getItem("item_variant_display_master");
     if (this.masterList && (variant_display != null && variant_display != undefined)) {
       variant_display = variant_display == 'true' ? true : false;
       this.formGroup.controls['showCombineVarient'].setValue(variant_display);
@@ -1714,17 +1714,17 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   //get store type list
   async storeTypeListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.commonService.getMasterCategoryList(data).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var storetypelist = response.data;
+          const storetypelist = response.data;
           storetypelist.forEach((element) => {
             this.StoreList.push(element);
           });
-          var selected_store_type = JSON.parse(localStorage.getItem("seleceted_store_type"));
+          const selected_store_type = JSON.parse(localStorage.getItem("seleceted_store_type"));
           if (selected_store_type) {
             this.SelectedStoreType = selected_store_type.category_id;
             this.selected_store_id = selected_store_type.store_id;
@@ -1750,7 +1750,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   //get store type id
   getStoreTypeId(item: any) {
-    var temp = this.StoreList.filter((x) => x.category_id == this.SelectedStoreType)[0];
+    const temp = this.StoreList.filter((x) => x.category_id == this.SelectedStoreType)[0];
     this.selectedSeller = temp
     localStorage.setItem("selectedStore", JSON.stringify(this.selectedSeller));
     localStorage.setItem("seleceted_store_type", JSON.stringify(this.selectedSeller));
@@ -1761,11 +1761,11 @@ export class ItemListComponent implements OnInit, OnDestroy {
 
   // active and inactive
   itemActiveInActive(activeInactiveFlag) {
-    var Items = [];
+    const Items = [];
     if (!this.formGroup.value.showCombineVarient) {
       this.CategoryGridData[0].items.forEach((Item) => {
         if (Item.SelectedItem == true) {
-          var item = {
+          const item = {
             item_variants_id: Item.item_variants[0].item_variants_id,
             is_active: activeInactiveFlag,
           };
@@ -1773,9 +1773,9 @@ export class ItemListComponent implements OnInit, OnDestroy {
         }
       });
     } else {
-      for (var i = 0; i < this.CategoryGridData[0].items?.length; i++) {
+      for (let i = 0; i < this.CategoryGridData[0].items?.length; i++) {
         if (this.CategoryGridData[0].items[i].SelectedItem == true) {
-          var item = {
+          const item = {
             item_id: this.CategoryGridData[0].items[i].item_id,
             is_active: activeInactiveFlag,
           };
@@ -1792,7 +1792,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   defaultItemListActiveInActive(Items) {
-    var fd = {
+    const fd = {
       items: Items,
       user_id: this.main.LoggedUserInfo.user_id,
     };
@@ -1860,7 +1860,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   sideMenuClose() {
-    var sidebarOpne: any = true;
+    let sidebarOpne: any = true;
     sidebarOpne = localStorage.getItem('sidebarOpen');
     return sidebarOpne;
   }
@@ -1875,7 +1875,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.masterList) {
@@ -1916,7 +1916,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   getUnites(packaging_name, unit_quantity, unit_name) {
-    var unit: any;
+    let unit: any;
     if (packaging_name && unit_quantity && unit_name) {
       unit = packaging_name + ' ' + unit_quantity + ' ' + unit_name
     }
@@ -1936,7 +1936,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     this.scrollHeight = e.srcElement.documentElement.scrollHeight;
     this.elementHeight = e.srcElement.documentElement.clientHeight;
 
-    var temp = this.scrollHeight - (this.elementHeight + this.scrollTop);
+    const temp = this.scrollHeight - (this.elementHeight + this.scrollTop);
     if (temp < 5) {
       this.atBottom = true;
       this.myFunction(true);
@@ -1979,9 +1979,9 @@ export class ItemListComponent implements OnInit, OnDestroy {
   }
 
   postSearch(response, preSearchCats) {
-    var preSearchSubCats: any = cloneDeep(this.subCategoryList);
-    var categoryList: any = cloneDeep(response.data);
-    for (var i = 0; i < response.data?.length; i++) {
+    const preSearchSubCats: any = cloneDeep(this.subCategoryList);
+    const categoryList: any = cloneDeep(response.data);
+    for (let i = 0; i < response.data?.length; i++) {
       if (response.data[i].count == 0 || response.data[i].category_id == 1 || response.data[i].category_id == 2) {
         response.data.splice(i, 1);
         i--;
@@ -1992,7 +1992,7 @@ export class ItemListComponent implements OnInit, OnDestroy {
     this.categoryListLocal = response.data;
     this.category_list_for_rearrange = response.data;
     if (categoryList?.length > 0) {
-      var allCategory = {
+      const allCategory = {
         label: "All (0)", value: 0
       }
       var allCatCount = 0;
@@ -2000,11 +2000,11 @@ export class ItemListComponent implements OnInit, OnDestroy {
       this.category_list.push(allCategory);
 
       categoryList.forEach(item => {
-        let isCatExist: any = preSearchCats.filter((cat: any) => cat.value == item.category_id)[0];
+        const isCatExist: any = preSearchCats.filter((cat: any) => cat.value == item.category_id)[0];
         if (isCatExist) {
-          var categoryLable = item.category_name + ' (' + item.count + ')';
-          var variantCategoryLable = item.category_name + ' (' + item.variants_count + ')';
-          var data = { label: categoryLable, variantLabel: variantCategoryLable, value: item.category_id, image: item.category_id == 2 ? this.general_setting.combo_category_image : item.category_id == 1 ? this.general_setting.best_seller_category_image : item.category_image, sub_categories: item.sub_categories, count: item.count, variants_count: item.variants_count };
+          const categoryLable = item.category_name + ' (' + item.count + ')';
+          const variantCategoryLable = item.category_name + ' (' + item.variants_count + ')';
+          const data = { label: categoryLable, variantLabel: variantCategoryLable, value: item.category_id, image: item.category_id == 2 ? this.general_setting.combo_category_image : item.category_id == 1 ? this.general_setting.best_seller_category_image : item.category_image, sub_categories: item.sub_categories, count: item.count, variants_count: item.variants_count };
           allCatCount += item.category_id == 1 ? 0 : item.count;
           variantAllCatCount += item.category_id == 1 ? 0 : item.variants_count;
           this.category_list[0].label = 'All (' + allCatCount + ')';
@@ -2031,9 +2031,9 @@ export class ItemListComponent implements OnInit, OnDestroy {
       this.subCategoryList = this.selectedCategory.sub_categories;
     }
     this.CategoryGridData = []
-    let subCategoryListLocal = cloneDeep(this.subCategoryList);
+    const subCategoryListLocal = cloneDeep(this.subCategoryList);
     this.subCategoryList = [];
-    var allsubCategory = {
+    const allsubCategory = {
       label: "All (0)",
       value: 0,
     };
@@ -2042,12 +2042,12 @@ export class ItemListComponent implements OnInit, OnDestroy {
     this.subCategoryList.push(allsubCategory);
     if (this.comboval != 2) {
       subCategoryListLocal.forEach((item) => {
-        let isSubCatExist: any = preSearchSubCats.filter((subCat: any) => subCat.value == item.sub_category_id)[0];
+        const isSubCatExist: any = preSearchSubCats.filter((subCat: any) => subCat.value == item.sub_category_id)[0];
         if (isSubCatExist) {
-          var categoryLable = item.sub_category_name + " (" + item.count + ")";
-          var variantSubCategoryLable = item.sub_category_name + ' (' + item.variants_count + ')';
+          const categoryLable = item.sub_category_name + " (" + item.count + ")";
+          const variantSubCategoryLable = item.sub_category_name + ' (' + item.variants_count + ')';
 
-          var data = {
+          const data = {
             label: categoryLable,
             variantLabel: variantSubCategoryLable,
             value: item.sub_category_id,

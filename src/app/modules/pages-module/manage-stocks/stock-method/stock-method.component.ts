@@ -20,8 +20,8 @@ import { ToastrService } from 'ngx-toastr';
 export class StockMethodComponent implements OnInit {
 
   main;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search = "";
@@ -57,7 +57,7 @@ export class StockMethodComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -83,12 +83,12 @@ export class StockMethodComponent implements OnInit {
   }
 
   getItemsList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {
+    const data = {
       page: this.page,
       search_query: search,
       stock_management_method: this.selectedStockMethod.value,
@@ -115,7 +115,7 @@ export class StockMethodComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       }
     });
   }
@@ -139,9 +139,9 @@ export class StockMethodComponent implements OnInit {
   }
 
   UpdateAndNext() {
-    var updateItems = [];
+    const updateItems = [];
     this.updated_item_list.forEach(element => {
-      var data = {
+      const data = {
         item_id: element.item_id,
         item_variants_id: element.item_variants_id,
         stock_management_method: element.selectedStockMethodItem.value
@@ -149,7 +149,7 @@ export class StockMethodComponent implements OnInit {
       updateItems.push(data);
     })
 
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
       items: JSON.stringify(updateItems),
@@ -194,7 +194,7 @@ export class StockMethodComponent implements OnInit {
   }
 
   setForAllItemStock() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
       stock_management_method: this.selectedStockMethodMain.value
@@ -237,7 +237,7 @@ export class StockMethodComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

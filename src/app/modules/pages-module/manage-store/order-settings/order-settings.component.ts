@@ -79,9 +79,9 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
     this.order_settings == 2 && this.subscription_model != 1 ? true : false;
   closeResult: string;
   orderSettingId: any;
-  orderModeDisabled: boolean = false;
-  paymentSettingShow: boolean = false;
-  paymentSettingDisabled: boolean = false;
+  orderModeDisabled = false;
+  paymentSettingShow = false;
+  paymentSettingDisabled = false;
   deliverydetails: any = {
     to_min: "",
     from_min: "",
@@ -89,8 +89,8 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
     to_pincode: "",
   };
   iseatery = this.seller_details.iseatery;
-  areacitycount: number = 0;
-  expressAreaCityCount: number = 0;
+  areacitycount = 0;
+  expressAreaCityCount = 0;
   submitData: any;
   deliveryChargeTypeList: any = [];
   store_label = this.general_setting.store_label;
@@ -108,9 +108,9 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   ];
   delivery_zone = this.customer_location_type;
   express_delivery_zone = this.customer_location_type;
-  delivery: number = 1;
-  expressDelivery: number = 2;
-  pickup: number = 3;
+  delivery = 1;
+  expressDelivery = 2;
+  pickup = 3;
   isSuperAdmin = false;
   orderModeShow = false;
   slotCutOffMethods: any = [
@@ -140,7 +140,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   helpDetailsExprsDeliverySetting: any;
   helpDetailsPickupSetting: any;
   helpDetailsslotCutOff: any;
-  skipShow: boolean = true;
+  skipShow = true;
   pos_allowed: any;
 
   constructor(
@@ -163,15 +163,15 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
     this.loadForm();
     this.getDeliveryChargeType();
-    for (var i = 0; i <= 10; i++) {
-      var data = { id: i, name: i };
+    for (let i = 0; i <= 10; i++) {
+      const data = { id: i, name: i };
       this.BeforeCutoffTimeDays.push(data);
     }
 
@@ -521,7 +521,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   GetPlatformPaymentMethods() {
-    var data = {};
+    const data = {};
     this.manageStoreService.getPlatformPaymentMethods(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -552,7 +552,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   GetDeliveryAreaList(deliveryType: any) {
-    var data1 = {
+    const data1 = {
       store_id: this.seller_details.store_id,
       delivery_type: deliveryType,
     };
@@ -589,7 +589,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   getDeliveryChargeType() {
-    var data = {};
+    const data = {};
     this.manageStoreService.getDeliveryChargeType(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -693,7 +693,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   newDeliveryRange() {
-    var validation = 0;
+    let validation = 0;
     if (this.delivery_form.value.delivery_times.length > 0) {
       this.delivery_form.value.delivery_times.forEach((element: any) => {
         if (element.from_time == "") {
@@ -727,7 +727,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   newExpressDeliveryRange() {
-    var validation = 0;
+    let validation = 0;
     if (this.delivery_form.value.express_delivery_times.length > 0) {
       this.delivery_form.value.express_delivery_times.forEach(
         (element: any) => {
@@ -772,10 +772,10 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   orderSettingIdData;
   GetDeliverySettings() {
     if (this.isSuperAdmin == true) {
-      var fd = new FormData();
+      const fd = new FormData();
       this.orderSettingIdData = this.orderSettingId;
       fd.append("order_setting_id", this.orderSettingId);
-      var data = fd;
+      const data = fd;
       this.manageStoreService.editOrderSettings(data).subscribe({
         next: (response: any) => {
           this.orderSettingId = undefined;
@@ -787,7 +787,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
         },
       });
     } else {
-      let data = {
+      const data = {
         store_id: this.seller_details.store_id,
       };
 
@@ -1223,7 +1223,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
     this.delivery_form.updateValueAndValidity();
   }
   prepareData() {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("delivery", this.delivery_form.value.isDelivery ? "1" : "0");
     fd.append(
@@ -1574,7 +1574,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
       );
     }
 
-    var pays = [];
+    const pays = [];
     this.delivery_form.value.payment_methods.forEach((element: any) => {
       if (element.is_added == true) {
         element.is_added = 1;
@@ -1715,9 +1715,9 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   submitDeliverySettings() {
-    var deliveryData = this.delivery_form.value.isDelivery;
-    var ExpressDeliveryData = this.delivery_form.value.isExpressDelivery;
-    var PickUpData = this.delivery_form.value.isPickUp;
+    const deliveryData = this.delivery_form.value.isDelivery;
+    const ExpressDeliveryData = this.delivery_form.value.isExpressDelivery;
+    const PickUpData = this.delivery_form.value.isPickUp;
 
     if (deliveryData == false &&
       ExpressDeliveryData == false &&
@@ -2460,7 +2460,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
 
 
     if (this.paymentSettingShow == true) {
-      var paymentselected = 0;
+      let paymentselected = 0;
       for (
         var i = 0;
         i < this.delivery_form.value.payment_methods.length;
@@ -2493,7 +2493,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   type: any;
   restrictNumeric(event: any) {
     if (!this.allow_alphanumeric_pincode) {
-      var charCode = event.keyCode;
+      const charCode = event.keyCode;
       if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
@@ -2526,7 +2526,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -2555,7 +2555,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetailsDeliverySetting(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -2583,7 +2583,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetailsExprsDeliverySetting(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -2611,7 +2611,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetailsPickupSetting(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -2639,7 +2639,7 @@ export class OrderSettingsComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetailsslotCutOff(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

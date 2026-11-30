@@ -50,7 +50,7 @@ export class ExportItemDlModelComponent implements OnInit {
   }
 
   downLoadItemImages() {
-    var imgStoreId = {
+    const imgStoreId = {
       store_id: this.data.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
     }

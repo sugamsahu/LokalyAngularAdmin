@@ -25,10 +25,10 @@ export class PosComponent implements OnInit, OnDestroy {
   settings: any = {};
   customerList = [];
   search: any;
-  page: number = 1;
+  page = 1;
   customercount = 0;
-  inProcess: boolean = false;
-  loadMorecus: boolean = false;
+  inProcess = false;
+  loadMorecus = false;
   main: any;
   no_data = true;
   tableSize = 23;
@@ -54,13 +54,13 @@ export class PosComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
     if(window.innerWidth > 700){
-    var sidebarOpne: any = true;
+    let sidebarOpne: any = true;
     sidebarOpne = localStorage.getItem('sidebarOpen');
     if (sidebarOpne == "true") {
       $('.navbar-toggler').click();
@@ -86,7 +86,7 @@ export class PosComponent implements OnInit, OnDestroy {
 
   //Get pos settings
   async posSettingRecord() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     await this.posSeetingService.getPOSSettings(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -107,14 +107,14 @@ export class PosComponent implements OnInit, OnDestroy {
   //Get customer list
   async GetStoreCustomerList(page) {
     this.page = page;
-    var tep_limit: any;
+    let tep_limit: any;
     if (this.page == 1) {
       tep_limit = 23;
     } else {
       tep_limit = 24;
     }
 
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
       search_query: this.search,
       page: this.page,
@@ -130,7 +130,7 @@ export class PosComponent implements OnInit, OnDestroy {
             this.no_data = false;
             this.customerList = [];
             if (this.settings.pos_guest_customer == 1 && !this.search && this.page == 1) {
-              var cus = {
+              const cus = {
                 name: "Guest",
                 customer_user_id: this.generalSetting.guest_user_id,
                 phone: "xxxxxxxxxx"
@@ -166,18 +166,18 @@ export class PosComponent implements OnInit, OnDestroy {
 
   //image
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 90;
     canvas.height = 90;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "60px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -185,7 +185,7 @@ export class PosComponent implements OnInit, OnDestroy {
     } else {
       context.fillText(initials.toUpperCase(), 25, 65);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -203,9 +203,9 @@ export class PosComponent implements OnInit, OnDestroy {
   }
 
   addposorder(item) {
-    var oldcustomerdetails = JSON.parse(localStorage.getItem("customerdetails"));
+    const oldcustomerdetails = JSON.parse(localStorage.getItem("customerdetails"));
     localStorage.setItem('customerdetails', JSON.stringify(item));
-    var is_cart = false;
+    const is_cart = false;
     localStorage.setItem('is_cart', JSON.stringify(is_cart));
     localStorage.setItem('oldcustomerdetails', JSON.stringify(oldcustomerdetails));
     this.router.navigate(["/pos/add-pos/"]);
@@ -228,7 +228,7 @@ export class PosComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -58,9 +58,9 @@ export class StoreTypeAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -76,7 +76,7 @@ export class StoreTypeAddComponent implements OnInit, AfterViewInit {
   displayConditions() {
     if (this.general_setting) {
       this.is_display_whole = Number(this.general_setting.allow_wholeseller);
-      this.is_display_is_eatery = Number(this.general_setting.eatery_module);;
+      this.is_display_is_eatery = Number(this.general_setting.eatery_module);
     }
     else {
       this.is_display_whole = Number(this.main.allow_wholeseller);
@@ -105,7 +105,7 @@ export class StoreTypeAddComponent implements OnInit, AfterViewInit {
   }
   /** Get store type details using service */
   getData() {
-    let data = {
+    const data = {
       category_id: this.storeTypeId,
     };
     this.storeTypeService.getById(data).subscribe({
@@ -245,7 +245,7 @@ export class StoreTypeAddComponent implements OnInit, AfterViewInit {
     } else {
 
 
-      let formData = new FormData()
+      const formData = new FormData()
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("category_name", this.storeTypeForm.value.category_name);
       formData.append("category_description", this.storeTypeForm.value.category_description);
@@ -363,7 +363,7 @@ export class StoreTypeAddComponent implements OnInit, AfterViewInit {
   }
 
   addTag(tag: string): void {
-    var split_tag = tag.split(',')
+    const split_tag = tag.split(',')
     tag =split_tag[0]
     if (tag.length > 0 && !find(this.tags, tag)) {
       this.available_notes.push(tag);

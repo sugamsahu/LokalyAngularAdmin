@@ -36,8 +36,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./pick-order.component.scss"],
 })
 export class PickOrderComponent implements OnInit {
-  page: number = 1;
-  total_count: number = 0;
+  page = 1;
+  total_count = 0;
   table_size = environment.tableSize;
   search: any;
   no_data = true;
@@ -145,12 +145,12 @@ export class PickOrderComponent implements OnInit {
       }
     }
 
-    var orderList = this.general_setting.order_status_list;
-    var pickerStatus: any = this.general_setting.picker_order_display.split(',');
+    const orderList = this.general_setting.order_status_list;
+    const pickerStatus: any = this.general_setting.picker_order_display.split(',');
     orderList.forEach((Item: any) => {
       pickerStatus.forEach((status: any) => {
         if (Item.id == status) {
-          var data = { label: Item.name, value: Number(Item.id) };
+          const data = { label: Item.name, value: Number(Item.id) };
           this.orderStatusList.push(data);
         }
       });
@@ -221,10 +221,10 @@ export class PickOrderComponent implements OnInit {
 
   setCookie(search) {
     if (this.options.length > 4) {
-      var first = this.options[0];
-      var newNum = search;
+      let first = this.options[0];
+      const newNum = search;
       for (let i = 1; i < this.options.length; i++) {
-        var temp = null;
+        let temp = null;
         temp = this.options[i];
         this.options[i] = first;
         first = temp;
@@ -235,13 +235,13 @@ export class PickOrderComponent implements OnInit {
     } else {
       this.options.unshift(search)
     }
-    var data: any = this.options;
+    const data: any = this.options;
     this.cookieService.set("recentSearchPicker", data);
   }
 
   getSearchHistory() {
-    var cookies = this.cookieService.get("recentSearchPicker");
-    var data: any = cookies.split(",");
+    const cookies = this.cookieService.get("recentSearchPicker");
+    let data: any = cookies.split(",");
     if (data == "") {
       data = [];
     }
@@ -270,7 +270,7 @@ export class PickOrderComponent implements OnInit {
   }
   /** Search */
   searchFun() {
-    var value = this.myControl.value;
+    const value = this.myControl.value;
     this.options.forEach((el) => {
       if (value == el) {
         this.search = el;
@@ -288,13 +288,13 @@ export class PickOrderComponent implements OnInit {
   //Get order list
   getOrderList(pageNo: any) {
     this.page = pageNo;
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     if (search != "") {
-      var temp = false;
+      let temp = false;
       this.options.forEach((element) => {
         if (element == search) {
           temp = true;
@@ -305,7 +305,7 @@ export class PickOrderComponent implements OnInit {
       }
     }
 
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       user_id: this.seller_details.user_id,
       order_status: this.orderitem.status.toString(),
@@ -410,7 +410,7 @@ export class PickOrderComponent implements OnInit {
   }
 
   printPackingOrderSummaryDetail(details: any, isordersummary: any) {
-    var data: any = {
+    const data: any = {
       order_id: details.order_id,
     };
     if (isordersummary == 2) {
@@ -551,11 +551,11 @@ export class PickOrderComponent implements OnInit {
       // Pick Time  End
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: Item.item_remark,
@@ -581,7 +581,7 @@ export class PickOrderComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -605,7 +605,7 @@ export class PickOrderComponent implements OnInit {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (
                         addonsPrice.is_added == true ||
@@ -646,17 +646,17 @@ export class PickOrderComponent implements OnInit {
 
   PrintDIV(divId: any) {
     this.printCurrantDateTime = new Date();
-    var contents = document.getElementById(divId).innerHTML;
-    var body = document.getElementsByTagName("BODY")[0];
+    const contents = document.getElementById(divId).innerHTML;
+    const body = document.getElementsByTagName("BODY")[0];
 
     //Create a dynamic IFRAME.
-    var frame1: any = document.createElement("IFRAME");
+    const frame1: any = document.createElement("IFRAME");
     frame1.name = "frame1";
     frame1.setAttribute("style", "position:absolute;top:-1000000px");
     body.appendChild(frame1);
 
     //Create a Frame Document.
-    var frameDoc = frame1.contentWindow
+    const frameDoc = frame1.contentWindow
       ? frame1.contentWindow
       : frame1.contentDocument.document
         ? frame1.contentDocument.document
@@ -697,7 +697,7 @@ export class PickOrderComponent implements OnInit {
   }
 
   viewCustomerOrderDetail(details: any) {
-    var data = {
+    const data = {
       order_id: details.order_id,
     };
     this.OrderService.getPickerOrderDetails(data).subscribe({
@@ -747,11 +747,11 @@ export class PickOrderComponent implements OnInit {
 
   GetOrderListDownloadData(pageNo: any) {
     // this.page = pageNo;
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       user_id: this.seller_details.user_id,
       order_status: this.orderitem.status.toString(),
@@ -760,7 +760,7 @@ export class PickOrderComponent implements OnInit {
     this.OrderService.getOrderListPicker(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var orderListDownload = response.data;
+          const orderListDownload = response.data;
 
           orderListDownload.forEach((Item: any) => {
             Item.OrderDate = Item.order_date.split(" ")[0];
@@ -781,7 +781,7 @@ export class PickOrderComponent implements OnInit {
               Item.deliveryboy_phone == null ? "" : Item.deliveryboy_phone;
           });
 
-          var mystyle: any = {
+          const mystyle: any = {
             headers: true,
           };
 
@@ -860,7 +860,7 @@ export class PickOrderComponent implements OnInit {
     if (this.picker_status == 1) {
       this.start_pickup(orderId);
     }
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       status: this.orderitem.status,
@@ -879,7 +879,7 @@ export class PickOrderComponent implements OnInit {
   }
 
   start_pickup(orderId) {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       user_id: this.seller_details.user_id,
       order_id: orderId,
@@ -924,7 +924,7 @@ export class PickOrderComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id,
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

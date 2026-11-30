@@ -70,9 +70,9 @@ export class StoreItemImportComponent implements OnInit {
   no_data_AddItemsInDatabase = false;
   no_data_NewExcelRows = false;
   selectedPerPage: any;
-  page: number = 1;
+  page = 1;
   tableSize = environment.tableSize;
-  total_count: number = 0;
+  total_count = 0;
   perPages: any = [
     { id: "5", name: "5" },
     { id: "10", name: "10" },
@@ -84,15 +84,15 @@ export class StoreItemImportComponent implements OnInit {
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   import_from: any = "1";
-  start_importing_category: boolean = false;
-  start_importing_item: boolean = false;
+  start_importing_category = false;
+  start_importing_item = false;
   sub_category_ids: any = [];
   master_store_category: any = [];
   master_store_items: any = [];
   selected_import_items: any = [];
-  select_sub_cat: boolean = false;
-  select_all_cat: boolean = false;
-  select_all_items: boolean = false;
+  select_sub_cat = false;
+  select_all_cat = false;
+  select_all_items = false;
   selected_store: any;
   selected_store_value: any;
   fileName: any = '';
@@ -160,7 +160,7 @@ export class StoreItemImportComponent implements OnInit {
   }
 
   GetMasterCategoryList() {
-    var data = {}
+    let data = {}
     if (this.isSellerItemImport) {
       data = {
         user_id: this.main.LoggedUserInfo.user_id,
@@ -215,7 +215,7 @@ export class StoreItemImportComponent implements OnInit {
 
   getMasterSubCategoryList() {
     this.spinner.show();
-    let data: any = {
+    const data: any = {
       category_id: this.selected_store_value.category_id,
       market_type: 1,
       store_id: this.selected_store_value.store_id,
@@ -236,7 +236,7 @@ export class StoreItemImportComponent implements OnInit {
 
   getMasterItemList() {
     this.spinner.show();
-    let data: any = {
+    const data: any = {
       sub_category_id: this.sub_category_ids.toString(),
       store_id: this.selected_store_value.store_id,
     };
@@ -295,14 +295,14 @@ export class StoreItemImportComponent implements OnInit {
       this.iseatery = item.iseatery;
       this.isItemApprovel = 0;
 
-      var itemApprovalShopTypeString =
+      const itemApprovalShopTypeString =
         this.general_setting != undefined
           ? this.general_setting.item_approval_shop_type
           : this.main.item_approval_shop_type;
-      var itemApprovalShopType = itemApprovalShopTypeString
+      const itemApprovalShopType = itemApprovalShopTypeString
         .toString()
         .split(",");
-      var filterSubcategory = itemApprovalShopType.filter(
+      const filterSubcategory = itemApprovalShopType.filter(
         (shopType) => shopType == item.category_id
       );
       if (filterSubcategory.length > 0) {
@@ -316,13 +316,13 @@ export class StoreItemImportComponent implements OnInit {
   }
 
   downloadCategorySubCategory() {
-    var store_id: any;
+    let store_id: any;
     if (this.login_user_store.user_role_confirm == '0') {
       store_id = this.login_user_store.store_id;
     } else {
       store_id = this.storeid;
     }
-    var data = {
+    const data = {
       store_id: (store_id).toString(),
     };
     this.itemService.getStoreLookupList(data).subscribe({
@@ -340,7 +340,7 @@ export class StoreItemImportComponent implements OnInit {
 
   async getDefaultCategorySubCategoryList() {
     this.spinner.show();
-    var data = {};
+    const data = {};
     await this.itemService.getDefaultCategorySubCategoryList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -358,7 +358,7 @@ export class StoreItemImportComponent implements OnInit {
 
   GetPackTypeList() {
     this.spinner.show();
-    var data = {};
+    const data = {};
     this.itemService.getPackTypeList(data).subscribe({
       next: (response: any) => {
         this.GetUOMList();
@@ -375,7 +375,7 @@ export class StoreItemImportComponent implements OnInit {
 
   GetUOMList() {
     this.spinner.show()
-    var data = {};
+    const data = {};
     this.itemService.getUOMList(data).subscribe({
       next: (response: any) => {
         this.GetItemTagList();
@@ -392,7 +392,7 @@ export class StoreItemImportComponent implements OnInit {
 
   GetItemTagList() {
     this.spinner.show()
-    var data = {
+    const data = {
       category_id: this.selected_store_category_id,
     };
     this.itemService.getTagMasterList(data).subscribe({
@@ -411,7 +411,7 @@ export class StoreItemImportComponent implements OnInit {
 
   GetAddOnsSubAddOnsList() {
     this.spinner.show();
-    var data = {};
+    const data = {};
     this.itemService.getAddOnsSubAddOnsList(data).subscribe({
       next: (response: any) => {
         this.getChoicesSubChoicesList();
@@ -428,7 +428,7 @@ export class StoreItemImportComponent implements OnInit {
 
   getChoicesSubChoicesList() {
     this.spinner.show();
-    var data = {};
+    const data = {};
     this.itemService.getChoicesSubChoicesList(data).subscribe({
       next: (response: any) => {
         if (this.login_user_store.user_role_confirm == '0') {
@@ -464,7 +464,7 @@ export class StoreItemImportComponent implements OnInit {
     this.NotAddItemsInDatabase = [];
     this.AddItemsInDatabase = [];
 
-    var regex = /^([a-zA-Z0-9\s_\\.\-:])+(.xls|.xlsx)$/;
+    const regex = /^([a-zA-Z0-9\s_\\.\-:])+(.xls|.xlsx)$/;
     if (
       this.selectedCategory.store_id != null &&
       this.selectedCategory.store_id != ""
@@ -474,20 +474,20 @@ export class StoreItemImportComponent implements OnInit {
           this.translate.instant("Please select any file to be upload.")
         );
       } else {
-        var finame = this.SelectedFile.name;
-        var newfile = finame.replace(/[/\\?%*:|"<> ()]/g, "_");
+        const finame = this.SelectedFile.name;
+        const newfile = finame.replace(/[/\\?%*:|"<> ()]/g, "_");
         if (regex.test(newfile.toLowerCase())) {
           if (typeof FileReader != "undefined") {
-            var reader = new FileReader();
+            const reader = new FileReader();
             //For Browsers other than IE.
             if (reader.readAsBinaryString) {
-              let self = this;
+              const self = this;
               reader.onloadend = function (e) {
                 self.ProcessExcel(reader.result);
               };
               reader.readAsBinaryString(this.SelectedFile);
             } else {
-              let self = this;
+              const self = this;
               reader.readAsArrayBuffer(this.SelectedFile);
             }
           } else {
@@ -511,22 +511,22 @@ export class StoreItemImportComponent implements OnInit {
 
   ProcessExcel(data) {
     //Read the Excel File data.
-    var workbook = XLSX.read(data, {
+    const workbook = XLSX.read(data, {
       type: "binary",
     });
 
     //Fetch the name of First Sheet.
-    var firstSheet = workbook.SheetNames[0];
+    const firstSheet = workbook.SheetNames[0];
 
     //Read all rows from First Sheet into an JSON array.
-    var excelRows: any = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet]);
+    const excelRows: any = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet]);
 
-    var count = 0;
-    var variant_units: any = [];
+    let count = 0;
+    const variant_units: any = [];
     excelRows.forEach((Row) => {
       count++;
-      var PrescRequired = false;
-      var newRow = {
+      const PrescRequired = false;
+      const newRow = {
         import_item_variants_id: Row.import_item_variants_id,
         parent_category_name:
           Row.Category_Cuisine != null ? Row.Category_Cuisine : "",
@@ -606,14 +606,14 @@ export class StoreItemImportComponent implements OnInit {
       }
 
       if (!PrescRequired) {
-        var ExcelRow: any = this.ReturnNewObject(newRow);
-        var NotMatchError = [];
-        var catNotMatch = this.DefaultCategorySubCategoryList.filter(
+        const ExcelRow: any = this.ReturnNewObject(newRow);
+        const NotMatchError = [];
+        const catNotMatch = this.DefaultCategorySubCategoryList.filter(
           (item) => item.parent_category_name == newRow.parent_category_name
         )[0]
           ? false
           : NotMatchError.push(" Category/ Cuisine  Not Found");
-        var subcatNotMatch = this.DefaultCategorySubCategoryList.filter(
+        const subcatNotMatch = this.DefaultCategorySubCategoryList.filter(
           (item) => item.sub_category_name == newRow.sub_category_name,
           (item) => item.parent_category_name == newRow.parent_category_name
         )[0]
@@ -621,60 +621,60 @@ export class StoreItemImportComponent implements OnInit {
           : NotMatchError.push(" Sub_Category/Menu Category  Not Found");
 
         if (newRow.item_name != null && newRow.item_name != "") {
-          var ItemNameNotMatch =
+          const ItemNameNotMatch =
             newRow.item_name.length <= 255
               ? false
               : NotMatchError.push(" Item Name must be 250 characters or less");
         } else {
           NotMatchError.push(" Item Name must be enter");
         }
-        var BrandNameNotMatch =
+        const BrandNameNotMatch =
           newRow.brand_name.length <= 150
             ? false
             : NotMatchError.push(" Brand Name must be 150 characters or less");
 
-        var ItemPriceNumber = Number(newRow.item_price);
+        const ItemPriceNumber = Number(newRow.item_price);
 
         if (ItemPriceNumber == 0) {
           NotMatchError.push(" Price must be enter");
         } else {
-          var ItemPriceNoteMatch = Number(newRow.item_price)
+          const ItemPriceNoteMatch = Number(newRow.item_price)
             ? false
             : NotMatchError.push(" Price must be Number or important");
         }
 
-        var DiscountNoteMatch =
+        const DiscountNoteMatch =
           parseInt(newRow.item_price) >= parseInt(newRow.discounted_price)
             ? false
             : NotMatchError.push(
               " Discounted_Price must be less than or Equal to Price"
             );
-        var DicountTypeNotMatch =
+        const DicountTypeNotMatch =
           newRow.discount_type == "F" || newRow.discount_type == "P"
             ? false
             : NotMatchError.push(" discount_type Not Match");
-        var ItemTypeNotMatch =
+        const ItemTypeNotMatch =
           newRow.item_type == "NA" ||
             newRow.item_type == "V" ||
             newRow.item_type == "NV" ||
             newRow.item_type == "E"
             ? false
             : NotMatchError.push(" Veg/Egg/NonVeg Not Match");
-        var HidePriceNotMatch =
+        const HidePriceNotMatch =
           newRow.mask_price == "Y" || newRow.mask_price == "N"
             ? false
             : NotMatchError.push(" mask_price Not Match");
-        var OutOfStockNotMatch =
+        const OutOfStockNotMatch =
           newRow.out_of_stock == "Y" || newRow.out_of_stock == "N"
             ? false
             : NotMatchError.push(" Out_of_Stock Not Match");
-        var item_tags =
+        const item_tags =
           newRow.item_tags != "" ? newRow.item_tags.toString().split(",") : "";
-        var TagNotFountList = [];
+        const TagNotFountList = [];
 
         if (item_tags) {
           item_tags?.forEach((tag) => {
-            var tags = this.ItemTagList.filter(
+            const tags = this.ItemTagList.filter(
               (item) => item.item_tag_name == tag,
               true
             )[0];
@@ -685,7 +685,7 @@ export class StoreItemImportComponent implements OnInit {
         }
 
         if (TagNotFountList.length > 0) {
-          var ItemTagsNotMatch = NotMatchError.push(
+          const ItemTagsNotMatch = NotMatchError.push(
             "[ " +
             TagNotFountList.filter(Boolean).join(", ") +
             " ] item_tags Not Found"
@@ -697,13 +697,13 @@ export class StoreItemImportComponent implements OnInit {
             newRow.unit_name != null && newRow.unit_name != ""
               ? false
               : NotMatchError.push(" UOM  Not Found");
-          var UOMQuentity =
+          let UOMQuentity =
             newRow.unit_quantity != null && newRow.unit_quantity != ""
               ? false
               : NotMatchError.push(" UOM Qnty Not Found");
 
           if (newRow.packaging_name != "") {
-            var packTypeNotMatch = this.PackTypeList.filter(
+            const packTypeNotMatch = this.PackTypeList.filter(
               (item) => item.packaging_name == newRow.packaging_name,
               true
             )[0]
@@ -735,17 +735,17 @@ export class StoreItemImportComponent implements OnInit {
         }
 
         if (newRow.variant_addon_name != "") {
-          var addon = this.AddOnsList.filter(
+          const addon = this.AddOnsList.filter(
             (item) => item.addon_name == newRow.variant_addon_name
           )[0];
           if (addon != undefined) {
-            var AddOnsNotMatch = this.AddOnsList.filter(
+            const AddOnsNotMatch = this.AddOnsList.filter(
               (item) => item.addon_name == newRow.variant_addon_name,
               true
             )[0]
               ? false
               : NotMatchError.push(" Addon Not Found");
-            var SubAddOnsNotMatch = addon.addons_prices.filter(
+            const SubAddOnsNotMatch = addon.addons_prices.filter(
               (item) => item.sub_addon_name == newRow.variant_sub_addon_name,
               true
             )[0]
@@ -761,17 +761,17 @@ export class StoreItemImportComponent implements OnInit {
         }
 
         if (newRow.variant_choice_name != "") {
-          var choice = this.ChoicesList.filter(
+          const choice = this.ChoicesList.filter(
             (item) => item.choice_name == newRow.variant_choice_name
           )[0];
           if (choice != undefined) {
-            var ChoicesNotMatch = this.ChoicesList.filter(
+            const ChoicesNotMatch = this.ChoicesList.filter(
               (item) => item.choice_name == newRow.variant_choice_name,
               true
             )[0]
               ? false
               : NotMatchError.push(" Choice Not Found");
-            var SubChoicesNotMatch = choice.choice_prices.filter(
+            const SubChoicesNotMatch = choice.choice_prices.filter(
               (item) => item.sub_choice_name == newRow.variant_sub_choice_name,
               true
             )[0]
@@ -806,7 +806,7 @@ export class StoreItemImportComponent implements OnInit {
           NotMatchError.push(" Unit quantity Not Found");
         }
 
-        var new_variant_units: any = {
+        const new_variant_units: any = {
           item_name: newRow.item_name,
           packaging: newRow.packaging_name ? newRow.packaging_name : '',
           unit_quantity: newRow.unit_quantity ? newRow.unit_quantity : '',
@@ -814,7 +814,7 @@ export class StoreItemImportComponent implements OnInit {
         }
 
         variant_units.push(new_variant_units);
-        var duplicate_unit: any = [];
+        const duplicate_unit: any = [];
         if (variant_units.length > 1) {
           variant_units.forEach(unit => {
             if (JSON.stringify(unit) == JSON.stringify(new_variant_units)) {
@@ -859,10 +859,10 @@ export class StoreItemImportComponent implements OnInit {
   }
 
   RemoveDuplication() {
-    var removeDeuplication = [];
-    var DuplicatItems = [];
+    const removeDeuplication = [];
+    const DuplicatItems = [];
     this.NewExcelRows.forEach((item) => {
-      var exists = false;
+      let exists = false;
       removeDeuplication.forEach((noDuplication) => {
         if (isEqual(item, noDuplication)) {
           exists = true;
@@ -889,7 +889,7 @@ export class StoreItemImportComponent implements OnInit {
   }
 
   ReturnNewObject(newRow) {
-    var ExcelRow = {
+    const ExcelRow = {
       import_item_variants_id: newRow.import_item_variants_id,
       category_name: newRow.category_name,
       parent_category_name: newRow.parent_category_name,
@@ -955,7 +955,7 @@ export class StoreItemImportComponent implements OnInit {
     this.NotAddItemsInDatabase = [];
     this.AddItemsInDatabase = [];
     this.SelectedFile = ''
-    var file = event.target?.files[0];
+    const file = event.target?.files[0];
     this.fileName = file.name
     if (file) {
       if (file.name.indexOf(".") > -1) {
@@ -1042,7 +1042,7 @@ export class StoreItemImportComponent implements OnInit {
 
   finalsubbmitItemImport() {
     this.spinner.show();
-    var fd = new FormData();
+    const fd = new FormData();
     if (this.superAdmin) {
       fd.append("is_super_admin", '1');
     }
@@ -1136,7 +1136,7 @@ export class StoreItemImportComponent implements OnInit {
   downloadExcelReport(tableId) {
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
     const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet([]);
-    var wscols = [
+    const wscols = [
       { wch: 20 },
       { wch: 20 },
       { wch: 20 },
@@ -1179,7 +1179,7 @@ export class StoreItemImportComponent implements OnInit {
       { wch: 20 },
     ];
     ws["!cols"] = wscols;
-    var heading: any = [
+    const heading: any = [
       "Error",
       "Category_Cuisine",
       "Sub_Category_Menu_Category",
@@ -1312,9 +1312,9 @@ export class StoreItemImportComponent implements OnInit {
         );
       }
     }
-    for (let i in ws) {
+    for (const i in ws) {
       if (typeof ws[i] != "object") continue;
-      let cell = XLSX.utils.decode_cell(i);
+      const cell = XLSX.utils.decode_cell(i);
       ws[i].s = {
         border: {
           right: {
@@ -1395,7 +1395,7 @@ export class StoreItemImportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.isSellerItemImport) {
@@ -1482,7 +1482,7 @@ export class StoreItemImportComponent implements OnInit {
           return;
         }
       });
-    };
+    }
     this.CheckAllSubCatSelected();
     this.cdr.detectChanges();
   }
@@ -1517,7 +1517,7 @@ export class StoreItemImportComponent implements OnInit {
         this.selected_import_items.push(element);
       } else {
         element.is_added = 0;
-        let indexToRemove = this.selected_import_items.indexOf(element);
+        const indexToRemove = this.selected_import_items.indexOf(element);
         if (indexToRemove !== -1) {
           this.selected_import_items.splice(indexToRemove, 1);
         }
@@ -1565,7 +1565,7 @@ export class StoreItemImportComponent implements OnInit {
           return;
         }
       });
-    };
+    }
     this.cdr.detectChanges();
   }
 
@@ -1597,7 +1597,7 @@ export class StoreItemImportComponent implements OnInit {
 
   manageMasterImportItems() {
     this.spinner.show();
-    let data: any = {
+    const data: any = {
       item_ids: JSON.stringify(this.selected_import_items),
       seller_id: this.selected_store_value.store_id,
       store_id: this.selected_import_items[0].seller_id,
@@ -1631,7 +1631,7 @@ export class StoreItemImportComponent implements OnInit {
 
   UpdateFirstTimeLoginConfirm(user: any) {
     this.spinner.show();
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("store_id", user.store_id);
     fd.append("contact_number", user.phone);
@@ -1647,7 +1647,7 @@ export class StoreItemImportComponent implements OnInit {
     fd.append("city_id", user.city_id);
     fd.append("area_id", user.area_id);
     fd.append("zipcode", user.zipcode);
-    var data = fd;
+    const data = fd;
 
     this.usersService.updateFirstTimeLoginConfirm(data).subscribe({
       next: (response: any) => {
@@ -1660,7 +1660,7 @@ export class StoreItemImportComponent implements OnInit {
           localStorage.removeItem('setup_steps');
           this.login_user_store.user_role_confirm = '1';
           localStorage.setItem('loginUserStore', this.login_user_store);
-          var session = this.appComponent.sessionConfig();
+          const session = this.appComponent.sessionConfig();
           user.user_role_confirm = 1
           session.setSessionLoginUserStore(user == undefined ? "" : user);
           this.router.navigate([`/dashboard`])
@@ -1674,7 +1674,7 @@ export class StoreItemImportComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }

@@ -40,9 +40,9 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
   offers_module = this.general_setting.offers_module;
   template_id: any = 0;
   banner_store_list: any = [];
-  show_emoji_picker: boolean = false;
-  show_emoji_picker_text: boolean = false;
-  external_link_pattern: string = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+  show_emoji_picker = false;
+  show_emoji_picker_text = false;
+  external_link_pattern = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
   //editor
   @ViewChild('cursor') cursor: ElementRef
   is_cropped_image = false;
@@ -181,8 +181,8 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
 
 
     this.ckeConfig.contentsCss = [window.location.origin + "/assets/ckEditor-font.css"];
-    var sessionconfig: any = this.appComponent.sessionConfig();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const sessionconfig: any = this.appComponent.sessionConfig();
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -262,7 +262,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
             this.formGroup.controls.selectedStore.setValue(this.banner_store_list[0]);
           }
           else {
-            var selectedStoreData: any = [];
+            const selectedStoreData: any = [];
             this.banner_store_list.forEach(el => {
               if (Number(el.store_id) == storeId) {
                 selectedStoreData.push(el);
@@ -298,7 +298,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
             element.name = element.title + ' (' + element.discount_code + ')'
           })
           this.OfferList = response.data
-          var selectedOffer: number = null;
+          let selectedOffer: number = null;
           if (this.offerID != null) {
             this.OfferList.forEach(element => {
               if (element.offer_id == this.offerID) {
@@ -335,7 +335,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.collectionlist = response.data
-          var selectedCollection: string = '';
+          let selectedCollection = '';
           if (this.itemCollectionId != null) {
             this.collectionlist.forEach(element => {
               if (element.item_collection_id == this.itemCollectionId) {
@@ -370,7 +370,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.bannerCategoryList = response.data;
-          var selectedCategory: number = null;
+          let selectedCategory: number = null;
           if (this.categoryID != null) {
             this.bannerCategoryList.forEach(element => {
               if (element.category_id == this.categoryID) {
@@ -406,7 +406,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
         if (response.status == 1) {
 
           this.bannerItemList = response.data;
-          var selectedItem: number = null;
+          let selectedItem: number = null;
 
           if (this.itemID != null) {
             this.bannerItemList.forEach(element => {
@@ -516,7 +516,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
   //get details
   getDetails() {
     this.spinner.show();
-    var data = {
+    const data = {
       campaign_templates_id: this.template_id,
     };
     this.TemplateService.getCampaignTemplate(data).subscribe({
@@ -617,7 +617,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
       },
       complete: () => {
         this.spinner.hide();
-        ;
+        
       },
     });
   }
@@ -665,7 +665,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
 
   addEmoji(event) {
     if (/windows/i.test(navigator.userAgent)) {
-      var textArea = document.querySelector('input[name="notification_title"]');
+      const textArea = document.querySelector('input[name="notification_title"]');
       if (textArea) {
         textArea.classList.add('win');
       }
@@ -685,7 +685,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
 
   addEmojiText(event) {
     if (/windows/i.test(navigator.userAgent)) {
-      var textArea = document.querySelector('textarea[name="notification_text"]');
+      const textArea = document.querySelector('textarea[name="notification_text"]');
       if (textArea) {
         textArea.classList.add('win');
       }
@@ -753,7 +753,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
         }
       }
       this.spinner.show();
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append(
         "templates_list_name",
         this.formGroup.value.template_name
@@ -826,7 +826,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
         "is_active",
         this.formGroup.value.is_active == true ? "1" : "0"
       );
-      var data = formData;
+      const data = formData;
       this.TemplateService.manageCampaignTemplate(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
@@ -840,7 +840,7 @@ export class AddTemplateComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }

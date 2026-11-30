@@ -236,7 +236,7 @@ export class ContentManagementDetailComponent implements OnInit {
   }
 
   async getDetails(isPrimary) {
-    var data = {
+    const data = {
       page_id: this.pageId,
     };
 
@@ -323,7 +323,7 @@ export class ContentManagementDetailComponent implements OnInit {
               this.store_list[0].store_id
             );
           } else {
-            var SelectedStore: any = [];
+            const SelectedStore: any = [];
 
             this.store_list.forEach((el) => {
               if (Number(el.store_id) == storeId) {
@@ -361,7 +361,7 @@ export class ContentManagementDetailComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.category_list = response.data;
-          var selectedCategory: number = null;
+          let selectedCategory: number = null;
           if (this.contentDetails) {
             this.contentForm.controls.category_id.setValue(
               this.contentDetails.category_id
@@ -405,7 +405,7 @@ export class ContentManagementDetailComponent implements OnInit {
         if (response.status == 1) {
           this.item_list = response.data;
 
-          var selectedItem: number = null;
+          let selectedItem: number = null;
           this.contentForm.controls.item_id.setValue(this.contentDetails.item_id);
           if (this.contentForm.get("item_id").value != null) {
             this.item_list.forEach((element) => {
@@ -441,7 +441,7 @@ export class ContentManagementDetailComponent implements OnInit {
           });
           this.offer_list = response.data;
 
-          var selectedOffer: number = null;
+          let selectedOffer: number = null;
 
           if (this.contentForm.get("offer_id").value != null) {
             this.offer_list.forEach((element) => {
@@ -476,7 +476,7 @@ export class ContentManagementDetailComponent implements OnInit {
         if (response.status == 1) {
           this.collection_list = response.data;
 
-          var selectedCollection: string = "";
+          let selectedCollection = "";
 
           if (this.contentForm.get("item_collection_id").value != null) {
             this.collection_list.forEach((element) => {
@@ -525,7 +525,7 @@ export class ContentManagementDetailComponent implements OnInit {
         var extension = selectedFile.name.split("/").pop().toLowerCase();
       }
 
-      var extensionList = ["png", "PNG", "jpg", "jpeg", "svg"];
+      const extensionList = ["png", "PNG", "jpg", "jpeg", "svg"];
 
       const isDownloadFile: boolean = (type == "download_file");
 
@@ -542,7 +542,7 @@ export class ContentManagementDetailComponent implements OnInit {
         );
         return false;
       } else if (selectedFile.size / 1024 >= (isDownloadFile ? 5120 : 2048)) {
-        var errorMessage = "IMAGE_SIZE_SHOULD_BE_LESS_THAN_" + (isDownloadFile ? 5 : 2) + "_MB";
+        const errorMessage = "IMAGE_SIZE_SHOULD_BE_LESS_THAN_" + (isDownloadFile ? 5 : 2) + "_MB";
         this.snackbarService.error(
           this.translateService.instant(errorMessage)
         );

@@ -32,16 +32,16 @@ export class ChangePriceComponent implements OnInit {
   varientItem: any = [];
   masterChoiceList: any = [];
   SelectedVariant: any = {};
-  itemDescription: string = '';
-  manufacturerDetails: string = '';
-  howToUse: string = '';
-  features: string = '';
-  benefits: string = '';
-  ingredients: string = '';
-  nutritionalInformation: string = '';
-  productInformation: string = '';
-  otherInformation: string = '';
-  counter: number = 0;
+  itemDescription = '';
+  manufacturerDetails = '';
+  howToUse = '';
+  features = '';
+  benefits = '';
+  ingredients = '';
+  nutritionalInformation = '';
+  productInformation = '';
+  otherInformation = '';
+  counter = 0;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   global_currency: any;
   show_price_same_font: any;
@@ -101,7 +101,7 @@ export class ChangePriceComponent implements OnInit {
   }
 
   async getItemListById() {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("item_id", this.itemId);
     await this.itemService.getItemDetails(fd).subscribe({
       next: (response: any) => {
@@ -129,7 +129,7 @@ export class ChangePriceComponent implements OnInit {
 
   getItemTagList() {
     this.tag_item_list = [];
-    var data = {
+    const data = {
       category_id: Number(this.main.LoggedUserStoreInfo.category_id),
     };
     this.itemTagService.get(data).subscribe({
@@ -146,7 +146,7 @@ export class ChangePriceComponent implements OnInit {
   }
 
   getCollectionList() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id,
       collection_type: 1,
     };
@@ -169,7 +169,7 @@ export class ChangePriceComponent implements OnInit {
   }
 
   getMasterAddOnList() {
-    var data = {};
+    const data = {};
     this.itemService.getMasterAddOnList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -195,7 +195,7 @@ export class ChangePriceComponent implements OnInit {
   }
 
   getMasterChoiceList() {
-    var data = {};
+    const data = {};
     this.itemService.getMasterChoiceList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -203,7 +203,7 @@ export class ChangePriceComponent implements OnInit {
 
           this.varientItem = [];
           this.categoryItem.item_variants.forEach((value: any, key: any) => {
-            var obj: any = {};
+            const obj: any = {};
 
             obj.packaging_name =
               value.packaging_name != null ? value.packaging_name : "-";
@@ -235,10 +235,10 @@ export class ChangePriceComponent implements OnInit {
             obj.sub_category_id = ++this.counter;
             obj.unit_conversation_id = value.unit_conversation_id;
 
-            var addedChoices = [];
+            const addedChoices = [];
             if (value.choices !== null) {
               value.choices.forEach((value1: any, key: any) => {
-                var adchoice = {
+                const adchoice = {
                   choice_id: value1.default_choice_id,
                   choice_name: value1.variant_choice_name,
                   choice_price_id: value1.default_choice_price_id,
@@ -252,13 +252,13 @@ export class ChangePriceComponent implements OnInit {
             }
 
 
-            var addMasterChoice = [];
+            const addMasterChoice = [];
             this.masterChoiceList.forEach((value1: any, key1: any) => {
               addedChoices.forEach((value2, key2) => {
                 if (value1.choice_id == value2.choice_id) {
-                  var found = addMasterChoice.filter((x) => x.choice_id == value2.choice_id)[0]
+                  const found = addMasterChoice.filter((x) => x.choice_id == value2.choice_id)[0]
                   if (found == null || found == undefined) {
-                    var ch = {
+                    const ch = {
                       choice_id: value1.choice_id,
                       choice_name: value1.choice_name,
                       description: value1.description,
@@ -274,10 +274,10 @@ export class ChangePriceComponent implements OnInit {
             obj.selectedChoicePriceList = addMasterChoice;
             obj.displayChoiceList = addedChoices;
 
-            var addedAdd = [];
+            const addedAdd = [];
             if (value.addons != null) {
               value.addons.forEach((value1: any, key: any) => {
-                var ad = {
+                const ad = {
                   addon_id: value1.default_addon_id,
                   addon_name: value1.variant_addon_name,
                   addon_price_id: value1.default_addon_price_id,
@@ -291,13 +291,13 @@ export class ChangePriceComponent implements OnInit {
             }
 
 
-            var addMasterAddOn = [];
+            const addMasterAddOn = [];
             this.masterAddOnList.forEach((value1: any, key1: any) => {
               addedAdd.forEach((value2, key2) => {
                 if (value1.addon_id == value2.addon_id) {
-                  var found = addMasterAddOn.filter((x) => x.addon_id == value2.addon_id)[0]
+                  const found = addMasterAddOn.filter((x) => x.addon_id == value2.addon_id)[0]
                   if (found == null || found == undefined) {
-                    var ad = {
+                    const ad = {
                       addon_id: value1.addon_id,
                       addon_name: value1.addon_name,
                       description: value1.description,
@@ -373,7 +373,7 @@ export class ChangePriceComponent implements OnInit {
     this.SelectedVariant.addons.forEach(addon => {
       addon.addon_prices = [];
       const variantAddonId = addon.variant_addon_id;
-      let addon_prices = {
+      const addon_prices = {
         default_addon_price_id: addon.default_addon_price_id,
         is_added: !addon.is_added ? 0 : addon.is_added,
         price: addon.price,
@@ -413,7 +413,7 @@ export class ChangePriceComponent implements OnInit {
     this.SelectedVariant.choices.forEach(choice => {
       choice.choice_prices = [];
       const variantChoiceId = choice.variant_choice_id;
-      let choice_prices = {
+      const choice_prices = {
         default_choice_price_id: choice.default_choice_price_id,
         is_added: !choice.is_added ? 0 : choice.is_added,
         price: choice.price,

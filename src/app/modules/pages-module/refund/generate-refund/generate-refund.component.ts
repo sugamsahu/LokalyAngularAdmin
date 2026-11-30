@@ -21,14 +21,14 @@ import { CommonService } from 'src/app/services/common.service';
 export class GenerateRefundComponent implements OnInit {
   main: any = { LoggedUserInfo: {} };
   refundList: any;
-  tableSize: number = 20;
-  page: number = 1;
-  count: number = 0;
+  tableSize = 20;
+  page = 1;
+  count = 0;
   search: '';
   no_data = true;
-  isOrderBy: boolean = true
+  isOrderBy = true
   sortKey: any = "";
-  add_refund_module: boolean = false;
+  add_refund_module = false;
   view_refund_module: any;
   isSuperAdmin = false
   viewRefundDetail: any;
@@ -64,7 +64,7 @@ export class GenerateRefundComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin)  {
       this.router.navigate(['/dashboard']);
       return;
@@ -89,7 +89,7 @@ export class GenerateRefundComponent implements OnInit {
       this.isSuperAdmin = true;
     }
 
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -124,13 +124,13 @@ export class GenerateRefundComponent implements OnInit {
   }
   /** Get refund list using service */
   generateRefundList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
 
     data = {
       page: this.page,
@@ -204,7 +204,7 @@ export class GenerateRefundComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

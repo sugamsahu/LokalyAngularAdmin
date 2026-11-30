@@ -20,8 +20,8 @@ import { CommonService } from "src/app/services/common.service";
 })
 export class DeliveryReportComponent implements OnInit {
   main;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize: number = environment.tableSize;
   no_data = true;
   formGroup: UntypedFormGroup;
@@ -69,7 +69,7 @@ export class DeliveryReportComponent implements OnInit {
   ngOnInit(): void {
     this.show_price_same_font = this.generalSetting.show_price_same_font;
     this.amount_seperator = this.generalSetting?.amount_seperator;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -117,7 +117,7 @@ export class DeliveryReportComponent implements OnInit {
           { label: translations.ORDER_UNDELIVEREDED, value: 7 },
         ];
       });
-    var Ids = [4];
+    const Ids = [4];
     this.formGroup.controls.order_status.setValue(Ids);
   }
 
@@ -144,13 +144,13 @@ export class DeliveryReportComponent implements OnInit {
     this.stockInwardService.getStoreList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var stores = response.data.filter(
+          const stores = response.data.filter(
             (item) => item.role_id == 2 && item.khata_user == 0
           );
 
           stores.forEach((el) => {
             if (el.role_id == 2) {
-              var data = {
+              const data = {
                 label: el.store_name + "(" + el.name + ")",
                 value: el.store_id,
               };
@@ -182,7 +182,7 @@ export class DeliveryReportComponent implements OnInit {
   }
 
   onStatusSelect() {
-    let len = this.formGroup.value.order_status.length - 1;
+    const len = this.formGroup.value.order_status.length - 1;
     if (this.formGroup.value.order_status[len] == 0) {
       this.tempOrderDuringStatus = [];
       this.orderStatusList.forEach((element) => {
@@ -208,7 +208,7 @@ export class DeliveryReportComponent implements OnInit {
   //get deliveryboy list
   deliveryBoyList: any = [];
   GetDeliveryBoyList() {
-    var data: any = {};
+    const data: any = {};
 
     if (this.formGroup.value.selectedStoreItem == 0) {
       data.store_id = this.main.LoggedUserStoreInfo.store_id;
@@ -221,7 +221,7 @@ export class DeliveryReportComponent implements OnInit {
         if (response.status == 1) {
           this.deliveryBoyList = this.deliveryBoyList.filter(x => x.value == 0)
           response.data.forEach((element) => {
-            var data = {};
+            let data = {};
 
             if (element.role_id == 2) {
               data = {
@@ -266,7 +266,7 @@ export class DeliveryReportComponent implements OnInit {
   }
   getDreliveryList(page) {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       from_date: moment(new Date(this.formGroup.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.formGroup.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
@@ -322,7 +322,7 @@ export class DeliveryReportComponent implements OnInit {
 
   /** Export delivery report using service*/
   exportData() {
-    var data = {};
+    let data = {};
     data = {
       from_date: moment(new Date(this.formGroup.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.formGroup.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
@@ -357,7 +357,7 @@ export class DeliveryReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

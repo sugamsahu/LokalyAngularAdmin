@@ -67,9 +67,9 @@ export class AddonsAddComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.subnameItem = [];
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -98,16 +98,16 @@ export class AddonsAddComponent implements OnInit, AfterViewInit {
   }
 
   getAddonsDetails() {
-    var data = {
+    const data = {
       addon_id: this.addonId,
     };
 
     this.AddonsService.getAddonsList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var counter = 0;
+          let counter = 0;
           response.data[0].addons_prices.forEach((element) => {
-            var data = {
+            const data = {
               addon_price_id: element.addon_price_id,
               sub_addon_name: element.sub_addon_name,
               is_used: element.is_used == 1 ? true : false,

@@ -26,7 +26,7 @@ export class AskLokalyComponent implements OnInit {
   view_list: any = [];
   view_count: any;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
-  count: number = 0;
+  count = 0;
   language_id = localStorage.getItem("select_lan_id") || "1";
   is_duplicate_view: any = false;
   main: any;
@@ -66,7 +66,7 @@ export class AskLokalyComponent implements OnInit {
     if (!this.generalSetting.visualization_module) {
       this.router.navigate(['/dashboard']);
     }
-    var superAdmin = this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin || !this.generalSetting.visualization_module) {
       this.router.navigate(['/dashboard']);
     }
@@ -83,7 +83,7 @@ export class AskLokalyComponent implements OnInit {
           this.getLokalyList(this.page);
         })
       ).subscribe();
-    var filterObject: any;
+    let filterObject: any;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -107,7 +107,7 @@ export class AskLokalyComponent implements OnInit {
   }
 
   getLokalyList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
@@ -138,7 +138,7 @@ export class AskLokalyComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id,
     };
     if (
@@ -178,7 +178,7 @@ export class AskLokalyComponent implements OnInit {
   editView(id) {
     localStorage.removeItem("isDuplicateView")
     //localStorage.setItem("selected_orderItem_status", JSON.stringify(this.selectedOrderItem));
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.tableSize,

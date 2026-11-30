@@ -26,7 +26,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
   bannerId: string;
   public bannerForm: UntypedFormGroup
   banner_type_list: any = [];
-  is_cropped_image: boolean = false;
+  is_cropped_image = false;
   general_setting: any = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   store_label: string = this.general_setting.store_label;
   offers_module = this.general_setting.offers_module;
@@ -38,7 +38,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
   cropped_banner_image: string;
   my_cropped_image_show: any;
   my_cropped_image: string;
-  external_link_pattern: string = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+  external_link_pattern = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
   offer_id: number = null;
   item_collection_id: number = null;
   category_id: number = null;
@@ -89,7 +89,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.loadForm();
     this.getBannerList();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -160,7 +160,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
   }
 
   async getBannerList() {
-    var data: any = {};
+    const data: any = {};
     if (!this.bannerId) {
       data.is_all = 1;
     } else {
@@ -171,7 +171,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
         if (response.status == 1) {
           this.bannerLst = response.data;
           if (!this.bannerId) {
-            let bannerList = response.data;
+            const bannerList = response.data;
             if (bannerList.length > 0) {
               let max = 0;
               let max1 = 0;
@@ -306,7 +306,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
             this.bannerForm.controls.selectedStore.setValue(this.banner_store_list[0]);
           }
           else {
-            var selectedStoreData: any = [];
+            const selectedStoreData: any = [];
 
             this.banner_store_list.forEach(el => {
               if (Number(el.store_id) == storeId) {
@@ -345,7 +345,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.banner_category_list = response.data;
-          var selectedCategory: number = null;
+          let selectedCategory: number = null;
           if (this.category_id != null) {
             this.banner_category_list.forEach(element => {
               if (element.category_id == this.category_id) {
@@ -393,7 +393,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.banner_item_list = response.data;
-          var selectedItem: number = null;
+          let selectedItem: number = null;
           if (this.item_id != null) {
             this.banner_item_list.forEach(element => {
               if (element.item_id == this.item_id) {
@@ -434,7 +434,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
             element.name = element.title + ' (' + element.discount_code + ')'
           })
           this.offer_list = response.data
-          var selectedOffer: number = null;
+          let selectedOffer: number = null;
           if (this.offer_id != null) {
             this.offer_list.forEach(element => {
               if (element.offer_id == this.offer_id) {
@@ -471,7 +471,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.collection_list = response.data
-          var selectedCollection: string = '';
+          let selectedCollection = '';
           if (this.item_collection_id != null) {
             this.collection_list.forEach(element => {
               if (element.item_collection_id == this.item_collection_id) {
@@ -533,16 +533,16 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
         this._toastr.error(this.translate.instant('External link should have the prefix as http:// or https://'));
         return;
       } else {
-        var start_date;
+        let start_date;
         if (this.bannerForm.value.startdate == undefined) {
-          var today = new Date();
+          const today = new Date();
           start_date = moment(today).format(this.main.DateFormate.split(' ')[0])
         }
         else {
           start_date = moment(this.bannerForm.value.startdate).format(this.main.DateFormate.split(' ')[0])
         }
 
-        var end_date;
+        let end_date;
         if (this.bannerForm.value.enddate == undefined || this.bannerForm.value.enddate == null) {
           end_date = '';
         }
@@ -582,7 +582,7 @@ export class AddEditBannerComponent implements OnInit, AfterViewInit {
           return;
         }
 
-        var formData = new FormData();
+        const formData = new FormData();
 
         formData.append('user_id', this.main.LoggedUserInfo.user_id);
         formData.append('banner_title', this.bannerForm.value.banner_title);

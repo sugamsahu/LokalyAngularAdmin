@@ -22,8 +22,8 @@ import { ToastrService } from "ngx-toastr";
 
 export class AuditLogReportComponent implements OnInit {
   main: any;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize: number = environment.tableSize;
   auditLogForm: UntypedFormGroup;
   generalSetting: any = JSON.parse(localStorage.getItem("LoggedUserSettings"));
@@ -54,7 +54,7 @@ export class AuditLogReportComponent implements OnInit {
   pos: any;
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
 
   constructor(
     private formBuilder: UntypedFormBuilder,
@@ -80,7 +80,7 @@ export class AuditLogReportComponent implements OnInit {
     this.getHelpDetails();
     this.getTableList();
     this.getAuditReport();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -131,7 +131,7 @@ export class AuditLogReportComponent implements OnInit {
         ];
         if (this.dienIn == 0) {
           this.orderStatusList = this.orderStatusList.filter((x) => x.value != 9 && x.value != 10)
-          var Ids = [1, 2];
+          const Ids = [1, 2];
           this.auditLogForm.controls.order_status.setValue(Ids);
         }
         if (this.pos == 0) {
@@ -141,15 +141,15 @@ export class AuditLogReportComponent implements OnInit {
   }
 
   getDate(date) {
-    let date1: any = moment(date).format('ddd MMM DD YYYY');
-    let date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
+    const date1: any = moment(date).format('ddd MMM DD YYYY');
+    const date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
     this.compareDates(date1, date2)
   }
 
   /** Get item wise order to-date using form */
   getToDate(todate) {
-    let date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
-    let date2: any = moment(todate).format('ddd MMM DD YYYY');
+    const date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
+    const date2: any = moment(todate).format('ddd MMM DD YYYY');
     this.compareDates(date1, date2)
   }
 
@@ -159,16 +159,16 @@ export class AuditLogReportComponent implements OnInit {
 
   getAuditReport() {
     this.page = 1;
-    let date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
-    let date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
+    const date1: any = moment(this.auditLogForm.value.fromDate).format('ddd MMM DD YYYY');
+    const date2: any = moment(this.auditLogForm.value.toDate).format('ddd MMM DD YYYY');
     if (this.compareDates(date1, date2)) {
       this.getAuditLogList(this.page);
     }
   }
 
   compareDates(fromDate: any, toDate: any) {
-    let date1 = moment(fromDate, "ddd MMM DD YYYY");
-    let date2 = moment(toDate, "ddd MMM DD YYYY");
+    const date1 = moment(fromDate, "ddd MMM DD YYYY");
+    const date2 = moment(toDate, "ddd MMM DD YYYY");
 
     // Compare the dates
     if (date1.isBefore(date2)) {
@@ -192,7 +192,7 @@ export class AuditLogReportComponent implements OnInit {
   }
 
   getTableList() {
-    var data: any = {};
+    const data: any = {};
 
     this.auditLogReportService.auditLogTableList(data).subscribe({
       next: (response: any) => {
@@ -209,7 +209,7 @@ export class AuditLogReportComponent implements OnInit {
 
   getAuditLogList(page) {
     this.page = page;
-    var data: any = {
+    const data: any = {
       from_date: moment(new Date(this.auditLogForm.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.auditLogForm.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       action: this.auditLogForm.value.action == 'All' ? '' : this.auditLogForm.value.action,
@@ -253,7 +253,7 @@ export class AuditLogReportComponent implements OnInit {
 
   /** Export item wise order report using service  */
   exportData() {
-    var data: any = {
+    const data: any = {
       table_name: this.auditLogForm.value.table_name,
       search_query: this.auditLogForm.value.search,
       from_date: moment(new Date(this.auditLogForm.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
@@ -288,7 +288,7 @@ export class AuditLogReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

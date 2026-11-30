@@ -54,7 +54,7 @@ export class HomePagePortalComponent implements OnInit {
     this.homePagePortalForm = this.formBuilder.group({
       'arr': new UntypedFormArray([])
     })
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -83,7 +83,7 @@ export class HomePagePortalComponent implements OnInit {
   }
   /** Get home page portal data using service */
   getData() {
-    var data = {
+    const data = {
       environment_for: 2
     }
     this.homePagePortalService.getHomeConfigurationSettings(data).subscribe({
@@ -177,7 +177,7 @@ export class HomePagePortalComponent implements OnInit {
 
   /** Open ConfirmPasswordComponent and get data by passEntry output decorator */
   modelSubmit(item) {
-    var homePortalData = item;
+    const homePortalData = item;
 
     const modalRef = this.modalService.open(ConfirmPasswordComponent, {
       size: "ml",
@@ -194,8 +194,8 @@ export class HomePagePortalComponent implements OnInit {
 
   /** Open ConfirmPasswordComponent modal and bind data with its form using formArray */
   onSubmit() {
-    var homePortalData = [];
-    var pass: boolean = true;
+    const homePortalData = [];
+    let pass = true;
 
     this.homePagePortalForm.controls.arr['controls'].forEach(element => {
       if (Number(element.value.content_limit) > 20) {
@@ -221,7 +221,7 @@ export class HomePagePortalComponent implements OnInit {
   }
   /** Saved home page portal data by getting dara from its modal */
   PostData(receivedEntry, homePortalData) {
-    var index = 1;
+    let index = 1;
 
     homePortalData.forEach(el => {
       el.show_order = index;
@@ -230,7 +230,7 @@ export class HomePagePortalComponent implements OnInit {
       index++;
     })
 
-    var data = {
+    const data = {
       home_configuration_data: homePortalData,
       password: receivedEntry.pas,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -252,7 +252,7 @@ export class HomePagePortalComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     })
   }
@@ -267,7 +267,7 @@ export class HomePagePortalComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

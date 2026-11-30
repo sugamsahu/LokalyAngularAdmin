@@ -24,8 +24,8 @@ import { OfferDetailComponent } from "../model/offer-detail/offer-detail.compone
   styleUrls: ['./manage-offer.component.scss']
 })
 export class ManageOfferComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -73,7 +73,7 @@ export class ManageOfferComponent implements OnInit {
     $('<style>.panel-body.revenue-block.ng-star-inserted.backcolorwhite { border: 1px solid ' + this.css_button_business_font + ' !important;}</style>').appendTo('body');
     $('<style>.panel-body.revenue-block.ng-star-inserted.backcolor { border: 1px solid ' + this.css_button_business_alternative + ' !important;background-color: ' + this.css_button_business_alternative + '!important;}</style > ').appendTo('body');
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin && this.offer_settings == 1) {
       this.router.navigate(['/dashboard']);
       return;
@@ -104,7 +104,7 @@ export class ManageOfferComponent implements OnInit {
     if (this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 1) {
       this.is_super_admin = true;
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -140,12 +140,12 @@ export class ManageOfferComponent implements OnInit {
 
   async getOfferList(page) {
     this.spinner.show();
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {}
+    let data = {}
     data = {
       page: this.page,
       search_query: search,
@@ -172,7 +172,7 @@ export class ManageOfferComponent implements OnInit {
         this.spinner.hide();
       },
       complete: () => {
-        ;
+        
         this.spinner.hide();
       },
     });
@@ -180,7 +180,7 @@ export class ManageOfferComponent implements OnInit {
 
   async getDefaultOfferTypes() {
     this.spinner.show();
-    let data = {
+    const data = {
     };
     await this.offerService.getDefaultOfferType(data).subscribe({
       next: (response: any) => {
@@ -198,7 +198,7 @@ export class ManageOfferComponent implements OnInit {
       },
       complete: () => {
         this.spinner.hide();
-        ;
+        
       },
     });
   }
@@ -207,14 +207,14 @@ export class ManageOfferComponent implements OnInit {
     this.spinner.show();
     if (this.default_offer_type.length > 0) {
       this.default_offer_type.forEach(async element => {
-        let data = {
+        const data = {
           default_offer_id: element['default_offer_id']
         };
         await this.offerService.getDefaultOfferType(data).subscribe({
           next: (response: any) => {
             if (response.status == 1) {
               response.data.forEach(element1 => {
-                var suboffertype = {
+                const suboffertype = {
                   parentId: element['default_offer_id'],
                   parentOfferName: element['offer_name'],
                   default_offer_id: element1['default_offer_id'],
@@ -234,7 +234,7 @@ export class ManageOfferComponent implements OnInit {
           },
           complete: () => {
             this.spinner.hide();
-            ;
+            
           },
         });
       });
@@ -272,7 +272,7 @@ export class ManageOfferComponent implements OnInit {
   }
 
   editOffer(cid) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -307,7 +307,7 @@ export class ManageOfferComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -352,7 +352,7 @@ export class ManageOfferComponent implements OnInit {
 
   deleteOfferConfirm(id) {
     this.spinner.show();
-    let data = {
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id,
       offer_id: id
     };
@@ -371,7 +371,7 @@ export class ManageOfferComponent implements OnInit {
       },
       complete: () => {
         this.spinner.hide();
-        ;
+        
       },
     });
   }

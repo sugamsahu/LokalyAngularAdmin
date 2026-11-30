@@ -25,8 +25,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./campaign.component.scss"],
 })
 export class CampaignComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   search: any;
   no_data = true;
@@ -57,7 +57,7 @@ export class CampaignComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -66,7 +66,7 @@ export class CampaignComponent implements OnInit {
       "campaign_id_duplicate" + this.main.LoggedUserInfo.role_id.toString(),
       this.main.CryptoKey
     );
-    var filterObject: any;
+    let filterObject: any;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -115,12 +115,12 @@ export class CampaignComponent implements OnInit {
 
   //get list
   getCampaignList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       page: this.page,
       limit: this.table_size,
@@ -162,7 +162,7 @@ export class CampaignComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -207,7 +207,7 @@ export class CampaignComponent implements OnInit {
   }
 
   confirmDeleteCampaign(campaign_id) {
-    let data = {
+    const data = {
       is_deleted: 1,
       campaign_id: campaign_id,
     };
@@ -225,7 +225,7 @@ export class CampaignComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -242,7 +242,7 @@ export class CampaignComponent implements OnInit {
 
   //edit
   editCampaignDetails(templateid) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -259,7 +259,7 @@ export class CampaignComponent implements OnInit {
   }
 
   duplicateEditCampaignDetails(templateid) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,

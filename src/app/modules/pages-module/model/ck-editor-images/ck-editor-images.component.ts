@@ -47,7 +47,7 @@ export class CkEditorImagesComponent implements OnInit, OnDestroy {
   }
 
   getCkEditorImageList() {
-    let data: any = {};
+    const data: any = {};
     if (this.store_id) {
       data.store_id = this.store_id;
     }

@@ -31,12 +31,12 @@ export class PageManagementComponent implements OnInit {
   page_management_list: [];
   pageManagementListForRearrange: [];
 
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   sortKey: any = "sequence_no";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   no_data = true;
   main: any = {};
   help_details: any;
@@ -59,12 +59,12 @@ export class PageManagementComponent implements OnInit {
   }
 
   ngOnInit() {
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -127,7 +127,7 @@ export class PageManagementComponent implements OnInit {
 
   GetPageManagementList(page): void {
     this.page = page;
-    var data = {
+    const data = {
       page: this.page,
       search_query: this.search,
       limit: this.table_size,
@@ -166,7 +166,7 @@ export class PageManagementComponent implements OnInit {
   }
 
   editPage(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -218,7 +218,7 @@ export class PageManagementComponent implements OnInit {
   }
 
   editContent(id, languages, page_title) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -247,7 +247,7 @@ export class PageManagementComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

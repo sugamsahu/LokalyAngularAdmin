@@ -33,16 +33,16 @@ export class SalesReportComponent implements OnInit {
   offers_module = this.generalSetting.offers_module;
   storeList: any = [];
   customerList: any = [];
-  page: number = 1;
+  page = 1;
   offerCodeList: any = [];
   salesList: any = [];
-  count: number = 0;
+  count = 0;
   sortKey: string;
   isOrderBy: boolean;
   store_tax_label = this.generalSetting.store_tax_label;
   show_customer_details_to_store: boolean = this.generalSetting.show_customer_details_to_store == '1' ? true : false;
   tableSize: number = environment.tableSize;
-  viewOrder: boolean = false;
+  viewOrder = false;
   session: any;
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
@@ -127,7 +127,7 @@ export class SalesReportComponent implements OnInit {
     this.siService.getStoreList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var stores = response.data.filter((item) => item.role_id == 2 && item.khata_user == 0);
+          const stores = response.data.filter((item) => item.role_id == 2 && item.khata_user == 0);
           stores.forEach(el => {
             if (el.role_id == 2) {
               var data = { label: el.store_name + '(' + el.name + ')', value: el.store_id };
@@ -171,7 +171,7 @@ export class SalesReportComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach(item => {
-            var data = { label: item.name, value: item.user_id };
+            const data = { label: item.name, value: item.user_id };
             this.customerList.push(data);
           })
           this.salesForm.controls.selectedCustomerItem.setValue(this.customerList[0].value)
@@ -204,7 +204,7 @@ export class SalesReportComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach(el => {
-            var data = { label: el.offer_code, value: el.offer_id };
+            const data = { label: el.offer_code, value: el.offer_id };
             this.offerCodeList.push(data);
           })
           this.salesForm.controls.selectedOfferCodeItem.setValue(this.offerCodeList[0].label)
@@ -324,7 +324,7 @@ export class SalesReportComponent implements OnInit {
   openOrderDetailsModal(details, flag) {
     this.viewOrder = flag;
 
-    var data = {
+    const data = {
       order_id: details.order_id,
     };
 
@@ -459,11 +459,11 @@ export class SalesReportComponent implements OnInit {
       // Pick Time  End
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: Item.item_remark,
@@ -490,7 +490,7 @@ export class SalesReportComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -514,7 +514,7 @@ export class SalesReportComponent implements OnInit {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (
                         addonsPrice.is_added == true ||
@@ -609,7 +609,7 @@ export class SalesReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

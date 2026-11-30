@@ -52,9 +52,9 @@ export class CreditWalletComponent implements OnInit, AfterViewInit {
   description = 'Wallet credited by ' + this.generalSetting.platform_name;
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -63,7 +63,7 @@ export class CreditWalletComponent implements OnInit, AfterViewInit {
   }
 
   loadForm() {
-    var creditDate = moment(new Date()).format(this.generalSetting.date_format_web.split(' ')[0]);
+    const creditDate = moment(new Date()).format(this.generalSetting.date_format_web.split(' ')[0]);
     this.formGroup = this.formBuilder.group({
       customerMobile: new UntypedFormControl(null, Validators.required),
       name: new UntypedFormControl(null),
@@ -159,10 +159,10 @@ export class CreditWalletComponent implements OnInit, AfterViewInit {
 
   creditWallet: any = [];
   commonConfigurationDetails: any;
-  displayUnregisteredUserMsg: boolean = false;
+  displayUnregisteredUserMsg = false;
   getCustomerDetails() {
 
-    var data = {
+    const data = {
       phone: this.formGroup.value.customerMobile,
     };
 
@@ -240,7 +240,7 @@ export class CreditWalletComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

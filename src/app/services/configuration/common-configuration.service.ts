@@ -15,7 +15,7 @@ export class CommonConfigurationService {
   role = this.commonService.getUserRoleName();
 
   getCommonConfigurationDetails(): Observable<any> {
-    var data = {}
+    const data = {}
     return this.ajaxService.post2(data,"user/global_settings");
   }
 

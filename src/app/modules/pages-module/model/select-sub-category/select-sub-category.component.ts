@@ -68,7 +68,7 @@ export class SelectSubCategoryComponent implements OnInit {
 
   async storeTypeListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
     };
     await this.itemAttributeService.getStoreTypeList(data).subscribe({
       next: (response: any) => {
@@ -93,7 +93,7 @@ export class SelectSubCategoryComponent implements OnInit {
 
   async categoryListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       category_id: this.storeType_id_obj.category_id
     };
     await this.itemAttributeService.getCategoryList(data).subscribe({
@@ -119,7 +119,7 @@ export class SelectSubCategoryComponent implements OnInit {
 
   async subCategoryListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       parent_category_id: this.cat_id_obj.parent_category_id
     };
     await this.itemAttributeService.getSubCategoryList(data).subscribe({
@@ -185,8 +185,8 @@ export class SelectSubCategoryComponent implements OnInit {
 
     this.subCatIds.forEach(idName => {
 
-      var filterData;
-      var duplicate;
+      let filterData;
+      let duplicate;
 
       this.SelectedSubCategory.forEach(element => {
         if (element.sub_category_id == idName) {
@@ -205,7 +205,7 @@ export class SelectSubCategoryComponent implements OnInit {
       }
 
       if (filterData) {
-        var data = {
+        const data = {
           sub_category_id: filterData.sub_category_id,
           sub_category_name: filterData.sub_category_name,
           store_type_category_id: this.storeType_id_obj.category_id,

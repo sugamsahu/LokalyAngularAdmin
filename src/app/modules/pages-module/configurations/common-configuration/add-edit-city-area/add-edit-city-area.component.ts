@@ -58,11 +58,11 @@ export class AddEditCityAreaComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          var commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(",") : null;
+          const commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(",") : null;
           if (commonCountry) {
             commonCountry.forEach((country) => {
 
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -72,7 +72,7 @@ export class AddEditCityAreaComponent implements OnInit {
           } else {
             this.main.country.split(",").forEach((country) => {
 
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {

@@ -16,8 +16,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class NotificationListComponent implements OnInit {
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search: any;
   no_data = true;
@@ -27,7 +27,7 @@ export class NotificationListComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   show_price_same_font = this.generalSetting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   notificationList: any = [];
   store_id: any;
   helpDetails: any;
@@ -63,12 +63,12 @@ export class NotificationListComponent implements OnInit {
   }
 
   getNotificationList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       store_id: this.sellerDetails.store_id ? this.sellerDetails.store_id.toString() : '',
       page: this.page,
@@ -122,7 +122,7 @@ export class NotificationListComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

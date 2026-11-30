@@ -25,8 +25,8 @@ export class ItemGroupingAddComponent implements OnInit, AfterViewInit, OnDestro
   formGroup: UntypedFormGroup;
   selecteditems: any = [];
   @ViewChild('cursor') cursor: ElementRef
-  isStoreManager: boolean = false;
-  AllowManageItem: boolean = false;
+  isStoreManager = false;
+  AllowManageItem = false;
   UserRoleEnum = UserRoles
   customer_User_Id: any = 0;
   constructor(
@@ -57,7 +57,7 @@ export class ItemGroupingAddComponent implements OnInit, AfterViewInit, OnDestro
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -80,7 +80,7 @@ export class ItemGroupingAddComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   getGroupItemDataById() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       item_recommend_id: this.item_group_id,
     };
@@ -107,7 +107,7 @@ export class ItemGroupingAddComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     }
 
@@ -183,7 +183,7 @@ export class ItemGroupingAddComponent implements OnInit, AfterViewInit, OnDestro
         controls[controlName].markAsTouched();
       });
     } else {
-      var itemIdlist = "";
+      let itemIdlist = "";
       if (this.selecteditems.length > 1) {
         this.selecteditems.forEach((value) => {
           itemIdlist += value["item_id"] + ",";
@@ -195,7 +195,7 @@ export class ItemGroupingAddComponent implements OnInit, AfterViewInit, OnDestro
       if (this.selecteditems.length > 1) {
         itemIdlist = itemIdlist.substring(0, itemIdlist.length - 1);
       }
-      var fd = new FormData();
+      const fd = new FormData();
       if (this.item_group_id != undefined) {
         fd.append("item_recommend_id", this.item_group_id);
       }

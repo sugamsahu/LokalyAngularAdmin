@@ -47,7 +47,7 @@ export class AddressBookComponent implements OnInit {
   }
 
   getUserAddress(userId): void { // Get default address of user
-    let profile: any = {
+    const profile: any = {
       user_id: userId,
     }
     this.customerService.getUserAddress(profile).subscribe({

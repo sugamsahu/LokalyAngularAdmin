@@ -21,8 +21,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class ContactListComponent implements OnInit {
   search_text: string;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   search: any;
   no_data = true;
@@ -54,13 +54,13 @@ export class ContactListComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
     this.cookieService.deleteAll()
     this.cryptoService.clearCookie("campaign_contact_id_duplicate" + this.main.LoggedUserInfo.role_id.toString());
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -103,12 +103,12 @@ export class ContactListComponent implements OnInit {
 
   //get contact list
   getContactList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       page: this.page,
       search_query: search,
@@ -164,7 +164,7 @@ export class ContactListComponent implements OnInit {
   }
 
   confirmDeleteContact(campaign_contacts_id) {
-    let data = {
+    const data = {
       is_deleted: 1,
       campaign_contacts_id: campaign_contacts_id,
     };
@@ -181,13 +181,13 @@ export class ContactListComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   editContactDetail(campaign_contact_id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -205,14 +205,14 @@ export class ContactListComponent implements OnInit {
 
   duplicateEditContactDetail(campaign_contact_id) {
     this.spinner.show()
-    var data = {
+    const data = {
       campaign_contacts_id: campaign_contact_id,
     }
     this.ContactListService.duplicateCampaignContacts(data).subscribe({
       next: (response: any) => {
         this.spinner.hide()
         if (response.status == 1) {
-          var obj = {
+          const obj = {
             page: this.page,
             search: this.search,
             limit: this.table_size,
@@ -253,7 +253,7 @@ export class ContactListComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

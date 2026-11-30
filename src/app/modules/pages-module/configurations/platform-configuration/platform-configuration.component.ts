@@ -55,9 +55,9 @@ export class PlatformConfigurationComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -110,15 +110,15 @@ export class PlatformConfigurationComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.platformConfiguration = response.data;
-          var temp_business_model: any = [];
-          var temp_subscription_model: any = [];
-          var temp_store_display_model: any = [];
-          var temp_item_display: any = [];
-          var temp_customer_buying: any = [];
-          var temp_delivery_business: any = [];
-          var temp_delivery_model: any = [];
-          var temp_offer_settings: any = [];
-          var temp_order_settings: any = [];
+          const temp_business_model: any = [];
+          const temp_subscription_model: any = [];
+          const temp_store_display_model: any = [];
+          const temp_item_display: any = [];
+          const temp_customer_buying: any = [];
+          const temp_delivery_business: any = [];
+          const temp_delivery_model: any = [];
+          const temp_offer_settings: any = [];
+          const temp_order_settings: any = [];
           this.platformConfigurationDetails.business_model.forEach(item => {
             if (item.id == this.platformConfiguration.business_model) {
               temp_business_model.push(item);
@@ -225,7 +225,7 @@ export class PlatformConfigurationComponent implements OnInit {
   }
 
   confirmPassword(item) {
-    var data = {
+    const data = {
       business_model: this.formGroup.value.business_model.id,
       customer_buying: this.formGroup.value.customer_buying.id,
       delivery_business: this.formGroup.value.delivery_business.id,
@@ -269,7 +269,7 @@ export class PlatformConfigurationComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

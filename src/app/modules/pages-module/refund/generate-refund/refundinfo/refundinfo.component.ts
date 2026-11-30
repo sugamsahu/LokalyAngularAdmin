@@ -29,22 +29,22 @@ export class RefundinfoComponent implements OnInit {
   /** Refund info file download */
   FileDownload(url: any) {
     if (url != undefined) {
-      var fileName = url.substr(url.lastIndexOf('/') + 1);
-      var xhr = new XMLHttpRequest();
+      const fileName = url.substr(url.lastIndexOf('/') + 1);
+      const xhr = new XMLHttpRequest();
       xhr.open('GET', url, true);
       xhr.responseType = 'blob';
 
       xhr.onprogress = function (event) {
         if (event.lengthComputable) {
-          var percentComplete = (event.loaded / event.total) * 100;
+          const percentComplete = (event.loaded / event.total) * 100;
         }
       };
 
       xhr.onload = function (event) {
         if (this.status == 200) {
-          var aelement = document.createElement("a");
+          const aelement = document.createElement("a");
           document.body.appendChild(aelement);
-          var url = window.URL.createObjectURL(this.response);
+          const url = window.URL.createObjectURL(this.response);
           aelement.href = url;
           aelement.download = fileName;
           aelement.click();

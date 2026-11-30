@@ -115,18 +115,18 @@ export class CustomerReviewdetailsComponent implements OnInit {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 90;
     canvas.height = 90;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "60px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -134,7 +134,7 @@ export class CustomerReviewdetailsComponent implements OnInit {
     } else {
       context.fillText(initials.toUpperCase(), 25, 65);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }

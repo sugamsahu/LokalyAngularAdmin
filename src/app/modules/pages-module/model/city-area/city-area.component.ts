@@ -38,9 +38,9 @@ export class CityAreaModelComponent implements OnInit {
   areaIds: any[] = [];
   cityIds: any[] = [];
   filterData: any[] = [];
-  areacitycount: number = 0;
-  expressAreaCityCount: number = 0;
-  submitedarea: boolean = false;
+  areacitycount = 0;
+  expressAreaCityCount = 0;
+  submitedarea = false;
   style_obj_city_area: any;
 
   constructor(
@@ -82,10 +82,10 @@ export class CityAreaModelComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          var commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(",") : null;
+          const commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(",") : null;
           if (commonCountry) {
             commonCountry.forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -94,7 +94,7 @@ export class CityAreaModelComponent implements OnInit {
             });
           } else {
             this.main.country.split(",").forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -220,7 +220,7 @@ export class CityAreaModelComponent implements OnInit {
       }
     }
     if (this.area_form.valid) {
-      var data1 = {
+      const data1 = {
         country_id: this.area_form.value.country_id,
         store_id: this.store_id,
         state_id: this.area_form.value.state_id,
@@ -269,7 +269,7 @@ export class CityAreaModelComponent implements OnInit {
             }
 
             if (this.filterData.length > 0) {
-              var data = {
+              const data = {
                 state_id: this.area_form.value.state_id,
                 state_name: this.area_form.value.state_id,
                 city_id: this.area_form.value.country_id == '101' ? this.area_form.value.city_id : this.filterData[0].id,
@@ -326,7 +326,7 @@ export class CityAreaModelComponent implements OnInit {
             }
 
             if (this.filterData.length > 0) {
-              var data = {
+              const data = {
                 state_id: this.area_form.value.state_id,
                 state_name: this.area_form.value.state_id,
                 city_id: this.area_form.value.country_id == '101' ? this.area_form.value.city_id : this.filterData[0].id,
@@ -429,7 +429,7 @@ export class CityAreaModelComponent implements OnInit {
         }
       }
     } else {
-      var data = {
+      const data = {
         store_id: this.loginUserStore.store_id,
         delivery_type: this.areaCityPopupType,
         is_delete: 1,
@@ -465,7 +465,7 @@ export class CityAreaModelComponent implements OnInit {
   }
 
   GetDeliveryAreaList(deliveryType: any) {
-    var data1 = {
+    const data1 = {
       store_id: this.loginUserStore.store_id,
       delivery_type: deliveryType
     };

@@ -47,7 +47,7 @@ export class LoginComponent implements OnInit {
     private spinner: SpinnerService
   ) {
     this.translate.addLangs(["it", "en", "de"]);
-    this.translate.setDefaultLang(localStorage.getItem("select_lan") || 'en');;
+    this.translate.setDefaultLang(localStorage.getItem("select_lan") || 'en');
     this.isLoading$ = this.authService.isLoading$;
     if (this.isLogin) {
       this.router.navigate([`/dashboard`]);
@@ -69,7 +69,7 @@ export class LoginComponent implements OnInit {
     $(".main-content").css("padding-bottom", "0");
     $(".main-content").css("margin-top", "0");
     this.appComponent.getCommonConfigurationDetails();
-    var url = this.router.url;
+    const url = this.router.url;
     if (url == "/login") {
       $("body").addClass("login");
     }
@@ -86,7 +86,7 @@ export class LoginComponent implements OnInit {
       return;
     }
     this.hasError = false;
-    var userDeta = {
+    const userDeta = {
       phone: this.login.email,
       password: this.login.password,
       fcm_token: localStorage.getItem("fcmToken"),
@@ -114,7 +114,7 @@ export class LoginComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
 
       },
     });
@@ -207,7 +207,7 @@ export class LoginComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
         this.spinner.hide();
       },
     });
@@ -215,7 +215,7 @@ export class LoginComponent implements OnInit {
 
   validateNumber(event: any) {
     const pattern = /[0-9\+\-\ ]/;
-    let inputChar = String.fromCharCode(event.charCode);
+    const inputChar = String.fromCharCode(event.charCode);
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
     }
@@ -224,7 +224,7 @@ export class LoginComponent implements OnInit {
   setLoginData(response) {
     localStorage.setItem("select_lan", response.data.profile.language_code);
     localStorage.setItem("select_lan_id", response.data.profile.language_id);
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     session.clearSessionLoginUser();
     session.setSessionLoginUser(response.data.profile);
     session.clearSessionLoginUserStore();
@@ -255,7 +255,7 @@ export class LoginComponent implements OnInit {
   }
 
   getLoggedUserList() {
-    var data = {
+    const data = {
       user_id: this.loginUserId,
       is_pos: this.main.LoggedUserInfo.role_id == 7 ? "1" : "",
       is_store_login: 1
@@ -299,13 +299,13 @@ export class LoginComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   GetStoreSubscriptionDetails(user) {
-    var data = {
+    const data = {
       store_id: user.store_id,
     };
     this.usersService.getStoreSubscriptionDetails(data).subscribe({
@@ -316,7 +316,7 @@ export class LoginComponent implements OnInit {
             "subscriptionDetails",
             JSON.stringify(response.data)
           );
-          var session = this.appComponent.sessionConfig();
+          const session = this.appComponent.sessionConfig();
           session.setSessionLoginUserStore(user == undefined ? "" : user);
           if (user.role_id == 8) {
             this.router.navigate([`/dashboard`]);
@@ -338,7 +338,7 @@ export class LoginComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }

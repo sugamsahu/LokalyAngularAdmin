@@ -51,7 +51,7 @@ export class ConfirmPasswordComponent implements OnInit {
       this.toastr.error('Invalid password')
       return
     }
-    var data = {
+    const data = {
       pas: this.passwordSubmit.value.password,
       model: this.activeModal
     }

@@ -62,7 +62,7 @@ export class AddEditNotificationComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -90,7 +90,7 @@ export class AddEditNotificationComponent implements OnInit {
   /** Get notification details using service */
   //get details
   getDetails() {
-    var data = {
+    const data = {
       notification_id: this.notificationId
     }
     this.communicationService.getNotificationTemplate(data).subscribe({
@@ -122,7 +122,7 @@ export class AddEditNotificationComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.category_list = response.data;
-          var selectedCategory: number = null;
+          let selectedCategory: number = null;
           if (this.formGroup.get("category").value != null) {
             this.category_list.forEach((element) => {
               if (element.id == this.formGroup.get("category").value) {
@@ -146,7 +146,7 @@ export class AddEditNotificationComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.link_list = response.data;
-          var selectedLink: number = null;
+          let selectedLink: number = null;
           if (this.formGroup.get("link_to").value != null) {
             this.link_list.forEach(element => {
               if (element.id == this.formGroup.get("link_to").value) {
@@ -226,7 +226,7 @@ export class AddEditNotificationComponent implements OnInit {
       },
       complete: () => {
         this.spinner.hide();
-        ;
+        
       },
     });
   }

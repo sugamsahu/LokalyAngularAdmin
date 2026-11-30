@@ -45,10 +45,10 @@ export class RearrangeItemsComponent implements OnInit {
   }
 
   editCategoryOrder() {
-    var categories = new Array();
+    const categories = [];
 
     for (let i = 0; i < this.categoryList.length; i++) {
-      var dataaa = {
+      const dataaa = {
         category_id: this.categoryList[i]["category_id"],
         display_id: i + 1,
       };

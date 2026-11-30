@@ -31,7 +31,7 @@ export class AllCustomer implements OnInit {
   no_data = true;
   search: any;
   super_admin: any;
-  count: number = 0;
+  count = 0;
 
 
   constructor(
@@ -55,7 +55,7 @@ export class AllCustomer implements OnInit {
     if (this.super_admin == 6 || !this.generalSetting.visualization_module) {
       this.router.navigate(['/dashboard']);
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -86,12 +86,12 @@ export class AllCustomer implements OnInit {
   }
 
   allViewList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
       search_query: search,
@@ -113,7 +113,7 @@ export class AllCustomer implements OnInit {
   }
 
   editView(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.tableSize,
@@ -127,7 +127,7 @@ export class AllCustomer implements OnInit {
   }
 
   viewCustomerDetail(details: any) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.tableSize,
@@ -145,7 +145,7 @@ export class AllCustomer implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 2) {

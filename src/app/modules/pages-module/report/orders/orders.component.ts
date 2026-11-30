@@ -18,8 +18,8 @@ import { CommonService } from "src/app/services/common.service";
   styleUrls: ["./orders.component.scss"],
 })
 export class OrdersComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search: any;
   no_data = true;
@@ -63,7 +63,7 @@ export class OrdersComponent implements OnInit {
     this.translate.setDefaultLang(localStorage.getItem("select_lan") || "en");
     this.main = this.appComponent.main;
     this.orderList.forEach((Item) => {
-      var data = { label: Item.name, value: Number(Item.id) };
+      const data = { label: Item.name, value: Number(Item.id) };
       this.orderStatusList.push(data);
     });
     if (this.dinein_module == 0) {
@@ -86,7 +86,7 @@ export class OrdersComponent implements OnInit {
   ngOnInit(): void {
     this.getKOrdersReport(1);
     this.getHelpDetails();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -99,7 +99,7 @@ export class OrdersComponent implements OnInit {
   /** Get orders list using service. */
   getKOrdersReport(page) {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       user_id: this.main.LoggedUserInfo.user_id,
       page: this.page,
@@ -154,10 +154,10 @@ export class OrdersComponent implements OnInit {
     });
   }
 
-  viewOrder: boolean = false;
+  viewOrder = false;
   viewCustomerOrderDetail(details: any, flag) {
     this.viewOrder = flag;
-    var data = {
+    const data = {
       order_id: details.order_id,
     };
     this.orderService.getOrderDetails(data).subscribe({
@@ -197,7 +197,7 @@ export class OrdersComponent implements OnInit {
   }
 
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -341,11 +341,11 @@ export class OrdersComponent implements OnInit {
       // Pick Time  End
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: variant.item_remark,
@@ -372,7 +372,7 @@ export class OrdersComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -396,7 +396,7 @@ export class OrdersComponent implements OnInit {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (
                         addonsPrice.is_added == true ||
@@ -445,7 +445,7 @@ export class OrdersComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

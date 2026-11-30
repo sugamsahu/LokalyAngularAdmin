@@ -86,7 +86,7 @@ export class AuditLogDetailComponent implements OnInit {
     );
 
 
-    let outputHtml = Diff2html.html(diffText, {
+    const outputHtml = Diff2html.html(diffText, {
       drawFileList: false,
       matching: 'words',
       outputFormat: 'side-by-side',

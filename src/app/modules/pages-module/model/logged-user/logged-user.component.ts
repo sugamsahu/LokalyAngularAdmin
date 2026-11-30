@@ -35,7 +35,7 @@ export class LoggeduserComponent implements OnInit {
   }
 
   NotificationCountReturn(count) {
-    var notification = "";
+    let notification = "";
     if (Number(count) > 99) {
       notification = "99+";
     } else {
@@ -50,25 +50,25 @@ export class LoggeduserComponent implements OnInit {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "16px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     if (initials.length > 1) {
       context.fillText(initials.toUpperCase(), 13, 22);
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }

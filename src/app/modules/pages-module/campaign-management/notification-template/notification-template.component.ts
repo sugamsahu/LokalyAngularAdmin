@@ -13,18 +13,18 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./notification-template.component.scss"],
 })
 export class NotificationTemplateComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   no_data = true;
   main: any;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   show_price_same_font = this.general_setting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   //notification
   Notification_detail_list: any = [];
-  search: string = '';
+  search = '';
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   constructor(
     public translate: TranslateService,
@@ -40,12 +40,12 @@ export class NotificationTemplateComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var preUrl = localStorage.getItem("Previous_URL");
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const preUrl = localStorage.getItem("Previous_URL");
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.count = 0;
     if (
@@ -77,7 +77,7 @@ export class NotificationTemplateComponent implements OnInit {
   //get list
   getNotificationDetailsList(page): void {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       page: this.page,
       limit: this.tableSize,
@@ -115,7 +115,7 @@ export class NotificationTemplateComponent implements OnInit {
 
   //edit
   editNotification(item) {
-    var obj = {
+    const obj = {
       page: this.page,
       limit: this.tableSize,
     };

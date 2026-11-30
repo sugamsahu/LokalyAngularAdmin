@@ -53,7 +53,7 @@ export class BusinessHoursComponent implements OnInit {
   sundis = false;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
   total_count: any = 0;
   addNewDay = 0;
   morningBusinessHoursId: any;
@@ -89,7 +89,7 @@ export class BusinessHoursComponent implements OnInit {
     this.fridis = false;
     this.satdis = false;
     this.sundis = false;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -138,7 +138,7 @@ export class BusinessHoursComponent implements OnInit {
 
   //get business hours
   async DineInSettingRecord() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
     };
     await this.BusinessHoursService.getBusinessHourDetails(data).subscribe({
@@ -160,12 +160,12 @@ export class BusinessHoursComponent implements OnInit {
           this.formGroup.controls["fri"].setValue(false);
           this.formGroup.controls["sat"].setValue(false);
           this.formGroup.controls["sun"].setValue(false);
-          var days = [];
+          const days = [];
           this.hourList.forEach((element) => {
             days.push(element.days);
           });          
-          var temp = [];
-          var temp1 = [];
+          const temp = [];
+          let temp1 = [];
           days.forEach((el) => {
             if (el.length == 1) {
               temp.push(el);
@@ -261,7 +261,7 @@ export class BusinessHoursComponent implements OnInit {
     this.formControls(item); //control checkboxes and form open
     this.editTime(item); //time binding and time edit
     if (item.days.length > 1) {
-      var dayno: any = [];
+      let dayno: any = [];
       dayno = item.days.split(",");
       this.days = dayno.toString();
     } else {
@@ -271,7 +271,7 @@ export class BusinessHoursComponent implements OnInit {
 
   //control checkboxes and form open
   formControls(item) {
-    var dayNo: any = [];
+    let dayNo: any = [];
     this.mondis = false;
     this.tuedis = false;
     this.weddis = false;
@@ -280,7 +280,7 @@ export class BusinessHoursComponent implements OnInit {
     this.satdis = false;
     this.sundis = false;
     if (item.days.length > 1) {
-      var day = item.days.split(",");
+      const day = item.days.split(",");
       dayNo = day;
       dayNo.forEach((day) => {
         if (day == 0) {
@@ -630,10 +630,10 @@ export class BusinessHoursComponent implements OnInit {
       }
 
       //validate time slot
-      var time_slots: any = [];
+      const time_slots: any = [];
       if (this.business_hours_id != undefined && this.business_hours_id != 0) {
         if (this.formGroup.value.timepickerMorningFrom) {
-          var morningTime = {
+          const morningTime = {
             business_hours_id:
               this.morningBusinessHoursId != undefined
                 ? this.morningBusinessHoursId
@@ -662,7 +662,7 @@ export class BusinessHoursComponent implements OnInit {
           time_slots.push(morningTime);
         }
         if (this.formGroup.value.timepickerEveningFrom) {
-          var eveningTime = {
+          const eveningTime = {
             business_hours_id:
               this.eveningBusinessHoursId != undefined
                 ? this.eveningBusinessHoursId
@@ -691,7 +691,7 @@ export class BusinessHoursComponent implements OnInit {
         }
       } else {
         if (this.formGroup.value.timepickerMorningFrom) {
-          var morningTimeNew = {
+          const morningTimeNew = {
             business_hours_id: 0,
             day_slots: 1,
             from_time: this.formGroup.value.timepickerMorningFrom,
@@ -714,7 +714,7 @@ export class BusinessHoursComponent implements OnInit {
           };
           time_slots.push(morningTimeNew);
         } else {
-          var morningTimeNew2 = {
+          const morningTimeNew2 = {
             business_hours_id: 0,
             day_slots: 1,
             from_time: "00:00",
@@ -738,7 +738,7 @@ export class BusinessHoursComponent implements OnInit {
         }
 
         if (this.formGroup.value.timepickerEveningFrom) {
-          var eveningTimeNew = {
+          const eveningTimeNew = {
             business_hours_id: 0,
 
             day_slots: 2,
@@ -764,7 +764,7 @@ export class BusinessHoursComponent implements OnInit {
           };
           time_slots.push(eveningTimeNew);
         } else {
-          var eveningTimeNew2 = {
+          const eveningTimeNew2 = {
             business_hours_id: 0,
             day_slots: 2,
             from_time: "00:00",
@@ -789,7 +789,7 @@ export class BusinessHoursComponent implements OnInit {
           time_slots.push(eveningTimeNew2);
         }
       }
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("store_id", this.seller_details.store_id);
       formData.append(
@@ -800,7 +800,7 @@ export class BusinessHoursComponent implements OnInit {
       formData.append("is_open", this.formGroup.value.isopened);
       formData.append("time_slots", JSON.stringify(time_slots));
 
-      var data = formData;
+      const data = formData;
       this.BusinessHoursService.saveBusinessHourDetails(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
@@ -849,7 +849,7 @@ export class BusinessHoursComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -12,8 +12,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./email-campaig.component.scss"],
 })
 export class EmailCampaigComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   search: any;
   no_data = true;
@@ -21,7 +21,7 @@ export class EmailCampaigComponent implements OnInit {
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   show_price_same_font = this.general_setting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   searchText: string;
   email_campaign_list: any = [];
 
@@ -39,7 +39,7 @@ export class EmailCampaigComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -60,7 +60,7 @@ export class EmailCampaigComponent implements OnInit {
   /** Get campaign detail using service*/
   getPagedList(page): void {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       page: this.page,
       sort_field: this.sortKey,
@@ -98,7 +98,7 @@ export class EmailCampaigComponent implements OnInit {
 
   //edit
   editEmailDetails(templateid) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,

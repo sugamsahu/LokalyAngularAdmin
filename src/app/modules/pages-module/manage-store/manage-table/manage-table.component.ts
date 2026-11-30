@@ -26,14 +26,14 @@ export class ManagetableComponent implements OnInit {
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   seller_details = JSON.parse(localStorage.getItem("loginUserStore"));
   POSTS: any;
-  page: number = 1;
+  page = 1;
   search: any;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   no_data = true;
-  count: number = 0;
+  count = 0;
   manage_store_list: [];
   main: any;
   session = this.appComponent.sessionConfig();
@@ -58,14 +58,14 @@ export class ManagetableComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
-    var filterObject;
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    let filterObject;
     this.search = "";
     this.count = 0;
     if (
@@ -101,7 +101,7 @@ export class ManagetableComponent implements OnInit {
 
   manageTableList(page): void {
     this.page = page;
-    var data = {
+    const data = {
       page: this.page,
       search_query: this.search,
       store_id: this.seller_details.store_id,
@@ -134,7 +134,7 @@ export class ManagetableComponent implements OnInit {
   }
 
   editunitDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -193,7 +193,7 @@ export class ManagetableComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -237,7 +237,7 @@ export class ManagetableComponent implements OnInit {
   }
 
   deleteConfirm(id) {
-    let data = {
+    const data = {
       store_table_id: id,
       store_id: this.seller_details.store_id,
       user_id: this.main.LoggedUserInfo.user_id,

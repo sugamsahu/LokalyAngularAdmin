@@ -20,15 +20,15 @@ import { ToastrService } from 'ngx-toastr';
 export class ReasonMasterComponent implements OnInit {
 
   POSTS: any;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   reason_type_list: [];
   search: any;
   no_data = true;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
 
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
@@ -80,11 +80,11 @@ export class ReasonMasterComponent implements OnInit {
       this.orderStatusList.push({ label: 'Stock Damage', value: 6 })
     }
     this.main = this.appComponent.main;
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -97,7 +97,7 @@ export class ReasonMasterComponent implements OnInit {
       this.searchbox.nativeElement.value = this.search;
       this.page = filterObject.page;
       this.table_size = filterObject.limit;
-      var selected_orderItem_status = JSON.parse(localStorage.getItem("selected_orderItem_status"));
+      const selected_orderItem_status = JSON.parse(localStorage.getItem("selected_orderItem_status"));
       localStorage.removeItem("selected_orderItem_status")
       if (selected_orderItem_status) {
         this.selectedOrderItem = selected_orderItem_status
@@ -133,13 +133,13 @@ export class ReasonMasterComponent implements OnInit {
   }
 
   GetReasonTypeList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
 
     if (this.selectedOrderItem?.value == 0) {
       data = {
@@ -176,14 +176,14 @@ export class ReasonMasterComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
 
       },
     });
   }
 
   editReasonMasterDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -220,7 +220,7 @@ export class ReasonMasterComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

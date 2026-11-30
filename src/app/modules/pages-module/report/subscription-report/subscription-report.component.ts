@@ -55,9 +55,9 @@ export class SubscriptionReportComponent implements OnInit {
   generalSetting: any = JSON.parse(localStorage.getItem('LoggedUserSettings'));
   store_label: string = this.generalSetting.store_label;
   storeList: any = [];
-  page: number = 1;
+  page = 1;
   subscriptionList: any = [];
-  count: number = 0;
+  count = 0;
   tableSize: number = environment.tableSize;
   sortKey: string;
   isOrderBy: boolean;
@@ -65,7 +65,7 @@ export class SubscriptionReportComponent implements OnInit {
   language_id = localStorage.getItem("select_lan_id") || "1";
   show_price_same_font = this.generalSetting.show_price_same_font;
   amount_seperator = this.generalSetting?.amount_seperator;
-  cancel_click: boolean = false;
+  cancel_click = false;
   constructor(
     private translate: TranslateService,
     private appComponent: AppComponent,
@@ -87,7 +87,7 @@ export class SubscriptionReportComponent implements OnInit {
     this.loadForm()
     this.getStoreList();
     this.getHelpDetails();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -165,7 +165,7 @@ export class SubscriptionReportComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           response.data.filter((item) => item.role_id == 2 && item.khata_user == 0).forEach(el => {
-            var data = { label: el.store_name + '(' + el.name + ')', value: el.store_id };
+            const data = { label: el.store_name + '(' + el.name + ')', value: el.store_id };
             this.storeList.push(data);
           })
 
@@ -279,7 +279,7 @@ export class SubscriptionReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -63,7 +63,7 @@ export class offerAddComponent implements OnInit {
       return;
     }
     this.offerdisplay = 2;
-  };
+  }
 
   loadSubOfferType(subid) {
     this.subofferdisplay = [];
@@ -100,9 +100,9 @@ export class offerAddComponent implements OnInit {
   }
 
   setCookie(cname, cvalue, exdays) {
-    var d = new Date();
+    const d = new Date();
     d.setTime(d.getTime() + exdays * 24 * 60 * 60 * 1000);
-    var expires = "expires=" + d.toUTCString();
+    const expires = "expires=" + d.toUTCString();
     document.cookie = cname + "=" + cvalue + "; " + expires;
   }
 
@@ -112,7 +112,7 @@ export class offerAddComponent implements OnInit {
       this.cryptoService.encryptIdValue(this.subofferId.toString(), 'add_subofferId' + this.main.LoggedUserInfo.role_id.toString(), this.main.CryptoKey);
       this.router.navigate(["/manage-offer/add/"]);
       this.activeModal.dismiss('Cross click')
-      var offerdetail = { offer_name: this.offername, suboffer_name: this.suboffername };
+      const offerdetail = { offer_name: this.offername, suboffer_name: this.suboffername };
       if (typeof (Storage) !== "undefined") {
         localStorage.setItem('offerdetail', JSON.stringify(offerdetail));
       } else {

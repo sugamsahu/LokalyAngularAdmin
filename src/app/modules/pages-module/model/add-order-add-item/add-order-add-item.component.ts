@@ -39,23 +39,23 @@ export class AddOrderAddItemComponent implements OnInit {
   @Input() main: any;
   @Output() SelectedItemFromStore: EventEmitter<any> = new EventEmitter();
 
-  selecteditemsqty: number = 0;
+  selecteditemsqty = 0;
   categoryList: any = [];
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
   selectedCategory: any = {
     label: "",
     value: "",
   };
-  page: number = 1;
+  page = 1;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
-  search: string = "";
-  count: number = 0;
+  search = "";
+  count = 0;
   tableSize: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   session_store_id = localStorage.getItem("adminselectedstore");
-  totalCount: number = 0;
+  totalCount = 0;
   categoryGridData: any = [];
-  noData: boolean = true;
+  noData = true;
   gridData: any = [];
   gridDataPage: any = [];
   selectedItems: any = [];
@@ -69,7 +69,7 @@ export class AddOrderAddItemComponent implements OnInit {
   SelectedItemsCombo: any = [];
   last_used_addon_choice: any;
   selectedItemAddonChoicesLst: any = [];
-  isNewAddCombo: boolean = false;
+  isNewAddCombo = false;
   tax_calculation_address = Number(this.generalSetting.tax_calculation_address);
   deliveryAddress;
   billingAddress;
@@ -131,7 +131,7 @@ export class AddOrderAddItemComponent implements OnInit {
   patchSelectedValue() {
     this.SelectedItems.forEach((item) => {
       this.selecteditemsqty += parseInt(item.quantity);
-      var ch = {
+      const ch = {
         order_item_id: item.order_item_id,
         unit_quantity: item.unit_quantity,
         Selected: item.Selected,
@@ -191,15 +191,15 @@ export class AddOrderAddItemComponent implements OnInit {
         if (response.status == 1) {
           let categoryListLocal: any;
           categoryListLocal = response.data;
-          var allCategory = {
+          const allCategory = {
             label: "All",
             value: 0,
           };
           this.categoryList.push(allCategory);
           categoryListLocal.forEach((item, i) => {
             if (item.count > 0) {
-              var categoryLable = item.category_name;
-              var data = { label: categoryLable, value: item.category_id };
+              const categoryLable = item.category_name;
+              const data = { label: categoryLable, value: item.category_id };
               this.categoryList.push(data);
             }
           });
@@ -223,7 +223,7 @@ export class AddOrderAddItemComponent implements OnInit {
 
   getItemList(page) {
     this.page = page;
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
@@ -231,7 +231,7 @@ export class AddOrderAddItemComponent implements OnInit {
       this.selectedCategory.label = "xyz";
       this.selectedCategory.value = this.categoryId;
     }
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
         ? this.main.LoggedUserStoreInfo.store_id
         : this.session_store_id,
@@ -265,7 +265,7 @@ export class AddOrderAddItemComponent implements OnInit {
           this.gridData = [];
           this.categoryGridData.forEach((category) => {
             category.item_variants.forEach((varient) => {
-              var itemdata = {
+              const itemdata = {
                 unit_quantity: parseFloat(varient.unit_quantity),
                 Selected: 0,
                 SelectedQty: 0,
@@ -313,17 +313,17 @@ export class AddOrderAddItemComponent implements OnInit {
             });
           });
           this.SelectedItems.forEach((item) => {
-            var found = this.gridData.filter(
+            const found = this.gridData.filter(
               (x) => x.item_variants_id == item.item_variants_id
             )[0];
 
             if (found != null || found != undefined) {
-              var found123 = this.selectedItems.filter(
+              const found123 = this.selectedItems.filter(
                 (el) => el.item_variants_id == item.item_variants_id
               );
               if (found123.length > 1) {
-                var qty = 0;
-                for (var j = 0; j < found123.length; j++) {
+                let qty = 0;
+                for (let j = 0; j < found123.length; j++) {
                   qty += parseInt(item.quantity);
                 }
                 found.Selected = 1;
@@ -351,22 +351,22 @@ export class AddOrderAddItemComponent implements OnInit {
   }
 
   incrementValue(item, add, choice, newPage) {
-    var itemdetails = JSON.stringify(item);
+    const itemdetails = JSON.stringify(item);
     this.modelNewItem = itemdetails;
 
     if (item.is_choice_addon != null) {
-      var found123 = this.SelectedItemsAddOnsChoices.filter(
+      const found123 = this.SelectedItemsAddOnsChoices.filter(
         (el) => el.item_variants_id == item.item_variants_id
       );
       if (found123 != null && found123 != undefined && found123.length > 0) {
-        var found45 = found123[found123.length - 1];
-        var found46 = JSON.stringify(found45);
-        var found: any = JSON.parse(found46);
+        const found45 = found123[found123.length - 1];
+        const found46 = JSON.stringify(found45);
+        const found: any = JSON.parse(found46);
         var price =
           found.discounted_price != "" || found.discounted_price != undefined
             ? parseFloat(found.discounted_price)
             : parseFloat(found.item_price);
-        var choices_addons = [];
+        const choices_addons = [];
 
         if (found.choices != null) {
           found.choices.forEach((choice) => {
@@ -385,7 +385,7 @@ export class AddOrderAddItemComponent implements OnInit {
 
         if (found.addons != null) {
           found.addons.forEach((addon) => {
-            var addonName = "";
+            let addonName = "";
             addon.addon_prices.forEach((addonPrice) => {
               if (addonPrice.is_added == true) {
                 price += parseFloat(addonPrice.price);
@@ -412,7 +412,7 @@ export class AddOrderAddItemComponent implements OnInit {
     }
 
     if (item.is_combo == "1") {
-      var findSelectedComboItem = this.SelectedItemsCombo.filter(
+      const findSelectedComboItem = this.SelectedItemsCombo.filter(
         (x) => x.item_variants_id == item.item_variants_id
       );
       if (
@@ -420,7 +420,7 @@ export class AddOrderAddItemComponent implements OnInit {
         findSelectedComboItem != undefined &&
         findSelectedComboItem.length > 0
       ) {
-        var findSelectedComboItem1 =
+        const findSelectedComboItem1 =
           findSelectedComboItem[findSelectedComboItem.length - 1];
 
         var price =
@@ -431,7 +431,7 @@ export class AddOrderAddItemComponent implements OnInit {
 
         if (findSelectedComboItem1.combo_variants.length > 0) {
           findSelectedComboItem1.combo_variants.forEach((combo) => {
-            var choices_addons = [];
+            const choices_addons = [];
 
             combo.choices?.forEach((choice) => {
               choice.choice_prices.forEach((choicePrice) => {
@@ -447,7 +447,7 @@ export class AddOrderAddItemComponent implements OnInit {
             });
 
             combo.addons?.forEach((addon) => {
-              var addonName = "";
+              let addonName = "";
               addon.addon_prices.forEach((addonsPrice) => {
                 if (addonsPrice.is_added == true) {
                   price += Number(addonsPrice.price);
@@ -478,7 +478,7 @@ export class AddOrderAddItemComponent implements OnInit {
     if (item.SelectedQty == 0 || item.SelectedQty == undefined) {
       this.selectItem(item, add, choice, newPage);
     }
-    var value = parseInt(item.SelectedQty, 10);
+    let value = parseInt(item.SelectedQty, 10);
     value = isNaN(value) ? 0 : value;
     value++;
     item.SelectedQty = value;
@@ -573,7 +573,7 @@ export class AddOrderAddItemComponent implements OnInit {
 
   Getitems(newPage, addons?, choices?) {
     this.gridData.forEach((item) => {
-      var found: any = [];
+      const found: any = [];
       this.SelectedItems.forEach((el) => {
         if (item.item_variants_id == el.item_variants_id) {
           found[0] = el;
@@ -610,10 +610,10 @@ export class AddOrderAddItemComponent implements OnInit {
       }
     });
 
-    var start = 1 * 20 - 20;
+    const start = 1 * 20 - 20;
     this.gridDataPage = [];
-    var j = 0;
-    for (var i = 0; i < this.gridData.length; i++) {
+    let j = 0;
+    for (let i = 0; i < this.gridData.length; i++) {
       if (i >= start) {
         if (
           this.gridData[i].SelectedQty == null ||
@@ -673,8 +673,8 @@ export class AddOrderAddItemComponent implements OnInit {
   saveandclose() {
     return new Promise((resolve) => {
       setTimeout(() => {
-        var choices = [];
-        var addons = [];
+        const choices = [];
+        const addons = [];
         if (this.SelectedItemsAddOnsChoices.length > 0) {
           this.SelectedItemsAddOnsChoices.forEach((item) => {
             this.SelectedItems = this.SelectedItems.filter(function (el) {
@@ -682,7 +682,7 @@ export class AddOrderAddItemComponent implements OnInit {
             });
           });
           this.SelectedItemsAddOnsChoices.forEach((itemAddonChoices) => {
-            var addItem = {
+            const addItem = {
               item_id: itemAddonChoices.item_id,
               item_variants_id: itemAddonChoices.item_variants_id,
               sub_category_name: itemAddonChoices.sub_category_name,
@@ -737,7 +737,7 @@ export class AddOrderAddItemComponent implements OnInit {
           });
 
           this.SelectedItemsCombo.forEach((item) => {
-            var addItem = {
+            const addItem = {
               discountedprice:
                 item.order_item_id == undefined
                   ? item.discounted_price
@@ -786,12 +786,12 @@ export class AddOrderAddItemComponent implements OnInit {
         (addon != null || choice != null) &&
         this.SelectedItemsAddOnsChoices.length > 0
       ) {
-        var dert = JSON.stringify(this.SelectedItemsAddOnsChoices);
-        var selecteditemsarr = JSON.parse(dert);
-        for (var k = 0; k < selecteditemsarr.length; k++) {
+        const dert = JSON.stringify(this.SelectedItemsAddOnsChoices);
+        const selecteditemsarr = JSON.parse(dert);
+        for (let k = 0; k < selecteditemsarr.length; k++) {
           if (selecteditemsarr[k].item_variants_id == item.item_variants_id) {
-            var found46 = JSON.stringify(selecteditemsarr[k]);
-            var found = JSON.parse(found46);
+            const found46 = JSON.stringify(selecteditemsarr[k]);
+            const found = JSON.parse(found46);
             var price =
               found.discounted_price != "" ||
                 found.discounted_price != undefined
@@ -815,7 +815,7 @@ export class AddOrderAddItemComponent implements OnInit {
 
             if (found.addons != null) {
               found.addons.forEach((addon) => {
-                var addonName = "";
+                let addonName = "";
                 addon.addon_prices.forEach((addonsPrice) => {
                   if (addonsPrice.is_added == true) {
                     price += Number(addonsPrice.price);
@@ -853,7 +853,7 @@ export class AddOrderAddItemComponent implements OnInit {
         this.selectedItemAddonChoicesLst = [];
 
         this.SelectedItemsCombo.forEach((combo) => {
-          var price = 0;
+          let price = 0;
           if (combo.item_variants_id == item.item_variants_id) {
             if (combo.order_item_id != undefined) {
               price = combo.item_price;
@@ -919,8 +919,8 @@ export class AddOrderAddItemComponent implements OnInit {
             combo.total_price = price;
 
             if (Number(combo.SelectedQty) > 1) {
-              for (var j = 0; j < Number(combo.SelectedQty); j++) {
-                var data: any = {};
+              for (let j = 0; j < Number(combo.SelectedQty); j++) {
+                let data: any = {};
                 data = combo;
                 data.SelectedQty = 1;
                 this.selectedItemAddonChoicesLst.push(data);
@@ -939,7 +939,7 @@ export class AddOrderAddItemComponent implements OnInit {
       }
     }
 
-    var value = parseInt(item.SelectedQty, 10);
+    let value = parseInt(item.SelectedQty, 10);
     value = isNaN(value) ? 0 : value;
     if (value > 0) {
       value--;
@@ -972,18 +972,18 @@ export class AddOrderAddItemComponent implements OnInit {
   }
 
   deleteModalFunction(selected) {
-    var tot: any = $("#item" + selected.item_variants_id.toString()).val();
+    let tot: any = $("#item" + selected.item_variants_id.toString()).val();
     tot = Number(tot) - 1;
     $("#item" + selected.item_variants_id.toString()).val(tot);
 
     this.selecteditemsqty -= 1;
 
-    var found = this.gridData.filter(
+    const found = this.gridData.filter(
       (x) => x.item_variants_id == selected.item_variants_id
     )[0];
 
     if (found != null || found != undefined) {
-      var length = this.selectedItemAddonChoicesLst.filter(
+      const length = this.selectedItemAddonChoicesLst.filter(
         (x) => x.item_variants_id == selected.item_variants_id
       ).length;
       found.Selected = length != undefined ? (length > 1 ? 1 : 0) : 0;
@@ -1004,8 +1004,8 @@ export class AddOrderAddItemComponent implements OnInit {
       (el) => el.item_variants_id != selected.item_variants_id
     );
 
-    for (var i = 0; i < this.selectedItemAddonChoicesLst.length; i++) {
-      var additem = {
+    for (let i = 0; i < this.selectedItemAddonChoicesLst.length; i++) {
+      const additem = {
         item_id: this.selectedItemAddonChoicesLst[i].item_id,
         item_variants_id: this.selectedItemAddonChoicesLst[i].item_variants_id,
         item_name: this.selectedItemAddonChoicesLst[i].item_name,
@@ -1036,7 +1036,7 @@ export class AddOrderAddItemComponent implements OnInit {
   deleteItem(deleteItem, addon, choice) {
     this.SelectedItems.forEach((item) => {
       if (item.item_variants_id == deleteItem.item_variants_id) {
-        var found: any = [];
+        const found: any = [];
 
         this.gridData.forEach((i) => {
           if (i.item_variants_id == item.item_variants_id) {
@@ -1061,7 +1061,7 @@ export class AddOrderAddItemComponent implements OnInit {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach((choice) => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(
@@ -1077,7 +1077,7 @@ export class AddOrderAddItemComponent implements OnInit {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach((addon) => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         });
@@ -1101,11 +1101,11 @@ export class AddOrderAddItemComponent implements OnInit {
       if (item1.is_choice_addon != null) {
         this.selectItem(item1, addons, choices, this.page);
         item1.SelectedQty = 1;
-        var tot: any = $("#item" + item1.item_variants_id.toString()).val();
+        let tot: any = $("#item" + item1.item_variants_id.toString()).val();
         tot = Number(tot) + 1;
         $("#item" + item1.item_variants_id.toString()).val(tot);
-        var de = JSON.stringify(item1);
-        var der = JSON.parse(de);
+        const de = JSON.stringify(item1);
+        const der = JSON.parse(de);
         this.SelectedItemsAddOnsChoices.push(der);
       }
     });
@@ -1132,7 +1132,7 @@ export class AddOrderAddItemComponent implements OnInit {
   }
 
   addNewAddOnChoice() {
-    var found = JSON.parse(this.modelNewItem);
+    const found = JSON.parse(this.modelNewItem);
     if (found.choices != null) {
       for (var i = 0; i < found.choices.length; i++) {
         for (var j = 0; j < found.choices[i].choice_prices.length; j++) {
@@ -1157,20 +1157,20 @@ export class AddOrderAddItemComponent implements OnInit {
   }
 
   repeatAddOnChoice(lastaddonchoice) {
-    var tot: any = $(
+    let tot: any = $(
       "#item" + lastaddonchoice.item_variants_id.toString()
     ).val();
     tot = Number(tot) + 1;
     $("#item" + lastaddonchoice.item_variants_id.toString()).val(tot);
-    var lastAddedItems = this.SelectedItems.filter(
+    const lastAddedItems = this.SelectedItems.filter(
       (el) => el.item_variants_id == lastaddonchoice.item_variants_id
     );
 
     if (lastAddedItems.length > 0) {
-      var lastAdded = lastAddedItems[lastAddedItems.length - 1];
+      const lastAdded = lastAddedItems[lastAddedItems.length - 1];
       lastAdded.SelectedQty += 1;
-      var lastAdded1 = JSON.stringify(lastAdded);
-      var lastAdded2 = JSON.parse(lastAdded1);
+      const lastAdded1 = JSON.stringify(lastAdded);
+      const lastAdded2 = JSON.parse(lastAdded1);
       delete lastaddonchoice.price;
       lastaddonchoice.SelectedQty += 1;
       this.selectItem(
@@ -1219,7 +1219,7 @@ export class AddOrderAddItemComponent implements OnInit {
           this.SelectedItems.push(userSelectedCombo);
 
           if (this.isNewAddCombo == true) {
-            var tot: any = $(
+            let tot: any = $(
               "#item" + userSelectedCombo.item_variants_id.toString()
             ).val();
             tot = Number(tot) + 1;
@@ -1259,18 +1259,18 @@ export class AddOrderAddItemComponent implements OnInit {
   }
 
   addNewCombo() {
-    var combo_item = JSON.parse(this.modelNewItem);
+    const combo_item = JSON.parse(this.modelNewItem);
     this.openSelectComboItems(combo_item);
     this.isNewAddCombo = true;
   }
 
   repeatCombo(openLastCombo) {
-    var lastAddedItems = this.SelectedItems.filter(
+    const lastAddedItems = this.SelectedItems.filter(
       (el) => el.item_variants_id == openLastCombo.item_variants_id
     );
 
     if (lastAddedItems.length > 0) {
-      var lastAdded = JSON.parse(
+      const lastAdded = JSON.parse(
         JSON.stringify(lastAddedItems[lastAddedItems.length - 1])
       );
 
@@ -1281,7 +1281,7 @@ export class AddOrderAddItemComponent implements OnInit {
       this.selecteditemsqty += 1;
     }
 
-    var tot: any = $("#item" + openLastCombo.item_variants_id.toString()).val();
+    let tot: any = $("#item" + openLastCombo.item_variants_id.toString()).val();
     tot = Number(tot) + 1;
     $("#item" + openLastCombo.item_variants_id.toString()).val(tot);
   }

@@ -14,7 +14,7 @@ export class UsersService {
   ) { }
 
   getUserStoreRoles(userDeta: {}): Observable<any> {
-    var role = this.commonService.getUserRoleName();
+    const role = this.commonService.getUserRoleName();
     return this.ajaxService.post(userDeta, role + "/user_store_roles");
   }
 
@@ -27,7 +27,7 @@ export class UsersService {
   }
 
   getCommonConfigurationDetails(): Observable<any> {
-    var data = {}
+    const data = {}
     return this.ajaxService.post2(data,"user/global_settings");
   }
 
@@ -55,9 +55,9 @@ export class UsersService {
 
   getStoreServiceDetails(data: {}): Observable<any> {
     return this.ajaxService.post2(data, "store/service_details");
-  };
+  }
 
   submitStoreServiceDetails(data:{}): Observable<any> {
     return this.ajaxService.post2(data, "store/manage_order_service");
-  };
+  }
 }

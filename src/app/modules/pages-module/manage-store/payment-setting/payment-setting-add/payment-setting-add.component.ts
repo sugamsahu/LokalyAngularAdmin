@@ -62,7 +62,7 @@ export class PaymentSettingAddComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -84,7 +84,7 @@ export class PaymentSettingAddComponent implements OnInit {
 
   /** Submit method for add/edit data of payment setting  */
   onSubmit() {
-    let formData = new FormData();
+    const formData = new FormData();
     formData.append("user_id", this.main.LoggedUserInfo.user_id);
     formData.append("store_id", this.seller_details.store_id);
     if (this.table_id) {
@@ -152,7 +152,7 @@ export class PaymentSettingAddComponent implements OnInit {
       "is_default",
       this.formGroup.value.is_default == true ? '1' : '0'
     );
-    var data = formData;
+    const data = formData;
 
     this.manageStoreService.saveStorePaymentType(data).subscribe({
       next: (response: any) => {
@@ -171,14 +171,14 @@ export class PaymentSettingAddComponent implements OnInit {
       },
       complete: () => {
 
-        ;
+        
       },
     });
   }
   /** Get data by id using service  */
   editdetails: any;
   async getbyid() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
     };
 
@@ -210,7 +210,7 @@ export class PaymentSettingAddComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
 
       },
     });

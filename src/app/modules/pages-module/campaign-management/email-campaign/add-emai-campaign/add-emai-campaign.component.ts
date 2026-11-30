@@ -288,7 +288,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
     if (this.formGroup.value.selectedSheduler == 1) {
       this.formGroup.controls["enddate"].setValue(new Date());
       this.formGroup.controls["enddate"].setValue(new Date());
-      var enddate = this.formGroup.value.enddate.setDate(
+      const enddate = this.formGroup.value.enddate.setDate(
         this.formGroup.value.enddate.getDate() + 7
       );
       this.formGroup.controls["enddate"].setValue(new Date(enddate));
@@ -309,11 +309,11 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
 
   //set send date and time
   changeSendTime() {
-    var Ctime = new Date();
-    var splitTime = Ctime.toString().split(" ");
+    const Ctime = new Date();
+    const splitTime = Ctime.toString().split(" ");
     this.currentTime = splitTime[4];
-    var date;
-    var time;
+    let date;
+    let time;
 
     if (this.formGroup.value.senddate._d) {
       date = this.formGroup.value.senddate._d.toString();
@@ -323,9 +323,9 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
 
     time = this.formGroup.value.sendtime;
 
-    var separate_date = date.split(" ");
-    var splitsecond = separate_date[4].split(":");
-    var second = splitsecond[2];
+    const separate_date = date.split(" ");
+    const splitsecond = separate_date[4].split(":");
+    const second = splitsecond[2];
     this.sendDateTime =
       separate_date[0] +
       " " +
@@ -350,8 +350,8 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
 
   //set end time
   changeEndTime() {
-    var date;
-    var time;
+    let date;
+    let time;
 
     if (this.formGroup.value.enddate._d) {
       date = this.formGroup.value.enddate._d.toString();
@@ -361,9 +361,9 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
 
     time = this.formGroup.value.endtime;
 
-    var separate_date = date.split(" ");
-    var splitsecond = separate_date[4].split(":");
-    var second = splitsecond[2];
+    const separate_date = date.split(" ");
+    const splitsecond = separate_date[4].split(":");
+    const second = splitsecond[2];
     this.endDateTime =
       separate_date[0] +
       " " +
@@ -388,17 +388,17 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
   //get country
   async countryListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.commonService.getCountryList().subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           this.spinner.hide();
-          var commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(',') : null;
+          const commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(',') : null;
           if (commonCountry) {
             commonCountry.forEach(country => {
-              var objCountry = response.data.filter((x) => x.id == country.toString())[0]
+              const objCountry = response.data.filter((x) => x.id == country.toString())[0]
               this.country_list.push(objCountry)
             })
           }
@@ -506,7 +506,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
     this.selectedState = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["state_id"].setValue(temp);
         this.state_list.forEach((data) => {
@@ -566,7 +566,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
     this.selectedCity = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["city_id"].setValue(temp);
 
@@ -625,7 +625,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
     this.selectedArea = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["area_id"].setValue(temp);
         this.area_list.forEach((data) => {
@@ -696,7 +696,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
   //get store type list
   async storeTypeListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.commonService.getMasterCategoryList(data).subscribe({
@@ -784,7 +784,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
   //get store/user list
   async userListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       user_type: this.selectedusertype,
       country_id: this.formGroup.value.country_id,
       city_id: this.selectedCity,
@@ -861,7 +861,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
   /** Get campaign details using service  */
   //get details
   getDetails() {
-    var data = {
+    const data = {
       campaign_id: this.email_campaign_id,
     };
     this.EmailCampaignService.getCampaingnListById(data).subscribe({
@@ -980,7 +980,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
           this.days = this.subscription_end_date;
         }
       }
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.selectedUser);
 
       formData.append("schedule", this.formGroup.value.sendtype);
@@ -1011,7 +1011,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
 
       formData.append("daily", null);
 
-      var data = formData;
+      const data = formData;
 
       this.EmailCampaignService.sendCampaignEmail(data).subscribe({
         next: (response: any) => {
@@ -1025,7 +1025,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }
@@ -1051,7 +1051,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
       } else if (this.date_type == "0" && this.formGroup.value.sendtype == "2") {
         this.days = this.subscription_end_date;
       }
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("id", this.campaign_detail_id);
 
       formData.append("user_type", this.selectedusertype);
@@ -1078,7 +1078,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
 
       formData.append("days", this.days);
 
-      var data = formData;
+      const data = formData;
 
       this.EmailCampaignService.editCampaignEmail(data).subscribe({
         next: (response: any) => {
@@ -1092,7 +1092,7 @@ export class AddEmaiCampaignComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }

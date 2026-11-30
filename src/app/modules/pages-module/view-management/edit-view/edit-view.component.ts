@@ -29,7 +29,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   view_details_data: any = [];
   userlist: { label: any; value: number; }[];
   isstoremanager: any;
-  roleid: number = 1;
+  roleid = 1;
   platform_details: any = [];
   users: any;
   roles: { label: string; value: number; }[];
@@ -41,7 +41,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   main: any;
   View_id: any;
   view_form: UntypedFormGroup;
-  showApiUrl: boolean = false;
+  showApiUrl = false;
   card_details: any = [];
   get_card_data: any;
   check_status: any = 0;
@@ -79,7 +79,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -117,7 +117,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
     })
   }
   getData() {
-    let data = {
+    const data = {
       master_view_id: Number(this.View_id),
     };
     this.commonService.getViewManageList(data).subscribe({
@@ -165,12 +165,12 @@ export class EditViewComponent implements OnInit, OnDestroy {
 
           response.data.master_view_access.forEach(element => {
             if (element.role_id == 1) { //Super Admin
-              var data: any = {
+              const data: any = {
               }
               this.commonService.checkSuperAdmin(data).subscribe({
                 next: (response: any) => {
                   if (response.status == 1) {
-                    var data = {
+                    const data = {
                       master_view_id: element.master_view_id,
                       role_id: element.role_id,
                       user_id: null,
@@ -187,7 +187,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
               });
             }
             if (element.role_id != 1 && element.allow_all_store == 0) {
-              var name = null
+              let name = null
               var roleName = null
               if (element.role_id == 2) { // Store Admin
                 name = "All Store Admin";
@@ -205,7 +205,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
                 name = "All Picker";
                 roleName = "Picker"
               }
-              var data1 = {
+              const data1 = {
                 master_view_id: element.master_view_id,
                 role_id: element.role_id,
                 user_id: null,
@@ -224,7 +224,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
               if (element.role_id == 7) { roleName = "POS" }
               if (element.role_id == 5) { roleName = "Store Manager" }
               if (element.role_id == 8) { roleName = "Picker" }
-              var data2 = {
+              const data2 = {
                 master_view_id: element.master_view_id,
                 role_id: element.role_id,
                 user_id: element.stores.user_id,
@@ -251,7 +251,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
 
 
   duplicateView() {
-    var data = {
+    const data = {
       master_view_id: Number(this.View_id)
     };
 
@@ -290,12 +290,12 @@ export class EditViewComponent implements OnInit, OnDestroy {
 
           response.data.data.master_view_access.forEach(element => {
             if (element.role_id == 1) { //Super Admin
-              var data: any = {
+              const data: any = {
               }
               this.commonService.checkSuperAdmin(data).subscribe({
                 next: (response: any) => {
                   if (response.status == 1) {
-                    var data = {
+                    const data = {
                       // master_view_id: element.master_view_id,
                       role_id: element.role_id,
                       user_id: null,
@@ -312,7 +312,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
               });
             }
             if (element.role_id != 1 && element.allow_all_store == 0) {
-              var name = null
+              let name = null
               var roleName = null
               if (element.role_id == 2) { // Store Admin
                 name = "All Store Admin";
@@ -330,7 +330,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
                 name = "All Picker";
                 roleName = "Picker"
               }
-              var data1 = {
+              const data1 = {
                 // master_view_id: element.master_view_id,
                 role_id: element.role_id,
                 user_id: null,
@@ -349,7 +349,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
               if (element.role_id == 7) { roleName = "POS" }
               if (element.role_id == 5) { roleName = "Store Manager" }
               if (element.role_id == 8) { roleName = "Picker" }
-              var data2 = {
+              const data2 = {
                 // master_view_id: element.master_view_id,
                 role_id: element.role_id,
                 user_id: element.stores.user_id,
@@ -499,7 +499,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   }
 
   Validate(label?: any) {
-    var data: any = {
+    const data: any = {
       query: this.view_form.value.view_query
     }
     this.commonService.checkValidation(data).subscribe({
@@ -513,7 +513,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
               this.view_form.get('display_key')?.setValue(this.firstIndexValue);
               this.view_form.get('filter_key')?.setValue(this.firstIndexValue);
             } else {
-              var temp: any = this.validateQuery.filter((x: any) => x == this.view_listing_name.filter_key)[0]
+              const temp: any = this.validateQuery.filter((x: any) => x == this.view_listing_name.filter_key)[0]
               this.view_form.get('filter_key')?.setValue(temp);
             }
           }
@@ -605,7 +605,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
     const findPicker = this.selectedUser.find(res => res.role_id == 8);
 
     if (findSuperAdmin) {
-      var data = {
+      const data = {
         role_id: findSuperAdmin.role_id,
         allow_all_store: findSuperAdmin.allow_all_store
       }
@@ -670,7 +670,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   }
 
   Save() {
-    var super_admin: any = [];
+    let super_admin: any = [];
     if (this.view_form.value.specific_to == 1) {
       super_admin = this.selectedUser.filter((user) => user.role_id == 1);
       if (super_admin.length != this.selectedUser.length) {
@@ -701,7 +701,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
       this.spinner.show();
       if (this.check_status == 1) {
         this.prepareData()
-        var data: any = {
+        const data: any = {
           view_name: this.view_form.value.view_name,
           filter_name: this.view_form.value.filter_name,
           specific_to: this.view_form.value.specific_to,
@@ -754,17 +754,17 @@ export class EditViewComponent implements OnInit, OnDestroy {
 
   addPlatform() {
     if (this.roleid == this.userRolesEnum.Admin) {
-      var is_super_admin: any = this.selectedUser.filter((role) => role.role_id == 1)[0];
+      const is_super_admin: any = this.selectedUser.filter((role) => role.role_id == 1)[0];
       if (is_super_admin) {
         this.toastr.error(this.translate.instant("USER_ALREADY_ADDED"));
         return;
       } else {
-        var data: any = {
+        const data: any = {
         }
         this.commonService.checkSuperAdmin(data).subscribe({
           next: (response: any) => {
             if (response.status == 1) {
-              var data = {
+              const data = {
                 role_id: this.roleid,
                 user_id: null,
                 store_id: null,
@@ -787,17 +787,17 @@ export class EditViewComponent implements OnInit, OnDestroy {
         this.toastr.error(this.translate.instant("USER_ALREADY_ADDED"));
         return
       }
-      var findArray1 = this.selectedUser.find(c => c.role_id == this.roleid && c.allow_all_store == 1);
+      const findArray1 = this.selectedUser.find(c => c.role_id == this.roleid && c.allow_all_store == 1);
       if (findArray1) {
         this.selectedUser = this.selectedUser.filter(res => res.role_id !== this.roleid);
       }
-      var name = null
+      let name = null
       var roleName = null
       if (this.roleid == 2) { name = "All Store Admin"; roleName = "Store Admin" }
       if (this.roleid == 7) { name = "All POS"; roleName = "POS" }
       if (this.roleid == 5) { name = "All Store Manager"; roleName = "Store Manager" }
       if (this.roleid == 8) { name = "All Picker"; roleName = "Picker" }
-      var data1 = {
+      const data1 = {
         role_id: this.roleid,
         user_id: null,
         store_id: null,
@@ -820,8 +820,8 @@ export class EditViewComponent implements OnInit, OnDestroy {
         this.toastr.error(this.translate.instant("ALL_USER_ROLE_ALREADY_SELECTED"))
         return
       }
-      var filterArray = this.users.filter(x => x.user_id == this.view_form.controls['user_name'].value);
-      var checkDuplicate = this.selectedUser.find(c => c.role_id == this.roleid && c.allow_all_store == 1 && c.user_id == filterArray[0].user_id && c.store_id == filterArray[0].seller_id);
+      const filterArray = this.users.filter(x => x.user_id == this.view_form.controls['user_name'].value);
+      const checkDuplicate = this.selectedUser.find(c => c.role_id == this.roleid && c.allow_all_store == 1 && c.user_id == filterArray[0].user_id && c.store_id == filterArray[0].seller_id);
       if (checkDuplicate) {
         this.toastr.error(this.translate.instant("USER_ALREADY_ADDED"));
         return
@@ -831,7 +831,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
       if (this.roleid == 7) { roleName = "POS" }
       if (this.roleid == 5) { roleName = "Store Manager" }
       if (this.roleid == 8) { roleName = "Picker" }
-      var data2 = {
+      const data2 = {
         role_id: this.roleid,
         user_id: filterArray[0].user_id,
         store_id: filterArray[0].seller_id,
@@ -854,7 +854,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   }
 
   getSellerList() {
-    let data: any = {
+    const data: any = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -882,7 +882,7 @@ export class EditViewComponent implements OnInit, OnDestroy {
   }
   getUser() {
     this.view_form.controls['user_name'].reset();
-    let data = {
+    const data = {
       store_id: this.view_form.value.selectedSeller,
       role_id: this.roleid
 

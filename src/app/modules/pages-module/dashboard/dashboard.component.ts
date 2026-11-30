@@ -128,7 +128,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.main.DateFormate.split(" ")[0]
     );
     this.sellerDetails = JSON.parse(localStorage.getItem("loginUserStore"));
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.generalSetting = JSON.parse(
       localStorage.getItem("LoggedUserSettings")
@@ -205,8 +205,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (this.range.value.end == null) {
       this.range.controls["end"].setValue(new Date());
     }
-    var StartDate: any;
-    var EndDate: any;
+    let StartDate: any;
+    let EndDate: any;
     StartDate = moment(this.range.value.start).format(
       this.main.DateFormate.split(" ")[0]
     );
@@ -219,8 +219,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   getDate(item) {
-    var StartDate: any;
-    var EndDate: any;
+    let StartDate: any;
+    let EndDate: any;
     if (item == 1) {
       StartDate = moment(new Date("01-01-2018")).format(
         this.main.DateFormate.split(" ")[0]
@@ -264,7 +264,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
           this.sellerList = response.data;
           this.sellerList = this.sellerList.sort((a, b) => a.store_name.localeCompare(b.store_name));
 
-          var storedefault = {
+          const storedefault = {
             store_id: 0,
             store_name: "",
             manager_name: "All " + this.store_label,
@@ -355,7 +355,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   //download pdf
   DownloadPDFForBannerAndPoster(value) {
-    var data = {};
+    let data = {};
     switch (value) {
       case "Banner":
         {
@@ -380,24 +380,24 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.storeService.getPosterOrBannerPdfUrl(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var fileName = response.data.substr(
+          const fileName = response.data.substr(
             response.data.lastIndexOf("/") + 1
           );
-          var xhr = new XMLHttpRequest();
+          const xhr = new XMLHttpRequest();
           xhr.open("GET", response.data, true);
           xhr.responseType = "blob";
 
           xhr.onprogress = function (event) {
             if (event.lengthComputable) {
-              var percentComplete = (event.loaded / event.total) * 100;
+              const percentComplete = (event.loaded / event.total) * 100;
             }
           };
 
           xhr.onload = function (event) {
             if (this.status == 200) {
-              var aelement = document.createElement("a");
+              const aelement = document.createElement("a");
               document.body.appendChild(aelement);
-              var url = window.URL.createObjectURL(this.response);
+              const url = window.URL.createObjectURL(this.response);
               aelement.href = url;
               aelement.download = fileName;
               aelement.click();
@@ -413,7 +413,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -531,7 +531,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   //piechart
   private createChartPie(): void {
-    var datalist: any = [];
+    const datalist: any = [];
     this.adminDashboard.payment_modes.forEach((element) => {
       datalist.push({
         name: element.method_name,
@@ -633,14 +633,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   orderCountForChart() {
     if (this.adminDashboard.order_by_hours) {
-      var datalist = [];
+      const datalist = [];
       this.adminDashboard.order_by_hours.forEach((element) => {
         if (element.order_count < 0) {
           element.order_count = "0";
         }
         datalist.push(Number(element.order_count));
       });
-      let chart = new Chart({
+      const chart = new Chart({
         chart: {
           type: "area",
         },
@@ -704,14 +704,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   orderAmountForChart() {
     if (this.adminDashboard.order_by_hours) {
-      var datalist = [];
+      const datalist = [];
       this.adminDashboard.order_by_hours.forEach((element) => {
         if (element.amount < 0) {
           element.amount = "0";
         }
         datalist.push(Number(element.amount));
       });
-      let chart = new Chart({
+      const chart = new Chart({
         chart: {
           type: "area",
         },
@@ -775,14 +775,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   orderItemCountForChart() {
     if (this.adminDashboard.order_by_hours) {
-      var datalist = [];
+      const datalist = [];
       this.adminDashboard.order_by_hours.forEach((element) => {
         if (element.item_count < 0) {
           element.item_count = "0";
         }
         datalist.push(Number(element.item_count));
       });
-      let chart = new Chart({
+      const chart = new Chart({
         chart: {
           type: "area",
         },
@@ -872,7 +872,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   getHelpList(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

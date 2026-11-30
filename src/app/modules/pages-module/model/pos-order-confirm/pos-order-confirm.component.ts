@@ -21,7 +21,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
   order_amount: any = 0.00;
   wallet_amount: any = 0.0;
   grandtotal: any = 0;
-  selecteditemsqty: number = 0;
+  selecteditemsqty = 0;
   receive_amount: any = 0.00;
   paymentMethod: any;
   balance_due: any = 0.0;
@@ -81,7 +81,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       "--css_button_business_font": this.generalSetting.css_button_business_font
     }
     this.multipaymentList = [];
-    var data = {
+    const data = {
       paymentMethod: null,
       payment_transaction_id: null,
       amount: null
@@ -91,14 +91,14 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
   }
 
   itemPricecount(a, b) {
-    var c = Number(Number(a) + Number(b)).toFixed(2)
+    const c = Number(Number(a) + Number(b)).toFixed(2)
     return c
   }
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return this.global_currency + price + this.amount_seperator + decimal;
       } else {
@@ -123,7 +123,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
     this.paymentM.selected = item;
     if (boolean != 'true') {
       if (item.name == 'Multiple') {
-        var data = {
+        const data = {
           paymentMethod: '',
           payment_transaction_id: '',
           amount: ''
@@ -169,7 +169,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       }
     });
 
-    var amount = 0.00;
+    let amount = 0.00;
     this.multipaymentList.forEach((item: any) => {
       if (item.paymentMethod) {
         amount = amount + Number(item.amount)
@@ -184,14 +184,14 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
   }
 
   change_due_amount() {
-    var amount = 0.00;
-    var ids = [];
-    var paid_amount: any = 0.00;
+    let amount = 0.00;
+    const ids = [];
+    let paid_amount: any = 0.00;
 
     this.multipaymentList.forEach((item: any) => {
       if (item.paymentMethod) {
         item.payment_overlimit = false
-        var found = ids.filter(x => x == item.paymentMethod.id)[0]
+        const found = ids.filter(x => x == item.paymentMethod.id)[0]
         if (found == undefined) {
           ids.push(item.paymentMethod.id)
           if (parseFloat(item.paymentMethod.maxordervalue) > 0 && parseFloat(item.amount) > parseFloat(item.paymentMethod.maxordervalue)) {
@@ -200,7 +200,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
             item.payment_overlimit = false
           }
         } else {
-          var a = this.multipaymentList.filter(x => x.paymentMethod.id == found)
+          const a = this.multipaymentList.filter(x => x.paymentMethod.id == found)
           a.forEach((event: any) => {
             paid_amount = Number(Number(paid_amount) + Number(event.amount)).toFixed(2)
             if (parseFloat(event.paymentMethod.maxordervalue) > 0 && parseFloat(paid_amount) > parseFloat(event.paymentMethod.maxordervalue)) {
@@ -241,8 +241,8 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       return
     }
 
-    var name = '';
-    var overlimit: any = false;
+    let name = '';
+    let overlimit: any = false;
     this.multipaymentList.forEach((item: any) => {
       if (item.paymentMethod) {
         if (item.paymentMethod.multipayment_allowed == 1 && item.payment_overlimit == true) {
@@ -265,7 +265,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       return;
     }
 
-    var data = {
+    const data = {
       paymentMethod: null,
       payment_transaction_id: null,
       amount: null
@@ -274,8 +274,8 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
   }
 
   async getTransactionId() {
-    var hostSSL = window.location.host == 'localhost:3000' ? 'http://' : 'https://';
-    var data = {
+    const hostSSL = window.location.host == 'localhost:3000' ? 'http://' : 'https://';
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id,
       store_id: this.main.LoggedUserStoreInfo.store_id,
       amount: this.grandtotal,
@@ -325,14 +325,14 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       delete element.discountedprice;
     });
 
-    var odate = moment(new Date()).format(this.main.DateFormate.split(' ')[0]);
+    const odate = moment(new Date()).format(this.main.DateFormate.split(' ')[0]);
     this.SelectedItems = this.SelectedItems.filter(item => item.quantity != 0);
 
     if (this.paymentMethod) {
       if (this.paymentMethod.name == 'Multiple') {
-        var overlimit: any = false;
-        var namemethod = [];
-        var name = '';
+        let overlimit: any = false;
+        const namemethod = [];
+        let name = '';
 
         this.multipaymentList.forEach((item: any) => {
           if (item.paymentMethod) {
@@ -370,7 +370,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       }
     }
 
-    var fd = new FormData();
+    const fd = new FormData();
 
     fd.append('user_id', this.main.LoggedUserInfo.user_id);
     fd.append('customer_user_id', this.customerdetails.customer_user_id == 0 ? this.generalSetting.guest_user_id : this.customerdetails.customer_user_id);
@@ -397,8 +397,8 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
       fd.append('offer_discount', this.offerPrice);
     }
 
-    var order_type: any = 3;
-    var is_scheduled: any = 0;
+    const order_type: any = 3;
+    const is_scheduled: any = 0;
     fd.append('email', this.customerdetails.email);
     fd.append('delivery_charges', this.deliverycharge);
     fd.append('order_type', order_type);
@@ -406,18 +406,18 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
     fd.append('packaging_cost', this.packagingCharges);
     fd.append('order_tax', this.taxPrice);
     fd.append('wallet_amount', this.wallet_amount);
-    var one: any = 1;
-    var zero: any = 0;
+    const one: any = 1;
+    const zero: any = 0;
     fd.append('pay_thru_wallet', this.newSellerOrder.apply_Wallet == true ? one : zero);
     // Sent for every POS order: after placing it, the API empties the
     // customer's POS cart (cart_type 3), or only this saved cart when
     // cart_group_id is set. (This was `if (this.is_cart = true)`, which always
     // ran; the API's cart clean-up needs cart_type, so it stays unconditional.)
     fd.append('cart_group_id', this.cart_group_id);
-    var cart_type: any = 3;
+    const cart_type: any = 3;
     fd.append('cart_type', cart_type);
 
-    var data = fd;
+    const data = fd;
     await this.addOrderService
       .addSellerCustomerOrder(data)
       .pipe(takeUntil(this.destroy$))
@@ -429,7 +429,7 @@ export class PosOrderConfirmComponent implements OnInit, OnDestroy {
             this.sellerDetails.fullAddress = [this.orderdetail.store.store_address, this.orderdetail.store.store_address2, this.orderdetail.store.area_name, this.orderdetail.store.city_name, this.orderdetail.store.state_name, this.orderdetail.store.zipcode, this.orderdetail.store.country_name].filter(Boolean).join(", ");
             this.orderitemdetail = this.SelectedItems;
             if (this.ordeconfirm.bill_type == "2") {
-              var temp_data: any = {};
+              const temp_data: any = {};
               temp_data.orderdetail = this.orderdetail;
               temp_data.fullAddress = this.sellerDetails.fullAddress;
               temp_data.orderitemdetail = this.orderitemdetail;

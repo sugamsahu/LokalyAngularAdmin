@@ -147,7 +147,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   delivery_business: any;
   manageUserShow: any;
   isSubscriptionDetail: any = false;
-  isDownloadCenter: boolean = true;
+  isDownloadCenter = true;
   savingItemList: any = [];
   selected_show_save_item: any;
   lngCodeWithId: any = [];
@@ -208,7 +208,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     $("#LoginPageLogoSideMenu").attr("src", this.generalSetting.logo);
     $(".copyright").children("p").text(this.generalSetting.footer_copyright);
     this.main = this.appComponent.main;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserStoreInfo = JSON.parse(
       session.getSessionLoginUserStore()
     );
@@ -2246,7 +2246,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
         ];
 
         if (this.main.LoggedUserStoreInfo.role_id == this.userRoleEnum.Seller) {
-          var manage_shop: any = {
+          const manage_shop: any = {
             name: "manageStore",
             title: "Manage " + this.store_label,
             level: 0,
@@ -2378,7 +2378,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
     };
 
@@ -2500,7 +2500,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   async categoryListRecord() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
     };
     await this.categoryservice.get(data).subscribe({
@@ -2545,7 +2545,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   viewList(label?: any) {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       user_id: this.main.LoggedUserInfo.user_id
     };
@@ -2569,7 +2569,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
                   master_view_id: "0",
                   display: this.User.role_id != 6 && this.generalSetting.visualization_module ? true : false
                 });
-                var view_list = [];
+                let view_list = [];
                 view_list = response.data;
                 view_list.forEach((Item) => {
                   this.selected_view_details = Item.master_view_id;
@@ -2617,7 +2617,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   ngAfterContentInit() {
-    let filterMenuItem = this.menuItems?.filter(
+    const filterMenuItem = this.menuItems?.filter(
       (x) => x.stateRef == this.router.url
     );
   }
@@ -2651,7 +2651,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   dtectChanges() {
     this.sidebar_open = this.sidebar_open == false ? true : false;
     localStorage.setItem('sidebarOpen', this.sidebar_open);
-    var temp: any = this.sidebar_open;
+    const temp: any = this.sidebar_open;
     this.commonService.AClicked(temp);
     this.eventBus.cast('onCollapse');
     if (this.sidebar_open == true) {
@@ -2672,7 +2672,7 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     } else {
       this.savingItemList = ["en"];
     }
-    var language_label = localStorage.getItem("select_lan");
+    const language_label = localStorage.getItem("select_lan");
     if (language_label) {
       this.selected_show_save_item = language_label;
     } else {
@@ -2698,9 +2698,9 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
 
   change_lan(item: any) {
     if (this.savingItemList.length > 1) {
-      let lng_ids = this.generalSetting.languages.split(",");
+      const lng_ids = this.generalSetting.languages.split(",");
       this.savingItemList.forEach((code: any, i: number) => {
-        let codeWithId: any = { "language_code": code, 'language_id': lng_ids[i] }
+        const codeWithId: any = { "language_code": code, 'language_id': lng_ids[i] }
         this.lngCodeWithId.push(codeWithId)
       });
     }

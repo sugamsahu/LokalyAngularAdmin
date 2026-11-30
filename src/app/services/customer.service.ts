@@ -29,7 +29,7 @@ export class CustomerService {
   getStoreSellerList(data: {}, superadmin): Observable<any> {
     if (superadmin == false) {
       return this.ajaxService.post2(data, "store/user_store_roles");
-    } else {;
+    } else {
       return this.ajaxService.post2(data, "admin/sellers_list");
     }
   }

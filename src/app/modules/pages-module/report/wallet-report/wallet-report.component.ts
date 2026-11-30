@@ -19,8 +19,8 @@ import { CommonService } from "src/app/services/common.service";
 })
 export class WalletReportComponent implements OnInit {
   public formGroup: UntypedFormGroup;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   no_data = true;
   main: any;
@@ -30,7 +30,7 @@ export class WalletReportComponent implements OnInit {
   show_price_same_font = this.generalSetting.show_price_same_font;
   amount_seperator = this.generalSetting?.amount_seperator;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   maxDate: any;
   customerList: any = [];
   helpDetails: any;
@@ -53,10 +53,10 @@ export class WalletReportComponent implements OnInit {
     this.translate.setDefaultLang(localStorage.getItem("select_lan") || 'en');
   }
   ngOnInit(): void {
-    var month = moment().subtract(1, "month");
+    const month = moment().subtract(1, "month");
     this.main = this.appComponent.main;
     this.maxDate = new Date();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -142,7 +142,7 @@ export class WalletReportComponent implements OnInit {
   GetWalletReport(page, fromDate?, toDate?) {
 
     this.page = page;
-    var data: any = {};
+    let data: any = {};
     data = {
       page: this.page,
       sort_field: this.sortKey,
@@ -209,7 +209,7 @@ export class WalletReportComponent implements OnInit {
   }
 
   exportData() {
-    var data: any = {};
+    let data: any = {};
     data = {
       from_date: moment(new Date(this.formGroup.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.formGroup.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
@@ -243,7 +243,7 @@ export class WalletReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

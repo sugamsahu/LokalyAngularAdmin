@@ -21,7 +21,7 @@ export class AddPosCustomerComponent implements OnInit {
   pincode_length = this.generalSetting.pincode_length;
   zipcode = this.sellerDetails.zipcode;
   main: any;
-  order_page: boolean = false;
+  order_page = false;
   @Output() newCutomer: EventEmitter<any> = new EventEmitter();
   style_obj_add_pos_customer:any;
   allow_alphanumeric_pincode: any;
@@ -88,7 +88,7 @@ export class AddPosCustomerComponent implements OnInit {
  */
   restrictNumeric(event: any) {
     if (!this.allow_alphanumeric_pincode) {
-      var charCode = event.keyCode;
+      const charCode = event.keyCode;
       if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
@@ -116,7 +116,7 @@ export class AddPosCustomerComponent implements OnInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("user_id", this.main.LoggedUserInfo.user_id);
       fd.append("name", this.addCustomerForm.value.name);
       fd.append("phone", this.addCustomerForm.value.phone);
@@ -149,16 +149,16 @@ export class AddPosCustomerComponent implements OnInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }
   }
 
   addposorder(item) {
-    var oldcustomerdetails = JSON.parse(localStorage.getItem("customerdetails"));
+    const oldcustomerdetails = JSON.parse(localStorage.getItem("customerdetails"));
     localStorage.setItem('customerdetails', JSON.stringify(item));
-    var is_cart = false;
+    const is_cart = false;
     localStorage.setItem('is_cart', JSON.stringify(is_cart));
     localStorage.setItem('oldcustomerdetails', JSON.stringify(oldcustomerdetails));
     this.router.navigate(["/pos/add-pos/"]);

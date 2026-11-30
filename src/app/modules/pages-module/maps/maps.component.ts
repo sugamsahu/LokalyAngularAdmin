@@ -16,11 +16,11 @@ export class MapsComponent implements OnInit {
 
   ngOnInit() {
     let map = document.getElementById('map-canvas');
-    let lat = map.getAttribute('data-lat');
-    let lng = map.getAttribute('data-lng');
+    const lat = map.getAttribute('data-lat');
+    const lng = map.getAttribute('data-lng');
 
-    var myLatlng = new google.maps.LatLng(lat, lng);
-    var mapOptions = {
+    const myLatlng = new google.maps.LatLng(lat, lng);
+    const mapOptions = {
       zoom: 12,
       scrollwheel: false,
       center: myLatlng,
@@ -38,17 +38,17 @@ export class MapsComponent implements OnInit {
 
     map = new google.maps.Map(map, mapOptions);
 
-    var marker = new google.maps.Marker({
+    const marker = new google.maps.Marker({
       position: myLatlng,
       map: map,
       animation: google.maps.Animation.DROP,
       title: 'Hello World!'
     });
 
-    var contentString = '<div class="info-window-content"><h2>Argon Dashboard</h2>' +
+    const contentString = '<div class="info-window-content"><h2>Argon Dashboard</h2>' +
       '<p>A beautiful Dashboard for Bootstrap 4. It is Free and Open Source.</p></div>';
 
-    var infowindow = new google.maps.InfoWindow({
+    const infowindow = new google.maps.InfoWindow({
       content: contentString
     });
 

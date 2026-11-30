@@ -27,8 +27,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./subscription-packages.component.scss"],
 })
 export class SubscriptionPackagesComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search = "";
@@ -60,7 +60,7 @@ export class SubscriptionPackagesComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   ngOnInit() {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin)  {
       this.router.navigate(['/dashboard']);
     }
@@ -80,10 +80,10 @@ export class SubscriptionPackagesComponent implements OnInit {
       this.router.navigate([`/dashboard`]);
     }
 
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
 
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -127,13 +127,13 @@ export class SubscriptionPackagesComponent implements OnInit {
   }
 
   getPagedList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
 
     data = {
       page: this.page,
@@ -173,7 +173,7 @@ export class SubscriptionPackagesComponent implements OnInit {
   }
 
   editsubsPack(subscription_id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.tableSize,
@@ -197,7 +197,7 @@ export class SubscriptionPackagesComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data:any = {
+    const data:any = {
       language_id:this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1 ) {

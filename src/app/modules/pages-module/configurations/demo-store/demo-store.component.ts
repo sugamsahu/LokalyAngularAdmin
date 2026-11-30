@@ -44,9 +44,9 @@ export class DemoStoreComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -63,7 +63,7 @@ export class DemoStoreComponent implements OnInit {
   /** Get selected user by it's user id */
   id;
   getSelecteduser(item) {
-    var userid = item.user_id;
+    const userid = item.user_id;
     this.id = userid;
     this.GetStoreDetails(userid);
     this.formGroup.controls["demo_store"].setValue(item);
@@ -71,14 +71,14 @@ export class DemoStoreComponent implements OnInit {
 
   // get seller
   async GetUserDetails() {
-    var data = {
+    const data = {
       market_type: 2
     }
     await this.DemoStoreService.getSellerListRecord(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach(element => {
-            var obj = this.demo_user_list.filter((item) => item.phone == element.phone)[0]
+            const obj = this.demo_user_list.filter((item) => item.phone == element.phone)[0]
             if (!obj) {
               this.demo_user_list.push(element)
             }
@@ -98,7 +98,7 @@ export class DemoStoreComponent implements OnInit {
   // get stores
   async GetStoreDetails(daata) {
     daata = daata || null;
-    var data = {
+    const data = {
       demoapp_user_id: daata,
     };
 
@@ -127,7 +127,7 @@ export class DemoStoreComponent implements OnInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      var data = {
+      const data = {
         store_owner_user_id: this.id,
         app_user_id: 1,
       };
@@ -144,7 +144,7 @@ export class DemoStoreComponent implements OnInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }
@@ -186,7 +186,7 @@ export class DemoStoreComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

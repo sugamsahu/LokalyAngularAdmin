@@ -18,8 +18,8 @@ export class ItemService {
 
   get(data: any): Observable<any> {
     if (data?.stock_management_method == 2 || data?.stock_management_method == 3) {
-      var userData = JSON.parse(localStorage.getItem("loginUser"));
-      var role = userData.role_id == 1 ? "admin" : userData.role_id == 6 ? "admin" : "store";
+      const userData = JSON.parse(localStorage.getItem("loginUser"));
+      const role = userData.role_id == 1 ? "admin" : userData.role_id == 6 ? "admin" : "store";
       return this.ajaxService.post(data, role + '/items_lists_for_stock')
     } else {
       return this.ajaxService.post2(data, "store/item_search");

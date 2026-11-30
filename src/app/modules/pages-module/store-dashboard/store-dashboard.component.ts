@@ -134,7 +134,7 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
       this.main.DateFormate.split(" ")[0]
     );
     this.sellerDetails = JSON.parse(localStorage.getItem("loginUserStore"));
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.generalSetting = JSON.parse(
       localStorage.getItem("LoggedUserSettings")
@@ -253,7 +253,7 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
 
   //piechart
   createChartPie(): void {
-    var datalist: any = [];
+    const datalist: any = [];
     this.StoreDashboard.payment_modes.forEach((element) => {
       datalist.push({
         name: element.method_name,
@@ -362,14 +362,14 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
 
   orderCountForChart() {
     if (this.StoreDashboard.order_by_hours) {
-      var datalist = [];
+      const datalist = [];
       this.StoreDashboard.order_by_hours.forEach((element) => {
         if (element.order_count < 0) {
           element.order_count = "0";
         }
         datalist.push(Number(element.order_count));
       });
-      let chart = new Chart({
+      const chart = new Chart({
         chart: {
           type: "area",
         },
@@ -431,14 +431,14 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
 
   orderAmountForChart() {
     if (this.StoreDashboard.order_by_hours) {
-      var datalist = [];
+      const datalist = [];
       this.StoreDashboard.order_by_hours.forEach((element) => {
         if (element.amount < 0) {
           element.amount = "0";
         }
         datalist.push(Number(element.amount));
       });
-      let chart = new Chart({
+      const chart = new Chart({
         chart: {
           type: "area",
         },
@@ -500,14 +500,14 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
 
   orderItemCountForChart() {
     if (this.StoreDashboard.order_by_hours) {
-      var datalist = [];
+      const datalist = [];
       this.StoreDashboard.order_by_hours.forEach((element) => {
         if (element.item_count < 0) {
           element.item_count = "0";
         }
         datalist.push(Number(element.item_count));
       });
-      let chart = new Chart({
+      const chart = new Chart({
         chart: {
           type: "area",
         },
@@ -570,7 +570,7 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
 
   //download pdf
   DownloadPDFForBannerAndPoster(value) {
-    var data = {};
+    let data = {};
     switch (value) {
       case "Banner":
         {
@@ -595,24 +595,24 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
     this.storeService.getPosterOrBannerPdfUrl(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var fileName = response.data.substr(
+          const fileName = response.data.substr(
             response.data.lastIndexOf("/") + 1
           );
-          var xhr = new XMLHttpRequest();
+          const xhr = new XMLHttpRequest();
           xhr.open("GET", response.data, true);
           xhr.responseType = "blob";
 
           xhr.onprogress = function (event) {
             if (event.lengthComputable) {
-              var percentComplete = (event.loaded / event.total) * 100;
+              const percentComplete = (event.loaded / event.total) * 100;
             }
           };
 
           xhr.onload = function (event) {
             if (this.status == 200) {
-              var aelement = document.createElement("a");
+              const aelement = document.createElement("a");
               document.body.appendChild(aelement);
-              var url = window.URL.createObjectURL(this.response);
+              const url = window.URL.createObjectURL(this.response);
               aelement.href = url;
               aelement.download = fileName;
               aelement.click();
@@ -628,7 +628,7 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -703,7 +703,7 @@ export class StoreDashboardComponent implements OnInit, OnDestroy {
   }
 
   getHelpList(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 2) {

@@ -23,10 +23,10 @@ export class ChangeCustomerComponent implements OnInit, OnDestroy {
   settings: any = {};
   customerList = [];
   search: any;
-  page: number = 1;
+  page = 1;
   customercount = 0;
-  inProcess: boolean = false;
-  loadMorecus: boolean = false;
+  inProcess = false;
+  loadMorecus = false;
   @Output() selectedcustomer: EventEmitter<any> = new EventEmitter();
   main: any;
   no_data = true;
@@ -67,7 +67,7 @@ export class ChangeCustomerComponent implements OnInit, OnDestroy {
   }
   //Get pos settings
   async DineInSettingRecord() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     await this.PosSeetingService.getPOSSettings(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -89,14 +89,14 @@ export class ChangeCustomerComponent implements OnInit, OnDestroy {
   async GetStoreCustomerList(page) {
     this.page = page;
   
-    var tep_limit: any;
+    let tep_limit: any;
     if (this.page == 1) {
       tep_limit = 23;
     } else {
       tep_limit = 24;
     }
 
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
       search_query: this.search,
       page: this.page,
@@ -112,7 +112,7 @@ export class ChangeCustomerComponent implements OnInit, OnDestroy {
             this.no_data = false;
             this.customerList = [];
             if (this.settings.pos_guest_customer == 1 && !this.search && this.page == 1) {
-              var cus = {
+              const cus = {
                 name: "Guest",
                 customer_user_id: 0,
                 phone: "xxxxxxxxxx"
@@ -151,18 +151,18 @@ export class ChangeCustomerComponent implements OnInit, OnDestroy {
 
   //image
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 90;
     canvas.height = 90;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "60px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -170,7 +170,7 @@ export class ChangeCustomerComponent implements OnInit, OnDestroy {
     } else {
       context.fillText(initials.toUpperCase(), 25, 65);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }

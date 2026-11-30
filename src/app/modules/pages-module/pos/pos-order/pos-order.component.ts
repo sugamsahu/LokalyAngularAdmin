@@ -43,7 +43,7 @@ import { ItemDescriptionComponent } from '../../model/item-description-model/ite
 export class PosOrderComponent implements OnInit, OnDestroy {
   generalSetting = JSON.parse(localStorage.getItem('LoggedUserSettings'));
   customerdetails: any;
-  screenfull: boolean = true;
+  screenfull = true;
   elem;
   main: any;
   global_currency: any;
@@ -67,22 +67,22 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   tabGroup;
   @ViewChild('sub_cat_tabGroup')
   sub_cat_tabGroup;
-  selecteditemsqty: number = 0;
+  selecteditemsqty = 0;
   categoryList: any = [];
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
   selectedCategory: any = {
     label: "",
     value: "",
   };
-  page: number = 1;
+  page = 1;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
-  search: string = "";
-  count: number = 0;
+  search = "";
+  count = 0;
   tableSize: number = environment.tableSize;
   session_store_id = localStorage.getItem("adminselectedstore");
-  totalCount: number = 0;
+  totalCount = 0;
   categoryGridData: any = [];
-  noData: boolean = true;
+  noData = true;
   gridData: any = [];
   gridDataPage: any = [];
   SelectedQty: number;
@@ -90,7 +90,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   SelectedItemsCombo: any = [];
   last_used_addon_choice: any;
   selectedItemAddonChoicesLst: any = [];
-  isNewAddCombo: boolean = false;
+  isNewAddCombo = false;
   tax_calculation_address = Number(this.generalSetting.tax_calculation_address);
   deliveryAddress;
   billingAddress;
@@ -104,15 +104,15 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   init_filter_data: any;
   filters: any;
   clearFilter: any = true;
-  showFilters: boolean = false;
+  showFilters = false;
   @ViewChild('scroll') private scr: ElementRef;
-  scrollTimeout: number = 100;
+  scrollTimeout = 100;
   scrollTimer: any;
   scrollTop: number;
   scrollHeight: number;
   elementHeight: number;
-  scrolling: boolean = false;
-  atBottom: boolean = false;
+  scrolling = false;
+  atBottom = false;
   sorted: any = 1
   swipeLimitWidth = 80;
   connectEdges = true;
@@ -121,9 +121,9 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   added_items: any = [];
   subCategoryList: any[];
   SelectedItems: any = [];
-  fullScreenDisplay: boolean = false;
+  fullScreenDisplay = false;
   chr_lnth: any = 13;
-  is_open_sidebar: boolean = false;
+  is_open_sidebar = false;
   private destroy$ = new Subject();
   receivedSelectedItems: any[] = [];
   itemtotal: any = 0.00;
@@ -131,8 +131,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   taxPrice: any = 0.00;
   packagingCharges: any = 0;
   grandtotal: any = 0;
-  selecteditemscount: number = 0;
-  prescription: number = 0;
+  selecteditemscount = 0;
+  prescription = 0;
   originalWalletBalance = 0.0;
   deliverycharge: any = 0;
   storedeliverysettings: any = [];
@@ -297,8 +297,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   getSearchHistory() {
-    var cookies = this.cookieService.get("pos_recentsearch");
-    var data: any = cookies.split(",");
+    const cookies = this.cookieService.get("pos_recentsearch");
+    let data: any = cookies.split(",");
     if (data == "") {
       data = [];
     }
@@ -307,10 +307,10 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   setCookie(search) {
     if (this.options.length > 4) {
-      var first = this.options[0];
-      var newNum = search;
+      let first = this.options[0];
+      const newNum = search;
       for (let i = 1; i < this.options.length; i++) {
-        var temp = null;
+        let temp = null;
         temp = this.options[i];
         this.options[i] = first;
         first = temp;
@@ -321,7 +321,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     } else {
       this.options.unshift(search)
     }
-    var data: any = this.options;
+    const data: any = this.options;
     this.cookieService.set("pos_recentsearch", data);
   }
 
@@ -347,7 +347,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   searchFun() {
-    var value = this.myControl.value;
+    const value = this.myControl.value;
     this.options.forEach((el) => {
       if (value == el) {
         this.search = el;
@@ -401,7 +401,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   //Change customer
   change_customer() {
-    var note = this.translate.instant('ANY_OFFER_OR_WALLET_APPLIED_WILL_NOT_BE_SAVED');
+    let note = this.translate.instant('ANY_OFFER_OR_WALLET_APPLIED_WILL_NOT_BE_SAVED');
     if (this.isdisplayWallet == 0) {
       note = this.translate.instant('ANY_OFFER_APPLIED_WILL_NOT_BE_SAVED');
     }
@@ -475,15 +475,15 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   openfilter() {
-    var hide_sub_category = true;
+    let hide_sub_category = true;
     if (this.selectedSubcategory) {
       if (this.selectedSubcategory.sub_category_id == 0) {
         hide_sub_category = false;
       }
     }
 
-    var tempcat: any
-    var hide_cat = true
+    let tempcat: any
+    let hide_cat = true
     if (this.selectedCategory.value != 0 && this.init_filter_data.categories != null) {
       tempcat = this.categoryListLocal.filter((x) => x.category_id == this.selectedCategory.value)
       if (this.filters) {
@@ -588,7 +588,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       next: (response: any) => {
         if (response.status == 1) {
           this.categoryListLocal = response.data;
-          var allCategory = {
+          const allCategory = {
             label: "All",
             value: 0,
             image: "",
@@ -597,8 +597,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
           this.categoryList.push(allCategory);
           this.categoryListLocal.forEach((item, i) => {
             if (item.count > 0) {
-              var categoryLable = item.category_name;
-              var data = { label: categoryLable, value: item.category_id, image: item.category_id == 2 ? this.generalSetting.combo_category_image : item.category_id == 1 ? this.generalSetting.best_seller_category_image : item.category_image, sub_categories: item.sub_categories };
+              const categoryLable = item.category_name;
+              const data = { label: categoryLable, value: item.category_id, image: item.category_id == 2 ? this.generalSetting.combo_category_image : item.category_id == 1 ? this.generalSetting.best_seller_category_image : item.category_image, sub_categories: item.sub_categories };
               this.categoryList.push(data);
             }
           });
@@ -627,7 +627,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   tabChanged(event) {
-    var category: any = this.categoryList[event.index];
+    const category: any = this.categoryList[event.index];
     this.changeCategory(category);
   }
 
@@ -652,19 +652,19 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   //Get img
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "18px Arial";
     context.fillStyle = "#FFFFFF";
     context.textAlign = "left";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -672,7 +672,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -689,7 +689,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   tabChanged_sub(event) {
-    var subcat: any = this.subCategoryList[event.index];
+    const subcat: any = this.subCategoryList[event.index];
     this.changeSubCategory(subcat);
   }
 
@@ -706,7 +706,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     this.scrollTop = e.srcElement.scrollTop;
     this.scrollHeight = e.srcElement.scrollHeight;
     this.elementHeight = e.srcElement.clientHeight;
-    var temp = this.scrollHeight - (this.elementHeight + this.scrollTop);
+    const temp = this.scrollHeight - (this.elementHeight + this.scrollTop);
     if (temp < 5) {
       this.atBottom = true;
       this.handleScrollBottom();
@@ -718,7 +718,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   handleScrollBottom() {
     if (this.totalCount !== this.gridDataPage.length) {
-      var nextPage = this.page + 1;
+      const nextPage = this.page + 1;
       if (this.totalCount >= 30) { // last page logic need to be implement when count error fix
         this.getItemList(nextPage);
       } else {
@@ -753,7 +753,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       });
 
       addonChoicesItem.discounted_price = addonChoicesItem.discountedprice == undefined ? addonChoicesItem.discounted_price : addonChoicesItem.discountedprice
-      var itemChoice = {
+      const itemChoice = {
         discountedprice: addonChoicesItem.discounted_price,
         discounted_price: addonChoicesItem.discounted_price,
         min_qty: addonChoicesItem.min_qty,
@@ -793,8 +793,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       }
 
       var price = Number(addonChoicesItem.discounted_price);
-      var item_price = Number(addonChoicesItem.item_price);
-      var choices_addons = [];
+      let item_price = Number(addonChoicesItem.item_price);
+      const choices_addons = [];
 
       itemChoice.choices?.forEach((choice: any) => {
         choice.choice_prices.forEach((choicePrice: any) => {
@@ -807,7 +807,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       });
 
       itemChoice.addons?.forEach((addon: any) => {
-        var addonName = '';
+        let addonName = '';
         addon.addon_prices.forEach((addonsPrice: any) => {
           if (addonsPrice.is_added == true) {
             price += Number(addonsPrice.price);
@@ -869,7 +869,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   addNewAddOnChoice() {
-    var found = this.modelNewItem;
+    const found = this.modelNewItem;
     this.openSelectAddonChoices(found, found.addons, found.choices);
   }
 
@@ -893,7 +893,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
     this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-    var price = Number(selectedItem.discounted_price) + ((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
+    const price = Number(selectedItem.discounted_price) + ((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
     this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
     if (this.offer_code) {
       this.ValidOfferCode(this.offer_code)
@@ -908,7 +908,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach((choice) => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(
@@ -924,7 +924,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach((addon) => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         });
@@ -949,7 +949,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
           }
         });
 
-        var itemcombo = {
+        const itemcombo = {
           discountedprice: userSelectedCombo.discounted_price,
           discounted_price: userSelectedCombo.discounted_price,
           item_id: userSelectedCombo.item_id,
@@ -976,7 +976,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
         };
         item.quantity = itemcombo.quantity;
         var price = Number(userSelectedCombo.item_variants[0].item_price);
-        var choices_addons = [];
+        let choices_addons = [];
 
         if (itemcombo.combo_variants) {
           itemcombo.combo_variants.forEach((combo: any) => {
@@ -991,7 +991,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             });
 
             combo.addons?.forEach((addon: any) => {
-              var addonName = '';
+              let addonName = '';
               addon.addon_prices.forEach((addonsPrice: any) => {
                 if (addonsPrice.is_added == true) {
                   price += Number(addonsPrice.price);
@@ -1018,7 +1018,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
           });
 
           itemcombo.addons.forEach((addon: any) => {
-            var addonName = '';
+            let addonName = '';
             addon.addon_prices.forEach((addonsPrice: any) => {
               if (addonsPrice.is_added == true) {
                 price += Number(addonsPrice.price);
@@ -1050,14 +1050,14 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
           if (this.deliverytype == 1) {
             if (this.storedeliverysettings.delivery_charge_type == 1) {
-              this.deliverycharge = 0.00;;
+              this.deliverycharge = 0.00;
             }
             else {
               if (parseFloat(this.itemtotal) >= parseFloat(this.storedeliverysettings.min_order_amount)) {
                 this.deliverycharge = 0.00;
               }
               else {
-                this.deliverycharge = 0.00;;
+                this.deliverycharge = 0.00;
               }
             }
             this.grandtotal = (parseFloat(this.deliverycharge) + parseFloat(this.itemtotal) + parseFloat(this.taxAndChargesTotal)).toFixed(2);
@@ -1097,7 +1097,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   addNewCombo() {
-    var combo_item = this.modelNewItem;
+    const combo_item = this.modelNewItem;
     this.openSelectComboItems(combo_item);
     this.isNewAddCombo = true;
   }
@@ -1122,7 +1122,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
     this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-    var price = Number(selectedItem.discounted_price) + ((Number(selectedItem.price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
+    const price = Number(selectedItem.discounted_price) + ((Number(selectedItem.price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
     this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
     if (this.offer_code) {
       this.ValidOfferCode(this.offer_code)
@@ -1145,7 +1145,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   Getitems(newPage, addons?, choices?) {
     this.gridData.forEach((item) => {
-      var found: any = [];
+      const found: any = [];
       this.SelectedItems.forEach((el) => {
         if (item.item_variants_id == el.item_variants_id) {
           found[0] = el;
@@ -1182,10 +1182,10 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       }
     });
 
-    var start = 1 * 20 - 20;
+    const start = 1 * 20 - 20;
     this.gridDataPage = [];
-    var j = 0;
-    for (var i = 0; i < this.gridData.length; i++) {
+    let j = 0;
+    for (let i = 0; i < this.gridData.length; i++) {
       if (i >= start) {
         if (
           this.gridData[i].SelectedQty == null ||
@@ -1240,18 +1240,18 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   deleteModalFunction(selected) {
-    var tot: any = $("#item" + selected.item_variants_id.toString()).val();
+    let tot: any = $("#item" + selected.item_variants_id.toString()).val();
     tot = Number(tot) - 1;
     $("#item" + selected.item_variants_id.toString()).val(tot);
 
     this.selecteditemsqty -= 1;
 
-    var found = this.gridData.filter(
+    const found = this.gridData.filter(
       (x) => x.item_variants_id == selected.item_variants_id
     )[0];
 
     if (found != null || found != undefined) {
-      var length = this.selectedItemAddonChoicesLst.filter(
+      const length = this.selectedItemAddonChoicesLst.filter(
         (x) => x.item_variants_id == selected.item_variants_id
       ).length;
       found.Selected = length != undefined ? (length > 1 ? 1 : 0) : 0;
@@ -1273,8 +1273,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     this.SelectedItems = this.SelectedItems.filter(
       (el) => el.item_variants_id != selected.item_variants_id
     );
-    for (var i = 0; i < this.selectedItemAddonChoicesLst.length; i++) {
-      var additem = {
+    for (let i = 0; i < this.selectedItemAddonChoicesLst.length; i++) {
+      const additem = {
         item_id: this.selectedItemAddonChoicesLst[i].item_id,
         item_variants_id: this.selectedItemAddonChoicesLst[i].item_variants_id,
         item_name: this.selectedItemAddonChoicesLst[i].item_name,
@@ -1302,7 +1302,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   deleteItem(deleteItem, addon, choice) {
     this.SelectedItems.forEach((item) => {
       if (item.item_variants_id == deleteItem.item_variants_id) {
-        var found: any = [];
+        const found: any = [];
 
         this.gridData.forEach((i) => {
           if (i.item_variants_id == item.item_variants_id) {
@@ -1329,12 +1329,12 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       this.spinner = true;
       this.page = page;
 
-      var search = "";
+      let search = "";
       if (this.search != "" && this.search != undefined && this.search != null) {
         search = this.search;
       }
       if (search != "") {
-        var temp = false;
+        let temp = false;
         this.options.forEach((element) => {
           if (element == search) {
             temp = true;
@@ -1345,7 +1345,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
         }
       }
 
-      var data: any = {
+      const data: any = {
         store_id: this.loginUserStore.store_id,
         page: this.page,
         categories: this.selectedCategory ? this.selectedCategory.value : 0,
@@ -1392,10 +1392,10 @@ export class PosOrderComponent implements OnInit, OnDestroy {
         data.min_price = this.filters.priceValue ? this.filters.priceValue : 0;
 
         if (this.filters.item_avaibility) {
-          let inStock = this.filters?.item_avaibility?.filter(
+          const inStock = this.filters?.item_avaibility?.filter(
             (x) => x.value == 0
           )[0];
-          let outOfStock = this.filters?.item_avaibility?.filter(
+          const outOfStock = this.filters?.item_avaibility?.filter(
             (x) => x.value == 1
           )[0];
 
@@ -1455,7 +1455,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             this.gridData = [];
 
             // filter
-            var filterData = response.filter_data;
+            const filterData = response.filter_data;
 
             if (filterData?.categories?.length > 0) {
               filterData.categories.splice(0, 0, {
@@ -1477,13 +1477,13 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
             this.categoryGridData.forEach((category) => {
               category.item_variants.forEach((varient) => {
-                var found = this.SelectedItems.filter(item => item.item_variants_id === varient.item_variants_id)[0];
-                var default_image: any;
+                const found = this.SelectedItems.filter(item => item.item_variants_id === varient.item_variants_id)[0];
+                let default_image: any;
                 if (varient.item_image_ids) {
-                  var variant_image: any = varient.item_image_ids.split(',');
+                  const variant_image: any = varient.item_image_ids.split(',');
                   default_image = category.item_images.filter((img: any) => img.item_image_id == variant_image[0])[0];
                 }
-                var itemdata: any = {
+                const itemdata: any = {
                   item_images: category?.item_images,
                   avg_rating: category.avg_rating,
                   unit_quantity: parseFloat(varient.unit_quantity),
@@ -1541,17 +1541,17 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             if (this.searchItem == true) { }
             else {
               this.SelectedItems.forEach((item) => {
-                var found = this.gridData.filter(
+                const found = this.gridData.filter(
                   (x) => x.item_variants_id == item.item_variants_id
                 )[0];
 
                 if (found != null || found != undefined) {
-                  var found123 = this.SelectedItems.filter(
+                  const found123 = this.SelectedItems.filter(
                     (el) => el.item_variants_id == item.item_variants_id
                   );
                   if (found123.length > 1) {
-                    var qty = 0;
-                    for (var j = 0; j < found123.length; j++) {
+                    let qty = 0;
+                    for (let j = 0; j < found123.length; j++) {
                       qty += parseInt(item.quantity);
                     }
                     found.Selected = 1;
@@ -1606,7 +1606,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   // sort
   sortAPISide(columnName) {
     this.sortKey = columnName;
-    var temp = cloneDeep(this.isOrderBy);
+    const temp = cloneDeep(this.isOrderBy);
     if (temp == 1) {
       this.isOrderBy = 2
     }
@@ -1671,7 +1671,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     } else {
       return false;
     }
-  };
+  }
 
   async getStoreDeliverySettings() {
     const data = {
@@ -1695,7 +1695,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   /** Tool tip, tax and charges  */
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -1729,11 +1729,11 @@ export class PosOrderComponent implements OnInit, OnDestroy {
         "</div>";
     }
     return trustedTooltipHtml(taxAndChargesTotalToolTip);
-  };
+  }
 
   //Get pos settings
   async get_pos_settings() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     await this.PosSeetingService.getPOSSettings(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -1767,13 +1767,13 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   ProcessPaymentMethods(payments) {
     this.paymentMethodList = [{ name: 'Multiple' }];
     payments.forEach((value) => {
-      var name;
+      let name;
       if (value.max_order_value > 0.00) {
         name = value.pos_method_name + ' ' + '(Max : ' + this.priceFormatter(value.max_order_value) + ')'
       } else {
         name = value.pos_method_name;
       }
-      var payoption = {
+      const payoption = {
         id: value.payment_method_id,
         name: name,
         maxordervalue: value.max_order_value,
@@ -1793,10 +1793,10 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     });
   }
 
-  searchItem: boolean = false;
+  searchItem = false;
   incrementValue(item, add, choice) {
     this.SelectedAdminSeller = null;
-    var itemdetails = JSON.stringify(item);
+    const itemdetails = JSON.stringify(item);
     this.modelNewItem = itemdetails;
     if (this.searchItem == true) {
     }
@@ -1809,13 +1809,13 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   updateItemQuantity(item, add, choice) {
     if (item.is_choice_addon != null) {
-      var found123 = this.SelectedItemsAddOnsChoices.filter(x => x.item_variants_id === item.item_variants_id);
+      const found123 = this.SelectedItemsAddOnsChoices.filter(x => x.item_variants_id === item.item_variants_id);
       if (found123 != null && found123 != undefined && found123.length > 0) {
-        var found45 = found123[found123.length - 1];
-        var found46 = JSON.stringify(found45);
-        var found = JSON.parse(found46);
+        const found45 = found123[found123.length - 1];
+        const found46 = JSON.stringify(found45);
+        const found = JSON.parse(found46);
         var price = found.discounted_price != '' || found.discounted_price != undefined ? parseFloat(found.discounted_price) : parseFloat(found.item_price);
-        var choices_addons = [];
+        const choices_addons = [];
 
         if (found.choices != null) {
           found.choices.forEach((choice: any) => {
@@ -1830,7 +1830,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
         if (found.addons != null) {
           found.addons.forEach((addon: any) => {
-            var addonName = '';
+            let addonName = '';
             addon.addon_prices.forEach((addonPrice: any) => {
               if (addonPrice.is_added == true) {
                 price += parseFloat(addonPrice.price);
@@ -1876,13 +1876,13 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     }
 
     if (item.is_combo == "1") {
-      var findSelectedComboItem = this.SelectedItemsCombo.filter(x => x.item_variants_id === item.item_variants_id);
+      const findSelectedComboItem = this.SelectedItemsCombo.filter(x => x.item_variants_id === item.item_variants_id);
       if (findSelectedComboItem != null && findSelectedComboItem != undefined && findSelectedComboItem.length > 0) {
-        var findSelectedComboItem1 = findSelectedComboItem[findSelectedComboItem.length - 1];
+        const findSelectedComboItem1 = findSelectedComboItem[findSelectedComboItem.length - 1];
         var price = findSelectedComboItem1.discounted_price != '' || findSelectedComboItem1.discounted_price != undefined ? parseFloat(findSelectedComboItem1.discounted_price) : parseFloat(findSelectedComboItem1.item_price);
         if (findSelectedComboItem1.combo_variants.length > 0) {
           findSelectedComboItem1.combo_variants.forEach((combo: any) => {
-            var choices_addons = [];
+            const choices_addons = [];
             combo.choices.forEach((choice: any) => {
               choice.choice_prices.forEach((choicePrice: any) => {
                 if (choicePrice.is_added == true) {
@@ -1893,7 +1893,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             });
 
             combo.addons.forEach((addon: any) => {
-              var addonName = '';
+              let addonName = '';
               addon.addon_prices.forEach((addonsPrice: any) => {
                 if (addonsPrice.is_added == true) {
                   price += Number(addonsPrice.price);
@@ -1936,7 +1936,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
               }
               item.SelectedQty = item.quantity;
               this.selectItem(item, add, choice);
-              var value = parseInt(item.SelectedQty, 10);
+              let value = parseInt(item.SelectedQty, 10);
               value = isNaN(value) ? 0 : value;
               value++;
               item.SelectedQty = value;
@@ -2024,7 +2024,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     if (selectedItem[selectedItem.length - 1].is_combo == "1") {
       this.modelNewItem = {};
       this.modelNewItem = cloneDeep(selectedItem[selectedItem.length - 1]);
-      var findSelectedComboItem1 = selectedItem[selectedItem.length - 1];
+      const findSelectedComboItem1 = selectedItem[selectedItem.length - 1];
       this.last_used_addon_choice = findSelectedComboItem1;
       this.openLastCombo();
     } else if (selectedItem[selectedItem.length - 1].is_choice_addon != null) {
@@ -2039,7 +2039,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       this.taxPrice = this.taxPrice + Number(((Number(selectedItem[selectedItem.length - 1].discounted_price) * selectedItem[selectedItem.length - 1].tax) / 100) * selectedItem[selectedItem.length - 1].quantity);
       this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
       this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
-      var price = Number(selectedItem[selectedItem.length - 1].discounted_price * selectedItem[selectedItem.length - 1].quantity) + Number(((Number(selectedItem[selectedItem.length - 1].discounted_price) * selectedItem[selectedItem.length - 1].tax) / 100) * selectedItem[selectedItem.length - 1].quantity) + (Number(selectedItem[selectedItem.length - 1].packaging * selectedItem[selectedItem.length - 1].quantity));
+      const price = Number(selectedItem[selectedItem.length - 1].discounted_price * selectedItem[selectedItem.length - 1].quantity) + Number(((Number(selectedItem[selectedItem.length - 1].discounted_price) * selectedItem[selectedItem.length - 1].tax) / 100) * selectedItem[selectedItem.length - 1].quantity) + (Number(selectedItem[selectedItem.length - 1].packaging * selectedItem[selectedItem.length - 1].quantity));
       this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
     }
 
@@ -2052,7 +2052,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   async ValidOfferCode(offerCode) {
-    var data = {
+    const data = {
       amount: this.itemtotal,
       discount_code: offerCode,
       order_type: 3,
@@ -2073,8 +2073,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
               this.toastr.success(response.message);
             }
 
-            var ValidOfferCode = response.data;
-            var DiffranceOfferDicount = Number(ValidOfferCode.offer_discount).toFixed(2);
+            const ValidOfferCode = response.data;
+            const DiffranceOfferDicount = Number(ValidOfferCode.offer_discount).toFixed(2);
             if (this.offer_code) {
               this.grandtotal = Number(Number(this.grandtotal) + Number(DiffranceOfferDicount)).toFixed(2);
             }
@@ -2138,7 +2138,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   async GetCustomerWalletBalance() {
-    var data = {
+    const data = {
       user_id: this.customerdetails.customer_user_id,
     }
 
@@ -2161,7 +2161,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   async GetOnGoingStoreOffers() {
-    var data = {
+    const data = {
       is_store_listing: 0,
       store_id: this.sellerDetails.store_id,
       user_id: this.customerdetails.customer_user_id,
@@ -2176,8 +2176,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             this.offerList = response.data;
             this.getStoreDeliverySettings();
             this.offerList.forEach((item: any) => {
-              var from = item.validity.split(' ')[0]
-              var fromDate;
+              const from = item.validity.split(' ')[0]
+              let fromDate;
               if (this.main.DateFormate.split(' ')[0] == 'DD-MM-YYYY') {
                 fromDate = item.validity.substr(5, 11)
               } else {
@@ -2218,7 +2218,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       this.SelectedItems.forEach((item: any) => {
         if (item.item_variants_id == event.item_variants_id) {
           this.modelNewItem = cloneDeep(item);
-          var findSelectedComboItem1 = item;
+          const findSelectedComboItem1 = item;
           this.last_used_addon_choice = findSelectedComboItem1;
         }
       });
@@ -2358,7 +2358,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
             this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-            var price = Number(selectedItem.discounted_price * selectedItem.quantity) + Number(((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) * selectedItem.quantity) + (Number(selectedItem.packaging * selectedItem.quantity));
+            const price = Number(selectedItem.discounted_price * selectedItem.quantity) + Number(((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) * selectedItem.quantity) + (Number(selectedItem.packaging * selectedItem.quantity));
             this.grandtotal = Number(Number(this.grandtotal) - Number(price)).toFixed(2);
 
             this.SelectedItems.forEach((item: any) => {
@@ -2483,7 +2483,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
             this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
             this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-            var price = Number(selectedItem.discounted_price * selectedItem.quantity) + Number(((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) * selectedItem.quantity) + (Number(selectedItem.packaging * selectedItem.quantity));
+            const price = Number(selectedItem.discounted_price * selectedItem.quantity) + Number(((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) * selectedItem.quantity) + (Number(selectedItem.packaging * selectedItem.quantity));
             this.grandtotal = Number(Number(this.grandtotal) - Number(price)).toFixed(2);
             selectedItem.quantity = 0;
 
@@ -2599,7 +2599,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     if (selectedItem.is_combo == "1") {
       this.modelNewItem = {};
       this.modelNewItem = cloneDeep(selectedItem);
-      var findSelectedComboItem1 = selectedItem;
+      const findSelectedComboItem1 = selectedItem;
 
       this.last_used_addon_choice = findSelectedComboItem1;
       this.openLastCombo();
@@ -2755,7 +2755,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
     this.paymentM.selected = item;
     if (boolean != 'true') {
       if (item.name == 'Multiple') {
-        var data = {
+        const data = {
           paymentMethod: null,
           payment_transaction_id: null,
           amount: null
@@ -2952,7 +2952,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       return;
     }
 
-    var note = 'Any offer or wallet applied will not be saved.'
+    let note = 'Any offer or wallet applied will not be saved.'
     if (this.isdisplayWallet == 0) {
       note = 'Any offer applied will not be saved.'
     }
@@ -2976,7 +2976,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   async savecartdetails() {
-    var cartSelectedItems = [];
+    let cartSelectedItems = [];
     cartSelectedItems = cloneDeep(this.SelectedItems);
 
     cartSelectedItems.forEach((item: any) => {
@@ -3002,7 +3002,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
               combo_variants.addons.forEach((addons: any) => {
                 addons.addon_prices.forEach((addon_prices: any) => {
                   if (addon_prices.is_added == true) {
-                    var objAddons = {
+                    const objAddons = {
                       variant_addon_id: addon_prices.variant_addon_id,
                       variant_addon_price_id: addon_prices.variant_addon_price_id
                     }
@@ -3034,7 +3034,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
           item.addons.forEach((addons: any) => {
             addons.addon_prices.forEach((addon_prices: any) => {
               if (addon_prices.is_added == true) {
-                var objAddons = {
+                const objAddons = {
                   variant_addon_id: addon_prices.variant_addon_id,
                   variant_addon_price_id: addon_prices.variant_addon_price_id
                 }
@@ -3048,10 +3048,10 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       }
     });
 
-    var fd = new FormData();
+    const fd = new FormData();
 
-    var cart_type: any = 3;
-    var remove_cart: any = 1;
+    const cart_type: any = 3;
+    const remove_cart: any = 1;
 
     fd.append('user_id', this.customerdetails.customer_user_id == 0 ? this.generalSetting.guest_user_id : this.customerdetails.customer_user_id);
     fd.append('store_id', this.sellerDetails.store_id);
@@ -3095,10 +3095,10 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   //view saved order
   async cartDetails() {
-    var fd = new FormData();
+    const fd = new FormData();
 
-    var cart_type: any = 3;
-    var only_item_name: any = 1;
+    const cart_type: any = 3;
+    const only_item_name: any = 1;
     fd.append('user_id', this.customerdetails.customer_user_id == 0 ? this.generalSetting.guest_user_id : this.customerdetails.customer_user_id);
     fd.append('store_id', this.sellerDetails.store_id);
     fd.append('cart_group_id', this.cart_group_id);
@@ -3112,13 +3112,13 @@ export class PosOrderComponent implements OnInit, OnDestroy {
         next: (response: any) => {
           if (response.status == 1) {
             this.getCategoryList();
-            var cart_item = response.data;
+            const cart_item = response.data;
             this.SelectedItems = []
-            var itemdetails = [];
+            const itemdetails = [];
             cart_item.items.forEach((Item: any) => {
               Item.item_variants.forEach((variant: any) => {
                 if (variant.is_added == 1) {
-                  var item_data: any = {
+                  const item_data: any = {
                     item_id: Item.item_id,
                     item_image: Item.item_image,
                     item_variants_id: variant.item_variants_id,
@@ -3154,7 +3154,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
                     item_data.choices_addons = null;
                   }
 
-                  var choices_addons = [];
+                  let choices_addons = [];
                   if (Item.combo_variants != null) {
                     item_data.combo_variants = Item.combo_variants;
                     if (item_data.combo_variants) {
@@ -3169,7 +3169,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
                         });
 
                         combo.addons.forEach((addon: any) => {
-                          var addonName = '';
+                          let addonName = '';
                           addon.addon_prices.forEach((addonsPrice: any) => {
                             if (addonsPrice.is_added == 1) {
                               addonName = addonName == '' ? addonsPrice.variant_sub_addon_name : (addonName + ', ' + addonsPrice.variant_sub_addon_name);
@@ -3192,7 +3192,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
                     });
 
                     item_data.addons?.forEach((addon: any) => {
-                      var addonName = '';
+                      let addonName = '';
                       addon.addon_prices.forEach((addonsPrice: any) => {
                         if (addonsPrice.is_added == 1) {
                           addonName = addonName == '' ? addonsPrice.variant_sub_addon_name : (addonName + ', ' + addonsPrice.variant_sub_addon_name);
@@ -3221,7 +3221,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
               this.taxPrice = this.taxPrice + Number(((Number(item.discounted_price) * item.tax) / 100) * item.quantity);
               this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
               this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
-              var price = Number(Number(item.discounted_price) * item.quantity);
+              const price = Number(Number(item.discounted_price) * item.quantity);
               this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
             });
             this.grandtotal = Number(Number(this.grandtotal) + Number(this.taxAndChargesTotal)).toFixed(2);
@@ -3292,7 +3292,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
       if (this.paymentMethod.name != 'Multiple') {
         if (parseFloat(this.paymentMethod.maxordervalue) > 0 && parseFloat(this.grandtotal) > parseFloat(this.paymentMethod.maxordervalue)) {
-          var name = this.paymentMethod.name.split('(')[0]
+          let name = this.paymentMethod.name.split('(')[0]
           name = name.split(' ')[0]
           this.toastr.error(this.translate.instant("Max limit for Payment Method (" + name + ") has exceeded"));
           return;
@@ -3345,17 +3345,17 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   PrintDIV(divId: any) {
-    var contents = document.getElementById(divId).innerHTML;
-    var body = document.getElementsByTagName("BODY")[0];
+    const contents = document.getElementById(divId).innerHTML;
+    const body = document.getElementsByTagName("BODY")[0];
 
     //Create a dynamic IFRAME.
-    var frame1: any = document.createElement("IFRAME");
+    const frame1: any = document.createElement("IFRAME");
     frame1.name = "frame1";
     frame1.setAttribute("style", "position:absolute;top:-1000000px");
     body.appendChild(frame1);
 
     //Create a Frame Document.
-    var frameDoc = frame1.contentWindow
+    const frameDoc = frame1.contentWindow
       ? frame1.contentWindow
       : frame1.contentDocument.document
         ? frame1.contentDocument.document
@@ -3396,7 +3396,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   view_item_details(item) {
-    var tem_varient = {
+    const tem_varient = {
       discounted_price: item.discounted_price,
       item_price: item.item_price,
       item_variants_id: item.item_variants_id,
@@ -3407,7 +3407,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
       unit_name: item.unit_name,
       unit_quantity: item.unit_quantity
     }
-    var varientItem: any = [];
+    const varientItem: any = [];
     varientItem.push(tem_varient);
     const modalRef = this.modalService.open(ItemDescriptionComponent, {
       size: "lg-950",
@@ -3453,7 +3453,7 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   removeItemOnOrder(selectedItem) {
-    var filterData = this.SelectedItems.filter((item) => item !== selectedItem);
+    const filterData = this.SelectedItems.filter((item) => item !== selectedItem);
     this.SelectedItems = filterData;
     this.gridDataPage.forEach((item: any) => {
       if (item.item_variants_id == selectedItem.item_variants_id) {
@@ -3493,8 +3493,8 @@ export class PosOrderComponent implements OnInit, OnDestroy {
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return this.global_currency + price + this.amount_seperator + decimal;
       } else {
@@ -3506,14 +3506,14 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   getOfferPercentage(item) {
-    var itemPrice = Number(item.item_price);
-    var discountedPrice = Number(item.discounted_price);
-    var a: any = Number(((itemPrice - discountedPrice) / itemPrice) * 100).toFixed(0);
+    const itemPrice = Number(item.item_price);
+    const discountedPrice = Number(item.discounted_price);
+    const a: any = Number(((itemPrice - discountedPrice) / itemPrice) * 100).toFixed(0);
     return a
   }
 
   getItemOffer(item: any) {
-    var offerValue: any = Number(Number(item.item_price) - Number(item.discounted_price)).toFixed(0);
+    const offerValue: any = Number(Number(item.item_price) - Number(item.discounted_price)).toFixed(0);
     return offerValue
   }
 

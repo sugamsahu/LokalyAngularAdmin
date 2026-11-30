@@ -36,7 +36,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   gridData: any = [];
   global_currency: any;
   @ViewChild(NgSelectComponent) ngSelectComponent: NgSelectComponent;
-  searchItem: boolean = false;
+  searchItem = false;
   modelNewItem: any;
   SelectedItemsAddOnsChoices: any = [];
   last_used_addon_choice: any;
@@ -67,7 +67,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   wallet_amount = 0.0;
   order_amount: any = 0.00;
   walletBalance: any = 0.0;
-  isNewAddCombo: boolean = false;
+  isNewAddCombo = false;
   deliverytype = 1;
   storedeliverysettings: any = [];
   main: any;
@@ -88,7 +88,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   item_tax_type: any;
   style_obj_pos_view_bill: any;
-  allow_destroy: boolean = true;
+  allow_destroy = true;
   amount_seperator = this.generalSetting.amount_seperator;
   show_price_same_font = this.generalSetting.show_price_same_font;
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
@@ -158,7 +158,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     this.SelectedAdminSeller = null;
     this.ngSelectComponent.handleClearClick();
     if (item) {
-      var itemdetails = JSON.stringify(item);
+      const itemdetails = JSON.stringify(item);
       this.modelNewItem = itemdetails;
       if (this.searchItem == true) {
       }
@@ -174,13 +174,13 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
 
   updateItemQuantity(item, add, choice) {
     if (item.is_choice_addon != null) {
-      var found123 = this.SelectedItemsAddOnsChoices.filter(x => x.item_variants_id === item.item_variants_id);
+      const found123 = this.SelectedItemsAddOnsChoices.filter(x => x.item_variants_id === item.item_variants_id);
       if (found123 != null && found123 != undefined && found123.length > 0) {
-        var found45 = found123[found123.length - 1];
-        var found46 = JSON.stringify(found45);
-        var found = JSON.parse(found46);
+        const found45 = found123[found123.length - 1];
+        const found46 = JSON.stringify(found45);
+        const found = JSON.parse(found46);
         var price = found.discounted_price != '' || found.discounted_price != undefined ? parseFloat(found.discounted_price) : parseFloat(found.item_price);
-        var choices_addons = [];
+        const choices_addons = [];
 
         if (found.choices != null) {
           found.choices.forEach((choice: any) => {
@@ -195,7 +195,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
 
         if (found.addons != null) {
           found.addons.forEach((addon: any) => {
-            var addonName = '';
+            let addonName = '';
             addon.addon_prices.forEach((addonPrice: any) => {
               if (addonPrice.is_added == true) {
                 price += parseFloat(addonPrice.price);
@@ -241,13 +241,13 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     }
 
     if (item.is_combo == "1") {
-      var findSelectedComboItem = this.SelectedItemsCombo.filter(x => x.item_variants_id === item.item_variants_id);
+      const findSelectedComboItem = this.SelectedItemsCombo.filter(x => x.item_variants_id === item.item_variants_id);
       if (findSelectedComboItem != null && findSelectedComboItem != undefined && findSelectedComboItem.length > 0) {
-        var findSelectedComboItem1 = findSelectedComboItem[findSelectedComboItem.length - 1];
+        const findSelectedComboItem1 = findSelectedComboItem[findSelectedComboItem.length - 1];
         var price = findSelectedComboItem1.discounted_price != '' || findSelectedComboItem1.discounted_price != undefined ? parseFloat(findSelectedComboItem1.discounted_price) : parseFloat(findSelectedComboItem1.item_price);
         if (findSelectedComboItem1.combo_variants.length > 0) {
           findSelectedComboItem1.combo_variants.forEach((combo: any) => {
-            var choices_addons = [];
+            const choices_addons = [];
             combo.choices.forEach((choice: any) => {
               choice.choice_prices.forEach((choicePrice: any) => {
                 if (choicePrice.is_added == true) {
@@ -258,7 +258,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
             });
 
             combo.addons.forEach((addon: any) => {
-              var addonName = '';
+              let addonName = '';
               addon.addon_prices.forEach((addonsPrice: any) => {
                 if (addonsPrice.is_added == true) {
                   price += Number(addonsPrice.price);
@@ -301,7 +301,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
               }
               item.SelectedQty = item.quantity;
               this.selectItem(item, add, choice);
-              var value = parseInt(item.SelectedQty, 10);
+              let value = parseInt(item.SelectedQty, 10);
               value = isNaN(value) ? 0 : value;
               value++;
               item.SelectedQty = value;
@@ -364,7 +364,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       this.SelectedItems.forEach((item: any) => {
         if (item.item_variants_id == event.item_variants_id) {
           this.modelNewItem = cloneDeep(item);
-          var findSelectedComboItem1 = item;
+          const findSelectedComboItem1 = item;
           this.last_used_addon_choice = findSelectedComboItem1;
         }
       });
@@ -498,7 +498,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   }
 
   addNewAddOnChoice() {
-    var found = this.modelNewItem;
+    const found = this.modelNewItem;
     this.openSelectAddonChoices(found, found.addons, found.choices);
   }
 
@@ -522,7 +522,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
     this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-    var price = Number(selectedItem.discounted_price) + ((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
+    const price = Number(selectedItem.discounted_price) + ((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
     this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
     if (this.offer_code) {
       this.ValidOfferCode(this.offer_code)
@@ -534,7 +534,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
 
   /** Tool tip, tax and charges  */
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -568,7 +568,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
         "</div>";
     }
     return trustedTooltipHtml(taxAndChargesTotalToolTip);
-  };
+  }
 
   openSelectAddonChoices(item, addons, choices) {
     const modalRef = this.modalService.open(SelectAddonChoicesComponent, {
@@ -594,7 +594,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       });
 
       addonChoicesItem.discounted_price = addonChoicesItem.discountedprice == undefined ? addonChoicesItem.discounted_price : addonChoicesItem.discountedprice
-      var itemChoice = {
+      const itemChoice = {
         discountedprice: addonChoicesItem.discounted_price,
         discounted_price: addonChoicesItem.discounted_price,
         min_qty: addonChoicesItem.min_qty,
@@ -634,8 +634,8 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       }
 
       var price = Number(addonChoicesItem.discounted_price);
-      var item_price = Number(addonChoicesItem.item_price);
-      var choices_addons = [];
+      let item_price = Number(addonChoicesItem.item_price);
+      const choices_addons = [];
 
       itemChoice.choices?.forEach((choice: any) => {
         choice.choice_prices.forEach((choicePrice: any) => {
@@ -648,7 +648,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       });
 
       itemChoice.addons?.forEach((addon: any) => {
-        var addonName = '';
+        let addonName = '';
         addon.addon_prices.forEach((addonsPrice: any) => {
           if (addonsPrice.is_added == true) {
             price += Number(addonsPrice.price);
@@ -691,7 +691,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   }
 
   async ValidOfferCode(offerCode) {
-    var data = {
+    const data = {
       amount: this.itemtotal,
       discount_code: offerCode,
       order_type: 3,
@@ -712,8 +712,8 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
               this.toastr.success(response.message);
             }
 
-            var ValidOfferCode = response.data;
-            var DiffranceOfferDicount = Number(ValidOfferCode.offer_discount).toFixed(2);
+            const ValidOfferCode = response.data;
+            const DiffranceOfferDicount = Number(ValidOfferCode.offer_discount).toFixed(2);
             if (this.offer_code) {
               this.grandtotal = Number(Number(this.grandtotal) + Number(DiffranceOfferDicount)).toFixed(2);
             }
@@ -758,7 +758,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach((choice) => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(
@@ -774,7 +774,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach((addon) => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         });
@@ -827,7 +827,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   }
 
   addNewCombo() {
-    var combo_item = this.modelNewItem;
+    const combo_item = this.modelNewItem;
     this.openSelectComboItems(combo_item);
     this.isNewAddCombo = true;
   }
@@ -852,7 +852,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
     this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-    var price = Number(selectedItem.discounted_price) + ((Number(selectedItem.price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
+    const price = Number(selectedItem.discounted_price) + ((Number(selectedItem.price) * selectedItem.tax) / 100) + (Number(selectedItem.packaging));
     this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
     if (this.offer_code) {
       this.ValidOfferCode(this.offer_code)
@@ -878,7 +878,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
           }
         });
 
-        var itemcombo = {
+        const itemcombo = {
           discountedprice: userSelectedCombo.discounted_price,
           discounted_price: userSelectedCombo.discounted_price,
           item_id: userSelectedCombo.item_id,
@@ -905,7 +905,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
         };
         item.quantity = itemcombo.quantity;
         var price = Number(userSelectedCombo.item_variants[0].item_price);
-        var choices_addons = [];
+        let choices_addons = [];
 
         if (itemcombo.combo_variants) {
           itemcombo.combo_variants.forEach((combo: any) => {
@@ -920,7 +920,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
             });
 
             combo.addons?.forEach((addon: any) => {
-              var addonName = '';
+              let addonName = '';
               addon.addon_prices.forEach((addonsPrice: any) => {
                 if (addonsPrice.is_added == true) {
                   price += Number(addonsPrice.price);
@@ -947,7 +947,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
           });
 
           itemcombo.addons.forEach((addon: any) => {
-            var addonName = '';
+            let addonName = '';
             addon.addon_prices.forEach((addonsPrice: any) => {
               if (addonsPrice.is_added == true) {
                 price += Number(addonsPrice.price);
@@ -979,14 +979,14 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
 
           if (this.deliverytype == 1) {
             if (this.storedeliverysettings.delivery_charge_type == 1) {
-              this.deliverycharge = 0.00;;
+              this.deliverycharge = 0.00;
             }
             else {
               if (parseFloat(this.itemtotal) >= parseFloat(this.storedeliverysettings.min_order_amount)) {
                 this.deliverycharge = 0.00;
               }
               else {
-                this.deliverycharge = 0.00;;
+                this.deliverycharge = 0.00;
               }
             }
             this.grandtotal = (parseFloat(this.deliverycharge) + parseFloat(this.itemtotal) + parseFloat(this.taxAndChargesTotal)).toFixed(2);
@@ -1039,7 +1039,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     if (selectedItem[selectedItem.length - 1].is_combo == "1") {
       this.modelNewItem = {};
       this.modelNewItem = cloneDeep(selectedItem[selectedItem.length - 1]);
-      var findSelectedComboItem1 = selectedItem[selectedItem.length - 1];
+      const findSelectedComboItem1 = selectedItem[selectedItem.length - 1];
       this.last_used_addon_choice = findSelectedComboItem1;
       this.openLastCombo();
     } else if (selectedItem[selectedItem.length - 1].is_choice_addon != null) {
@@ -1054,7 +1054,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       this.taxPrice = this.taxPrice + Number(((Number(selectedItem[selectedItem.length - 1].discounted_price) * selectedItem[selectedItem.length - 1].tax) / 100) * selectedItem[selectedItem.length - 1].quantity);
       this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
       this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
-      var price = Number(selectedItem[selectedItem.length - 1].discounted_price * selectedItem[selectedItem.length - 1].quantity) + Number(((Number(selectedItem[selectedItem.length - 1].discounted_price) * selectedItem[selectedItem.length - 1].tax) / 100) * selectedItem[selectedItem.length - 1].quantity) + (Number(selectedItem[selectedItem.length - 1].packaging * selectedItem[selectedItem.length - 1].quantity));
+      const price = Number(selectedItem[selectedItem.length - 1].discounted_price * selectedItem[selectedItem.length - 1].quantity) + Number(((Number(selectedItem[selectedItem.length - 1].discounted_price) * selectedItem[selectedItem.length - 1].tax) / 100) * selectedItem[selectedItem.length - 1].quantity) + (Number(selectedItem[selectedItem.length - 1].packaging * selectedItem[selectedItem.length - 1].quantity));
       this.grandtotal = Number(Number(this.grandtotal) + Number(price)).toFixed(2);
     }
 
@@ -1072,7 +1072,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
     if (selectedItem.is_combo == "1") {
       this.modelNewItem = {};
       this.modelNewItem = cloneDeep(selectedItem);
-      var findSelectedComboItem1 = selectedItem;
+      const findSelectedComboItem1 = selectedItem;
 
       this.last_used_addon_choice = findSelectedComboItem1;
       this.openLastCombo();
@@ -1205,7 +1205,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
             this.taxAndChargesTotalToolTip = this.taxAndChargesToolTip(this.global_currency, this.packagingCharges, this.taxPrice);
             this.taxAndChargesTotal = Number(Number(this.taxPrice) + Number(this.packagingCharges)).toFixed(2);
 
-            var price = Number(selectedItem.discounted_price * selectedItem.quantity) + Number(((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) * selectedItem.quantity) + (Number(selectedItem.packaging * selectedItem.quantity));
+            const price = Number(selectedItem.discounted_price * selectedItem.quantity) + Number(((Number(selectedItem.discounted_price) * selectedItem.tax) / 100) * selectedItem.quantity) + (Number(selectedItem.packaging * selectedItem.quantity));
             this.grandtotal = Number(Number(this.grandtotal) - Number(price)).toFixed(2);
             selectedItem.quantity = 0;
 
@@ -1320,7 +1320,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   removeItemOnOrder(selectedItem) {
     this.SelectedItems.reverse(); //for reverse
 
-    var filterData = this.SelectedItems.filter((item) => item !== selectedItem);
+    const filterData = this.SelectedItems.filter((item) => item !== selectedItem);
     this.SelectedItems = filterData;
     this.gridDataPage.forEach((item: any) => {
       if (item.item_variants_id == selectedItem.item_variants_id) {
@@ -1444,7 +1444,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
 
   continue() {
     this.allow_destroy = false;
-    var data: any = {};
+    const data: any = {};
     data.selecteditemsqty = this.selecteditemsqty;
     data.SelectedAdminSeller = this.SelectedAdminSeller;
     data.gridData = this.gridData;
@@ -1522,7 +1522,7 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
 
       if (this.paymentMethod.name != 'Multiple') {
         if (parseFloat(this.paymentMethod.maxordervalue) > 0 && parseFloat(this.grandtotal) > parseFloat(this.paymentMethod.maxordervalue)) {
-          var name = this.paymentMethod.name.split('(')[0]
+          let name = this.paymentMethod.name.split('(')[0]
           name = name.split(' ')[0]
           this.toastr.error(this.translate.instant('Max limit for Payment Method (' + name + ') has exceeded'));
           return;
@@ -1571,14 +1571,14 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
   }
 
   get_selected_items() {
-    var tem_selected_items: any = [];
+    let tem_selected_items: any = [];
     tem_selected_items = this.SelectedItems.reverse();
     return tem_selected_items;
   }
 
   getItemList(search?) {
     this.spinner.show();
-    var data: any = {
+    const data: any = {
       store_id: this.loginUserStore.store_id,
       page: 1,
       categories: 0,
@@ -1597,18 +1597,18 @@ export class PosViewBillComponent implements OnInit, OnDestroy {
       next: (response: any) => {
         if (response.status == 1) {
           this.spinner.hide();
-          var categoryGridData = response.data;
+          const categoryGridData = response.data;
           this.gridData = [];
 
           categoryGridData.forEach((category) => {
             category.item_variants.forEach((varient) => {
-              var found = this.SelectedItems.filter(item => item.item_variants_id === varient.item_variants_id)[0];
-              var default_image: any;
+              const found = this.SelectedItems.filter(item => item.item_variants_id === varient.item_variants_id)[0];
+              let default_image: any;
               if (varient.item_image_ids) {
-                var variant_image: any = varient.item_image_ids.split(',');
+                const variant_image: any = varient.item_image_ids.split(',');
                 default_image = category.item_images.filter((img: any) => img.item_image_id == variant_image[0])[0];
               }
-              var itemdata: any = {
+              const itemdata: any = {
                 item_images: category?.item_images,
                 unit_quantity: parseFloat(varient.unit_quantity),
                 Selected: 0,

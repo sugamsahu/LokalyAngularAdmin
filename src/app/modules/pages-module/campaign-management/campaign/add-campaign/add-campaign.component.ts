@@ -86,7 +86,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var filterObject: any;
+    let filterObject: any;
     if (
       localStorage.getItem("seller_Order_obj") != null &&
       localStorage.getItem("seller_Order_obj") != undefined
@@ -96,7 +96,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
     if (filterObject) {
       this.filter_on = filterObject.isActive.toString();
     }
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -132,7 +132,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
     this.formGroup.controls["Subject"].setValue(null);
     this.formGroup.controls["selectedTemplate"].setValue(null);
     this.formGroup.controls["selectedContactList"].setValue(null);
-    var data = {};
+    const data = {};
     this.TemplateService.getCampaignTemplate(data).subscribe({
       next: (response: any) => {
         this.contactListRecord();
@@ -164,7 +164,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
 
   //contact list
   contactListRecord() {
-    var data = {};
+    const data = {};
     this.ContactListService.getContactList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -201,7 +201,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
 
   //get edit details by id
   editDetails() {
-    var data = {
+    const data = {
       campaign_id: this.campaign_id,
     };
     this.CampaignService.getCampaignList(data).subscribe({
@@ -221,34 +221,34 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
           this.formGroup.controls["Subject"].setValue(response.data.subject);
           this.formGroup.controls["sendtype"].setValue(response.data.send_type.toString());
           if (this.general_setting.date_format_web == 'DD-MM-YYYY HH:mm:ss') {
-            let dateString = response.data.start_date_time?.split(" ")[0]
-            let [day, month, year] = dateString.split('-')
+            const dateString = response.data.start_date_time?.split(" ")[0]
+            const [day, month, year] = dateString.split('-')
             var dateObj = new Date(+year, +month - 1, +day)
             this.formGroup.controls["senddate"].setValue(
               dateObj
             );
           } else {
-            let dateString = response.data.start_date_time?.split(" ")[0]
-            let [month, day, year] = dateString.split('-')
+            const dateString = response.data.start_date_time?.split(" ")[0]
+            const [month, day, year] = dateString.split('-')
             var dateObj = new Date(+year, +month - 1, +day)
             this.formGroup.controls["senddate"].setValue(
               new Date(response.data.start_date_time)
             );
           }
-          var send_on_timeData = response.data.start_date_time?.split(" ")[1]
+          const send_on_timeData = response.data.start_date_time?.split(" ")[1]
           this.formGroup.controls["send_on_time"].setValue((send_on_timeData));
 
           this.onDateChange(this.formGroup.value.senddate);
           if (this.general_setting.date_format_web == 'DD-MM-YYYY HH:mm:ss') {
-            let dateString = response.data.end_date_time?.split(" ")[0]
-            let [day, month, year] = dateString.split('-')
+            const dateString = response.data.end_date_time?.split(" ")[0]
+            const [day, month, year] = dateString.split('-')
             var dateObj = new Date(+year, +month - 1, +day)
             this.formGroup.controls["enddate"].setValue(
               dateObj
             );
           } else {
-            let dateString = response.data.end_date_time?.split(" ")[0]
-            let [month, day, year] = dateString.split('-')
+            const dateString = response.data.end_date_time?.split(" ")[0]
+            const [month, day, year] = dateString.split('-')
             var dateObj = new Date(+year, +month - 1, +day)
             this.formGroup.controls["enddate"].setValue(
               new Date(response.data.end_date_time)
@@ -256,7 +256,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
           }
           if (this.formGroup.value.sendtype == 2) {
             this.do_not_repeat = 1;
-            var SendType = Number(response.data.repeat_type);
+            const SendType = Number(response.data.repeat_type);
             this.formGroup.controls["selectedRepeat"].setValue(SendType);
             this.repeatFormData();
           }
@@ -272,27 +272,27 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
   //send date
   onDateChange(item) {
     if (item) {
-      var date;
+      let date;
       if (item._d) {
         date = item._d;
       } else {
         date = item;
       }
       this.send_date = moment(date).format(this.date_format);
-      var fulldate = this.send_date.split("-");
-      var onlyday = fulldate[0];
-      var onlymomth = fulldate[1];
+      const fulldate = this.send_date.split("-");
+      const onlyday = fulldate[0];
+      const onlymomth = fulldate[1];
 
-      var daynameNO;
+      let daynameNO;
       daynameNO = date.getDay();
 
-      var monthname;
-      var dayname;
-      var getYearData = date.getFullYear();
-      var lastday = (y, m) => {
+      let monthname;
+      let dayname;
+      const getYearData = date.getFullYear();
+      const lastday = (y, m) => {
         return new Date(y, m, 0).getDate();
       }
-      var lastDateData = lastday(getYearData, onlymomth)
+      const lastDateData = lastday(getYearData, onlymomth)
 
       this.translate
         .get([
@@ -484,7 +484,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
       this.toastr.error(this.translate.instant("ENTER_ALL_REQUIRED_FIELDS"));
       return;
     } else {
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("campaign_name", this.formGroup.value.campaign_name);
       formData.append("campaign_type", this.formGroup.value.Type);
@@ -534,7 +534,7 @@ export class AddCampaignComponent implements OnInit, AfterViewInit {
         );
       }
 
-      var data = formData;
+      const data = formData;
 
       this.CampaignService.manageCampaigns(data).subscribe({
         next: (response: any) => {

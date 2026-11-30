@@ -20,7 +20,7 @@ import { ToastrService } from 'ngx-toastr';
 export class HomePageAppComponent implements OnInit {
 
   main;
-  is_active: boolean = false;
+  is_active = false;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   platform_setting = JSON.parse(localStorage.getItem("_platform_setting"));
   business_model = this.platform_setting.business_model;
@@ -53,7 +53,7 @@ export class HomePageAppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.platform_setting = this.platform_setting == null ? this.main.platform_setting : this.platform_setting;
 
     this.homePageConditions();
@@ -61,7 +61,7 @@ export class HomePageAppComponent implements OnInit {
     this.homePageAppForm = this.formBuilder.group({
       'arr': new UntypedFormArray([])
     });
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -90,7 +90,7 @@ export class HomePageAppComponent implements OnInit {
 
   /** Get home page app configuration setting data using service */
   getData() {
-    var data = {
+    const data = {
       environment_for: 1
     }
     this.homePageAppService.getHomeConfigurationSettings(data).subscribe({
@@ -179,7 +179,7 @@ export class HomePageAppComponent implements OnInit {
 
   /** Open ConfirmPasswordComponent modal for confirming password */
   modelSubmit(item) {
-    var homeConfig = item;
+    const homeConfig = item;
     const modalRef = this.modalService.open(ConfirmPasswordComponent, {
       size: "ml",
       // backdrop: 'static',
@@ -195,8 +195,8 @@ export class HomePageAppComponent implements OnInit {
 
   /** Open  ConfirmPasswordComponent and bind data using formArray*/
   onSubmit() {
-    var homeConfig = [];
-    var pass: boolean = true;
+    const homeConfig = [];
+    let pass = true;
     this.homePageAppForm.controls.arr['controls'].forEach(element => {
       if (Number(element.value.content_limit) > 20) {
         pass = false;
@@ -220,7 +220,7 @@ export class HomePageAppComponent implements OnInit {
   }
   /** Saved data by getting it's data from modal  */
   PostData(receivedEntry, homeConfig) {
-    var index = 1;
+    let index = 1;
 
     homeConfig.forEach(el => {
       el.show_order = index;
@@ -229,7 +229,7 @@ export class HomePageAppComponent implements OnInit {
       index++;
     })
 
-    var data = {
+    const data = {
       home_configuration_data: homeConfig,
       password: receivedEntry.pas,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -250,7 +250,7 @@ export class HomePageAppComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     })
   }
@@ -264,7 +264,7 @@ export class HomePageAppComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

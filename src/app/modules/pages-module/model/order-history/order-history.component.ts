@@ -87,7 +87,7 @@ export class OrderHistoryComponent implements OnInit {
   // get order history
   status:any
   async getOrderHistory() {
-    var data = {
+    const data = {
       order_id: this.OrderDetails.order_id,
     };
     await this.orderService.getOrderHistory(data).subscribe({
@@ -96,7 +96,7 @@ export class OrderHistoryComponent implements OnInit {
         if (response?.status == 1) {
           this.orderhistory = response.data.order_history;
           this.orderhistory.forEach((data:any) => {
-            var item_total: any = 0;
+            let item_total: any = 0;
             //Handle items
             data?.items.forEach((element) => {
               //handle item price
@@ -166,7 +166,7 @@ export class OrderHistoryComponent implements OnInit {
   }
 
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +

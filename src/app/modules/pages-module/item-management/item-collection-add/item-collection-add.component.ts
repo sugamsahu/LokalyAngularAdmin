@@ -27,12 +27,12 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
   formGroup: UntypedFormGroup;
   collection_master_list: any = [];
   selected_items: any = [];
-  total_count: number = 0;
+  total_count = 0;
   selectedCollection: any;
   @ViewChild('cursor') cursor: ElementRef;
   userRoleEnum = UserRoles;
-  AllowManageItem: boolean = false;
-  IsStoreManager: boolean = false;
+  AllowManageItem = false;
+  IsStoreManager = false;
   seller_list: any = [];
   iseatery: any;
   is_super_admin: boolean;
@@ -110,7 +110,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
   }
 
   getSellerList() {
-    let data: any = {
+    const data: any = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -135,7 +135,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
   }
 
   getMasterData() {
-    var data = {
+    const data = {
       store_id:
         this.is_super_admin == true
           ? this.formGroup.value.selectedStore.store_id
@@ -173,7 +173,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     }
     this.commonService.getStoreSetting(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -193,7 +193,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
   }
 
   getItemDataById() {
-    var data = {
+    const data = {
       seller_item_collection_id: this.item_group_id,
     };
     this.itemService.getStoreCollectionDetails(data).subscribe({
@@ -322,7 +322,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
         this.scrollToFirstInvalidControl();
       });
     } else {
-      var itemIdlist = "";
+      let itemIdlist = "";
       if (this.selectedCollection.collection_type == 1) {
         if (this.selected_items.length > 1) {
           this.selected_items.forEach((value) => {
@@ -335,7 +335,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit, OnDest
           itemIdlist = itemIdlist.substring(0, itemIdlist.length - 1);
         }
       }
-      var fd = new FormData();
+      const fd = new FormData();
       if (this.item_group_id != undefined) {
         fd.append("seller_item_collection_id", this.item_group_id);
       }

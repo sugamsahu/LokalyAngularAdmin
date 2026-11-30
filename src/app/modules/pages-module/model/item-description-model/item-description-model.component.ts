@@ -133,13 +133,13 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   storeinfo: any = 0;
   @ViewChild("cursor") cursor: ElementRef;
   userRoleEnum = UserRoles;
-  isSuperAdmin: boolean = false;
+  isSuperAdmin = false;
   storeIdOfItemSubmission: any = 0;
-  disableData: boolean = true;
+  disableData = true;
   stock_mgmt: any
   @ViewChild('mySelectElement', { static: false }) mySelectElement: ElementRef;
   @ViewChild('blurFocus') blurFocus: ElementRef;
-  masterItem: boolean = false;
+  masterItem = false;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   review_rating_module: any;
@@ -152,7 +152,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   is_pos: any = false;
   store_type: any;// use for hide and display item type
   CollectionItemList: any = [];
-  description_visible: boolean = false;
+  description_visible = false;
   style_obj_add_edit_variant: any;
   amount_seperator: any;
 
@@ -249,7 +249,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   //get data by item id
   async getItemData() {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("item_id", this.itemId);
     await this.itemService.getItemDetails(fd).subscribe({
       next: (response: any) => {
@@ -263,7 +263,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
             response.data.item_images == null ? [] : response.data.item_images;
           this.varientItem = [];
           this.newItem.item_variants.forEach((value: any) => {
-            var obj: any = {};
+            const obj: any = {};
             obj.packaging_name = value.packaging_name != null ? value.packaging_name : "-";
             obj.packaging_name = obj.packaging_name == "Packaging" ? "-" : obj.packaging_name;
             obj.unit_quantity = parseFloat(value.unit_quantity);
@@ -290,10 +290,10 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
             obj.out_of_stock = value.out_of_stock
             obj.hide_variant = value.hide_variant
 
-            var addedChoices = [];
+            const addedChoices = [];
             if (value.choices !== null) {
               value.choices.forEach((value1: any) => {
-                var adchoice = {
+                const adchoice = {
                   choice_id: value1.default_choice_id,
                   choice_name: value1.variant_choice_name,
                   choice_price_id: value1.default_choice_price_id,
@@ -306,15 +306,15 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
               });
             }
 
-            var addMasterChoice = [];
+            const addMasterChoice = [];
             this.masterChoiceList.forEach((value1: any) => {
               addedChoices.forEach((value2) => {
                 if (value1.choice_id == value2.choice_id) {
-                  var found = addMasterChoice.filter(
+                  const found = addMasterChoice.filter(
                     (x) => x.choice_id == value2.choice_id
                   )[0];
                   if (found == null || found == undefined) {
-                    var ch = {
+                    const ch = {
                       choice_id: value1.choice_id,
                       choice_name: value1.choice_name,
                       description: value1.description,
@@ -330,10 +330,10 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
             obj.selectedChoicePriceList = addMasterChoice;
             obj.displayChoiceList = addedChoices;
 
-            var addedAdd = [];
+            const addedAdd = [];
             if (value.addons != null) {
               value.addons.forEach((value1: any) => {
-                var ad = {
+                const ad = {
                   addon_id: value1.default_addon_id,
                   addon_name: value1.variant_addon_name,
                   addon_price_id: value1.default_addon_price_id,
@@ -346,15 +346,15 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
               });
             }
 
-            var addMasterAddOn = [];
+            const addMasterAddOn = [];
             this.masterAddOnList.forEach((value1: any) => {
               addedAdd.forEach((value2) => {
                 if (value1.addon_id == value2.addon_id) {
-                  var found = addMasterAddOn.filter(
+                  const found = addMasterAddOn.filter(
                     (x) => x.addon_id == value2.addon_id
                   )[0];
                   if (found == null || found == undefined) {
-                    var ad = {
+                    const ad = {
                       addon_id: value1.addon_id,
                       addon_name: value1.addon_name,
                       description: value1.description,
@@ -404,15 +404,15 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
           this.selectedCategoryType = this.categoryByType.filter(
             (x) => x.value == response.data.item_type
           );
-          var newItemTags_ids = [];
+          const newItemTags_ids = [];
           if (this.newItem.item_tags) {
-            var item_tags: any = [];
+            let item_tags: any = [];
             item_tags =
               this.newItem.item_tag.item_tags != ""
                 ? this.newItem.item_tag.item_tags.toString().split(",")
                 : "";
             item_tags.forEach((catID: any) => {
-              var tagDetails = this.tag_item_list.filter(
+              const tagDetails = this.tag_item_list.filter(
                 (x) => x.item_tag_id == catID
               )[0];
               if (tagDetails) {
@@ -421,9 +421,9 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
             });
           }
           this.newItem.tag_ids = newItemTags_ids;
-          var newItemCollection_ids = [];
+          const newItemCollection_ids = [];
           if (this.newItem.item_collection.item_collection_id != "") {
-            var item_collection: any = [];
+            let item_collection: any = [];
             item_collection =
               this.newItem.item_collection.item_collection_id != ""
                 ? this.newItem.item_collection.item_collection_id
@@ -431,7 +431,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
                   .split(",")
                 : "";
             item_collection.forEach((catID: any) => {
-              var collectionDetails = this.CollectionItemList.filter(
+              const collectionDetails = this.CollectionItemList.filter(
                 (x) => x.item_collection_id == Number(catID)
               )[0];
               if (collectionDetails) {
@@ -456,19 +456,19 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   //get master choices list
   getMasterChoiceList() {
-    var data = {};
+    const data = {};
     this.itemService.getMasterChoiceList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           this.masterChoiceList = response.data;
-          for (var i = 0; i < this.masterChoiceList.length; i++) {
-            var field =
+          for (let i = 0; i < this.masterChoiceList.length; i++) {
+            const field =
               "selectedSubChoice" +
               this.masterChoiceList[i].choice_id.toString();
             this[field] = { selected: undefined };
 
             for (
-              var j = 0;
+              let j = 0;
               j < this.masterChoiceList[i].choice_prices.length;
               j++
             ) {
@@ -491,7 +491,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   //get master addon list
   getMasterAddOnList() {
-    var data = {};
+    const data = {};
     this.itemService.getMasterAddOnList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -527,7 +527,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   //get collection item list
   getItemCollectionList() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id
         ? this.main.LoggedUserStoreInfo?.store_id
         : this.session_store_id,
@@ -571,7 +571,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   masterAttributeList: any = [];
   async getMasterAttributes() {
     this.masterAttributeList = [];
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id
         ? this.main.LoggedUserStoreInfo?.store_id
         : this.session_store_id,
@@ -581,7 +581,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach((attribute: any) => {
-            var data: any = {
+            const data: any = {
               attribute_name: attribute.attribute_name,
               item_attribute_id: Number(attribute.item_attribute_id),
               sub_attribute_type: attribute.sub_attribute_type,
@@ -607,11 +607,11 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
                 });
               } else {
                 varient.item_attribute.forEach((attribute: any, i) => {
-                  var objAttributeDetails = this.masterAttributeList.filter(
+                  const objAttributeDetails = this.masterAttributeList.filter(
                     (x) => x.item_attribute_id == attribute.item_attribute_id
                   )[0];
 
-                  var data = {
+                  const data = {
                     selectedAttribute: objAttributeDetails,
                     selectedSubAttribute: [],
                   };
@@ -620,10 +620,10 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
                       .split(",")
                       .map(Number);
                   } else {
-                    var index = 0;
-                    var colorArray = attribute.sub_item_attributes?.split(",");
+                    let index = 0;
+                    const colorArray = attribute.sub_item_attributes?.split(",");
                     colorArray?.forEach((colorCode: any) => {
-                      var objData = { text: colorCode, id: index };
+                      const objData = { text: colorCode, id: index };
                       data.selectedSubAttribute.push(objData);
                       index++;
                     });
@@ -676,8 +676,8 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
         this.getUnitList();
         if (response.status == 1) {
           this.packageingList = response.data;
-          var c = this.packageingList.length + 1;
-          var item: any = {};
+          const c = this.packageingList.length + 1;
+          const item: any = {};
           item.packaging_name = "Packaging";
           item.packaging_id = 0;
           this.packageingList.splice(0, 0, item);
@@ -787,7 +787,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   activateReadMore() {
     this.description_visible = !this.description_visible
     if (!this.description_visible) {
-      var a: any = $("#description-details")?.offset()?.top
+      const a: any = $("#description-details")?.offset()?.top
       $('html, body').animate({
         scrollTop: a - 100
       }, 0);
@@ -806,8 +806,8 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   }
 
   drop(event: CdkDragDrop<any[]>) {
-    var events: any = event
-    var image: any = this.newItem.item_images[events.previousContainer.data.index];
+    const events: any = event
+    let image: any = this.newItem.item_images[events.previousContainer.data.index];
     if ((image.type == 2 || image.type == 3) && events.container.data.index == 0) {
       this.toastr.error(this.translate.instant("THE_DEFAULT_VIEW_SHOULD_BE_AN_IMAGE"));
       return;
@@ -830,7 +830,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   //add image to api
   ManageItemImages(tempItem, type?) {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_id", this.itemId);
     fd.append("display_id", this.newItem.item_images.length + 1);
@@ -861,10 +861,10 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   DeleteItemImages(tempItem, index) {
     if (tempItem.item_image_id == 0) {
       //Vlidation for variant first image
-      var allow_image_delete: boolean = true;
+      let allow_image_delete = true;
       if (this.varientItem.length > 0) {
         this.varientItem.forEach(variant => {
-          var variant_images: any = [];
+          let variant_images: any = [];
           variant_images = variant.item_image_ids.split(',');
           if (variant_images.length > 0) {
             if (variant_images[0] == tempItem.file.name) {
@@ -883,7 +883,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
       }
 
     }
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_image_id", tempItem.item_image_id);
 
@@ -902,17 +902,17 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   OpenImageInNewTab(element) {
     if (this.itemId > 0) {
-      var item = this.newItem.item_images.filter((item) => item.item_image_id == element.item_image_id)[0];
-      var link: any;
+      const item = this.newItem.item_images.filter((item) => item.item_image_id == element.item_image_id)[0];
+      let link: any;
       link = item.type == 1 || item.type == 2 ? item.image : item.image.changingThisBreaksApplicationSecurity;
       window.open(link, "_blank");
       return;
     }
 
-    var image = new Image();
+    const image = new Image();
     image.src = element.image;
 
-    var w = window.open("");
+    const w = window.open("");
     w.document.write(image.outerHTML);
   }
 
@@ -925,7 +925,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
       next: (response: any) => {
         if (response.status == 1) {
           this.unitList = response.data;
-          var item: any = {};
+          const item: any = {};
           item.unit_id = 0;
           item.name = "Select UOM";
           this.unitList.splice(0, 0, item);
@@ -948,7 +948,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
   }
 
   changeStockUnit(item) {
-    var unit_id = {
+    const unit_id = {
       unit_id: this.formGroup.value.unitId,
       name: "",
     };
@@ -966,7 +966,7 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
 
   //get reason list
   GetReasonList(reasonType) {
-    var data = {
+    const data = {
       reason_type: reasonType,
     };
     this.rejectedStatus = data.reason_type;
@@ -977,8 +977,8 @@ export class ItemDescriptionComponent implements OnInit, OnDestroy, AfterViewIni
           let reasonListLocal: any;
           reasonListLocal = response.data;
           reasonListLocal.forEach((item) => {
-            var reasonLable = item.reason;
-            var data = {
+            const reasonLable = item.reason;
+            const data = {
               label: reasonLable,
               value: item.reason_id,
             };

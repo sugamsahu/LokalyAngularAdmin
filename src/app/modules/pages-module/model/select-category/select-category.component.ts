@@ -86,7 +86,7 @@ export class SelectCategoryComponent implements OnInit {
 
   async categoryListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
       for_offer: 1
     };
@@ -98,7 +98,7 @@ export class SelectCategoryComponent implements OnInit {
 
           this.categoryList = [{ label: "All", value: 0 }];
           response.data.forEach((cat) => {
-            var data = { label: cat.category_name, value: cat.category_id };
+            const data = { label: cat.category_name, value: cat.category_id };
             if (cat.category_id > 2) {
               this.categoryList.push(data);
             }
@@ -127,7 +127,7 @@ export class SelectCategoryComponent implements OnInit {
       if (this.addSubCategoryForm.value.category.value == 0) {
         if (cat.sub_categories)
           cat.sub_categories.forEach((subCat) => {
-            var data = {
+            const data = {
               label: subCat.sub_category_name,
               value: subCat.sub_category_id,
             };
@@ -136,7 +136,7 @@ export class SelectCategoryComponent implements OnInit {
       } else {
         if (this.addSubCategoryForm.value.category.value == cat.category_id) {
           cat.sub_categories.forEach((subCat) => {
-            var data = {
+            const data = {
               label: subCat.sub_category_name,
               value: subCat.sub_category_id,
             };
@@ -153,7 +153,7 @@ export class SelectCategoryComponent implements OnInit {
     } else {
       if (event[event.length - 1].value == 0) {
         this.addSubCategoryForm.controls["category"].setValue(null);
-        var cat_id = [];
+        const cat_id = [];
         this.categoryList.forEach((status) => {
           if (status.value != 0) {
             cat_id.push(status);
@@ -167,7 +167,7 @@ export class SelectCategoryComponent implements OnInit {
   subCategoryChange(item) {
     if (item[item.length - 1].value == 0) {
       this.addSubCategoryForm.controls["subCategory"].setValue(null);
-      var subcat_id = [];
+      const subcat_id = [];
       this.subCategoryList.forEach((status) => {
         if (status.value != 0) {
           subcat_id.push(status);
@@ -179,7 +179,7 @@ export class SelectCategoryComponent implements OnInit {
 
   onSubmit() {
     if (this.on_item_type == 1) {
-      var catIds = [];
+      const catIds = [];
       if (this.addSubCategoryForm.value.category?.length == 0) {
         this.toastr.error(this.translate.instant("SELECT_CATEGORY"));
         return;
@@ -205,7 +205,7 @@ export class SelectCategoryComponent implements OnInit {
       this.catIds = catIds.toString();
 
       catIds.forEach((idName) => {
-        var filterData;
+        let filterData;
 
         if (
           this.categories.filter(
@@ -219,7 +219,7 @@ export class SelectCategoryComponent implements OnInit {
         }
 
         if (filterData) {
-          var data = {
+          const data = {
             category_id: filterData.value,
             category_name: filterData.label,
           };
@@ -229,7 +229,7 @@ export class SelectCategoryComponent implements OnInit {
       this.addSubCategoryForm.controls["category"].setValue(null);
       this.passEntry.emit(this.categories);
     } else if (this.on_item_type == 2) {
-      var subCatIds = [];
+      const subCatIds = [];
       if (
         this.addSubCategoryForm.value.subCategory == null ||
         this.addSubCategoryForm.value.subCategory.length == 0
@@ -266,7 +266,7 @@ export class SelectCategoryComponent implements OnInit {
       this.subCatIds = subCatIds.toString();
 
       subCatIds.forEach((idName) => {
-        var filterData;
+        let filterData;
 
         if (
           this.sub_categories.filter(
@@ -280,7 +280,7 @@ export class SelectCategoryComponent implements OnInit {
         }
 
         if (filterData) {
-          var data = {
+          const data = {
             sub_category_id: filterData.value,
             sub_category_name: filterData.label,
           };

@@ -85,7 +85,7 @@ export class AddNoteComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     data.module_key = '144'

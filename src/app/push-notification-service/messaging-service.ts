@@ -8,7 +8,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 export class MessagingService {
 
     currentMessage = new BehaviorSubject<any>(null);
-    displayOnlyOnceIfOpened: number = 0;
+    displayOnlyOnceIfOpened = 0;
 
     constructor(private angularFireMessaging: AngularFireMessaging, private modalService: NgbModal, private sanitizer: DomSanitizer) {
         this.angularFireMessaging.messages.subscribe(
@@ -23,7 +23,7 @@ export class MessagingService {
         this.angularFireMessaging.requestToken.subscribe(
             (token) => {
                 localStorage.setItem('fcmToken', token);
-                var res = token?.split(":");
+                const res = token?.split(":");
                 localStorage?.setItem('fcmToken', token);
                 if (res)
                     localStorage?.setItem('deviceId', res[0]);
@@ -34,12 +34,12 @@ export class MessagingService {
     }
 
     receiveMessaging() {
-        var PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
-        var delivery_model = PlatformSetting?.delivery_model;
+        const PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
+        const delivery_model = PlatformSetting?.delivery_model;
         this.angularFireMessaging.messages.subscribe(
             (payload) => {
-                var userData = JSON.parse(localStorage.getItem("loginUser"));
-                var role = userData?.role_id == 1 || userData?.role_id == 6 ? "admin" : "store";
+                const userData = JSON.parse(localStorage.getItem("loginUser"));
+                const role = userData?.role_id == 1 || userData?.role_id == 6 ? "admin" : "store";
                 if (role != 'admin') {
                     this.currentMessage.next(payload);
                     this.showCustomNotification(payload);
@@ -76,17 +76,17 @@ export class MessagingService {
             })
     }
     showCustomNotification(payload) {
-        let notify_data = payload['notification'];
-        let title = notify_data['title'];
-        let body = notify_data['body'];
-        let options = {
+        const notify_data = payload['notification'];
+        const title = notify_data['title'];
+        const body = notify_data['body'];
+        const options = {
             icon: payload.data['gcm.notification.notification_thumb'],
             badge: payload.data['gcm.notification.notification_thumb'],
             image: payload.data['gcm.notification.notification_image'],
             body: body,
         }
         // (title, options) // options can also be added in the parameter
-        let notify: Notification = new Notification(title,options)
+        const notify: Notification = new Notification(title,options)
         //for redirection when click on notification
         notify.onclick = event => {
             event.preventDefault();

@@ -22,8 +22,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class StoreManagementComponent implements OnInit {
   POSTS: any;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   unitTypeList: [];
   search: any = '';
@@ -57,7 +57,7 @@ export class StoreManagementComponent implements OnInit {
   UrL: string;
   whatsappURL: string;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
@@ -82,11 +82,11 @@ export class StoreManagementComponent implements OnInit {
 
   ngOnInit() {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var sessionConfig = this.appComponent.sessionConfig();
+    const sessionConfig = this.appComponent.sessionConfig();
     sessionConfig.clearCookie("storeManage_Behalf" + this.main.LoggedUserInfo.role_id.toString());
     sessionConfig.clearCookie("storeManage_storeID" + this.main.LoggedUserInfo.role_id.toString());
     sessionConfig.clearCookie("storeManage_sellerid" + this.main.LoggedUserInfo.role_id.toString());
@@ -124,12 +124,12 @@ export class StoreManagementComponent implements OnInit {
             : false;
     this.hidePDF = this.business_model == 3 ? false : true;
     this.review_rating_module = this.generalSetting.review_rating_module;
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
     if (previousURL == "/sellers") {
       if (localStorage.getItem("storeSearchQuery") != null && localStorage.getItem("storeSearchQuery") != undefined) {
         filterObject = JSON.parse(localStorage.getItem("storeSearchQuery"));
@@ -175,13 +175,13 @@ export class StoreManagementComponent implements OnInit {
   }
 
   getSellerList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data: any;
+    let data: any;
     if (this.selectedSellerItem.value != 5) {
       data = {
         is_verified:
@@ -270,7 +270,7 @@ export class StoreManagementComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -317,7 +317,7 @@ export class StoreManagementComponent implements OnInit {
   }
 
   restoreSellerConfirm(sellerid) {
-    var data = {
+    const data = {
       user_id: this.adminDetails.user_id,
       seller_id: sellerid,
     };
@@ -332,13 +332,13 @@ export class StoreManagementComponent implements OnInit {
       error: (error) => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   downloadPDFForBannerAndPoster(storeId, value) {
-    var data = {};
+    let data = {};
     switch (value) {
       case "Banner":
         {
@@ -363,24 +363,24 @@ export class StoreManagementComponent implements OnInit {
     this.storeService.getPosterOrBannerPdfUrl(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var fileName = response.data.substr(
+          const fileName = response.data.substr(
             response.data.lastIndexOf("/") + 1
           );
-          var xhr = new XMLHttpRequest();
+          const xhr = new XMLHttpRequest();
           xhr.open("GET", response.data, true);
           xhr.responseType = "blob";
 
           xhr.onprogress = function (event) {
             if (event.lengthComputable) {
-              var percentComplete = (event.loaded / event.total) * 100;
+              const percentComplete = (event.loaded / event.total) * 100;
             }
           };
 
           xhr.onload = function (event) {
             if (this.status == 200) {
-              var aelement = document.createElement("a");
+              const aelement = document.createElement("a");
               document.body.appendChild(aelement);
-              var url = window.URL.createObjectURL(this.response);
+              const url = window.URL.createObjectURL(this.response);
               aelement.href = url;
               aelement.download = fileName;
               aelement.click();
@@ -396,13 +396,13 @@ export class StoreManagementComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }
   /** Share store management store link url */
   shareUrl(sellerDetail) {
-    var Url = this.generalSetting.website_url;
+    const Url = this.generalSetting.website_url;
     this.UrL =
       Url + "/store/" + sellerDetail.store_slug + "/" + sellerDetail.store_id;
     this.whatsappURL =
@@ -413,7 +413,7 @@ export class StoreManagementComponent implements OnInit {
   }
 
   editSellerDetail(sellerid, storeID, beHalfStore) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       selectedUserType: this.selectedUserType,
@@ -422,7 +422,7 @@ export class StoreManagementComponent implements OnInit {
       isOrderBy: this.isOrderBy,
     }
     localStorage.setItem('storeSearchQuery', JSON.stringify(obj));
-    var sessionConfig = this.appComponent.sessionConfig();
+    const sessionConfig = this.appComponent.sessionConfig();
     sessionConfig.clearCookie("storeManage_Behalf" + this.main.LoggedUserInfo.role_id.toString());
     sessionConfig.clearCookie("storeManage_storeID" + this.main.LoggedUserInfo.role_id.toString());
     sessionConfig.clearCookie("storeManage_sellerid" + this.main.LoggedUserInfo.role_id.toString());
@@ -445,7 +445,7 @@ export class StoreManagementComponent implements OnInit {
   }
 
   readReview(stoerId: any) {
-    var data = {
+    const data = {
       store_id: stoerId,
       user_id: "0",
       business_hours: "0",
@@ -488,7 +488,7 @@ export class StoreManagementComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

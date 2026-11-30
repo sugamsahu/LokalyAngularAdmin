@@ -27,14 +27,14 @@ export class PaymentSettingComponent implements OnInit {
   seller_details = JSON.parse(localStorage.getItem('loginUserStore'));
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   POSTS: any;
-  page: number = 1;
+  page = 1;
   search: any;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   no_data = true;
-  count: number = 0;
+  count = 0;
   manage_payment_list: [];
   main: any;
   seller_payment_type_id: any;
@@ -45,7 +45,7 @@ export class PaymentSettingComponent implements OnInit {
   id: any;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
   pos_allowed: any;
 
   constructor(
@@ -65,13 +65,13 @@ export class PaymentSettingComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
-    var filterObject;
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    let filterObject;
     this.search = "";
     this.count = 0;
     if (previousURL == "/payment-setting/edit") {
@@ -106,12 +106,12 @@ export class PaymentSettingComponent implements OnInit {
 
   /** Get payment setting details list using service. */
   Payment_Details(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       seller_payment_type_id: this.id,
       search_query: search,
@@ -137,15 +137,15 @@ export class PaymentSettingComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
 
       },
     });
   }
 
   editpaymentDetail(item) {
-    var id = item.seller_payment_type_id;
-    var obj = {
+    const id = item.seller_payment_type_id;
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -194,7 +194,7 @@ export class PaymentSettingComponent implements OnInit {
   }
 
   deleteConfirm(id) {
-    let data = {
+    const data = {
       store_id: this.seller_details.store_id,
       seller_payment_type_id: id,
     };
@@ -214,7 +214,7 @@ export class PaymentSettingComponent implements OnInit {
       },
       complete: () => {
 
-        ;
+        
       },
     });
   }
@@ -247,7 +247,7 @@ export class PaymentSettingComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

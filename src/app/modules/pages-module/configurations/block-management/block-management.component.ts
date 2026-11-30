@@ -48,17 +48,17 @@ export class BlockManagementComponent implements OnInit {
   minimum_offer = 3;
   maxOffer = 4;
   maxPaddingStore = 60;
-  isPendingItem: boolean = false;
-  isPendingItemStore: boolean = false;
-  isPendingStore: boolean = false;
-  isPendingCuisines: boolean = false;
-  isPendingOffer: boolean = false;
-  isPendingBanner: boolean = false;
-  isPendingStoreType: boolean = false;
-  isPendingCategories: boolean = false;
-  isPendingPastOrder: boolean = false;
-  isPendingCollection: boolean = false;
-  isPendingTag: boolean = false;
+  isPendingItem = false;
+  isPendingItemStore = false;
+  isPendingStore = false;
+  isPendingCuisines = false;
+  isPendingOffer = false;
+  isPendingBanner = false;
+  isPendingStoreType = false;
+  isPendingCategories = false;
+  isPendingPastOrder = false;
+  isPendingCollection = false;
+  isPendingTag = false;
 
   constructor(
     public formbuilder: UntypedFormBuilder,
@@ -77,7 +77,7 @@ export class BlockManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -242,7 +242,7 @@ export class BlockManagementComponent implements OnInit {
   }
 
   omitSpecialChar(event) {
-    var k;
+    let k;
     k = event.charCode;  //         k = event.keyCode;  (Both can be used)
     return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57));
   }
@@ -258,7 +258,7 @@ export class BlockManagementComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -346,7 +346,7 @@ export class BlockManagementComponent implements OnInit {
     this.itemBlockForm.controls['margin1'].setValue(this.blockList[0].margin);
     this.itemBlockForm.controls['rounding1'].setValue(this.blockList[0].rounding);
     this.itemBlockForm.controls['itemSquare1'].setValue(this.blockList[0].item_square);
-    var item = this.blockList[0].shadow.split(" ");
+    const item = this.blockList[0].shadow.split(" ");
     this.itemBlockForm.controls['shadow1'].setValue(item[0]);
     this.itemBlockForm.controls['shadowItem'].setValue(item[1]);
     this.itemBlockForm.controls['slide1'].setValue(this.blockList[0].slide_by);
@@ -357,7 +357,7 @@ export class BlockManagementComponent implements OnInit {
     this.itemBlockFormStore.controls['margin1'].setValue(this.blockList[10].margin);
     this.itemBlockFormStore.controls['rounding1'].setValue(this.blockList[10].rounding);
     this.itemBlockFormStore.controls['itemSquare1'].setValue(this.blockList[10].item_square);
-    var item1 = this.blockList[10].shadow.split(" ");
+    const item1 = this.blockList[10].shadow.split(" ");
     this.itemBlockFormStore.controls['shadow1'].setValue(item1[0]);
     this.itemBlockFormStore.controls['shadowItem'].setValue(item1[1]);
 
@@ -367,7 +367,7 @@ export class BlockManagementComponent implements OnInit {
     this.storeBlockForm.controls['margin2'].setValue(this.blockList[1].margin);
     this.storeBlockForm.controls['rounding2'].setValue(this.blockList[1].rounding);
     this.storeBlockForm.controls['itemSquare2'].setValue(this.blockList[1].item_square);
-    var store = this.blockList[1].shadow.split(" ");
+    const store = this.blockList[1].shadow.split(" ");
     this.storeBlockForm.controls['shadow2'].setValue(store[0]);
     this.storeBlockForm.controls['shadowStore'].setValue(store[1]);
     this.storeBlockForm.controls['slide2'].setValue(this.blockList[1].slide_by);
@@ -379,7 +379,7 @@ export class BlockManagementComponent implements OnInit {
     this.cuisinesBlockForm.controls['margin3'].setValue(this.blockList[2].margin);
     this.cuisinesBlockForm.controls['rounding3'].setValue(this.blockList[2].rounding);
     this.cuisinesBlockForm.controls['itemSquare3'].setValue(this.blockList[2].item_square);
-    var cuisines = this.blockList[2].shadow.split(" ");
+    const cuisines = this.blockList[2].shadow.split(" ");
     this.cuisinesBlockForm.controls['shadow3'].setValue(cuisines[0]);
     this.cuisinesBlockForm.controls['shadowCuisines'].setValue(cuisines[1]);
     this.cuisinesBlockForm.controls['slide3'].setValue(this.blockList[2].slide_by);
@@ -390,7 +390,7 @@ export class BlockManagementComponent implements OnInit {
     this.offerBlockForm.controls['borderWeight4'].setValue(this.blockList[3].border_weight);
     this.offerBlockForm.controls['margin4'].setValue(this.blockList[3].margin);
     this.offerBlockForm.controls['rounding4'].setValue(this.blockList[3].rounding);
-    var offer = this.blockList[3].shadow.split(" ");
+    const offer = this.blockList[3].shadow.split(" ");
     this.offerBlockForm.controls['shadow4'].setValue(offer[0]);
     this.offerBlockForm.controls['shadowOffer'].setValue(offer[0]);
     this.offerBlockForm.controls['slide4'].setValue(this.blockList[3].slide_by);
@@ -399,7 +399,7 @@ export class BlockManagementComponent implements OnInit {
     //Banner Block
     this.bannerBlockForm.controls['borderWeight5'].setValue(this.blockList[4].border_weight);
     this.bannerBlockForm.controls['rounding5'].setValue(this.blockList[4].rounding);
-    var banner = this.blockList[4].shadow.split(" ");
+    const banner = this.blockList[4].shadow.split(" ");
     this.bannerBlockForm.controls['shadow5'].setValue(banner[0]);
     this.bannerBlockForm.controls['shadowBanner'].setValue(banner[1]);
     this.bannerBlockForm.controls['rowsNumber'].setValue(this.blockList[4].no_of_rows);
@@ -412,12 +412,12 @@ export class BlockManagementComponent implements OnInit {
     this.storeTypeBlock.controls['margin6'].setValue(this.blockList[5].margin);
     this.storeTypeBlock.controls['rounding6'].setValue(this.blockList[5].rounding);
     this.storeTypeBlock.controls['itemSquare6'].setValue(this.blockList[5].item_square);
-    var storeType = this.blockList[5].shadow.split(" ");
+    const storeType = this.blockList[5].shadow.split(" ");
     this.storeTypeBlock.controls['shadow6'].setValue(storeType[0]);
     this.storeTypeBlock.controls['shadowStoreType'].setValue(storeType[1]);
     this.storeTypeBlock.controls['slide6'].setValue(this.blockList[5].slide_by);
     this.storeTypeBlock.controls['imageRounding6'].setValue(this.blockList[5].image_rounding);
-    var imagePaddingStoreType = this.blockList[5].image_padding.split(" ");
+    const imagePaddingStoreType = this.blockList[5].image_padding.split(" ");
     this.storeTypeBlock.controls['imagePadding6'].setValue(imagePaddingStoreType[0]);
     this.storeTypeBlock.controls['imagePaddingStoreType'].setValue(imagePaddingStoreType[1]);
 
@@ -427,12 +427,12 @@ export class BlockManagementComponent implements OnInit {
     this.categoriesBlockForm.controls['margin7'].setValue(this.blockList[6].margin);
     this.categoriesBlockForm.controls['rounding7'].setValue(this.blockList[6].rounding);
     this.categoriesBlockForm.controls['itemSquare7'].setValue(this.blockList[6].item_square);
-    var category = this.blockList[6].shadow.split(" ");
+    const category = this.blockList[6].shadow.split(" ");
     this.categoriesBlockForm.controls['shadow7'].setValue(category[0]);
     this.categoriesBlockForm.controls['shadowCategories'].setValue(category[1]);
     this.categoriesBlockForm.controls['slide7'].setValue(this.blockList[6].slide_by);
     this.categoriesBlockForm.controls['imageRounding7'].setValue(this.blockList[6].image_rounding);
-    var imagePaddingCategories = this.blockList[6].image_padding.split(" ");
+    const imagePaddingCategories = this.blockList[6].image_padding.split(" ");
     this.categoriesBlockForm.controls['imagePadding7'].setValue(imagePaddingCategories[0]);
     this.categoriesBlockForm.controls['imagePaddingCategories'].setValue(imagePaddingCategories[1]);
 
@@ -441,7 +441,7 @@ export class BlockManagementComponent implements OnInit {
     this.pastOrderBlockForm.controls['margin8'].setValue(this.blockList[7].margin);
     this.pastOrderBlockForm.controls['rounding8'].setValue(this.blockList[7].rounding);
     this.pastOrderBlockForm.controls['itemSquare8'].setValue(this.blockList[7].item_square);
-    var pastOrder = this.blockList[7].shadow.split(" ");
+    const pastOrder = this.blockList[7].shadow.split(" ");
     this.pastOrderBlockForm.controls['shadow8'].setValue(pastOrder[0]);
     this.pastOrderBlockForm.controls['shadowPastOrder'].setValue(pastOrder[1]);
     this.pastOrderBlockForm.controls['imageRounding8'].setValue(this.blockList[7].image_rounding);
@@ -489,7 +489,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.itemBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "1")
       fd.append("number_of_items", this.itemBlockForm.value.number_display1);
       fd.append("border_weight", this.itemBlockForm.value.borderWeight1);
@@ -522,7 +522,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.itemBlockFormStore.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "11")
       fd.append("number_of_items", this.itemBlockFormStore.value.number_display1);
       fd.append("border_weight", this.itemBlockFormStore.value.borderWeight1);
@@ -578,7 +578,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.storeBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "2")
       fd.append("number_of_items", this.storeBlockForm.value.number_display2);
       fd.append("border_weight", this.storeBlockForm.value.borderWeight2);
@@ -625,7 +625,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.cuisinesBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "3")
       fd.append("number_of_items", this.cuisinesBlockForm.value.number_display3);
       fd.append("border_weight", this.cuisinesBlockForm.value.borderWeight3);
@@ -672,7 +672,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.offerBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "4")
       fd.append("number_of_items", this.offerBlockForm.value.number_display4);
       fd.append("border_weight", this.offerBlockForm.value.borderWeight4);
@@ -717,7 +717,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.bannerBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "5")
       fd.append("border_weight", this.bannerBlockForm.value.borderWeight5);
       fd.append("rounding", this.bannerBlockForm.value.rounding5);
@@ -759,7 +759,7 @@ export class BlockManagementComponent implements OnInit {
     this.isPendingStoreType = false;
     if (!this.storeTypeBlock.valid) {
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "6")
       fd.append("number_of_items", this.storeTypeBlock.value.number_display6);
       fd.append("border_weight", this.storeTypeBlock.value.borderWeight6);
@@ -809,7 +809,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.categoriesBlockForm) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "7")
       fd.append("number_of_items", this.categoriesBlockForm.value.number_display7);
       fd.append("border_weight", this.categoriesBlockForm.value.borderWeight7);
@@ -857,7 +857,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.pastOrderBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "8")
       fd.append("border_weight", this.pastOrderBlockForm.value.borderWeight8);
       fd.append("margin", this.pastOrderBlockForm.value.margin8);
@@ -900,7 +900,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.itemCollectionBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "9")
       fd.append("number_of_items", this.itemCollectionBlockForm.value.number_display9);
       fd.append("border_weight", this.itemCollectionBlockForm.value.borderWeight9);
@@ -945,7 +945,7 @@ export class BlockManagementComponent implements OnInit {
     if (!this.itemTagBlockForm.valid) {
 
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("block_id", "10")
       fd.append("number_of_items", this.itemTagBlockForm.value.number_display10);
       fd.append("border_weight", this.itemTagBlockForm.value.borderWeight10);

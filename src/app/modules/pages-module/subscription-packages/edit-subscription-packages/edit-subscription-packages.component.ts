@@ -48,7 +48,7 @@ export class EditSubscriptionPackagesComponent implements OnInit, AfterViewInit 
     this.translate.addLangs(["it", "en", "de"]);
     this.translate.setDefaultLang(localStorage.getItem("select_lan") || 'en');
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin)  {
       this.router.navigate(['/dashboard']);
     }
@@ -80,7 +80,7 @@ export class EditSubscriptionPackagesComponent implements OnInit, AfterViewInit 
     if (Number(this.isSubscription) == 0) {
       this.router.navigate([`/dashboard`]);
     }
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
 
     this.loadForm();
@@ -142,7 +142,7 @@ export class EditSubscriptionPackagesComponent implements OnInit, AfterViewInit 
   /** Get subscription details using service */
   getDetails() {
     this.spinner.show();
-    let data = {
+    const data = {
       subscription_id: this.subId,
     };
     this.SubscriptionPackagesService.getSubscriptionList(data).subscribe({

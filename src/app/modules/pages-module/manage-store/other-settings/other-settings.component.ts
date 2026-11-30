@@ -31,7 +31,7 @@ export class OtherSettingsComponent implements OnInit {
   selectedLanguage: any;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
   pos_allowed: any;
 
   constructor(
@@ -52,12 +52,12 @@ export class OtherSettingsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserStoreInfo = JSON.parse(
       session.getSessionLoginUserStore()
     );
@@ -85,7 +85,7 @@ export class OtherSettingsComponent implements OnInit {
   }
 
   async getStoreSettings() {
-    var data = { store_id: this.seller_details.store_id };
+    const data = { store_id: this.seller_details.store_id };
     await this.manageStoreService
       .getStoreSettings(data)
       .subscribe({
@@ -115,7 +115,7 @@ export class OtherSettingsComponent implements OnInit {
   }
 
   UpdateFirstTimeLoginConfirm(user: any) {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("store_id", user.store_id);
     fd.append("contact_number", user.phone);
@@ -131,7 +131,7 @@ export class OtherSettingsComponent implements OnInit {
     fd.append("city_id", user.city_id);
     fd.append("area_id", user.area_id);
     fd.append("zipcode", user.zipcode);
-    var data = fd;
+    const data = fd;
     this.usersService.updateFirstTimeLoginConfirm(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -143,7 +143,7 @@ export class OtherSettingsComponent implements OnInit {
           localStorage.removeItem('setup_steps');
           this.seller_details.user_role_confirm = '1';
           localStorage.setItem('loginUserStore', this.seller_details);
-          var session = this.appComponent.sessionConfig();
+          const session = this.appComponent.sessionConfig();
           user.user_role_confirm = 1
           session.setSessionLoginUserStore(user == undefined ? "" : user);
           this.router.navigate([`/dashboard`])
@@ -158,7 +158,7 @@ export class OtherSettingsComponent implements OnInit {
         //
       },
       complete: () => {
-        ;
+        
         //
       },
     });
@@ -174,7 +174,7 @@ export class OtherSettingsComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -209,7 +209,7 @@ export class OtherSettingsComponent implements OnInit {
 
   async submitStoreSettings() {
     this.spinner.show()
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       language_code: "en",
       allow_khata: this.formGroup.value.allow_khata == 1 ? 1 : 0,

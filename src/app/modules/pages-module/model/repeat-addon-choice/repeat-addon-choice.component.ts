@@ -46,8 +46,8 @@ export class RepeatAddonChoiceComponent implements OnInit {
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return this.global_currency + price + this.amount_seperator + decimal;
       } else {

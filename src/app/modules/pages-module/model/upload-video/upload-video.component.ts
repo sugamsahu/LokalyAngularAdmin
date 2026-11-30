@@ -29,7 +29,7 @@ export class UploadVideoComponent implements OnInit {
   }
 
   onSelectFile(event) {
-    var file = event.target.files[0];
+    const file = event.target.files[0];
     if (file.name.indexOf('.') > -1) {
       var extension = file.name.split(".").pop().toLowerCase();
     } else {
@@ -40,7 +40,7 @@ export class UploadVideoComponent implements OnInit {
       return;
     }
     if (file) {
-      var size: any = (file.size / 1024).toFixed(0);
+      const size: any = (file.size / 1024).toFixed(0);
       if (size > 20000) {
         this.toastr.error(this.translate.instant("VIDEO_SIZE_SHOULD_BE_LESS_THAN_20_MB"));
         this.url = undefined;
@@ -48,7 +48,7 @@ export class UploadVideoComponent implements OnInit {
       }
     }
     if (file) {
-      var reader = new FileReader();
+      const reader = new FileReader();
       reader.readAsDataURL(file);
       reader.onload = (event) => {
         this.url = (<FileReader>event.target).result;
@@ -58,7 +58,7 @@ export class UploadVideoComponent implements OnInit {
   }
 
   dataURLtoFile(dataurl, filename) {
-    var arr = dataurl.split(','),
+    let arr = dataurl.split(','),
       mime = arr[0].match(/:(.*?);/)[1],
       bstr = window.atob(arr[1]),
       n = bstr.length,
@@ -71,7 +71,7 @@ export class UploadVideoComponent implements OnInit {
   }
 
   save_video() {
-    var video: any = {
+    const video: any = {
       url: this.url,
       file: this.video_file
     }

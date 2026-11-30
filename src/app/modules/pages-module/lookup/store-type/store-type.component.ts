@@ -18,8 +18,8 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class StoreTypeComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search = "";
@@ -27,8 +27,8 @@ export class StoreTypeComponent implements OnInit {
   main: any;
   store_type_list: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
-  hide_add: boolean = false;
+  isOrderBy = true;
+  hide_add = false;
 
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   general_setting = JSON.parse(localStorage.getItem('LoggedUserSettings'));
@@ -55,14 +55,14 @@ export class StoreTypeComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
 
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -109,13 +109,13 @@ export class StoreTypeComponent implements OnInit {
 
   GetStoreTypeList(page): void {
 
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
 
     data = {
       page: this.page,
@@ -148,7 +148,7 @@ export class StoreTypeComponent implements OnInit {
   }
 
   editStoreTypeDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -178,7 +178,7 @@ export class StoreTypeComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

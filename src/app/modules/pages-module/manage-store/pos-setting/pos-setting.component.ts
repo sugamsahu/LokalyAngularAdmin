@@ -54,7 +54,7 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
   @ViewChild('cursor') cursor
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
   lastAddedItems: any = [];
   constructor(
     public translate: TranslateService,
@@ -75,7 +75,7 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
     this.main = this.appComponent.main;
   }
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -174,7 +174,7 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
   //
   default_cat_id: any = [];
   async DineInSettingRecord() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
     };
     await this.PosSeetingService.getPOSSettings(data).subscribe({
@@ -223,7 +223,7 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
           });
 
           if (this.dineInDetails.pos_exclude_categories) {
-            var Ids: any = [];
+            let Ids: any = [];
             Ids = this.dineInDetails.pos_exclude_categories.split(",");
             this.categoryList.forEach((element) => {
               Ids.forEach((id) => {
@@ -292,12 +292,12 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
   openSelectItem() {
     this.selecteditems.forEach(element => {
       if (element.item_image_ids) {
-        var imageObject: any = [];
-        var img = element.item_image_ids.split(',');
+        const imageObject: any = [];
+        const img = element.item_image_ids.split(',');
         img.forEach((vraiant_image: any) => {
-          var found = element.item_images.filter((item: any) => item.item_image_id == vraiant_image)[0];
+          const found = element.item_images.filter((item: any) => item.item_image_id == vraiant_image)[0];
           if (found) {
-            let obj: any = {
+            const obj: any = {
               image: found.image,
               thumbImage: found.image,
               type: found.type
@@ -333,11 +333,11 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
       this.toastr.error(this.translate.instant("ENTER_ALL_REQUIRED_FIELDS"));
       return;
     } else {
-      var itemIdlist = this.selecteditems.map(function (item) {
+      const itemIdlist = this.selecteditems.map(function (item) {
         return item.item_variants_id;
       });
 
-      var pays = [];
+      const pays = [];
       this.formGroup.value.payment_methods.forEach((element: any) => {
         if (element.is_added == true) {
           element.is_added = 1;
@@ -353,13 +353,13 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      var cat_ids = [];
+      const cat_ids = [];
       if (this.formGroup.value.category_id) {
         this.formGroup.value.category_id.forEach((element) => {
           cat_ids.push(element.category_id);
         });
       }
-      var data = {
+      const data = {
         store_id: this.seller_details.store_id,
 
         pos_allowed: this.formGroup.value.pos_allowed == true ? 1 : 0,
@@ -439,7 +439,7 @@ export class POSSettingComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

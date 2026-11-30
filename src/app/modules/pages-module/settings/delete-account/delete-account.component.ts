@@ -45,7 +45,7 @@ export class DeleteAccountComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.getHelpDetails();
   }
@@ -58,7 +58,7 @@ export class DeleteAccountComponent implements OnInit {
       );
       return;
     } else {
-      var data = {
+      const data = {
         user_id: this.main.LoggedUserInfo.user_id,
       };
       this.SettingsService.deleteaccount(data).subscribe({
@@ -91,7 +91,7 @@ export class DeleteAccountComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

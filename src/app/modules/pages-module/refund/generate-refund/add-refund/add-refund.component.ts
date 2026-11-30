@@ -36,7 +36,7 @@ export class AddRefundComponent implements OnInit {
   previousoderdetailFlag = false;
   oderdetaildiplayFlag = false;
   orderListDetails: any = [];
-  total_count: number = 0;
+  total_count = 0;
   previous_refund: any = [];
   isfull_refund = false;
   DetailedOrder: any;
@@ -123,7 +123,7 @@ export class AddRefundComponent implements OnInit {
 
   ngOnInit(): void {
     this.main.LoggedUserInfo = JSON.parse(this.session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -204,7 +204,7 @@ export class AddRefundComponent implements OnInit {
       ).format(this.main.DateFormate.split(" ")[0]);
     }
 
-    var tempStartDate: any = new Date();
+    const tempStartDate: any = new Date();
     if (this.voucher_enddate) {
       this.voucher_enddate = new Date(
         tempStartDate.setDate(
@@ -232,7 +232,7 @@ export class AddRefundComponent implements OnInit {
   }
 
   async GetOrderList() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
 
@@ -242,7 +242,7 @@ export class AddRefundComponent implements OnInit {
           this.orderList = response.data;
           this.total_count = response.count;
         } else {
-          var orderStatistics = response.order_statistics;
+          const orderStatistics = response.order_statistics;
           this.orderList = [];
           this.total_count = 0;
           this.toastr.error(response.message);
@@ -283,7 +283,7 @@ export class AddRefundComponent implements OnInit {
       refund_way: 0,
       refund_date: moment(new Date()).format("DD-MM-YYYY"),
     };
-    var data = {
+    const data = {
       order_id: orderId,
     };
     this.generateRefundService.orderDetails(data).subscribe({
@@ -417,8 +417,8 @@ export class AddRefundComponent implements OnInit {
       this.orderDate.getDate() + Number(this.refund_validity)
     );
 
-    var a = new Date(this.orderDate);
-    var b = new Date();
+    const a = new Date(this.orderDate);
+    const b = new Date();
     if (a < b) {
       this.refundAllow = true;
     }
@@ -634,7 +634,7 @@ export class AddRefundComponent implements OnInit {
       ).toFixed(2);
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.packaging_item = 0;
     this.orderdetail.items.forEach((Item) => {
       if (this.prescription != 1) {
@@ -642,7 +642,7 @@ export class AddRefundComponent implements OnInit {
       }
       Item?.item_variants?.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_id: Item.item_id,
             item_variants_id: variant.item_variants_id,
             order_item_id: variant.order_item_id,
@@ -666,7 +666,7 @@ export class AddRefundComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -685,7 +685,7 @@ export class AddRefundComponent implements OnInit {
                 });
 
                 combo?.addons?.forEach((addon) => {
-                  var addonName = "";
+                  let addonName = "";
                   addon.addon_prices.forEach((addonsPrice) => {
                     if (addonsPrice.is_added == true) {
                       addonName =
@@ -808,7 +808,7 @@ export class AddRefundComponent implements OnInit {
       selectedItem.refundQuantity++;
       this.total_refundquntity++;
       this.cdr.detectChanges();
-      var refund_total = Number(selectedItem.price);
+      const refund_total = Number(selectedItem.price);
       this.refundOrderDetails.refund_packcharge = Number(
         Number(this.refundOrderDetails.refund_packcharge) +
         Number(selectedItem.packaging)
@@ -878,7 +878,7 @@ export class AddRefundComponent implements OnInit {
   }
 
   addDileverycharge(refund_deliverycharge) {
-    var _item_total;
+    let _item_total;
     refund_deliverycharge = this.commonService.valideOnlyTwoDigitAfterDecimal(
       refund_deliverycharge
     );
@@ -1209,7 +1209,7 @@ export class AddRefundComponent implements OnInit {
 
   total_refund_item: any = [];
   generate_refund() {
-    for (var i = 0; i <= this.selecteditems.length; i++) {
+    for (let i = 0; i <= this.selecteditems.length; i++) {
       if (this.selecteditems[i] != undefined) {
         if (this.selecteditems[i].refundQuantity != 0) {
           this.selecteditems[i].return_quantity =
@@ -1218,7 +1218,7 @@ export class AddRefundComponent implements OnInit {
         }
       }
     }
-    let fd = new FormData();
+    const fd = new FormData();
 
     if (this.refundOrderDetails.refund_way == 4) {
       fd.append("wallet_amount", this.refundOrderDetails.refund_Ordertotal);
@@ -1244,7 +1244,7 @@ export class AddRefundComponent implements OnInit {
     fd.append("discount", this.refundOrderDetails.refund_discount);
     fd.append("items", JSON.stringify(this.total_refund_item));
 
-    var data = fd;
+    const data = fd;
 
     this.generateRefundService.updateRefund(data).subscribe({
       next: (response: any) => {
@@ -1262,7 +1262,7 @@ export class AddRefundComponent implements OnInit {
     });
   }
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
 
   cancelClick() {
     history.back();
@@ -1276,8 +1276,8 @@ export class AddRefundComponent implements OnInit {
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return price + this.amount_seperator + decimal;
       } else {

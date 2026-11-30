@@ -28,8 +28,8 @@ export class ItemConfigurationComponent implements OnInit {
     completed: true,
     bottom_sub_tier: [],
   };
-  allCompleteTopTier: boolean = false;
-  allCompleteBottomTier: boolean = false;
+  allCompleteTopTier = false;
+  allCompleteBottomTier = false;
   item: any = {
     item_image: "assets/icons/image-2107124199-.png",
     rating: "5.0",
@@ -75,7 +75,7 @@ export class ItemConfigurationComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -233,7 +233,7 @@ export class ItemConfigurationComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 2) {
@@ -304,8 +304,8 @@ export class ItemConfigurationComponent implements OnInit {
 
   commaFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       return price + this.amount_seperator + decimal;
     }
     else {
@@ -348,12 +348,12 @@ export class ItemConfigurationComponent implements OnInit {
             }
           });
 
-          var is_all_top: any = this.top_tier.top_sub_tier.filter((x) => x.completed);
+          const is_all_top: any = this.top_tier.top_sub_tier.filter((x) => x.completed);
 
           if (is_all_top?.length == this.top_tier.top_sub_tier.length) {
             this.allCompleteTopTier = true;
           }
-          var is_all_bottom: any = this.bottom_tier.bottom_sub_tier.filter((x) => x.completed);
+          const is_all_bottom: any = this.bottom_tier.bottom_sub_tier.filter((x) => x.completed);
 
           if (is_all_bottom?.length == this.bottom_tier.bottom_sub_tier.length) {
             this.allCompleteBottomTier = true;
@@ -388,7 +388,7 @@ export class ItemConfigurationComponent implements OnInit {
 
   submit() {
     this.spinner.show();
-    var add_list: any = [];
+    const add_list: any = [];
     this.top_tier.top_sub_tier.forEach(element => {
       if (element.completed) {
         var added: any = element.key + ':' + '1'

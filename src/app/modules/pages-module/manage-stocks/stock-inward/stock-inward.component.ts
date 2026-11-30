@@ -67,9 +67,9 @@ export class StockInwardComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -203,7 +203,7 @@ export class StockInwardComponent implements OnInit, AfterViewInit {
   }
 
   removeItemOnOrder(item) {
-    var filterData = this.selectedItems.filter((el) => el != item);
+    const filterData = this.selectedItems.filter((el) => el != item);
     if (filterData.length > 0) {
       this.selectedItems = filterData;
     } else {
@@ -232,7 +232,7 @@ export class StockInwardComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -281,13 +281,13 @@ export class StockInwardComponent implements OnInit, AfterViewInit {
         return;
       }
   
-      var stockItems = [];
-      var errorShow = false
+      const stockItems = [];
+      let errorShow = false
       this.selectedItems.forEach((item) => {
         if (item.quantity == '') {
           errorShow = true
         }
-        var itemDetails = {
+        const itemDetails = {
           item_id: item.item_id,
           item_variants_id: item.item_variants_id,
           stock_quantity: item.quantity,
@@ -301,7 +301,7 @@ export class StockInwardComponent implements OnInit, AfterViewInit {
         );
         return;
       }
-      var formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("store_id", this.SelectedStore.store_id);
       formData.append("date", moment(new Date()).format(this.main.DateFormate.split(" ")[0]));

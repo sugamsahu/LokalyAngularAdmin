@@ -51,7 +51,7 @@ export class UnitConversionAddComponent implements OnInit, AfterViewInit {
     }
   }
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -66,7 +66,7 @@ export class UnitConversionAddComponent implements OnInit, AfterViewInit {
   ChangeUnit(item) { }
 
   async unitTypeUnitNameRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.UnitConversionService.getItemUnitList(data).subscribe({
@@ -87,7 +87,7 @@ export class UnitConversionAddComponent implements OnInit, AfterViewInit {
   }
   /** Get unit conversion data by id using service */
   getData() {
-    let data = {
+    const data = {
       conversation_id: this.unit_conversion_id,
     };
     this.UnitConversionService.get(data).subscribe({

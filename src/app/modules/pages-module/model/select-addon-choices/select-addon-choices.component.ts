@@ -28,7 +28,7 @@ export class SelectAddonChoicesComponent implements OnInit {
   }
 
   updateChoiceSelection(position, choices, event) {
-    var flag = false;
+    let flag = false;
 
     choices.forEach((subscription, index) => {
       if (position != index) {

@@ -77,9 +77,9 @@ export class TaxZoneAddComponent implements OnInit, AfterViewInit {
       this.general_setting.allow_alphanumeric_pincode
     );
     this.type = this.allow_alphanumeric_pincode == 1 ? "text" : "number"
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -158,7 +158,7 @@ export class TaxZoneAddComponent implements OnInit, AfterViewInit {
       });
     } else {
 
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("tax_zone_name", this.formGroup.value.tax_zone_name);
 
@@ -174,7 +174,7 @@ export class TaxZoneAddComponent implements OnInit, AfterViewInit {
       formData.append("zone_type", this.formGroup.value.tax_zone);
       // for country
       if (this.formGroup.value.tax_zone == "1") {
-        var areaIds = [];
+        const areaIds = [];
 
         if (this.selected_areas_list.length == 0) {
           this.toastr.error(
@@ -216,8 +216,8 @@ export class TaxZoneAddComponent implements OnInit, AfterViewInit {
           formData.append("pincode_list", this.formGroup.value.pincode_list);
         }
         if (this.formGroup.value.pincode_type == 2) {
-          var slotpin = 1;
-          for (var i = 0; i < this.formArr.value.length; i++) {
+          let slotpin = 1;
+          for (let i = 0; i < this.formArr.value.length; i++) {
             if (
               this.formArr.value[i].from_pincode == undefined ||
               this.formArr.value[i].to_pincode == undefined ||
@@ -274,7 +274,7 @@ export class TaxZoneAddComponent implements OnInit, AfterViewInit {
   /** Get tax zone details by id using service */
   getDetails() {
     this.spinner.show();
-    let data = {
+    const data = {
       tax_zone_id: this.TaxZoneId,
     };
     this.TaxZoneService.getDetailsTax(data).subscribe({
@@ -347,7 +347,7 @@ export class TaxZoneAddComponent implements OnInit, AfterViewInit {
 
   restrictNumeric(e) {
     if (this.type == "number") {
-      var charCode = e.keyCode;
+      const charCode = e.keyCode;
       if ((charCode < 48 || charCode > 57) && charCode != 46) {
         event.preventDefault();
       }

@@ -29,8 +29,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class GiftVoucherComponent implements OnInit {
   public formGroup: UntypedFormGroup;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   no_data = true;
   main: any;
@@ -39,7 +39,7 @@ export class GiftVoucherComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   show_price_same_font = this.generalSetting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   maxDate: any;
   search = "";
   helpDetails: any;
@@ -67,7 +67,7 @@ export class GiftVoucherComponent implements OnInit {
   ngOnInit(): void {
     this.main = this.appComponent.main;
     this.maxDate = new Date();
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -140,12 +140,12 @@ export class GiftVoucherComponent implements OnInit {
   }
 
   getGiftVoucherList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data: any = {};
+    let data: any = {};
     data = {
       user_id: this.main.LoggedUserInfo.user_id,
       page: this.page,
@@ -199,7 +199,7 @@ export class GiftVoucherComponent implements OnInit {
 
   /** Export gift voucher report using service. */
   exportData() {
-    var data = {};
+    let data = {};
     data = {
       from_date: moment(new Date(this.formGroup.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.formGroup.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
@@ -229,7 +229,7 @@ export class GiftVoucherComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

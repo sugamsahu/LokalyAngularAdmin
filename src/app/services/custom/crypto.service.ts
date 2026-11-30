@@ -8,14 +8,14 @@ export class CryptoService {
   constructor() {}
 
   encryptIdValue = function (val, cookiename, key) {
-    var encryption = CryptoJS.AES.encrypt(val, key).toString();
+    const encryption = CryptoJS.AES.encrypt(val, key).toString();
     this.setCookie(cookiename, encryption, 365);
   };
 
   decryptIdValue = function (cookiename, key) {
-    var val = this.getCookie(cookiename);
+    const val = this.getCookie(cookiename);
     if (val != "") {
-      var decryption = CryptoJS.AES.decrypt(val, key).toString(
+      const decryption = CryptoJS.AES.decrypt(val, key).toString(
         CryptoJS.enc.Utf8
       );
       return decryption;
@@ -24,9 +24,9 @@ export class CryptoService {
   };
 
   getCookie(cname) {
-    var ca = document.cookie.split(";");
-    for (var i = 0; i < ca.length; i++) {
-      var c = ca[i];
+    const ca = document.cookie.split(";");
+    for (let i = 0; i < ca.length; i++) {
+      let c = ca[i];
       while (c.charAt(0) == " ") {
         c = c.substring(1);
       }
@@ -38,9 +38,9 @@ export class CryptoService {
   }
 
   setCookie(cname, cvalue, exdays) {
-    var d = new Date();
+    const d = new Date();
     d.setTime(d.getTime() + exdays * 24 * 60 * 60 * 1000);
-    var expires = "expires=" + d.toUTCString();
+    const expires = "expires=" + d.toUTCString();
     document.cookie = cname + "=" + cvalue + "; " + expires;
   }
 

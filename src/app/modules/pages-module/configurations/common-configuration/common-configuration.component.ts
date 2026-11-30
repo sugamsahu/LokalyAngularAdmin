@@ -33,7 +33,7 @@ import { BannerService } from "src/app/services/configuration/banner.service";
 import { Router } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: "app-common-configuration",
@@ -79,7 +79,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   mobile_logo: any;
   logo_black_white: any;
   seoLogo: any;
-  isSeoLogo: boolean = false;
+  isSeoLogo = false;
   file: any;
   imageUploadType: string;
   timezone: any;
@@ -180,7 +180,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   Iscombo_category_image = true;
   Iscollection_category_image = true;
   Isitem_tag_image = true;
-  is_default_location_text: boolean = false
+  is_default_location_text = false
   //third Accordion
   urlRegEx =
     "[-a-zA-Z0-9@:%_+.~#?&//=]{2,256}(.[a-z]{2,4})?\b(/[-a-zA-Z0-9@:%_+.~#?&//=]*)?";
@@ -569,7 +569,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
     if (this.main.LoggedUserInfo.role_id == 1 && this.generalSetting.refund_module == 0) {
       this.show_refund = false;
     }
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -934,13 +934,13 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
   /** Implement map function */
   initMap() {
-    let that = this
+    const that = this
     that.cdr.detectChanges()
     that.map = new google.maps.Map(document.getElementById("area-input"));
-    var input = document.getElementById("area-input");
-    var autocomplete = new google.maps.places.Autocomplete(input);
+    const input = document.getElementById("area-input");
+    const autocomplete = new google.maps.places.Autocomplete(input);
     autocomplete.bindTo("bounds", that.map);
-    var latLng = new google.maps.LatLng(that.latitude, that.longitude);
+    const latLng = new google.maps.LatLng(that.latitude, that.longitude);
     that.marker = new google.maps.Marker({
       position: latLng,
       title: "Point A",
@@ -948,7 +948,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
       draggable: true,
     });
     google.maps.event.addListener(autocomplete, "place_changed", function () {
-      var place = autocomplete.getPlace();
+      const place = autocomplete.getPlace();
       that.latitude = place.geometry.location.lat();
       that.longitude = place.geometry.location.lng();
     });
@@ -1025,7 +1025,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
       this.addSID = true;
     }
 
-    var Codedata = {
+    const Codedata = {
       label: type,
       value: value,
     };
@@ -1344,7 +1344,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   ChangeOrderStatus(item: any) {
-    let len = item.length - 1;
+    const len = item.length - 1;
     if (this.commonConfiguration_form.value.orderStatusIds[len] == 0) {
       this.tempOrderStatusIds = [];
       this.orderStatusList.forEach((element) => {
@@ -1359,7 +1359,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   ChangeOrderDuringStatus() {
-    let len =
+    const len =
       this.commonConfiguration_form.value.orderDuringStatusIds.length - 1;
     if (this.commonConfiguration_form.value.orderDuringStatusIds[len] == 0) {
       this.tempOrderDuringStatus = [];
@@ -1375,7 +1375,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   ChangeStockDuringStatus() {
-    let len =
+    const len =
       this.commonConfiguration_form.value.stock_order_update_status.length - 1;
     if (this.commonConfiguration_form.value.stock_order_update_status[len] == 0) {
       this.tempStockDuringStatus = [];
@@ -1429,7 +1429,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   removeTag(tag?: string): void {
-    if (!!tag) {
+    if (tag) {
       pull(this.colorCode, tag);
     } else {
       this.colorCode.splice(-1);
@@ -1503,7 +1503,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
    * get language using service
    */
   async getMasterLanguage() {
-    var data = {};
+    const data = {};
     await this.commonConfigurationServices.getMasterLanguages(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -1522,7 +1522,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
         if (response.status == 1) {
           this.paymentData = response.data;
           this.paymentData.forEach((element) => {
-            var data = {
+            const data = {
               label: element.name,
               value: element.id
             };
@@ -1678,8 +1678,8 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
           this.commonConfiguration_form.controls["selectedCountry"].setValue(
             response.data.country.toString().split(",")
           );
-          var languageId = response.data.languages.split(",");
-          var tempLanguage = [];
+          const languageId = response.data.languages.split(",");
+          const tempLanguage = [];
           languageId.forEach((element) => {
             tempLanguage.push(Number(element));
           });
@@ -2269,7 +2269,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
             response.data.abandon_cart_email == 1 ? true : false
           );
 
-          var abandon_time = response.data.abandon_cart_hours.split(":");
+          const abandon_time = response.data.abandon_cart_hours.split(":");
           this.commonConfiguration_form.controls["abandon_cart_hour"].setValue(
             abandon_time[0]
           );
@@ -2277,7 +2277,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
             abandon_time[1]
           );
 
-          var chat_destroy_time = response.data.chat_destroy_hours.split(":");
+          const chat_destroy_time = response.data.chat_destroy_hours.split(":");
           this.commonConfiguration_form.controls["chat_destroy_hour"].setValue(
             chat_destroy_time[0]
           );
@@ -2285,7 +2285,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
             chat_destroy_time[1]
           );
 
-          var download_center_destroy_time = response.data.download_center_destroy_hours.split(":");
+          const download_center_destroy_time = response.data.download_center_destroy_hours.split(":");
           this.commonConfiguration_form.controls["download_center_destroy_hour"].setValue(
             download_center_destroy_time[0]
           );
@@ -2464,8 +2464,8 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
           }
 
           if (response.data.item_approval_shop_type != "") {
-            var category_id = response.data.item_approval_shop_type.split(",");
-            var tempStore = [];
+            const category_id = response.data.item_approval_shop_type.split(",");
+            const tempStore = [];
             category_id.forEach((element) => {
               tempStore.push(Number(element));
             });
@@ -2499,18 +2499,18 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
             "deliveryboy_criteria"
           ].setValue(response.data.deliveryboy_criteria);
 
-          var order_status_list = response.data.order_status_list;
+          const order_status_list = response.data.order_status_list;
           order_status_list.forEach((objOrderStatus) => {
-            var objDetail = {
+            const objDetail = {
               label: objOrderStatus.name,
               value: Number(objOrderStatus.id),
             };
             this.orderStatusList.push(objDetail);
           });
-          var selectedPickerOrderDisplay = response.data.picker_order_display
+          const selectedPickerOrderDisplay = response.data.picker_order_display
             .toString()
             .split(",");
-          var newselectedPickerOrderDisplay = [];
+          const newselectedPickerOrderDisplay = [];
           selectedPickerOrderDisplay.forEach((orderStatus) => {
             if (orderStatus != "") {
               newselectedPickerOrderDisplay.push(Number(orderStatus));
@@ -2557,9 +2557,9 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
             response.data.order_process_on_less_stock == 1 ? true : false
           );
 
-          var selectedDuringStatusDisplay =
+          const selectedDuringStatusDisplay =
             response.data.order_allowed_update_statuses.toString().split(",");
-          var newselectedDuringStatusDisplay = [];
+          const newselectedDuringStatusDisplay = [];
           selectedDuringStatusDisplay.forEach((orderStatus) => {
             if (orderStatus != "") {
               newselectedDuringStatusDisplay.push(Number(orderStatus));
@@ -2569,9 +2569,9 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
             "orderDuringStatusIds"
           ].setValue(newselectedDuringStatusDisplay);
 
-          var selectedDuringStatusDisplayStock =
+          const selectedDuringStatusDisplayStock =
             response.data.stock_order_update_status.toString().split(",");
-          var newselectedDuringStatusDisplayStock = [];
+          const newselectedDuringStatusDisplayStock = [];
           selectedDuringStatusDisplayStock.forEach((orderStatus) => {
             if (orderStatus != "") {
               newselectedDuringStatusDisplayStock.push(Number(orderStatus));
@@ -2632,7 +2632,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
 
 
   SelectFile(event) {
-    var file = event.target.files[0];
+    const file = event.target.files[0];
     if (file) {
       if (file.name.indexOf(".") > -1) {
         var extension = file.name.split(".").pop().toLowerCase();
@@ -2652,7 +2652,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   SelectFileNonEatery(event) {
-    var file = event.target.files[0];
+    const file = event.target.files[0];
     if (file) {
       if (file.name.indexOf(".") > -1) {
         var extension = file.name.split(".").pop().toLowerCase();
@@ -2671,7 +2671,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   SelectFileRefund(event) {
-    var file = event.target.files[0];
+    const file = event.target.files[0];
     if (file) {
       if (file.name.indexOf(".") > -1) {
         var extension = file.name.split(".").pop().toLowerCase();
@@ -3434,7 +3434,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   getFormControlValue(property) {
-    var data = this.commonConfiguration_form.value[property];
+    const data = this.commonConfiguration_form.value[property];
     if (data == null) {
       return '';
     }
@@ -3444,12 +3444,12 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   locationChange(event) {
-    var inputValue = (<HTMLInputElement>document.getElementById("area-input"))
+    const inputValue = (<HTMLInputElement>document.getElementById("area-input"))
       .value;
   }
 
   submitCommonConfiguration(item) {
-    var fd = new FormData();
+    const fd = new FormData();
     //First Accordian Data
     fd.append("currency_symbol", !this.myCurrency?.symbol ? '' : this.myCurrency?.symbol);
     fd.append("currency_short_name", !this.myCurrency?.code ? '' : this.myCurrency?.code);
@@ -3480,7 +3480,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
     }
     this.date_formatData = this.commonConfiguration_form.get('selectedDateFormat').value
 
-    var date_formatData = this.commonConfiguration_form.get('selectedDateFormat').value
+    const date_formatData = this.commonConfiguration_form.get('selectedDateFormat').value
     fd.append("date_format", date_formatData?.label ? date_formatData?.label : date_formatData);
 
     fd.append(
@@ -3859,7 +3859,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
     );
 
     //seventh accordian data (email config) (done)
-    var email_smtp: any = {
+    const email_smtp: any = {
       smtp_host: this.getFormControlValue("smtp_host"),
       smtp_username: this.getFormControlValue("smtp_username"),
       smtp_password: this.getFormControlValue("smtp_password"),
@@ -4358,7 +4358,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -4384,7 +4384,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   }
 
   omit_special_char(event) {
-    var k;
+    let k;
     k = event.charCode;  //         k = event.keyCode;  (Both can be used)
     // return (this.doubleDigit((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57)));
     return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57));
@@ -4393,9 +4393,9 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
   validateShadowMinMaxValue() {
     return (control: AbstractControl) => {
       if (control.value) {
-        var minute = control.value.split(" ")
-        for (var i = 0; i < minute.length; i++) {
-          var num = parseInt(minute[i], 10);
+        const minute = control.value.split(" ")
+        for (let i = 0; i < minute.length; i++) {
+          const num = parseInt(minute[i], 10);
           if (num > 59) {
             return { greaterThan: true };
           }
@@ -4408,7 +4408,7 @@ export class CommonConfigurationComponent implements OnInit, OnDestroy, AfterVie
 
   async downloadConfig() {
     this.spinner.show()
-    var data = {
+    const data = {
       type: 1
     }
     await this.commonConfigurationServices.downloadGlobalSetting(data).subscribe({

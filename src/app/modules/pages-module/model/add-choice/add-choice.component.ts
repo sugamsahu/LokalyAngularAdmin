@@ -46,7 +46,7 @@ export class AddChoiceModelComponent implements OnInit {
       return;
     }
     if (this.selectedChoicePriceList.length > 0) {
-      var existchoice = this.selectedChoicePriceList.filter((ch: any) => {
+      const existchoice = this.selectedChoicePriceList.filter((ch: any) => {
         return ch.choice_id == this.selectedChoice;
       });
       if (existchoice.length > 0) {
@@ -55,7 +55,7 @@ export class AddChoiceModelComponent implements OnInit {
       }
     }
 
-    var choices = this.masterChoiceList.filter((ch: any) => {
+    const choices = this.masterChoiceList.filter((ch: any) => {
       return ch.choice_id == this.selectedChoice;
     });
     this.choicePriceList.emit(choices);

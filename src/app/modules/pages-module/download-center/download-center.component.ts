@@ -20,8 +20,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./download-center.component.scss"],
 })
 export class DownloadCenterComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -32,7 +32,7 @@ export class DownloadCenterComponent implements OnInit {
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   show_price_same_font = this.general_setting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   is_superAdmin: boolean;
   delivery_model: any;
@@ -64,7 +64,7 @@ export class DownloadCenterComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main = this.appComponent.main;
     this.PlatformSetting =
       this.PlatformSetting == null
@@ -104,13 +104,13 @@ export class DownloadCenterComponent implements OnInit {
   }
 
   downloadList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
     if (this.is_superAdmin == false) {
       data = {
         page: this.page,
@@ -184,7 +184,7 @@ export class DownloadCenterComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

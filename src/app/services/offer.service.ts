@@ -59,12 +59,12 @@ export class OfferService {
   }
 
   getUserStoreRoles(userDeta: {}): Observable<any> {
-    var role = this.commonService.getUserRoleName();
+    const role = this.commonService.getUserRoleName();
     return this.ajaxService.post(userDeta, role + "/user_store_roles");
   }
 
   getSellerList(data: {}): Observable<any> {
-    var role = this.commonService.getUserRoleName();
+    const role = this.commonService.getUserRoleName();
     return this.ajaxService.post2(data, role + "/sellers_list");
   }
 }

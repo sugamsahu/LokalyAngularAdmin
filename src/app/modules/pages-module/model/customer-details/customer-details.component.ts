@@ -36,17 +36,17 @@ export class customerDetailComponent implements OnInit {
   tableSizes: any = [3, 6, 9, 12];
   @Input() sellerDetails: any;
   @Input() cid: any;
-  pageKhata: number = 1;
-  pageMonthly: number = 1;
+  pageKhata = 1;
+  pageMonthly = 1;
   @Input() totaloverdue = 0;
   isdetails = 1;
   @Input() customer_user_id: any;
-  khataListcount: number = 0;
-  monthlyListCount: number = 0;
+  khataListcount = 0;
+  monthlyListCount = 0;
   khataList: any;
   monthlyList: any = [];
   no_data: boolean;
-  page: number = 1;
+  page = 1;
   orderitemdetail: any[];
   orderdetail: any;
   taxAndChargesTotalToolTip: any;
@@ -85,7 +85,7 @@ export class customerDetailComponent implements OnInit {
   }
   /** Get customer details */
   get_customer_details() {
-    var data = {}
+    let data = {}
     if (this.isSuperAdmin == false) {
       data = {
         store_id: this.sellerDetails.store_id,
@@ -137,7 +137,7 @@ export class customerDetailComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -152,7 +152,7 @@ export class customerDetailComponent implements OnInit {
 
   viewCustomerOrderDetail(details: any, flag) {
     this.viewOrder = flag;
-    var data = {
+    const data = {
       order_id: details.order_id,
     };
     this.orderService.getOrderDetails(data).subscribe({
@@ -298,11 +298,11 @@ export class customerDetailComponent implements OnInit {
       // Pick Time  End
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: variant.item_remark,
@@ -329,7 +329,7 @@ export class customerDetailComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -353,7 +353,7 @@ export class customerDetailComponent implements OnInit {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (
                         addonsPrice.is_added == true ||
@@ -395,7 +395,7 @@ export class customerDetailComponent implements OnInit {
 
 
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +

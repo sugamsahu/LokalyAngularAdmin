@@ -38,7 +38,7 @@ export class DownloadCommonComponent implements OnInit {
 
   async downloadConfig(type:any){
     this.spinner.show()
-    var data = {
+    const data = {
       type:type
     }
     await this.commonConfigurationServices.downloadGlobalSetting(data).subscribe({

@@ -30,8 +30,8 @@ export class EditAskLokalyComponent implements OnInit {
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   lokaly_id: any;
-  showStoreButton: boolean = false;
-  showEditQueryButton: boolean = false;
+  showStoreButton = false;
+  showEditQueryButton = false;
   validateQuery: any;
   form: UntypedFormGroup;
   @ViewChild("cursor") cursor;
@@ -70,7 +70,7 @@ export class EditAskLokalyComponent implements OnInit {
 
   ngOnInit(): void {
     //  this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin || !this.generalSetting.visualization_module) {
       this.router.navigate(['/dashboard']);
     }
@@ -105,7 +105,7 @@ export class EditAskLokalyComponent implements OnInit {
 
   //for one id getdata
   getData() {
-    let data = {
+    const data = {
       question_id: this.lokaly_id,
     };
     this.commonService.editListAskLokaly(this.lokaly_id).subscribe({
@@ -242,7 +242,7 @@ export class EditAskLokalyComponent implements OnInit {
         }     
     }else{
       if(this.check_status == 1){
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("questions", this.lokaly_form.value.question);
       fd.append("query", this.lokaly_form.value.view_query);
       fd.append("role_type", this.lokaly_form.value.specific_to);
@@ -352,7 +352,7 @@ if (this.lokaly_form.hasError('missingKeyword', 'question')) {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id,
     };
     if (
@@ -384,7 +384,7 @@ if (this.lokaly_form.hasError('missingKeyword', 'question')) {
   }
 
   validate(label?: any) {
-    var data: any = {
+    const data: any = {
       query: this.lokaly_form.value.view_query
     }
     this.commonService.checkValidation(data).subscribe({
@@ -429,7 +429,7 @@ if (this.lokaly_form.hasError('missingKeyword', 'question')) {
       }
       return;
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("questions", this.lokaly_form.value.question);
       fd.append("query", this.lokaly_form.value.view_query);
       fd.append("role_type", this.lokaly_form.value.specific_to);

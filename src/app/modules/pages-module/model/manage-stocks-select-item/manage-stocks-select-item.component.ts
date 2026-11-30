@@ -17,12 +17,12 @@ export class ManageStocksSelectItemComponent implements OnInit {
   @Input() initialSelectedItems: any;
   @Output() selectedPopupItems: EventEmitter<any> = new EventEmitter();
 
-  @Input() is_damage_stock: boolean = false;
+  @Input() is_damage_stock = false;
 
   @Input() main: any
 
   @ViewChild("search", { static: true }) searchbox: ElementRef;
-  selectedItemsQty: number = 0;
+  selectedItemsQty = 0;
 
   selectedItems: any = [];
   categoryGridData: any = [];
@@ -30,23 +30,23 @@ export class ManageStocksSelectItemComponent implements OnInit {
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   session_store_id = localStorage.getItem('adminselectedstore');
-  count: number = 0;
-  tableSize: number = 20;
+  count = 0;
+  tableSize = 20;
   tableSizes: any = [3, 6, 9, 12];
-  search: string = "";
+  search = "";
   page = 1;
   sortKey: any = "";
-  isOrderBy: boolean = true;
-  noData: boolean = true;
+  isOrderBy = true;
+  noData = true;
   init_filter_data: any;
   filters: any;
   clearFilter: any = true;
-  showFilters: boolean = false;
+  showFilters = false;
   selectedCategory: any = {
     label: "",
     value: "",
   };
-  totalCount: number = 0;
+  totalCount = 0;
   global_currency: any;
   showPriceSameFont: any;
   showvariant: any;
@@ -102,7 +102,7 @@ export class ManageStocksSelectItemComponent implements OnInit {
   }
 
   getCategoryList() {
-    let data: any = {
+    const data: any = {
       store_id: this.loginUserStore.store_id,
     };
 
@@ -110,7 +110,7 @@ export class ManageStocksSelectItemComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           //#region this logic will eliminate the category where there is no count in item
-          for (var i = 0; i < response.data.length; i++) {
+          for (let i = 0; i < response.data.length; i++) {
             if (
               response.data[i].count == 0 ||
               response.data[i].category_id == 1 ||
@@ -123,15 +123,15 @@ export class ManageStocksSelectItemComponent implements OnInit {
           //#endregion
           let categoryListLocal: any;
           categoryListLocal = response.data;
-          var allCategory = {
+          const allCategory = {
             label: "All",
             value: 0,
           };
           this.categoryList.push(allCategory);
           categoryListLocal.forEach((item, i) => {
             if (item.category_id != 1) {
-              var categoryLable = item.category_name;
-              var data = { label: categoryLable, value: item.category_id };
+              const categoryLable = item.category_name;
+              const data = { label: categoryLable, value: item.category_id };
               this.categoryList.push(data);
             }
           });
@@ -168,7 +168,7 @@ export class ManageStocksSelectItemComponent implements OnInit {
             element.items.forEach(items => {
 
               if (items.stock_management_method == 2) {
-                var itemdata = {
+                const itemdata = {
                   unit_quantity: items.item_variants.length > 0 ? parseFloat(items.item_variants[0].unit_quantity) : 0,
                   Selected: 0,
                   SelectedQty: 0,
@@ -208,7 +208,7 @@ export class ManageStocksSelectItemComponent implements OnInit {
               }
               else {
                 items.item_variants.forEach(varient => {
-                  var itemdata =
+                  const itemdata =
                   {
                     unit_quantity: parseFloat(varient.unit_quantity),
                     Selected: 0,
@@ -254,18 +254,18 @@ export class ManageStocksSelectItemComponent implements OnInit {
           })
 
           this.selectedItems.forEach((item) => {
-            var found = this.gridData.filter(
+            const found = this.gridData.filter(
               (x) => x.item_variants_id == item.item_variants_id
             )[0];
 
             if (found != null || found != undefined) {
 
-              var found123 = this.selectedItems.filter(function (el) {
+              const found123 = this.selectedItems.filter(function (el) {
                 return el.item_variants_id == item.item_variants_id;
               });
               if (found123.length > 1) {
-                var qty = 0;
-                for (var j = 0; j < found123.length; j++) {
+                let qty = 0;
+                for (let j = 0; j < found123.length; j++) {
                   qty += parseInt(item.quantity);
                 }
                 found.Selected = 1;
@@ -308,7 +308,7 @@ export class ManageStocksSelectItemComponent implements OnInit {
       this.selectedItems.push(item);
     }
     else {
-      var isexistingItem = this.selectedItems.filter(el => el.item_variants_id == item.item_variants_id)[0]
+      const isexistingItem = this.selectedItems.filter(el => el.item_variants_id == item.item_variants_id)[0]
 
       if (isexistingItem) {
         this.selectedItems.forEach(el => {

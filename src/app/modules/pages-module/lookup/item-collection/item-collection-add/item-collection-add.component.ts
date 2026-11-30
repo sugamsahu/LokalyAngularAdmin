@@ -44,12 +44,12 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
   review_rating_module = this.general_setting.review_rating_module
   collection_category_image = this.general_setting.collection_category_image
   public itemCollectionForm: UntypedFormGroup;
-  validate_tag_clicked: boolean = false;
-  validate_category_clicked: boolean = false;
-  validate_sub_category_clicked: boolean = false;
+  validate_tag_clicked = false;
+  validate_category_clicked = false;
+  validate_sub_category_clicked = false;
   @ViewChild('cursor') cursor;
   comma_separated_store_type_value: any = [];
-  is_firts_edit: boolean = true;
+  is_firts_edit = true;
   my_cropped_image_show: any;
   cropped_store_logo: any;
   is_cropped_image = false;
@@ -92,9 +92,9 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
     this.validate_tag_clicked = false;
     this.validate_category_clicked = false;
     this.validate_sub_category_clicked = false;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -149,13 +149,13 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
   }
   /** Get item collection data using service */
   async getData() {
-    let data = {
+    const data = {
       item_collection_id: this.item_collection_id,
     };
     await this.itemCollectionService.collectionDetails(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var colType = response.data.collection_type;
+          const colType = response.data.collection_type;
           this.comma_separated_store_type_value = response.data.store_category_type_id.split(",");
           if (colType == 1) {
             this.itemCollectionForm.patchValue({
@@ -232,7 +232,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
   }
 
   async storeTypeListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.itemCollectionService.getStoreTypeList(data).subscribe({
@@ -259,7 +259,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
   }
 
   async itemTagListRecord() {
-    var data = {
+    const data = {
     };
     await this.itemCollectionService.getItemTagList(data).subscribe({
       next: (response: any) => {
@@ -273,7 +273,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
   }
 
   async itemCategoryListRecord() {
-    var data = {};
+    const data = {};
     await this.itemCollectionService.getItemCategory(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -287,7 +287,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
 
   async itemSubCategoryListRecord() {
     this.spinner.show('home')
-    var data = {};
+    const data = {};
     await this.itemCollectionService.getItemSubCategory(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -438,14 +438,14 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
     this.temp_item_tag_list = [];
 
     this.item_tag_list.forEach(element => {
-      var storeTypeIds = element.store_category_type_id.split(',');
+      const storeTypeIds = element.store_category_type_id.split(',');
       storeTypeIds.forEach(id => {
         if (this.itemCollectionForm.value.store_types.length != 0) {
           var details = this.itemCollectionForm?.value.store_types?.filter((item) => item.category_id == id)[0];
         }
 
         if (details) {
-          var duplicate = this.temp_item_tag_list.filter((item) => item == element)[0];
+          const duplicate = this.temp_item_tag_list.filter((item) => item == element)[0];
           if (duplicate) {
           }
           else {
@@ -458,7 +458,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
 
     this.item_category_list.forEach((catID) => {
       if (catID.store_types != null) {
-        var storetype = catID.store_types.split(",");
+        const storetype = catID.store_types.split(",");
         storetype.forEach((item) => {
           if (this.itemCollectionForm.value.store_types.length != 0) {
             var details = this.itemCollectionForm.value.store_types?.filter(
@@ -467,7 +467,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
             )[0];
           }
           if (details) {
-            var duplicate = this.temp_item_category_list.filter(
+            const duplicate = this.temp_item_category_list.filter(
               (event) => event == catID,
               true
             )[0];
@@ -482,7 +482,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
 
     this.item_sub_category_list.forEach((subcatID) => {
       if (subcatID.store_types != null) {
-        var storetype = subcatID.store_types.split(",");
+        const storetype = subcatID.store_types.split(",");
         storetype.forEach((item) => {
           if (this.itemCollectionForm.value.store_types.length != 0) {
             var details = this.itemCollectionForm.value.store_types?.filter(
@@ -491,7 +491,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
             )[0];
           }
           if (details) {
-            var duplicate = this.temp_item_sub_category_list.filter(
+            const duplicate = this.temp_item_sub_category_list.filter(
               (event) => event == subcatID,
               true
             )[0];
@@ -535,9 +535,9 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      var item_created_date;
+      let item_created_date;
       if (this.itemCollectionForm.value.item_created_date == undefined) {
-        var today = new Date();
+        const today = new Date();
         item_created_date = moment(today).format(this.main.DateFormate.split(' ')[0])
       }
       else {
@@ -549,7 +549,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      var tempStoretYPE: any = [];
+      const tempStoretYPE: any = [];
       this.itemCollectionForm?.value.store_types.forEach((element) => {
         tempStoretYPE.push(element.category_id);
       });
@@ -557,7 +557,7 @@ export class ItemCollectionAddComponent implements OnInit, AfterViewInit {
       if (!this.itemCollectionForm) {
       }
 
-      let formData = new FormData();
+      const formData = new FormData();
 
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append(

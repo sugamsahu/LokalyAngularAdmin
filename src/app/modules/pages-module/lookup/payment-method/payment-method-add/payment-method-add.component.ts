@@ -57,7 +57,7 @@ export class PaymentMethodAddComponent implements OnInit, AfterViewInit {
         this.router.navigate(["/payment-method/"]);
       }
     }
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -75,7 +75,7 @@ export class PaymentMethodAddComponent implements OnInit, AfterViewInit {
     }
   }
 
-  hideFields: boolean = false;
+  hideFields = false;
   loadForm() {
     if (this.dinein_module == 0 && this.pos_module == 0) {
       this.hideFields = true;
@@ -99,7 +99,7 @@ export class PaymentMethodAddComponent implements OnInit, AfterViewInit {
   }
   /** Get payment method data by id using service */
   async getData() {
-    let data = {
+    const data = {
       method_id: this.payment_method_id,
     };
     await this.paymentMathodService.get(data).subscribe({
@@ -127,7 +127,7 @@ export class PaymentMethodAddComponent implements OnInit, AfterViewInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -178,7 +178,7 @@ export class PaymentMethodAddComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }

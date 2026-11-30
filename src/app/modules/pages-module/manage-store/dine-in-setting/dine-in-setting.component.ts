@@ -50,7 +50,7 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
   @ViewChild('cursor') cursor
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
   pos_allowed: any;
   constructor(
     public translate: TranslateService,
@@ -71,7 +71,7 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
     this.main = this.appComponent.main;
   }
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -173,7 +173,7 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
   payment_method_id: any = [];
   default_cat_id: any = [];
   async DineInSettingRecord() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
     };
     await this.DineInService.getDineInSettings(data).subscribe({
@@ -218,7 +218,7 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
             }
           });
 
-          var Ids: any = [];
+          let Ids: any = [];
           // A comma-separated list of category IDs; the API returns 0 when the
           // store has no dine-in settings yet.
           const excluded = this.dineInDetails?.dine_in_exclude_categories;
@@ -305,11 +305,11 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
       this.toastr.error(this.translate.instant("ENTER_ALL_REQUIRED_FIELDS"));
       return;
     } else {
-      var itemIdlist = this.selecteditems.map(function (item) {
+      const itemIdlist = this.selecteditems.map(function (item) {
         return item?.item_variants_id;
       });
 
-      var pays = [];
+      const pays = [];
       this.formGroup.value.payment_methods.forEach((element: any) => {
         if (element.is_added == true) {
           element.is_added = 1;
@@ -325,11 +325,11 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      var cat_ids = [];
+      const cat_ids = [];
       this.formGroup.value.category_id.forEach((element) => {
         cat_ids.push(element.category_id);
       });
-      var data = {
+      const data = {
         store_id: this.seller_details.store_id,
         dine_in_allowed: this.formGroup.value.dine_in_allowed == true ? 1 : 0,
         dine_in_guest_customer:
@@ -399,7 +399,7 @@ export class DineInSettingComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -98,7 +98,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   add_refund_module = false;
   view_refund_module = false;
   isSuperAdmin = false;
-  giveDiscountShow: boolean = true;
+  giveDiscountShow = true;
   deliveryBoyListDisable = false;
   deliveryNoteDisable = false;
   afterDiscountPrice = "0.00";
@@ -163,10 +163,10 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   order_payment_methods: any[];
   Revised_Date_Time: any;
   offerList: any = [];
-  stockLess: boolean = false;
+  stockLess = false;
   mapLink: any;
   dlt_all_ChsAdn: any = false;
-  is_revise_time_error: boolean = false;
+  is_revise_time_error = false;
   constructor(
     public translate: TranslateService,
     private toastr: ToastrService,
@@ -187,7 +187,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -229,9 +229,9 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     }
     this.giveDiscountShow = this.subscription_model == 2 ? false : true;
 
-    var orderList = this.generalSetting.order_status_list;
+    const orderList = this.generalSetting.order_status_list;
     orderList.forEach((Item: any) => {
-      var data = { label: Item.name, value: Number(Item.id) };
+      const data = { label: Item.name, value: Number(Item.id) };
       this.orderStatusList.push(data);
     });
     if (this.dinein_module == 0) {
@@ -241,7 +241,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     }
 
     if (this.isSuperAdmin == true) {
-      var objSellerDetail = JSON.parse(
+      const objSellerDetail = JSON.parse(
         localStorage.getItem("seller_Order_obj")
       );
       if (objSellerDetail) {
@@ -300,17 +300,17 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   removeOrderStatusFromList(removeArrayIndex) {
     this.orderStatusList = [];
     this.generalSetting.order_status_list.forEach((Item) => {
-      var data = { label: Item.name, value: Number(Item.id) };
+      const data = { label: Item.name, value: Number(Item.id) };
       this.orderStatusList.push(data);
     });
-    for (var i = removeArrayIndex.length - 1; i >= 0; i--) {
+    for (let i = removeArrayIndex.length - 1; i >= 0; i--) {
       this.orderStatusList.splice(removeArrayIndex[i], 1);
     }
     return this.orderStatusList;
   }
 
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -351,7 +351,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     if (this.serverSideButtonDivHide == true) {
       this.serverSideEditButton = true;
     } else {
-      var result = this.order_allowed_update_statuses.filter(
+      const result = this.order_allowed_update_statuses.filter(
         (value) => value == status.toString()
       );
       this.serverSideEditButton = result.length > 0 ? false : true;
@@ -675,7 +675,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       this.serverSideButtonDivHide = true;
     }
     this.isOrderEditableorNot(this.orderdetail.order_status);
-    var itemdetails = [];
+    const itemdetails = [];
 
     this.orderdetail.items.forEach((Item) => {
       if (this.prescription != 1) {
@@ -684,7 +684,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
       Item.item_variants.forEach((variant) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_image: variant.variant_image,
             item_id: Item.item_id,
             item_remark: variant.item_remark,
@@ -720,7 +720,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -739,7 +739,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
                 });
 
                 combo?.addons?.forEach((addon) => {
-                  var addonName = "";
+                  let addonName = "";
                   addon.addon_prices.forEach((addonsPrice) => {
                     if (addonsPrice.is_added == true) {
                       addonName =
@@ -779,7 +779,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
   multipayment(item) {
     if (item) {
-      var data = {
+      const data = {
         paymentMethod: "",
         payment_transaction_id: "",
         amount: Number(""),
@@ -798,7 +798,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   };
 
   PageLoadData(orderId) {
-    var data = {
+    const data = {
       order_id: orderId,
       is_edit: 1,
     };
@@ -822,7 +822,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   GetRejectResonList() {
-    var data = {
+    const data = {
       order_id: this.orderId,
     };
     this.orderService.getRejectResonList(data).subscribe({
@@ -894,8 +894,8 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
           if (response.status == 1) {
             this.offerList = response.data;
             this.offerList.forEach((item) => {
-              var from = item.validity.split(" ")[0];
-              var fromDate: any = "";
+              const from = item.validity.split(" ")[0];
+              let fromDate: any = "";
               if (this.main.DateFormate.split(" ")[0] == "DD-MM-YYYY") {
                 fromDate = item.validity.substr(5, 11);
               } else {
@@ -955,7 +955,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
   /** Get dine in setting using service. */
   get_pos_settings() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     this.orderService.getDineInSettings(data).subscribe({
@@ -996,7 +996,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   GetDeliveryBoyList() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     this.orderService.getDeliveryBoyList(data).subscribe({
@@ -1036,10 +1036,10 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   dateValidationDeliverySlot(slot) {
-    var currentDateTime = this.currentDate;
-    var deliverySloatFromTime = "";
+    const currentDateTime = this.currentDate;
+    let deliverySloatFromTime = "";
     deliverySloatFromTime = slot.to_time; //verifyDate
-    var date_format = this.generalSetting.date_format == 'MM-dd-yyyy HH:mm:ss' ? 'MM-DD-yyyy HH:mm' : 'DD-MM-yyyy HH:mm'
+    const date_format = this.generalSetting.date_format == 'MM-dd-yyyy HH:mm:ss' ? 'MM-DD-yyyy HH:mm' : 'DD-MM-yyyy HH:mm'
 
     if (new Date() >= new Date(moment(deliverySloatFromTime).format(date_format))) {
       this.toastr.error(
@@ -1086,7 +1086,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     this.ItemTotalPrice = this.orderdetail.order_amount;
     this.OrderAmountCalculation();
 
-    var final_order_amount = this.orderdetail.is_wallet == true ? this.orderdetail.order_amount : this.orderdetail.OriginalOrderAmount;
+    const final_order_amount = this.orderdetail.is_wallet == true ? this.orderdetail.order_amount : this.orderdetail.OriginalOrderAmount;
     if (final_order_amount < 0) {
       this.orderdetail.discount = "0";
       this.toastr.error(
@@ -1341,7 +1341,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
   ValidOfferCode(offerCode) {
     this.isOrderDetailChnage = false;
-    var data = {
+    const data = {
       amount: this.orderdetail.item_total,
       discount_code: offerCode,
       order_type: this.orderdetail.delivery_type,
@@ -1355,7 +1355,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       next: (response: any) => {
         if (response.status == 1) {
           this.orderdetail.offer_code = offerCode;
-          var ValidOfferCode = response.data;
+          const ValidOfferCode = response.data;
           this.orderdetail.offer_remarks = ValidOfferCode.offer_remarks;
 
           if (this.tax_recalculation_offer == 1) {
@@ -1365,13 +1365,13 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
               ValidOfferCode.sub_offer_type_id == 13
             ) {
               this.taxPrice = 0;
-              var applied_offer: any = this.offerList.filter((offer) => offer.discount_code == this.orderdetail.offer_code)[0];
+              const applied_offer: any = this.offerList.filter((offer) => offer.discount_code == this.orderdetail.offer_code)[0];
               if (response.data.offer_applicable_ids[0]) {
                 var applicable_ids: any = response.data.offer_applicable_ids[0].ids.split(',');
               }
               this.selecteditems.forEach((item) => {
-                var found: any;
-                var offer_amount: any;
+                let found: any;
+                let offer_amount: any;
                 if (response.data.offer_applicable_ids[0]) {
                   if (response.data.offer_applicable_ids[0].type == 1) {
                     found = applicable_ids.filter((ids: any) => ids == item.item_variants_id)[0];
@@ -1414,7 +1414,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
             }
           }
 
-          var DiffranceOfferDicount =
+          const DiffranceOfferDicount =
             Number(ValidOfferCode.offer_discount) -
             Number(this.orderdetail.offer_discount);
           this.orderdetail.offer_discount = Number(
@@ -1438,7 +1438,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   GetDeliveryLocationList() {
-    var data = {
+    const data = {
       order_type:
         this.orderdetail.delivery_type == 4
           ? 1
@@ -1447,7 +1447,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     this.orderService.getDeliveryLocationList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var data = {
+          const data = {
             pod_location_id: 0,
             pod_location_name: "Select Delivery Location",
           };
@@ -1680,7 +1680,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   };
 
   fileNameChanged(evt, type) {
-    var file = evt.currentTarget.files[0];
+    const file = evt.currentTarget.files[0];
     this.file = file;
 
     if (this.file.size / 1024 / 1024 > 5) {
@@ -1813,7 +1813,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   addNewAddOnChoice() {
-    var found = this.modelNewItem;
+    const found = this.modelNewItem;
     this.openSelectAddonChoices(found, found.addons, found.choices);
   }
 
@@ -1822,7 +1822,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach((choice) => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(
@@ -1838,7 +1838,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach((addon) => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         });
@@ -1858,7 +1858,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
     modalRef.componentInstance.SelectedAddonChoicesItem.subscribe(
       (addonChoicesItem) => {
-        var addItem = {
+        const addItem = {
           discountedprice: addonChoicesItem.discounted_price,
           discounted_price: addonChoicesItem.discounted_price,
           item_id: addonChoicesItem.item_id,
@@ -1889,8 +1889,8 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
           max_qty: addonChoicesItem.max_qty
         };
 
-        var price = Number(addonChoicesItem.discounted_price);
-        var choices_addons = [];
+        let price = Number(addonChoicesItem.discounted_price);
+        const choices_addons = [];
 
         addItem?.choices?.forEach((choice) => {
           choice?.choice_prices?.forEach((choicePrice) => {
@@ -1906,7 +1906,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
         });
 
         addItem?.addons?.forEach((addon) => {
-          var addonName = "";
+          let addonName = "";
           addon?.addon_prices?.forEach((addonsPrice) => {
             if (addonsPrice.is_added == true) {
               price += Number(addonsPrice.price);
@@ -2024,18 +2024,18 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     modalRef.componentInstance.orderprocess = 1;
     modalRef.componentInstance.SelectedItemFromStore.subscribe(
       (selectedItem) => {
-        var tempItem = [];
+        const tempItem = [];
         this.selecteditems = [];
         selectedItem.forEach((element) => {
           if (element.ImageObject) {
             element.item_image = element.ImageObject[0].image;
           }
           element.SelectedQty = element.quantity;
-          var exist = false;
+          let exist = false;
           tempItem.forEach((noDuplication) => {
-            var ItemQuantity = element.quantity;
+            const ItemQuantity = element.quantity;
             delete element.quantity;
-            var noDuplicationQuantity = noDuplication.quantity;
+            const noDuplicationQuantity = noDuplication.quantity;
             delete noDuplication.quantity;
 
             if (JSON.stringify(element.item_variants_id) === JSON.stringify(noDuplication.item_variants_id) && (JSON.stringify(element?.addons) === JSON.stringify(noDuplication?.addons) && JSON.stringify(element?.choices) === JSON.stringify(noDuplication?.choices))) {
@@ -2066,8 +2066,8 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
         this.selecteditems = selectedItem;
         this.selecteditems.forEach((item) => {
-          var price = 0;
-          var choices_addons = [];
+          let price = 0;
+          let choices_addons = [];
           if (item.combo_variants) {
             item.combo_variants.forEach((combo) => {
               choices_addons = [];
@@ -2085,7 +2085,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
               });
 
               combo?.addons?.forEach((addon) => {
-                var addonName = "";
+                let addonName = "";
                 addon.addon_prices.forEach((addonsPrice) => {
                   if (addonsPrice.is_added == true) {
                     price += Number(addonsPrice.price);
@@ -2119,7 +2119,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
                 });
               });
               item?.addons?.forEach((addon) => {
-                var addonName = "";
+                let addonName = "";
                 addon.addon_prices.forEach((addonsPrice) => {
                   if (addonsPrice.is_added == true) {
                     price += Number(addonsPrice.price);
@@ -2150,7 +2150,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
           }
         });
 
-        var item_total = 0;
+        let item_total = 0;
         this.orderdetail.otherCharges = 0;
         this.taxPrice = 0;
         this.packagingCharges = 0;
@@ -2465,7 +2465,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
     modalRef.componentInstance.SelectedComboItems.subscribe(
       (userSelectedCombo) => {
-        var item = {
+        const item = {
           discountedprice: userSelectedCombo.discounted_price,
           discounted_price: userSelectedCombo.discounted_price,
           item_id: userSelectedCombo.item_id,
@@ -2496,7 +2496,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
         };
 
         var price = Number(userSelectedCombo.item_variants[0].item_price);
-        var choices_addons = [];
+        let choices_addons = [];
 
         if (item.combo_variants) {
           item.combo_variants.forEach((combo) => {
@@ -2515,7 +2515,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
             });
 
             combo.addons?.forEach((addon) => {
-              var addonName = "";
+              let addonName = "";
               addon.addon_prices.forEach((addonsPrice) => {
                 if (addonsPrice.is_added == true) {
                   price += Number(addonsPrice.price);
@@ -2548,7 +2548,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
           });
 
           item.addons?.forEach((addon) => {
-            var addonName = "";
+            let addonName = "";
             addon.addon_prices.forEach((addonsPrice) => {
               if (addonsPrice.is_added == true) {
                 price += Number(addonsPrice.price);
@@ -2623,7 +2623,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       Number(this.taxPrice) + Number(this.packagingCharges)
     ).toFixed(2);
 
-    var price =
+    const price =
       Number(selectedItem.discounted_price) +
       (Number(selectedItem.price) * Number(selectedItem.tax)) / 100 +
       Number(selectedItem.packaging);
@@ -2644,11 +2644,11 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
     this.dateValidation();
   }
   dateValidation() {
-    var currentDateTime: any = this.currentDate;
-    var Delivery_Date: any = moment(this.orderdetail.delivery_date, this.DateFormateFromServerSide());
+    const currentDateTime: any = this.currentDate;
+    let Delivery_Date: any = moment(this.orderdetail.delivery_date, this.DateFormateFromServerSide());
     Delivery_Date = new Date(this.orderdetail.delivery_date);
 
-    var localRevised_Date_Time: any = "";
+    let localRevised_Date_Time: any = "";
 
     if (this.date.revisedDateTime) {
       localRevised_Date_Time = new Date(
@@ -2882,9 +2882,9 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       this.orderdetail.delivery_type == 5
     ) {
       if (this.orderdetail.is_multiple_payment == true) {
-        var overlimit: any = false;
-        var namemethod = [];
-        var amount = 0.0;
+        let overlimit: any = false;
+        const namemethod = [];
+        let amount = 0.0;
         var final_order_amount =
           this.orderdetail.is_wallet == true
             ? this.orderdetail.order_amount
@@ -2983,7 +2983,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       return;
     }
 
-    var fd = new FormData();
+    const fd = new FormData();
 
     if (this.new_order_images.length > 0) {
       for (var i = 0; i < this.new_order_images.length; i++) {
@@ -3090,7 +3090,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
         return;
       }
     }
-    var dateValidation = true;
+    let dateValidation = true;
     if (this.rejectOrderDropdown == true) {
       if (this.selectedRejectedResion) {
         fd.append("reason_id", this.selectedRejectedResion.reason_id);
@@ -3284,7 +3284,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       return
     }
     this.spinner.show()
-    var data = {
+    const data = {
       order_id: this.orderId
     }
     this.orderService.get_order_status(data).subscribe({
@@ -3316,14 +3316,14 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
 
   ManageOrderDetails() {
     if (this.selectedOrderStatus.value == 2 && this.order_process_on_less_stock == 1) {
-      var flag = false
+      let flag = false
       this.selecteditems.forEach(element => {
         if (element.stockLess == true) {
           flag = true
         }
       });
       if (flag) {
-        var note = "<ul><li>Order cannot be processed as Ordered Quantity is greater than Current Stock Balance. Adjust the ordered quantity as per the stock before processing the order.</li><li>Item with stock issue are:</li><br><li>1. Items marked in Red (if any)</li></ul>"
+        const note = "<ul><li>Order cannot be processed as Ordered Quantity is greater than Current Stock Balance. Adjust the ordered quantity as per the stock before processing the order.</li><li>Item with stock issue are:</li><br><li>1. Items marked in Red (if any)</li></ul>"
         this.toastr.error(note)
         return
       }
@@ -3383,10 +3383,10 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   // }
 
   removeItemOnOrder(removeItem) {
-    var filterData = this.selecteditems.filter((item) => item.item_variants_id !== removeItem.item_variants_id);
-    var deleted_item: any = this.selecteditems.filter((item) => item.item_variants_id == removeItem.item_variants_id);
-    var deleted_item_price: any = 0;
-    var deleted_item_packing_price: any = 0;
+    const filterData = this.selecteditems.filter((item) => item.item_variants_id !== removeItem.item_variants_id);
+    const deleted_item: any = this.selecteditems.filter((item) => item.item_variants_id == removeItem.item_variants_id);
+    let deleted_item_price: any = 0;
+    let deleted_item_packing_price: any = 0;
     deleted_item.forEach(element => {
       deleted_item_price = Number(Number(Number(deleted_item_price) + Number(element.price)) * Number(element.quantity));
       deleted_item_packing_price = Number(Number(Number(deleted_item_packing_price) + Number(element.packaging)) * Number(element.quantity));
@@ -3434,10 +3434,10 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       this.toastr.error(this.translate.instant("ENTER_AMOUNT"));
       return;
     }
-    var overlimit: any = false;
-    var name = "";
-    var amount = 0.0;
-    var final_order_amount =
+    let overlimit: any = false;
+    let name = "";
+    let amount = 0.0;
+    const final_order_amount =
       this.orderdetail.is_wallet == true
         ? this.orderdetail.order_amount
         : this.orderdetail.OriginalOrderAmount;
@@ -3472,7 +3472,7 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
       );
       return;
     }
-    var data = {
+    const data = {
       paymentMethod: "",
       payment_transaction_id: "",
       amount: Number(""),
@@ -3513,10 +3513,10 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   open_img_view(multiple_img, item_name) {
-    var images: any = [];
-    var single_img = 'assets/img/restaurant04.png'
+    const images: any = [];
+    const single_img = 'assets/img/restaurant04.png'
     if (multiple_img == undefined) {
-      var img = {
+      const img = {
         image: single_img
       }
       images[0] = img
@@ -3555,15 +3555,15 @@ export class SellerProcessOrderComponent implements OnInit, OnDestroy {
   }
 
   checUniqueItem(selectedItem) {
-    var tempItem = [];
+    const tempItem = [];
     this.selecteditems = [];
     selectedItem.forEach((element) => {
       element.SelectedQty = element.quantity;
-      var exist = false;
+      let exist = false;
       tempItem.forEach((noDuplication) => {
-        var ItemQuantity = element.quantity;
+        const ItemQuantity = element.quantity;
         delete element.quantity;
-        var noDuplicationQuantity = noDuplication.quantity;
+        const noDuplicationQuantity = noDuplication.quantity;
         delete noDuplication.quantity;
         if (JSON.stringify(element.item_variants_id) === JSON.stringify(noDuplication.item_variants_id) && (JSON.stringify(element?.addons) === JSON.stringify(noDuplication?.addons) && JSON.stringify(element?.choices) === JSON.stringify(noDuplication?.choices))) {
           if (element.is_combo == 0) {

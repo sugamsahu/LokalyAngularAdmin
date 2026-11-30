@@ -36,7 +36,7 @@ export class AuthService implements OnDestroy {
   // public methods
   login(data): Observable<UserType> {
     this.isLoadingSubject.next(true);
-    var objData = {
+    const objData = {
       phone: data.phone,
       password: data.password,
       fcm_token: data.fcm_token,

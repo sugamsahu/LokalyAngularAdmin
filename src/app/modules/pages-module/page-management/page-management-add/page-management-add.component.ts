@@ -64,7 +64,7 @@ export class PageManagementAddComponent implements OnInit {
   }
 
   ngOnInit() {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin)  {
       this.router.navigate(['/dashboard']);
       return;
@@ -80,7 +80,7 @@ export class PageManagementAddComponent implements OnInit {
       }
     }
 
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.formGroup = this.formBuilder.group({
       page_title: ["", Validators.required],
@@ -110,7 +110,7 @@ export class PageManagementAddComponent implements OnInit {
   }
 
   GetPageManagementList(): void {
-    var data = {
+    const data = {
       sort_field: "sequence_no",
       sort_type: 2,
       limit: 1,
@@ -130,7 +130,7 @@ export class PageManagementAddComponent implements OnInit {
   }
 
   async getDetails() {
-    var data = {
+    const data = {
       page_id: this.pageId,
     };
 
@@ -161,7 +161,7 @@ export class PageManagementAddComponent implements OnInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      var fd = new FormData();
+      const fd = new FormData();
 
       if (this.pageId) {
         fd.append("page_id", this.pageId);

@@ -316,7 +316,7 @@ export class AppComponent {
           this.main = response.data;
           this.main.UserRole = this.userRolesEnum;
             this.main.CryptoKey = "localyapp";
-          var loginUser: any = localStorage.getItem("loginUser") ? localStorage.getItem("loginUser") : '';
+          const loginUser: any = localStorage.getItem("loginUser") ? localStorage.getItem("loginUser") : '';
           this.main.LoggedUserInfo = loginUser ? JSON.parse(loginUser) : [];
           this.main.LoggedUserStoreInfo = localStorage.getItem("loginUserStore");
           this.GetPlatFormSetting();
@@ -522,8 +522,8 @@ export class AppComponent {
 
   sessionConfig() {
     // isLogin Set Get Clear
-    var getSessionLogin = function () {
-      var isLogin = "";
+    const getSessionLogin = function () {
+      let isLogin = "";
       if (typeof Storage !== "undefined") {
         isLogin = localStorage.getItem("isLogin");
       } else {
@@ -532,7 +532,7 @@ export class AppComponent {
       }
       return isLogin;
     };
-    var setSessionLogin = function (isLogin) {
+    const setSessionLogin = function (isLogin) {
       if (typeof Storage !== "undefined") {
         localStorage.setItem("isLogin", isLogin);
       } else {
@@ -540,11 +540,11 @@ export class AppComponent {
         setCookie("isLogin", isLogin, 365);
       }
     };
-    var clearSessionLogin = function () {
+    const clearSessionLogin = function () {
       localStorage.removeItem("isLogin");
-      var fcm_token = localStorage.getItem("fcmToken");
-      var deviceId = localStorage.getItem("deviceId");
-      var LoggedUserSettings = localStorage.getItem("LoggedUserSettings");
+      const fcm_token = localStorage.getItem("fcmToken");
+      const deviceId = localStorage.getItem("deviceId");
+      const LoggedUserSettings = localStorage.getItem("LoggedUserSettings");
       localStorage.clear();
       localStorage.setItem("fcmToken", fcm_token);
       localStorage.setItem("deviceId", deviceId);
@@ -552,7 +552,7 @@ export class AppComponent {
     };
 
     // Token Set Get Clear
-    var setSessionToken = function (token) {
+    const setSessionToken = function (token) {
       if (typeof Storage !== "undefined") {
         localStorage.setItem("accessToken", token);
       } else {
@@ -561,8 +561,8 @@ export class AppComponent {
       }
     };
 
-    var getSessionToken = function () {
-      var token = "";
+    const getSessionToken = function () {
+      let token = "";
       if (typeof Storage !== "undefined") {
         token = localStorage.getItem("accessToken");
       } else {
@@ -572,8 +572,8 @@ export class AppComponent {
       return token;
     };
 
-    var getSessionDeviceId = function () {
-      var deviceId = "";
+    const getSessionDeviceId = function () {
+      let deviceId = "";
       if (typeof Storage !== "undefined") {
         deviceId = localStorage.getItem("deviceId");
       } else {
@@ -583,7 +583,7 @@ export class AppComponent {
       return deviceId;
     };
 
-    var clearSessionToken = function () {
+    const clearSessionToken = function () {
       if (typeof Storage !== "undefined") {
         localStorage.removeItem("accessToken");
       } else {
@@ -593,8 +593,8 @@ export class AppComponent {
     };
 
     // Login user Set Get Clear
-    var getSessionLoginUser = function () {
-      var loginUser = new Object();
+    const getSessionLoginUser = function () {
+      let loginUser = new Object();
       if (typeof Storage !== "undefined") {
         loginUser = localStorage.getItem("loginUser");
       } else {
@@ -604,7 +604,7 @@ export class AppComponent {
       return JSON.parse(JSON.stringify(loginUser));
     };
 
-    var setSessionLoginUser = function (loginUser) {
+    const setSessionLoginUser = function (loginUser) {
       if (typeof Storage !== "undefined") {
         localStorage.setItem("loginUser", JSON.stringify(loginUser));
         localStorage.setItem("isSessionLogout", "false");
@@ -614,7 +614,7 @@ export class AppComponent {
       }
     };
 
-    var clearSessionLoginUser = function () {
+    const clearSessionLoginUser = function () {
       if (typeof Storage !== "undefined") {
         localStorage.removeItem("loginUser");
       } else {
@@ -624,8 +624,8 @@ export class AppComponent {
     };
 
     // Login user Store Set Get Clear
-    var getSessionLoginUserStore = function () {
-      var loginUserStore = new Object();
+    const getSessionLoginUserStore = function () {
+      let loginUserStore = new Object();
       if (typeof Storage !== "undefined") {
         loginUserStore = localStorage.getItem("loginUserStore");
       } else {
@@ -635,7 +635,7 @@ export class AppComponent {
       return JSON.parse(JSON.stringify(loginUserStore));
     };
 
-    var setSessionLoginUserStore = function (loginUserStore) {
+    const setSessionLoginUserStore = function (loginUserStore) {
       if (typeof Storage !== "undefined") {
         localStorage.setItem("loginUserStore", JSON.stringify(loginUserStore));
         localStorage.setItem("isSessionLogout", "false");
@@ -645,7 +645,7 @@ export class AppComponent {
       }
     };
 
-    var clearSessionLoginUserStore = function () {
+    const clearSessionLoginUserStore = function () {
       if (typeof Storage !== "undefined") {
         localStorage.removeItem("loginUserStore");
       } else {
@@ -655,8 +655,8 @@ export class AppComponent {
     };
 
     // Language  Set Get Clear
-    var getSessionLanguageList = function () {
-      var languageList = new Object();
+    const getSessionLanguageList = function () {
+      let languageList = new Object();
       if (typeof Storage !== "undefined") {
         languageList = localStorage.getItem("languageList");
       } else {
@@ -666,7 +666,7 @@ export class AppComponent {
       return JSON.parse(JSON.stringify(languageList));
     };
 
-    var setSessionLanguageList = function (languageList) {
+    const setSessionLanguageList = function (languageList) {
       if (typeof Storage !== "undefined") {
         localStorage.setItem("languageList", JSON.stringify(languageList));
       } else {
@@ -675,7 +675,7 @@ export class AppComponent {
       }
     };
 
-    var clearSessionLanguageList = function () {
+    const clearSessionLanguageList = function () {
       if (typeof Storage !== "undefined") {
         localStorage.removeItem("languageList");
       } else {
@@ -684,30 +684,30 @@ export class AppComponent {
       }
     };
 
-    var clearCookie = function (name) {
+    const clearCookie = function (name) {
       setCookie(name, new Object(), 0);
     };
 
     function deleteAllCookies() {
-      var cookies = document.cookie.split(";");
+      const cookies = document.cookie.split(";");
 
-      for (var i = 0; i < cookies.length; i++) {
-        var cookie = cookies[i];
-        var eqPos = cookie.indexOf("=");
-        var name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i];
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
         document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT";
       }
     }
 
-    var encryptIdValue = function (val, cookiename, key) {
-      var encryption = CryptoJS.AES.encrypt(val, key).toString();
+    const encryptIdValue = function (val, cookiename, key) {
+      const encryption = CryptoJS.AES.encrypt(val, key).toString();
       setCookie(cookiename, encryption, 365);
     };
 
-    var decryptIdValue = function (cookiename, key) {
-      var val = getCookie(cookiename);
+    const decryptIdValue = function (cookiename, key) {
+      const val = getCookie(cookiename);
       if (val != "") {
-        var decryption = CryptoJS.AES.decrypt(val, key).toString(
+        const decryption = CryptoJS.AES.decrypt(val, key).toString(
           CryptoJS.enc.Utf8
         );
         return decryption;
@@ -717,9 +717,9 @@ export class AppComponent {
 
     // Cookie Set Get
     function getCookie(cname) {
-      var ca = document.cookie.split(";");
-      for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
+      const ca = document.cookie.split(";");
+      for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
         while (c.charAt(0) == " ") c = c.substring(1);
         if (c.indexOf(cname) == 0) return c.split("=")[1];
       }
@@ -727,9 +727,9 @@ export class AppComponent {
     }
 
     function setCookie(cname, cvalue, exdays) {
-      var d = new Date();
+      const d = new Date();
       d.setTime(d.getTime() + exdays * 24 * 60 * 60 * 1000);
-      var expires = "expires=" + d.toUTCString();
+      const expires = "expires=" + d.toUTCString();
       document.cookie = cname + "=" + cvalue + "; " + expires;
     }
 

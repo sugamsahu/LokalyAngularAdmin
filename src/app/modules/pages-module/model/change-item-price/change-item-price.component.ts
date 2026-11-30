@@ -51,9 +51,9 @@ export class ChangeItemPriceComponent implements OnInit {
   }
 
   updateItemPrice() {
-    let loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
+    const loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
 
-    let data: any = {
+    const data: any = {
       user_id: loginUserStore.user_id,
       store_id: loginUserStore.store_id
         ? loginUserStore.store_id

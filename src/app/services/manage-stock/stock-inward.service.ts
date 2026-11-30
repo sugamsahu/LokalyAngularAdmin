@@ -9,8 +9,8 @@ export class StockInwardService {
   constructor(private _ajaxService: AjaxService) { }
 
   getStoreList(data: {}): Observable<any>{
-    var userData = JSON.parse(localStorage.getItem("loginUser"));
-    var role =
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role =
       userData.role_id == 1
         ? "admin"
         : userData.role_id == 6
@@ -20,14 +20,14 @@ export class StockInwardService {
   }
 
   getItemsListForStock(data: {}): Observable<any>{
-    var userData = JSON.parse(localStorage.getItem("loginUser"));
-    var role = userData.role_id == 1 ? "admin": userData.role_id == 6 ? "admin": "store";
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role = userData.role_id == 1 ? "admin": userData.role_id == 6 ? "admin": "store";
     return this._ajaxService.post(data, role + '/items_lists_for_stock')
   }
   
   manageStock(data: {}): Observable<any>{
-    var userData = JSON.parse(localStorage.getItem("loginUser"));
-    var role = userData.role_id == 1 ? "admin": userData.role_id == 6 ? "admin": "store";
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role = userData.role_id == 1 ? "admin": userData.role_id == 6 ? "admin": "store";
     return this._ajaxService.formData2(data, role + '/manage_stock')
   }
 }

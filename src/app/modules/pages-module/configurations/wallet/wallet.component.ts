@@ -24,7 +24,7 @@ export class WalletComponent implements OnInit {
   global_currency = this.general_setting.currency_symbol;
   store_label = this.general_setting.store_label;
   store_list: any = [];
-  allowWallet: boolean = false;
+  allowWallet = false;
   ChargeTypeList = [
     { id: 1, name: '%' },
     { id: 2, name: 'Flat' }
@@ -55,9 +55,9 @@ export class WalletComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -87,7 +87,7 @@ export class WalletComponent implements OnInit {
 
   /** Get wallet data by using its service */
   getData() {
-    var data = {}
+    const data = {}
     this.walletService.getWalletSetting(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -97,8 +97,8 @@ export class WalletComponent implements OnInit {
           else {
             this.allowWallet = false;
           }
-          var tempCreditChargeType = [];
-          var tempTransferChargeType = [];
+          const tempCreditChargeType = [];
+          const tempTransferChargeType = [];
 
           this.ChargeTypeList.forEach(item => {
             if (item.id == response.data.credit_charge_type) {
@@ -145,7 +145,7 @@ export class WalletComponent implements OnInit {
   }
 
   async getStoreList() {
-    var data = {
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id
     };
     if (this.walletForm.value.allow_all_store == '0') { }
@@ -166,14 +166,14 @@ export class WalletComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   selectStore() {
     if (this.walletForm.value.selectedStore != undefined) {
-      var duplicate: boolean = false;
+      let duplicate = false;
       if (this.stores.length > 0) {
         this.stores.forEach(element => {
           if (Number(element.store_id) == this.walletForm.value.selectedStore.store_id) {
@@ -187,7 +187,7 @@ export class WalletComponent implements OnInit {
         this.walletForm.controls['selectedStore'].setValue(null);
         return this.walletForm;
       } else {
-        var data = {
+        const data = {
           store_id: this.walletForm.value.selectedStore.store_id.toString(),
           store_name: this.walletForm.value.selectedStore.store_name,
           payment_duration: this.SelectedPayment.id,
@@ -249,10 +249,10 @@ export class WalletComponent implements OnInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      let data = {};
-      var storeSelection = []
+      const data = {};
+      const storeSelection = []
       this.stores.forEach(element => {
-        var data = {
+        const data = {
           store_id: element.store_id,
           payment_duration: 1
         }
@@ -262,7 +262,7 @@ export class WalletComponent implements OnInit {
         this.toastr.error('Select minimum one store');
         return;
       }
-      var formData = new FormData();
+      const formData = new FormData();
       formData.append('user_id', this.main.LoggedUserInfo.user_id);
       formData.append('min_credit', this.walletForm.value.min_credit);
       formData.append('allow_wallet', this.walletForm.value.allow_wallet == true ? '1' : '0');
@@ -292,7 +292,7 @@ export class WalletComponent implements OnInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }
@@ -331,7 +331,7 @@ export class WalletComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

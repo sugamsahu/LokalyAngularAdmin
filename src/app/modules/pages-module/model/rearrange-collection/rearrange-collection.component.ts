@@ -70,7 +70,7 @@ export class RearrangeCollectionComponent implements OnInit {
           item.hide = true;
         }
       }
-      var data = {
+      const data = {
         'created_at': item.created_at,
         'custom_title_align': item.custom_title_align,
         'description': item.description,

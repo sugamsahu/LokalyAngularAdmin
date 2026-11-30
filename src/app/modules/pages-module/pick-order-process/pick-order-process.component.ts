@@ -62,9 +62,9 @@ export class PickOrderProcessComponent implements OnInit {
   index: any;
   flag = false;
   old_array: any;
-  taxPrice: number = 0;
-  packagingCharges: number = 0;
-  selecteditemscount: number = 0;
+  taxPrice = 0;
+  packagingCharges = 0;
+  selecteditemscount = 0;
   itemtotal: any = 0;
   taxAndChargesTotalToolTip;
   global_currency = this.general_setting.currency_symbol;
@@ -93,14 +93,14 @@ export class PickOrderProcessComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfoStore = JSON.parse(
       session.getSessionLoginUserStore()
     );
     this.orderitem.status = [1, 2, 3, 4];
-    var orderList = this.general_setting.order_status_list;
+    const orderList = this.general_setting.order_status_list;
     orderList.forEach((Item) => {
-      var data = { label: Item.name, value: Number(Item.id) };
+      const data = { label: Item.name, value: Number(Item.id) };
       this.orderStatusList.push(data);
     });
     this.selectedOrderStatus = this.orderStatusList[0];
@@ -109,7 +109,7 @@ export class PickOrderProcessComponent implements OnInit {
 
   //get 1st data
   PageLoadData() {
-    var data = {
+    const data = {
       order_id: this.orderId,
       is_edit: 1,
     };
@@ -142,7 +142,7 @@ export class PickOrderProcessComponent implements OnInit {
     this.packing_note = this.orderdetail.picker_remarks;
     this.number_of_box = this.orderdetail.no_of_box_packed;
     this.isOrderEditableorNot(this.orderdetail.order_status);
-    var itemdetails = [];
+    const itemdetails = [];
 
     this.orderdetail.items.forEach((Item) => {
       //doubt
@@ -153,7 +153,7 @@ export class PickOrderProcessComponent implements OnInit {
       this.count = 0;
       Item.item_variants.forEach((variant) => {
         if (variant.is_added == 1) {
-          var item_data = {
+          const item_data = {
             item_id: Item.item_id,
             category_id: Item.category_id,
             location:
@@ -191,7 +191,7 @@ export class PickOrderProcessComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -210,7 +210,7 @@ export class PickOrderProcessComponent implements OnInit {
                 });
 
                 combo.addons?.forEach((addon) => {
-                  var addonName = "";
+                  let addonName = "";
                   addon.addon_prices.forEach((addonsPrice) => {
                     if (addonsPrice.is_added == true) {
                       addonName =
@@ -250,7 +250,7 @@ export class PickOrderProcessComponent implements OnInit {
     if (this.serverSideButtonDivHide == true) {
       this.serverSideEditButton = true;
     } else {
-      var result = this.order_allowed_update_statuses.filter(
+      const result = this.order_allowed_update_statuses.filter(
         (value) => value == status.toString()
       );
       this.serverSideEditButton = result.length > 0 ? false : true;
@@ -258,7 +258,7 @@ export class PickOrderProcessComponent implements OnInit {
   }
 
   retunShowItems(item) {
-    var details = this.orderitem.status.filter(
+    const details = this.orderitem.status.filter(
       (event) => event == item.item_pickup_status,
       true
     )[0];
@@ -333,8 +333,8 @@ export class PickOrderProcessComponent implements OnInit {
   }
 
   UpdateOrderStatus() {
-    var mainQuntity = 0;
-    var pickQuntity = 0;
+    let mainQuntity = 0;
+    let pickQuntity = 0;
 
     this.selecteditems.forEach((Item) => {
       mainQuntity = mainQuntity + Number(Item.quantity);
@@ -369,7 +369,7 @@ export class PickOrderProcessComponent implements OnInit {
   }
   /** Update order status picker using service */
   UpdateOrderStatuspicker() {
-    var fd = new FormData();
+    const fd = new FormData();
 
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("store_id", this.main.LoggedUserInfoStore.store_id);
@@ -387,7 +387,7 @@ export class PickOrderProcessComponent implements OnInit {
     );
     fd.append("items", JSON.stringify(this.selecteditems));
 
-    var data = fd;
+    const data = fd;
 
     this.OrderService.manageOrderStatuspicker(data).subscribe({
       next: (response: any) => {
@@ -456,16 +456,16 @@ export class PickOrderProcessComponent implements OnInit {
   }
   /** Bind data by getting from modal  */
   receivedSelectedItemFunction(selectedItem) {
-    var tempItem = [];
+    const tempItem = [];
     this.selecteditems = [];
 
     selectedItem.forEach((element) => {
       element.SelectedQty = element.quantity;
-      var exist = false;
+      let exist = false;
       tempItem.forEach((noDuplication) => {
-        var ItemQuantity = element.quantity;
+        const ItemQuantity = element.quantity;
         delete element.quantity;
-        var noDuplicationQuantity = noDuplication.quantity;
+        const noDuplicationQuantity = noDuplication.quantity;
         delete noDuplication.quantity;
 
         if (JSON.stringify(element.item_variants_id) === JSON.stringify(noDuplication.item_variants_id) && (JSON.stringify(element?.addons) === JSON.stringify(noDuplication?.addons) && JSON.stringify(element?.choices) === JSON.stringify(noDuplication?.choices))) {
@@ -487,7 +487,7 @@ export class PickOrderProcessComponent implements OnInit {
     this.selecteditems = selectedItem;
 
     // for single type
-    var difference;
+    let difference;
     if (this.flag == true) {
       difference = this.selecteditems.length - this.old_array;
 
@@ -530,8 +530,8 @@ export class PickOrderProcessComponent implements OnInit {
         item.is_new = 1;
         item.item_pickup_status = 4;
       }
-      var price: number = 0;
-      var choices_addons: any[] = [];
+      let price = 0;
+      const choices_addons: any[] = [];
 
       if (item.combo_variants != null) {
         //for combo
@@ -552,7 +552,7 @@ export class PickOrderProcessComponent implements OnInit {
           });
 
           item.addons?.forEach((addon) => {
-            var addonName = "";
+            let addonName = "";
             addon.addon_prices.forEach((addonsPrice) => {
               if (addonsPrice.is_added == true) {
                 price += Number(addonsPrice.price);
@@ -580,7 +580,7 @@ export class PickOrderProcessComponent implements OnInit {
       }
     });
 
-    var item_total = 0;
+    let item_total = 0;
     this.orderdetail.otherCharges = 0;
     this.taxPrice = 0;
     this.packagingCharges = 0;
@@ -755,7 +755,7 @@ export class PickOrderProcessComponent implements OnInit {
   }
 
   taxAndChargesToolTip = function (global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "Store Packaging Cost: " +

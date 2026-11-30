@@ -19,8 +19,8 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class ItemAttributeComponent implements OnInit {
 
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search = "";
@@ -29,7 +29,7 @@ export class ItemAttributeComponent implements OnInit {
   item_attribute_list: any;
   SelectedStore = 0;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   store_type_list: any = [];
 
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
@@ -53,13 +53,13 @@ export class ItemAttributeComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -108,7 +108,7 @@ export class ItemAttributeComponent implements OnInit {
   async categoryListRecord() {
 
 
-    var data = {
+    const data = {
       token_type: 1,
     };
 
@@ -131,12 +131,12 @@ export class ItemAttributeComponent implements OnInit {
   }
 
   GetItemAttributeList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {};
+    let data = {};
 
     data = {
       page: this.page,
@@ -170,7 +170,7 @@ export class ItemAttributeComponent implements OnInit {
   }
 
   editItemAttributeDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -204,7 +204,7 @@ export class ItemAttributeComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

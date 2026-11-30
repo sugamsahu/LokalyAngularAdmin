@@ -23,23 +23,23 @@ export class ChatSupportSelectItemsComponent implements OnInit {
   @Input() main: any
   @Output() SelectedItemFromStore: EventEmitter<any> = new EventEmitter();
 
-  selecteditemsqty: number = 0;
+  selecteditemsqty = 0;
   categoryList: any = [];
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
   selectedCategory: any = {
     label: "",
     value: "",
   };
-  page: number = 1;
+  page = 1;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
-  search: string = "";
-  count: number = 0;
+  search = "";
+  count = 0;
   tableSize: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   session_store_id = localStorage.getItem('adminselectedstore');
-  totalCount: number = 0
+  totalCount = 0
   categoryGridData: any = []
-  noData: boolean = true;
+  noData = true;
   gridData: any = []
   gridDataPage: any = []
   selectedItems: any = [];
@@ -96,7 +96,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     this.categoryService.get(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          for (var i = 0; i < response.data.length; i++) {
+          for (let i = 0; i < response.data.length; i++) {
             if (
               response.data[i].count == 0 ||
               response.data[i].category_id == 1 ||
@@ -109,15 +109,15 @@ export class ChatSupportSelectItemsComponent implements OnInit {
 
           let categoryListLocal: any;
           categoryListLocal = response.data;
-          var allCategory = {
+          const allCategory = {
             label: "All",
             value: 0,
           };
           this.categoryList.push(allCategory);
           categoryListLocal.forEach((item, i) => {
             if (item.category_id != 1) {
-              var categoryLable = item.category_name;
-              var data = { label: categoryLable, value: item.category_id };
+              const categoryLable = item.category_name;
+              const data = { label: categoryLable, value: item.category_id };
               this.categoryList.push(data);
             }
           });
@@ -143,12 +143,12 @@ export class ChatSupportSelectItemsComponent implements OnInit {
   getItemList(page) {
     this.page = page
 
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
-    var data = {
+    const data = {
       store_id: (this.main.LoggedUserStoreInfo.store_id) ? this.main.LoggedUserStoreInfo.store_id : this.session_store_id,
       page: this.page,
       categories: this.selectedCategory ? this.selectedCategory.value : 0,
@@ -170,7 +170,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
 
           this.categoryGridData.forEach(category => {
             category.item_variants.forEach(varient => {
-              var itemdata =
+              const itemdata =
               {
                 unit_quantity: parseFloat(varient.unit_quantity),
                 Selected: 0,
@@ -212,18 +212,18 @@ export class ChatSupportSelectItemsComponent implements OnInit {
           })
 
           this.selectedItems.forEach((item) => {
-            var found = this.gridData.filter(
+            const found = this.gridData.filter(
               (x) => x.item_variants_id == item.item_variants_id
             )[0];
 
             if (found != null || found != undefined) {
 
-              var found123 = this.selectedItems.filter(function (el) {
+              const found123 = this.selectedItems.filter(function (el) {
                 return el.item_variants_id == item.item_variants_id;
               });
               if (found123.length > 1) {
-                var qty = 0;
-                for (var j = 0; j < found123.length; j++) {
+                let qty = 0;
+                for (let j = 0; j < found123.length; j++) {
                   qty += parseInt(item.quantity);
                 }
                 found.Selected = 1;
@@ -249,18 +249,18 @@ export class ChatSupportSelectItemsComponent implements OnInit {
   /** Increment item value */
   modelNewItem: any = []
   incrementValue(item, add, choice) {
-    var itemdetails = JSON.stringify(item);
+    const itemdetails = JSON.stringify(item);
     this.modelNewItem = itemdetails;
 
     if (item.is_choice_addon != null) {
 
-      var found123 = this.SelectedItemsAddOnsChoices.filter((el) => el.item_variants_id == item.item_variants_id)
+      const found123 = this.SelectedItemsAddOnsChoices.filter((el) => el.item_variants_id == item.item_variants_id)
       if (found123 != null && found123 != undefined && found123.length > 0) {
-        var found45 = found123[found123.length - 1];
-        var found46 = JSON.stringify(found45);
-        var found: any = JSON.parse(found46);
-        var price = found.discounted_price != '' || found.discounted_price != undefined ? parseFloat(found.discounted_price) : parseFloat(found.item_price);
-        var choices_addons = [];
+        const found45 = found123[found123.length - 1];
+        const found46 = JSON.stringify(found45);
+        const found: any = JSON.parse(found46);
+        let price = found.discounted_price != '' || found.discounted_price != undefined ? parseFloat(found.discounted_price) : parseFloat(found.item_price);
+        const choices_addons = [];
 
         if (found.choices != null) {
           found.choices.forEach(choice => {
@@ -275,7 +275,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
 
         if (found.addons != null) {
           found.addons.forEach(addon => {
-            var addonName = '';
+            let addonName = '';
             addon.addon_prices.forEach(addonPrice => {
               if (addonPrice.is_added == true) {
                 price += parseFloat(addonPrice.price);
@@ -309,7 +309,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
       this.selectItem(item, add, choice);
     }
 
-    var value = parseInt(item.SelectedQty, 10);
+    let value = parseInt(item.SelectedQty, 10);
     value = isNaN(value) ? 0 : value;
     value++;
     item.SelectedQty = value;
@@ -378,7 +378,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
 
   Getitems(newPage, addons?, choices?) {
     this.gridData.forEach(item => {
-      var found: any = [];
+      const found: any = [];
       this.SelectedItems.forEach(el => {
         if (item.item_variants_id == el.item_variants_id) {
           found[0] = el;
@@ -415,10 +415,10 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     });
     this.gridData = this.sortPipe.transform(this.gridData, "desc", "Selected");
 
-    var start = (newPage * 20) - 20;
+    const start = (newPage * 20) - 20;
     this.gridDataPage = [];
-    var j = 0;
-    for (var i = 0; i < this.gridData.length; i++) {
+    let j = 0;
+    for (let i = 0; i < this.gridData.length; i++) {
       if (i >= start) {
         if (this.gridData[i].SelectedQty == null || this.gridData[i].SelectedQty == '' || this.gridData[i].SelectedQty == undefined) {
           this.gridData[i].SelectedQty = 0
@@ -441,12 +441,12 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     if (item.is_choice_addon != null) {
       if ((addon != null || choice != null) && this.SelectedItemsAddOnsChoices.length > 0) {
         // this.selectedItemAddonChoicesLst = [];
-        var dert = JSON.stringify(this.SelectedItemsAddOnsChoices);
-        var selecteditemsarr = JSON.parse(dert);
-        for (var k = 0; k < selecteditemsarr.length; k++) {
+        const dert = JSON.stringify(this.SelectedItemsAddOnsChoices);
+        const selecteditemsarr = JSON.parse(dert);
+        for (let k = 0; k < selecteditemsarr.length; k++) {
           if (selecteditemsarr[k].item_variants_id == item.item_variants_id) {
-            var found46 = JSON.stringify(selecteditemsarr[k]);
-            var found = JSON.parse(found46);
+            const found46 = JSON.stringify(selecteditemsarr[k]);
+            const found = JSON.parse(found46);
             var price = found.discounted_price != '' || found.discounted_price != undefined ? parseFloat(found.discounted_price) : parseFloat(found.item_price);
             var choices_addons = [];
             if (found.choices != null) {
@@ -462,7 +462,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
 
             if (found.addons != null) {
               found.addons.forEach(addon => {
-                var addonName = '';
+                let addonName = '';
                 addon.addon_prices.forEach(addonsPrice => {
                   if (addonsPrice.is_added == true) {
                     price += Number(addonsPrice.price);
@@ -495,7 +495,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
       return;
     }
 
-    var value = parseInt(item.SelectedQty, 10);
+    let value = parseInt(item.SelectedQty, 10);
     value = isNaN(value) ? 0 : value;
     if (value > 0) {
       value--;
@@ -512,7 +512,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
   deleteItem(deleteItem, addon, choice) {
     this.SelectedItems.forEach(item => {
       if (item.item_variants_id == deleteItem.item_variants_id) {
-        var found: any = [];
+        const found: any = [];
 
         this.gridData.forEach(i => {
           if (i.item_variants_id == item.item_variants_id) {
@@ -535,7 +535,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach(choice => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(Number(item.total_Price) + Number(choice.choice_prices[i].price)).toFixed(2);
@@ -550,7 +550,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach(addon => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         })
@@ -572,8 +572,8 @@ export class ChatSupportSelectItemsComponent implements OnInit {
       if (item1.is_choice_addon != null) {
         item1.SelectedQty += 1;
         this.selectItem(item1, addons, choices);
-        var de = JSON.stringify(item1);
-        var der = JSON.parse(de);
+        const de = JSON.stringify(item1);
+        const der = JSON.parse(de);
         this.SelectedItemsAddOnsChoices.push(der);
       }
     });
@@ -599,7 +599,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
   }
 
   addNewAddOnChoice() {
-    var found = JSON.parse(this.modelNewItem);
+    const found = JSON.parse(this.modelNewItem);
     if (found.choices != null) {
       for (var i = 0; i < found.choices.length; i++) {
         for (var j = 0; j < found.choices[i].choice_prices.length; j++) {
@@ -625,13 +625,13 @@ export class ChatSupportSelectItemsComponent implements OnInit {
   }
 
   repeatAddOnChoice(lastaddonchoice) {
-    var lastAddedItems = this.SelectedItems.filter((el) => el.item_variants_id == lastaddonchoice.item_variants_id);
+    const lastAddedItems = this.SelectedItems.filter((el) => el.item_variants_id == lastaddonchoice.item_variants_id);
 
     if (lastAddedItems.length > 0) {
-      var lastAdded = lastAddedItems[lastAddedItems.length - 1];
+      const lastAdded = lastAddedItems[lastAddedItems.length - 1];
       lastAdded.SelectedQty += 1;
-      var lastAdded1 = JSON.stringify(lastAdded);
-      var lastAdded2 = JSON.parse(lastAdded1);
+      const lastAdded1 = JSON.stringify(lastAdded);
+      const lastAdded2 = JSON.parse(lastAdded1);
       // this.SelectedItems.push(lastAdded2);
       delete lastaddonchoice.price;
       lastaddonchoice.SelectedQty += 1
@@ -666,7 +666,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     this.SelectedItemsAddOnsChoices.push(this.selectedItemAddonChoicesLst);
 
     this.selectedItemAddonChoicesLst.forEach(element => {
-      var item = {
+      const item = {
         item_id: element.item_id,
         item_variants_id: element.item_variants_id,
         item_name: element.item_name,
@@ -681,7 +681,7 @@ export class ChatSupportSelectItemsComponent implements OnInit {
     });
 
     this.gridData.forEach(element => {
-      var found = this.SelectedItems.filter((i) => i.item_variants_id == element.item_variants_id)[0]
+      const found = this.SelectedItems.filter((i) => i.item_variants_id == element.item_variants_id)[0]
       if (found != null || found != undefined) {
         element.SelectedQty -= 1;
         element.Selected = 1;

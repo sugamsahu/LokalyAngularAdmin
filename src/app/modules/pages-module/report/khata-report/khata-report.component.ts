@@ -23,8 +23,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./khata-report.component.scss"],
 })
 export class KhataReportComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search: any;
   no_data = true;
@@ -35,7 +35,7 @@ export class KhataReportComponent implements OnInit {
   show_price_same_font = this.generalSetting.show_price_same_font;
   amount_seperator = this.generalSetting?.amount_seperator;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   selectedStore: any;
   selectedCustomer: any;
@@ -66,7 +66,7 @@ export class KhataReportComponent implements OnInit {
   }
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -120,7 +120,7 @@ export class KhataReportComponent implements OnInit {
   //get user list
   GetKhataReport(page) {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       store_ids: this.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -135,10 +135,10 @@ export class KhataReportComponent implements OnInit {
           this.khataReportList = response.data;
           // for full address
           this.khataReportList.forEach((Item) => {
-            var currentDate = new Date();
-            var remainingDay = Item.remaining_days.split(" ", 1);
-            var numberOfDaysToAdd = remainingDay[0];
-            var CreditLimitDueDate = currentDate.setDate(
+            const currentDate = new Date();
+            const remainingDay = Item.remaining_days.split(" ", 1);
+            const numberOfDaysToAdd = remainingDay[0];
+            const CreditLimitDueDate = currentDate.setDate(
               currentDate.getDate() + parseInt(numberOfDaysToAdd)
             );
             Item.CreditLimitDueDate = moment(
@@ -233,7 +233,7 @@ export class KhataReportComponent implements OnInit {
 
   /** Export khata report. */
   exportData() {
-    var data = {};
+    let data = {};
     data = {
       store_ids: this.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -264,7 +264,7 @@ export class KhataReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

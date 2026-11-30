@@ -18,14 +18,14 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class BannerComponent implements OnInit {
 
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   no_data = true;
   main: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   search: any;
   isActive: string;
@@ -50,12 +50,12 @@ export class BannerComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
     this.cryptoService.clearCookie("configurations_banner_Id" + this.main.LoggedUserInfo.role_id?.toString());
-    var filterObject:any;
+    let filterObject:any;
     this.page = 1;
     this.search = "";
     this.count = 0;  
@@ -199,7 +199,7 @@ export class BannerComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

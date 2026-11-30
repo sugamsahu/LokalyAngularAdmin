@@ -31,15 +31,15 @@ export class ShowHistoryComponent implements OnInit {
   view_list: any = [];
   question: any
   view_count: any;
-  count: number = 0;
+  count = 0;
   customerList = [];
   myControl = new UntypedFormControl("");
   options: string[] = [];
   gridDataPage: any = [];
-  fullScreenDisplay: boolean = true;
-  searchExpanded: boolean = false;
-  is_open_sidebar: boolean = false;
-  noData: boolean = false;
+  fullScreenDisplay = true;
+  searchExpanded = false;
+  is_open_sidebar = false;
+  noData = false;
   chr_lnth: any = 13;
   selecteditemsqty: any;
   tableSize = environment.tableSize;
@@ -47,7 +47,7 @@ export class ShowHistoryComponent implements OnInit {
   language_id = localStorage.getItem("select_lan_id") || "1";
   is_duplicate_view: any = false;
   // main: any;
-  showDropdown: boolean = true;
+  showDropdown = true;
   loginUserId: any;
   main: any = { LoggedUserInfo: {} };
   accActiveId = 1;
@@ -65,16 +65,16 @@ export class ShowHistoryComponent implements OnInit {
   all_card_details: any = [];
   colums_to_view: any = [];
   filteredData: any[] = [];
-  showGrid: boolean = false;
+  showGrid = false;
   check: boolean;
-  invalidInput: boolean = false;
-  erroMessage: string = '';
+  invalidInput = false;
+  erroMessage = '';
   public lokaly_form: UntypedFormGroup;
   userRoleEnum = UserRoles;
   filteredOptions: string[] = [];
   showHistoryRecord: any = {};
   showCommandRecordError: any;
-  arrow_open: boolean = false;
+  arrow_open = false;
 
   constructor(
     private modalService: NgbModal,
@@ -168,7 +168,7 @@ export class ShowHistoryComponent implements OnInit {
   }
 
 
-  historyDisplayed: boolean = false;
+  historyDisplayed = false;
 
   // Method to toggle the display of history
   toggleHistoryDisplay(): void {
@@ -197,12 +197,12 @@ export class ShowHistoryComponent implements OnInit {
 }
 
   searchHistory() {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
-    let data = {
+    const data = {
       created_by_id: this.loginUserId,
       page: 1,
       size: 5,
@@ -294,11 +294,11 @@ export class ShowHistoryComponent implements OnInit {
       return;
     } else {
       this.noData = true;
-      var search = "";
+      let search = "";
       if (this.search != "" && this.search != undefined && this.search != null) {
         search = this.search;
       }
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("question", this.question.trim());
       if (!this.store_id) {
         fd.append("store_id", this.store_id);
@@ -315,10 +315,10 @@ export class ShowHistoryComponent implements OnInit {
             if (this.all_card_details.column_to_view) {
               this.colums_to_view = this.all_card_details.column_to_view.split(",")
             }
-            let ask_data: any = []
+            const ask_data: any = []
             this.all_card_details.items.cardDatas = []
             this.all_card_details.items.forEach((element: any) => {
-              let columns_data = Object.values(element);
+              const columns_data = Object.values(element);
               ask_data.push(columns_data);
               this.all_card_details.items.cardDatas.push(columns_data);
 
@@ -355,7 +355,7 @@ export class ShowHistoryComponent implements OnInit {
 
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id,
     };
     if (

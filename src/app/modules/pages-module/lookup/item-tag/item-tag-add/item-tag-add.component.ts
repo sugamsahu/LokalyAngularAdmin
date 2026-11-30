@@ -67,9 +67,9 @@ export class ItemTagAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -108,7 +108,7 @@ export class ItemTagAddComponent implements OnInit, AfterViewInit {
   /** Get item tag data using service */
   getData() {
 
-    let data = {
+    const data = {
       item_tag_id: this.item_tag_id,
     };
     this.itemTagService.get(data).subscribe({
@@ -123,7 +123,7 @@ export class ItemTagAddComponent implements OnInit, AfterViewInit {
             all_wholesale: false,
             all_store: false
           });
-          var temp = []
+          const temp = []
           this.itemTagForm.value.store_types.forEach(element => {
             temp.push(Number(element))
           });
@@ -143,7 +143,7 @@ export class ItemTagAddComponent implements OnInit, AfterViewInit {
 
   async storeTypeListRecord() {
 
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.itemTagService.getStoreTypeList(data).subscribe({
@@ -271,7 +271,7 @@ export class ItemTagAddComponent implements OnInit, AfterViewInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      let formData = new FormData()
+      const formData = new FormData()
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("item_tag_name", this.itemTagForm.value.item_tag_name);
       formData.append("item_tag_description", this.itemTagForm.value.item_tag_description);

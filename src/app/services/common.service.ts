@@ -20,8 +20,8 @@ export class CommonService {
   }
 
   public getUserRoleName() {
-    let userData = JSON.parse(localStorage.getItem("loginUser"));
-    let role =
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role =
       userData?.role_id == 1 || userData?.role_id == 6 ? "admin" : "store";
     return role;
   }
@@ -41,7 +41,7 @@ export class CommonService {
   }
 
   getSessionLoginUserStore() {
-    var loginUserStore = new Object();
+    let loginUserStore = new Object();
     if (typeof Storage !== "undefined") {
       loginUserStore = localStorage.getItem("loginUserStore");
     } else {
@@ -56,7 +56,7 @@ export class CommonService {
   }
 
   getCommonConfigurationDetails(): Observable<any> {
-    var data = {}
+    const data = {}
     return this.ajaxService.post2(data, "user/global_settings");
   }
 
@@ -93,8 +93,8 @@ export class CommonService {
   }
 
   getOrderDetails(data: {}): Observable<any> {
-    var userData = JSON.parse(localStorage.getItem("loginUser"));
-    var role = userData.role_id == 1 ? "admin" : userData.role_id == 6 ? "admin" : "store";
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role = userData.role_id == 1 ? "admin" : userData.role_id == 6 ? "admin" : "store";
     return this.ajaxService.post(data, role + '/order_details')
   }
 
@@ -162,14 +162,14 @@ export class CommonService {
   }
 
   validateDecimal(event: any) {
-    var charCode = event.keyCode;
+    const charCode = event.keyCode;
     if ((charCode < 48 || charCode > 57) && charCode != 46) {
       event.preventDefault();
     }
   }
 
   validateDecimalNumber(event) {
-    var charCode = event.keyCode;
+    const charCode = event.keyCode;
     if (charCode < 48 || charCode > 57) {
       event.preventDefault();
     }
@@ -212,19 +212,19 @@ export class CommonService {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "18px Arial";
     context.fillStyle = "#FFFFFF";
     context.textAlign = "center";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -232,7 +232,7 @@ export class CommonService {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
 
     return data;

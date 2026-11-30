@@ -30,7 +30,7 @@ export class campaignLogComponent implements OnInit {
   @Input() user_id: any;
   logList = []
   no_data: boolean;
-  page: number = 1;
+  page = 1;
 
 
   constructor(
@@ -53,7 +53,7 @@ export class campaignLogComponent implements OnInit {
   }
   /** Get customer details */
   getCampaignLog() {
-    var data = {
+    const data = {
       campaign_id : this.campaigId
     }
     
@@ -74,14 +74,14 @@ export class campaignLogComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   DownloadLog(log:any){
     this.spinner.show()
-    var data = {
+    const data = {
       campaign_log_id: log.campaign_log_id,
       is_export:1,
       user_id: this.user_id

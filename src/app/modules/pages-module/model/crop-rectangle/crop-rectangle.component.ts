@@ -28,7 +28,7 @@ export class crop_rectangleComponent implements OnInit, OnChanges {
   @Input() width: any;
   @Input() height: any;
   @Input() isOfferImage: any;
-  disableBtn: boolean = false;
+  disableBtn = false;
 
   public users: any;
   public UrL: any;
@@ -96,7 +96,7 @@ export class crop_rectangleComponent implements OnInit, OnChanges {
 
   fileChangeEvent(event: any): void {
     this.keepSpectRatio = false;
-    var file = event.target.files[0];
+    const file = event.target.files[0];
     if (file.name.indexOf('.') > -1) {
       var extension = file.name.split(".").pop().toLowerCase();
     } else {
@@ -130,7 +130,7 @@ export class crop_rectangleComponent implements OnInit, OnChanges {
 
   itemImage(event?: any): void {
     this.keepSpectRatio = false;
-    var file = this.added_file;
+    const file = this.added_file;
     if (file.name.indexOf('.') > -1) {
       var extension = file.name.split(".").pop().toLowerCase();
     } else {
@@ -236,7 +236,7 @@ export class crop_rectangleComponent implements OnInit, OnChanges {
   }
 
   dataURLtoFile(dataurl, filename) {
-    var arr = dataurl.split(','),
+    let arr = dataurl.split(','),
       mime = arr[0].match(/:(.*?);/)[1],
       bstr = window.atob(arr[1]),
       n = bstr.length,
@@ -251,7 +251,7 @@ export class crop_rectangleComponent implements OnInit, OnChanges {
   }
 
   save_image() {
-    var data = {
+    const data = {
       full_image: this.imageChangedEvent,
       crop_image: this.myCroppedImage,
       crop_image_file: this.file,

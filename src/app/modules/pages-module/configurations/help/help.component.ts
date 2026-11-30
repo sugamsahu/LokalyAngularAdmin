@@ -28,12 +28,12 @@ export class HelpComponent implements OnInit {
   selectedPageType = "1";
   help_list: [];
   User = JSON.parse(localStorage.getItem("LoginUserDetails"));
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   sortKey: any = "sequence_no";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   no_data = true;
   main: any = {};
   language_id: any = 1;
@@ -56,12 +56,12 @@ export class HelpComponent implements OnInit {
   }
 
   ngOnInit() {
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -112,7 +112,7 @@ export class HelpComponent implements OnInit {
   
   getHelpList(page): void {
     this.page = page;
-    let data: any = {
+    const data: any = {
       page: this.page,
       search_query: this.search,
       limit: this.table_size,
@@ -167,7 +167,7 @@ export class HelpComponent implements OnInit {
   }
 
   editPage(id: any, module_key: any, languages: any) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -184,7 +184,7 @@ export class HelpComponent implements OnInit {
   }
 
   duplicateDetail(id: any, languages: any) {
-    var obj: any = {
+    const obj: any = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -249,7 +249,7 @@ export class HelpComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

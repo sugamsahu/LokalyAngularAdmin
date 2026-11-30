@@ -103,33 +103,33 @@ export class ManageStoreService {
   
   getDeliverySettings(data: {}): Observable<any> {
     return this.ajaxService.formData(data, "store/get_delivery_settings");
-  };
+  }
 
   getDeliveryChargeType(data: {}): Observable<any> {
     return this.ajaxService.formData(data, "user/delivery_charge_types");
-  };
+  }
 
   getPlatformPaymentMethods(data: {}): Observable<any> {
     return this.ajaxService.post(data, "admin/platform_payment_methods");
-  };
+  }
 
   editOrderSettings(data: {}) {
     return this.ajaxService.formData2(data, "admin/get_platform_order_settings");
-  };
+  }
 
   saveAdminDeliverySettings(data: {}) {
     return this.ajaxService.formData2(data, "admin/manage_platform_order_settings");
-  };
+  }
 
   saveDeliverySettings(data: {}): Observable<any> {
     return this.ajaxService.formData(data, "store/manage_delivery_settings");
-  };
+  }
 
   manageStoreDeliveryArea(data: {}): Observable<any> {
     return this.ajaxService.formData2(data, "store/manage_delivery_areas");
-  };
+  }
 
   getStoreDeliveryAreaList(data: {}): Observable<any> {
     return this.ajaxService.formData2(data, "store/store_delivery_areas");
-  };
+  }
 }

@@ -60,8 +60,8 @@ export class AddEditVariantModelComponent implements OnInit {
   @Input() fromDetailsModal: any;
   @Output() selectedVarient: EventEmitter<any> = new EventEmitter();
   closeResult = "";
-  IsData: boolean = false;
-  storeServiceOpen: boolean = true;
+  IsData = false;
+  storeServiceOpen = true;
   varientForm: UntypedFormGroup;
   choiceArray: UntypedFormArray;
   subChoiceArray: UntypedFormArray;
@@ -76,8 +76,8 @@ export class AddEditVariantModelComponent implements OnInit {
   timediff: any;
   selectedCategory: any;
   sub_attribute_type: any;
-  isAddOnChoices: number = 1;
-  isItemApprovel: number = 0;
+  isAddOnChoices = 1;
+  isItemApprovel = 0;
   total_count: number;
   submitInterval: any;
   tagItemList: any = [];
@@ -174,7 +174,7 @@ export class AddEditVariantModelComponent implements OnInit {
         this.isItemApprovel = 1;
       }
     } else {
-      var storeinfo = localStorage.getItem("selectedStore");
+      const storeinfo = localStorage.getItem("selectedStore");
       this.main.LoggedUserStoreInfo = JSON.parse(storeinfo);
       this.category_id = parseInt(
         this.main.LoggedUserStoreInfo.store_category_id
@@ -234,11 +234,11 @@ export class AddEditVariantModelComponent implements OnInit {
   //bind data
   databind() {
     if (this.newvarient.item_image_ids) {
-      var selected_images: any = this.newvarient.item_image_ids.split(',');
+      const selected_images: any = this.newvarient.item_image_ids.split(',');
       if (selected_images.length == this.item_images.length) {
         this.varientForm.controls["select_all_image"].setValue(true);
       }
-      var count = 1;
+      let count = 1;
       selected_images.forEach(selected => {
         this.item_images.forEach(image => {
           if (this.itemId == 0) {
@@ -320,7 +320,7 @@ export class AddEditVariantModelComponent implements OnInit {
 
   //get unit conversion list
   async getUnitConversionList(conversion_id?) {
-    var data = new FormData();
+    const data = new FormData();
     if (this.newItem.stock_management_method == 2) {
       if (this.newvarient.unit) {
         data.append(
@@ -433,7 +433,7 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   newItemAttributeRange() {
-    var validation = 0;
+    const validation = 0;
     if (this.selectionAttributeValue == undefined) {
       this.toastr.error(this.translate.instant("PLEASE_SELECT_ATTRIBUTE"));
       return;
@@ -551,16 +551,16 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   addsubAddon(index: any) {
-    var validation = 0;
+    let validation = 0;
     if (this.selectionSubAddonValue == undefined) {
       this.toastr.error(this.translate.instant("PLEASE_SELECT_SUB_ADDON"));
       return;
     }
 
     if (this.varientForm.value.item_addons.length > 0) {
-      for (var i = 0; i < this.varientForm.value.item_addons.length; i++) {
+      for (let i = 0; i < this.varientForm.value.item_addons.length; i++) {
         for (
-          var j = 0;
+          let j = 0;
           j < this.varientForm.value.item_addons[i].item_subAddon.length;
           j++
         ) {
@@ -615,7 +615,7 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   selectionSubChoice(item) {
-    var field = "selectedSubChoice" + item.choice_id.toString();
+    const field = "selectedSubChoice" + item.choice_id.toString();
     this[field] = item;
     this[field].selected = item;
   }
@@ -629,13 +629,13 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   addsubchoice(subchoice) {
-    var field = "selectedSubChoice" + subchoice.choice_id.toString();
+    const field = "selectedSubChoice" + subchoice.choice_id.toString();
     if (this[field].selected == undefined) {
       this.toastr.error(this.translate.instant("PLEASE_SELECT_SUB_CHOICE"));
       return;
     }
-    var isaddedchoice = false;
-    for (var i = 0; i < this.addedChoiceList.length; i++) {
+    let isaddedchoice = false;
+    for (let i = 0; i < this.addedChoiceList.length; i++) {
       if (
         this.addedChoiceList[i].choice_price_id == this[field].choice_price_id
       ) {
@@ -648,7 +648,7 @@ export class AddEditVariantModelComponent implements OnInit {
       this.toastr.error(this.translate.instant("SUB_CHOICE_ALREADY_SELECTED"));
       return;
     }
-    var itemchoice = {
+    const itemchoice = {
       choice_id: subchoice.choice_id,
       default_choice_id: subchoice.choice_id,
       choice_name: subchoice.choice_name,
@@ -662,7 +662,7 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   removeChoice(ch) {
-    for (var i = 0; i < this.addedChoiceList.length; i++) {
+    for (let i = 0; i < this.addedChoiceList.length; i++) {
       if (this.addedChoiceList[i].choice_price_id == ch.choice_price_id) {
         this.addedChoiceList.splice(i, 1);
         break;
@@ -671,7 +671,7 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   filerSubChoiceList(MasterId) {
-    var list: any = [];
+    const list: any = [];
     this.addedChoiceList.forEach((element) => {
       if (MasterId == element.choice_id) {
         list.push(element);
@@ -714,19 +714,19 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   selectionSubAddOn(item) {
-    var field1 = "selectedSubAddOn" + item.addon_id.toString();
+    const field1 = "selectedSubAddOn" + item.addon_id.toString();
     this[field1] = item;
     this[field1].selected = item;
   }
 
   addsubaddon(selectedadd) {
-    var field1 = "selectedSubAddOn" + selectedadd.addon_id.toString();
+    const field1 = "selectedSubAddOn" + selectedadd.addon_id.toString();
     if (this[field1].selected == undefined) {
       this.toastr.error(this.translate.instant("PLEASE_SELECT_SUB_ADDON"));
       return;
     }
-    var isaddedaddon = false;
-    for (var i = 0; i < this.addedAddOnList.length; i++) {
+    let isaddedaddon = false;
+    for (let i = 0; i < this.addedAddOnList.length; i++) {
       if (
         this.addedAddOnList[i].addon_price_id == this[field1].addon_price_id
       ) {
@@ -739,7 +739,7 @@ export class AddEditVariantModelComponent implements OnInit {
       this.toastr.error(this.translate.instant("SUB_ADDON_ALREADY_SELECTED"));
       return;
     }
-    var itemaddon = {
+    const itemaddon = {
       addon_id: selectedadd.addon_id,
       default_addon_id: selectedadd.addon_id,
       addon_name: selectedadd.addon_name,
@@ -753,7 +753,7 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   filerSubAddonList(MasterId) {
-    var list: any = [];
+    const list: any = [];
     this.addedAddOnList.forEach((element) => {
       if (MasterId == element.addon_id) {
         list.push(element);
@@ -764,7 +764,7 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   removeAddOn(ch) {
-    for (var i = 0; i < this.addedAddOnList.length; i++) {
+    for (let i = 0; i < this.addedAddOnList.length; i++) {
       if (this.addedAddOnList[i].addon_price_id == ch.addon_price_id) {
         this.addedAddOnList.splice(i, 1);
         break;
@@ -809,15 +809,15 @@ export class AddEditVariantModelComponent implements OnInit {
     }
 
     if (this.varientItem.length > 0) {
-      var new_variant_units: any = {
+      const new_variant_units: any = {
         packaging: this.varientForm.value.package ? Number(this.varientForm.value.package) : '',
         unit_quantity: this.varientForm.value.item_number ? Number(this.varientForm.value.item_number) : '',
         unit: this.varientForm.value.unit ? Number(this.varientForm.value.unit) : '',
       }
 
-      var exist_variant_units: any = [];
+      const exist_variant_units: any = [];
       this.varientItem.forEach((variant) => {
-        var units: any = {
+        const units: any = {
           packaging: variant.packaging_id ? Number(variant.packaging_id) : '',
           unit_quantity: variant.unit_quantity ? Number(variant.unit_quantity) : '',
           unit: variant.unit_id ? Number(variant.unit_id) : '',
@@ -826,7 +826,7 @@ export class AddEditVariantModelComponent implements OnInit {
         exist_variant_units.push(units);
       });
 
-      var is_exist_check: boolean = false;
+      let is_exist_check = false;
 
       exist_variant_units.forEach((element, index) => {
         if (JSON.stringify(element) == JSON.stringify(new_variant_units)) {
@@ -898,13 +898,13 @@ export class AddEditVariantModelComponent implements OnInit {
     }
 
     if (!this.newvarient.item_attribute) {
-      var item_attribute: any = [
+      const item_attribute: any = [
         { selectedAttribute: {}, selectedSubAttribute: {} },
       ];
 
       this.newvarient.item_attribute = item_attribute;
     }
-    var attributeflag = false;
+    let attributeflag = false;
 
     this.newvarient.item_attribute.forEach((item) => {
       if (
@@ -920,12 +920,12 @@ export class AddEditVariantModelComponent implements OnInit {
       return;
     }
 
-    var pattern = new RegExp("^#[a-fA-F0-9]{6}$");
+    const pattern = new RegExp("^#[a-fA-F0-9]{6}$");
     this.validcolorcode = true;
     this.newvarient.item_attribute.forEach((item) => {
       if (item.selectedAttribute.sub_attribute_type == 2) {
         item.selectedSubAttribute.forEach((event) => {
-          let arr = pattern.test(event.text);
+          const arr = pattern.test(event.text);
           if (arr == false) {
             this.validcolorcode = false;
             this.invalid_color_code = event.text;
@@ -944,7 +944,7 @@ export class AddEditVariantModelComponent implements OnInit {
     }
 
     if (this.item_images.length > 0) {
-      var is_image_selected: any = this.item_images.filter((x) => x.is_added == true);
+      const is_image_selected: any = this.item_images.filter((x) => x.is_added == true);
       if (is_image_selected.length == 0) {
         this.toastr.error(this.translate.instant("VARIANT_NEEDS_TO_CONTAIN_MINIMUM_ONE_IMAGE"));
         return;
@@ -957,7 +957,7 @@ export class AddEditVariantModelComponent implements OnInit {
       this.newvarient.sub_category_id == null ||
       this.newvarient.sub_category_id == 0
     ) {
-      var objVarient: any = {};
+      const objVarient: any = {};
       objVarient.item_price = this.varientForm.value.mrp;
       objVarient.opening_stock =
         this.varientForm.value.opening_stock == null
@@ -1103,7 +1103,7 @@ export class AddEditVariantModelComponent implements OnInit {
       this.newvarient.sub_category_id != null ||
       this.newvarient.sub_category_id != 0
     ) {
-      var obj = this.varientItem.filter(
+      const obj = this.varientItem.filter(
         (item) => item.sub_category_id === this.newvarient.sub_category_id
       )[0];
 
@@ -1237,7 +1237,7 @@ export class AddEditVariantModelComponent implements OnInit {
         }
       }
     }
-    var tempVarientItemList = [];
+    let tempVarientItemList = [];
 
     tempVarientItemList = cloneDeep(this.varientItem);
 
@@ -1293,19 +1293,19 @@ export class AddEditVariantModelComponent implements OnInit {
 
   onKeyUp(event: KeyboardEvent, index): void {
     if (event.code === "Comma" || event.code === "Enter") {
-      var is_exist: any = this.newvarient.item_attribute[index].selectedSubAttribute.filter((x) => x.text.toLowerCase() == this.colorcode.toLowerCase())[0];
+      const is_exist: any = this.newvarient.item_attribute[index].selectedSubAttribute.filter((x) => x.text.toLowerCase() == this.colorcode.toLowerCase())[0];
       if (is_exist) {
         this.toastr.error(this.translate.instant("DUPLICATE_COLOR_CODE"));
       }
       else {
-        var Id = 0;
+        let Id = 0;
         this.newvarient.item_attribute[index].selectedSubAttribute.forEach(
           (el, i) => {
             Id++;
           }
         );
-        var temp = this.colorcode.split(",");
-        var obj = {
+        const temp = this.colorcode.split(",");
+        const obj = {
           id: Id,
           text: temp[0],
         };
@@ -1317,19 +1317,19 @@ export class AddEditVariantModelComponent implements OnInit {
 
   colorCodeChange(event, index) {
     this.colorcode = event.target.value;
-    var is_exist: any = this.newvarient.item_attribute[index].selectedSubAttribute.filter((x) => x.text.toLowerCase() == this.colorcode.toLowerCase())[0];
+    const is_exist: any = this.newvarient.item_attribute[index].selectedSubAttribute.filter((x) => x.text.toLowerCase() == this.colorcode.toLowerCase())[0];
     if (is_exist) {
       this.toastr.error(this.translate.instant("DUPLICATE_COLOR_CODE"));
     }
     else {
-      var Id = 0;
+      let Id = 0;
       this.newvarient.item_attribute[index].selectedSubAttribute.forEach(
         (el, i) => {
           Id++;
         }
       );
-      var temp = this.colorcode.split(",");
-      var obj = {
+      const temp = this.colorcode.split(",");
+      const obj = {
         id: Id,
         text: temp[0],
       };
@@ -1410,7 +1410,7 @@ export class AddEditVariantModelComponent implements OnInit {
   changeAttribute(item, element) {
     element.selectedSubAttribute = [];
 
-    var matchAttributes: any = [];
+    const matchAttributes: any = [];
     this.newvarient.item_attribute.forEach((att) => {
       if (att.selectedAttribute.item_attribute_id == item.item_attribute_id) {
         matchAttributes.push(att);
@@ -1445,7 +1445,7 @@ export class AddEditVariantModelComponent implements OnInit {
 
   selectImage(index) {
     this.item_images[index].is_added = this.item_images[index]?.is_added == 1 ? 0 : 1;
-    var selected_images: any = this.item_images.filter((img) => img.is_added);
+    const selected_images: any = this.item_images.filter((img) => img.is_added);
     if (selected_images.length != 0) {
       if (selected_images[0].type == 2 || selected_images[0].type == 3) {
         this.toastr.error(this.translate.instant("THE_DEFAULT_VIEW_SHOULD_BE_AN_IMAGE"));
@@ -1477,8 +1477,8 @@ export class AddEditVariantModelComponent implements OnInit {
   }
 
   drop(event: CdkDragDrop<string[]>) {
-    var events: any = event
-    var image: any = this.item_images[events.previousContainer.data.index];
+    const events: any = event
+    let image: any = this.item_images[events.previousContainer.data.index];
     if ((image.type == 2 || image.type == 3) && events.container.data.index == 0) {
       this.toastr.error(this.translate.instant("THE_DEFAULT_VIEW_SHOULD_BE_AN_IMAGE"));
       return;

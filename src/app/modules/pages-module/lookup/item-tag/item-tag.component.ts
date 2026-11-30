@@ -19,8 +19,8 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class ItemTagComponent implements OnInit {
 
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search = "";
@@ -30,7 +30,7 @@ export class ItemTagComponent implements OnInit {
   SelectedStore: any;
   store_type_list: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   language_id = localStorage.getItem("select_lan_id") || "1";
 
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
@@ -55,13 +55,13 @@ export class ItemTagComponent implements OnInit {
   selectedStoreFromEdit: Number = 0;
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -106,13 +106,13 @@ export class ItemTagComponent implements OnInit {
 
   GetItemTagList(page): void {
 
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
 
     data = {
       page: this.page,
@@ -150,7 +150,7 @@ export class ItemTagComponent implements OnInit {
   }
 
   async categoryListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
 
@@ -185,18 +185,18 @@ export class ItemTagComponent implements OnInit {
 
   //image
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "16px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name?.split(" ");
-    var initials = "";
+    const nameArray = name?.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -204,13 +204,13 @@ export class ItemTagComponent implements OnInit {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
 
   editItemTagDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -241,7 +241,7 @@ export class ItemTagComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

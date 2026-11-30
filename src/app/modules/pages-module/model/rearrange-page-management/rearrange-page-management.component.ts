@@ -37,7 +37,7 @@ export class RearrangePageManagementComponent implements OnInit {
   }
 
   GetPageManagementList(): void {
-    var data = {
+    const data = {
       sort_field: "sequence_no",
       sort_type: 1,
       is_active: "1",
@@ -61,17 +61,17 @@ export class RearrangePageManagementComponent implements OnInit {
   }
 
   editPageManagementOrder() {
-    var pages = new Array();
+    const pages = [];
 
     for (let i = 0; i < this.pageManagementList.length; i++) {
-      var dataaa = {
+      const dataaa = {
         page_id: this.pageManagementList[i]["page_id"],
         sequence_no: i + 1,
       };
       pages.push(dataaa);
     }
 
-    var data = {
+    const data = {
       user_id: this.loginUserStore.user_id,
       pages: JSON.stringify(pages),
     };

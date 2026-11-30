@@ -16,18 +16,18 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class SubCategoryTypeComponent implements OnInit {
   search: any;
-  page: number = 1;
-  table_size: number = 20;
+  page = 1;
+  table_size = 20;
   tableSizes: any = [3, 6, 9, 12];
   selected_category: any = 0;
   category_type_list: [];
   no_data = true;
-  count: number = 0;
+  count = 0;
   category_list: any;
   main: any;
   newStore_Type: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   general_setting = JSON.parse(localStorage.getItem('LoggedUserSettings'));
   store_label = this.general_setting.store_label;
@@ -51,11 +51,11 @@ export class SubCategoryTypeComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -108,7 +108,7 @@ export class SubCategoryTypeComponent implements OnInit {
 
   async parentCategoryListRecord() {
 
-    var data = {};
+    const data = {};
     await this.subCategoryServices.getParentCategoryList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -139,13 +139,13 @@ export class SubCategoryTypeComponent implements OnInit {
   }
 
   async GetSubCategoryTypeList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     // after choose particular data from dropdown
     this.page = page;
-    var data: any = {
+    const data: any = {
       page: this.page,
       search_query: this.search,
       limit: this.table_size,
@@ -160,11 +160,11 @@ export class SubCategoryTypeComponent implements OnInit {
           this.category_type_list = response.data;
           this.no_data = false;
           this.count = response.count;
-          var store_Data = [];
+          const store_Data = [];
           this.category_type_list?.forEach(function (element: any) {
-            var names = element.store_types?.split(',');
+            const names = element.store_types?.split(',');
             names?.forEach(element => {
-              var flag = store_Data.includes(element)
+              const flag = store_Data.includes(element)
               if (flag == false) {
                 store_Data.push(element);
               }
@@ -191,7 +191,7 @@ export class SubCategoryTypeComponent implements OnInit {
   }
 
   editSubCategoryTypeDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -222,7 +222,7 @@ export class SubCategoryTypeComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

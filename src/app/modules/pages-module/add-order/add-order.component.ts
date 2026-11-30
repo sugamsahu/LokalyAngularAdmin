@@ -57,7 +57,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   last_used_addon_choice: any = {};
   deliveryAddress: any = {};
   billingAddress: any = {};
-  notProcessOrderMessage: string = "";
+  notProcessOrderMessage = "";
   deliverySlotList: any = [];
   deliverySlot: any;
   expressDeliverySlotList: any = [];
@@ -67,22 +67,22 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   offerList: any = [];
   taxAndChargesTotalToolTip: any;
   itemtotal: any = 0;
-  prescription: number = 0;
+  prescription = 0;
   deliverycharge: any = 0.0;
   taxAndChargesTotal: any = 0;
-  offerPrice: number = 0;
+  offerPrice = 0;
   grandtotal: any = 0;
   offer_code: any;
   wallet_amount = 0.0;
   order_amount = 0.0;
-  selecteditemscount: number = 0;
-  taxPrice: number = 0;
-  packagingCharges: number = 0;
+  selecteditemscount = 0;
+  taxPrice = 0;
+  packagingCharges = 0;
   isNewAddCombo: boolean;
-  isNotPlaceOrder: boolean = false;
+  isNotPlaceOrder = false;
   deliverydate1: any;
   pickupdate1: any;
-  expressDeliveryoptions: number = 1;
+  expressDeliveryoptions = 1;
   paymentMethodList: any = [];
   isdisplayWallet = this.generalSetting.allow_wallet;
   walletBalance: any = 0.0;
@@ -104,7 +104,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   language_id = localStorage.getItem("select_lan_id") || "1";
   freeItems: any;
   order_tip: any = 0;
-  disable_button: boolean = false;
+  disable_button = false;
   deliverySlotListData: any = [];
   availableOfferCode: string;
   textApplyOffer: string;
@@ -131,7 +131,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -223,7 +223,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
 
             if (this.deliverySlotListData.delivery_slots != null) {
               this.deliverySlotListData.delivery_slots.forEach((item) => {
-                var a = item.from_time.split(" ")[1];
+                const a = item.from_time.split(" ")[1];
                 item.from_time = moment(
                   item.from_time,
                   this.dateFormateFromServerSide()
@@ -240,7 +240,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
 
             if (this.deliverySlotListData.pickup_slots != null) {
               this.deliverySlotListData.pickup_slots.forEach((item) => {
-                var a = item.from_time.split(" ")[1];
+                const a = item.from_time.split(" ")[1];
                 item.from_time = moment(
                   item.from_time,
                   this.dateFormateFromServerSide()
@@ -322,7 +322,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
       this.pickupSlotList[0]?.slot
     );
 
-    var deliveryTypeData = this.addOrderForm.get("deliverytype").value
+    const deliveryTypeData = this.addOrderForm.get("deliverytype").value
     if (deliveryTypeData != null || deliveryTypeData != undefined) {
       this.deliverySlotListCall()
     }
@@ -361,7 +361,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
               this.billingAddressList.push(item);
             });
 
-            var defaultAdd = this.deliveryAddressList.filter((item) => item.is_default == 1)[0];
+            const defaultAdd = this.deliveryAddressList.filter((item) => item.is_default == 1)[0];
             if (defaultAdd) {
               this.selectedCustomer.address = defaultAdd.address;
               this.selectedCustomer.address2 = defaultAdd.address2;
@@ -381,7 +381,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
               this.getSelectedDeliveryAddress(this.deliveryAddress, 1);
             }
 
-            var defaultbillingAdd = this.billingAddressList.filter(
+            const defaultbillingAdd = this.billingAddressList.filter(
               (item) => item.is_default == 1
             )[0];
 
@@ -413,7 +413,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -479,7 +479,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
             if (this.item_tax_type == 2) {
               this.taxPrice = 0;
               this.receivedSelectedItems.forEach((item) => {
-                var data = response.data.tax_items.filter(
+                const data = response.data.tax_items.filter(
                   (el) => el.item_variants_id == item.item_variants_id
                 )[0];
 
@@ -591,15 +591,15 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   receivedSelectedItemFunction(selectedItem) {
     this.deliverycharge = this.storedeliverysettings.delivery_charges;
 
-    var tempItem = [];
+    const tempItem = [];
     this.receivedSelectedItems = [];
     selectedItem.forEach((element) => {
       element.SelectedQty = element.quantity;
-      var exist = false;
+      let exist = false;
       tempItem.forEach((noDuplication) => {
-        var ItemQuantity = element.quantity;
+        const ItemQuantity = element.quantity;
         delete element.quantity;
-        var noDuplicationQuantity = noDuplication.quantity;
+        const noDuplicationQuantity = noDuplication.quantity;
         delete noDuplication.quantity;
 
         if (JSON.stringify(element.item_variants_id) === JSON.stringify(noDuplication.item_variants_id) && (JSON.stringify(element?.addons) === JSON.stringify(noDuplication?.addons) && JSON.stringify(element?.choices) === JSON.stringify(noDuplication?.choices))) {
@@ -627,8 +627,8 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     selectedItem = tempItem;
     this.receivedSelectedItems = JSON.parse(JSON.stringify(selectedItem));
     this.receivedSelectedItems.forEach((item) => {
-      var price: number = 0;
-      var choices_addons: any = [];
+      let price = 0;
+      let choices_addons: any = [];
       if (item.combo_variants != null) {
         item.combo_variants.forEach((combo) => {
           choices_addons = [];
@@ -646,7 +646,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
           });
 
           combo.addons?.forEach((addon) => {
-            var addonName = "";
+            let addonName = "";
             addon.addon_prices.forEach((addonsPrice) => {
               if (addonsPrice.is_added == true) {
                 price = Number(price) + Number(addonsPrice.price);
@@ -680,7 +680,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         });
 
         item.addons?.forEach((addon) => {
-          var addonName = "";
+          let addonName = "";
           addon.addon_prices.forEach((addonsPrice) => {
             if (addonsPrice.is_added == true) {
               price = Number(price) + Number(addonsPrice.price);
@@ -700,7 +700,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         item.choices_addons = choices_addons;
       }
 
-      var dis_price = 0;
+      let dis_price = 0;
       if (item.discounted_price) {
         dis_price = item.discounted_price
       }
@@ -911,13 +911,13 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
 
   removeItem(selectedItem) {
-    var filterData = this.receivedSelectedItems.filter(
+    let filterData = this.receivedSelectedItems.filter(
       (item) => item !== selectedItem
     );
 
     if (this.dlt_all_Choice_adn == true) {
       filterData = filterData.filter((x) => x.item_variants_id != selectedItem.item_variants_id);
-      var temp_data = this.receivedSelectedItems.filter((x) => x.item_variants_id == selectedItem.item_variants_id);
+      const temp_data = this.receivedSelectedItems.filter((x) => x.item_variants_id == selectedItem.item_variants_id);
       this.receivedSelectedItems = filterData;
       temp_data.forEach((element: any) => {
 
@@ -979,7 +979,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
   /** Tool tip, tax and charges  */
   taxAndChargesToolTip = function (global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -1093,7 +1093,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
       this.taxAndChargesTotal = (
         Number(this.taxPrice) + Number(this.packagingCharges)
       ).toFixed(2);
-      var price =
+      const price =
         Number(selectedItem.discounted_price) +
         (Number(selectedItem.price) * Number(selectedItem.tax)) / 100 +
         Number(selectedItem.packaging);
@@ -1141,7 +1141,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
 
     modalRef.componentInstance.SelectedComboItems.subscribe(
       (userSelectedCombo) => {
-        var item = {
+        const item = {
           discountedprice: userSelectedCombo.discounted_price,
           discounted_price: userSelectedCombo.discounted_price,
           item_id: userSelectedCombo.item_id,
@@ -1173,7 +1173,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         };
 
         var price = Number(userSelectedCombo.item_variants[0].item_price);
-        var choices_addons = [];
+        let choices_addons = [];
 
         if (item.combo_variants) {
           item.combo_variants.forEach((combo) => {
@@ -1192,7 +1192,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
             });
 
             combo.addons?.forEach((addon) => {
-              var addonName = "";
+              let addonName = "";
               addon.addon_prices.forEach((addonsPrice) => {
                 if (addonsPrice.is_added == true) {
                   price = Number(price) + Number(addonsPrice.price);
@@ -1225,7 +1225,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
           });
 
           item.addons?.forEach((addon) => {
-            var addonName = "";
+            let addonName = "";
             addon.addon_prices.forEach((addonsPrice) => {
               if (addonsPrice.is_added == true) {
                 price = Number(price) + Number(addonsPrice.price);
@@ -1301,7 +1301,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
       Number(this.taxPrice) + Number(this.packagingCharges)
     ).toFixed(2);
 
-    var price =
+    const price =
       Number(selectedItem.discounted_price) +
       (Number(selectedItem.price) * Number(selectedItem.tax)) / 100 +
       Number(selectedItem.packaging);
@@ -1351,7 +1351,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     modalRef.componentInstance.SelectedItems = this.fetchSelectAddonsData(item);
     modalRef.componentInstance.SelectedAddonChoicesItem.subscribe(
       (addonChoicesItem) => {
-        var item = {
+        const item = {
           discountedprice: addonChoicesItem.discounted_price,
           discounted_price: addonChoicesItem.discounted_price,
           item_id: addonChoicesItem.item_id,
@@ -1382,7 +1382,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
           max_qty: addonChoicesItem.max_qty
         };
         var price = Number(addonChoicesItem.discounted_price);
-        var choices_addons = [];
+        const choices_addons = [];
         item.choices?.forEach((choice) => {
           choice.choice_prices.forEach((choicePrice) => {
             if (choicePrice.is_added == true) {
@@ -1397,7 +1397,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         });
 
         item.addons?.forEach((addon) => {
-          var addonName = "";
+          let addonName = "";
           addon.addon_prices.forEach((addonsPrice) => {
             if (addonsPrice.is_added == true) {
               price = Number(price) + Number(addonsPrice.price);
@@ -1456,7 +1456,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     if (item.choices != null) {
       if (item.choices.length > 0) {
         item.choices.forEach((choice) => {
-          for (var i = 0; i < choice.choice_prices.length; i++) {
+          for (let i = 0; i < choice.choice_prices.length; i++) {
             if (i == 0) {
               choice.choice_prices[i].is_added = true;
               item.total_Price = Number(
@@ -1472,7 +1472,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     if (item.addons != null) {
       if (item.addons.length > 0) {
         item.addons.forEach((addon) => {
-          for (var i = 0; i < addon.addon_prices.length; i++) {
+          for (let i = 0; i < addon.addon_prices.length; i++) {
             addon.addon_prices[i].is_added = 0;
           }
         });
@@ -1500,7 +1500,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
       Number(this.taxPrice) + Number(this.packagingCharges)
     ).toFixed(2);
 
-    var price =
+    const price =
       Number(selectedItem.discounted_price) +
       (Number(selectedItem.price) * Number(selectedItem.tax)) / 100 +
       Number(selectedItem.packaging);
@@ -1574,7 +1574,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         Number(this.taxPrice) + Number(this.packagingCharges)
       ).toFixed(2);
 
-      var price =
+      const price =
         Number(selectedItem.discounted_price) +
         (Number(selectedItem.price) * Number(selectedItem.tax)) / 100 +
         Number(selectedItem.packaging);
@@ -1599,7 +1599,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
       this.getSelectedDeliveryAddress(this.deliveryAddress, 1);
     }
 
-    var deliveryTypeData = this.addOrderForm.get("deliverytype").value
+    const deliveryTypeData = this.addOrderForm.get("deliverytype").value
     if (deliveryTypeData != null || deliveryTypeData != undefined) {
       this.deliverySlotListCall()
     }
@@ -1629,7 +1629,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
             if (this.item_tax_type == 2) {
               this.taxPrice = 0;
               this.receivedSelectedItems.forEach((item) => {
-                var data = response.data.tax_items.filter(
+                const data = response.data.tax_items.filter(
                   (el) => el.item_variants_id == item.item_variants_id
                 )[0];
                 if (data) {
@@ -1711,8 +1711,8 @@ export class AddOrderComponent implements OnInit, OnDestroy {
           if (response.status == 1) {
             this.offerList = response.data;
             this.offerList.forEach((item) => {
-              var from = item.validity.split(" ")[0];
-              var fromDate = "";
+              const from = item.validity.split(" ")[0];
+              let fromDate = "";
               if (this.main.DateFormate.split(" ")[0] == "DD-MM-YYYY") {
                 fromDate = item.validity.substr(5, 11);
                 fromDate = moment(fromDate).format("DD-MM-YYYY");
@@ -1773,7 +1773,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     this.paymentMethodList = [];
     payments.forEach((value) => {
       if (value.method_type_val == 1 || value.method_type_val == 2) {
-        var payoption = {
+        const payoption = {
           id: value.payment_method_id,
           name: value.method_name,
           maxordervalue: value.max_order_value,
@@ -1800,7 +1800,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
 
   validOfferCode(offerCode: any) {
     this.textApplyOffer = offerCode;
-    var data = {
+    const data = {
       amount: this.itemtotal,
       discount_code: offerCode,
       order_type: this.addOrderForm.value.deliverytype,
@@ -1817,7 +1817,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
         next: (response: any) => {
           if (response.status == 1) {
             this.offer_code = offerCode;
-            let valid_offer_code = response.data;
+            const valid_offer_code = response.data;
             this.freeItems = response.data?.offer_remarks;
             if (this.tax_recalculation_offer == 1) {
               if (
@@ -1826,13 +1826,13 @@ export class AddOrderComponent implements OnInit, OnDestroy {
                 valid_offer_code.sub_offer_type_id == 13
               ) {
                 this.taxPrice = 0;
-                var applied_offer: any = this.offerList.filter((offer) => offer.discount_code == this.offer_code)[0];
+                const applied_offer: any = this.offerList.filter((offer) => offer.discount_code == this.offer_code)[0];
                 if (response.data.offer_applicable_ids[0]) {
                   var applicable_ids: any = response.data.offer_applicable_ids[0].ids.split(',');
                 }
                 this.receivedSelectedItems.forEach((item) => {
-                  var found: any;
-                  var offer_amount: any;
+                  let found: any;
+                  let offer_amount: any;
                   if (response.data.offer_applicable_ids[0]) {
                     if (response.data.offer_applicable_ids[0].type == 1) {
                       found = applicable_ids.filter((ids: any) => ids == item.item_variants_id)[0];
@@ -1879,7 +1879,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
                 ).toFixed(2);
               }
             }
-            var DiffranceOfferDicount = Number(valid_offer_code.offer_discount);
+            const DiffranceOfferDicount = Number(valid_offer_code.offer_discount);
             this.offerPrice = Number(valid_offer_code.offer_discount);
             this.deliveryChargeCalculation();
             this.grandtotal = Number(
@@ -1920,7 +1920,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
 
   // get customer wallet balance
   getCustomerWalletBalance() {
-    var data = {
+    const data = {
       user_id: this.selectedCustomer.customer_user_id,
       page: 1,
     };
@@ -2159,8 +2159,8 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     this.receivedSelectedItems.forEach(function (v) {
       delete v.discountedprice;
     });
-    var odate = moment(new Date()).format(this.main.DateFormate.split(" ")[0]);
-    var fd = new FormData();
+    const odate = moment(new Date()).format(this.main.DateFormate.split(" ")[0]);
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("store_id", this.loginStore.store_id);
     fd.append("date", odate);
@@ -2261,7 +2261,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
     }
     fd.append("customer_user_id", this.selectedCustomer.customer_user_id);
     fd.append("order_tip", this.order_tip);
-    var data = fd;
+    const data = fd;
     this.disable_button = true;
     await this.addOrderService
       .addSellerCustomerOrder(data)
@@ -2316,7 +2316,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
 
   orderChatCreate(orderId) {
-    var data = {
+    const data = {
       order_id: orderId,
       user_id: this.main.LoggedUserInfo.user_id,
     };
@@ -2348,15 +2348,15 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
 
   checkUniqueItem(selectedItem) {
-    var tempItem = [];
+    const tempItem = [];
     this.receivedSelectedItems = [];
     selectedItem.forEach((element) => {
       element.SelectedQty = element.quantity;
-      var exist = false;
+      let exist = false;
       tempItem.forEach((noDuplication) => {
-        var ItemQuantity = element.quantity;
+        const ItemQuantity = element.quantity;
         delete element.quantity;
-        var noDuplicationQuantity = noDuplication.quantity;
+        const noDuplicationQuantity = noDuplication.quantity;
         delete noDuplication.quantity;
         if (JSON.stringify(element.item_variants_id) === JSON.stringify(noDuplication.item_variants_id) && (JSON.stringify(element?.addons) === JSON.stringify(noDuplication?.addons) && JSON.stringify(element?.choices) === JSON.stringify(noDuplication?.choices))) {
           if (element.is_combo == 0) {
@@ -2388,10 +2388,10 @@ export class AddOrderComponent implements OnInit, OnDestroy {
 
   //View multiple img
   openImageView(multiple_img, item_name) {
-    var images: any = [];
-    var single_img = 'assets/img/restaurant04.png'
+    let images: any = [];
+    const single_img = 'assets/img/restaurant04.png'
     if (multiple_img == undefined) {
-      var img = {
+      const img = {
         image: single_img
       }
       images[0] = img
@@ -2406,7 +2406,7 @@ export class AddOrderComponent implements OnInit, OnDestroy {
   }
 
   itemPrice(itemPrice: any) {
-    var itemPriceData = cloneDeep(itemPrice)
+    const itemPriceData = cloneDeep(itemPrice)
     if (itemPriceData !== undefined && itemPriceData !== 0) {
       return Number(itemPrice).toFixed(2);
     } else if (Number(itemPrice) === 0) {

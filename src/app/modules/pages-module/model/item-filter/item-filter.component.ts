@@ -72,7 +72,7 @@ export class ItemFilterComponent implements OnInit, OnDestroy {
   categoryId;
   selectedData = []
   @Input() Hide_CategoryItemList;
-  is_DisplayAvaibility: boolean = true;
+  is_DisplayAvaibility = true;
   @Input() forPOS;
   filter_main_prices: any;
   selectedAttribute: any;
@@ -180,9 +180,9 @@ export class ItemFilterComponent implements OnInit, OnDestroy {
       this.discountedPriceValue = this.init_filter_data?.min_discount
     } else {
       if (this.postFilter) {
-        var temp_cat = []
+        const temp_cat = []
         this.init_filter_data?.post_data_filter?.categories?.forEach(element => {
-          var found = this.init_filter_data.categories.filter((item: any) => item.category_id == Number(element))[0]
+          const found = this.init_filter_data.categories.filter((item: any) => item.category_id == Number(element))[0]
           if (found) {
             temp_cat.push(found)
           }
@@ -238,7 +238,7 @@ export class ItemFilterComponent implements OnInit, OnDestroy {
   }
 
   submitFilters() {
-    let appliedFilters: any = {};
+    const appliedFilters: any = {};
     appliedFilters.item_type = this.item_type;
     appliedFilters.item_avaibility = this.item_avaibility;
     appliedFilters.item_type_pharma = this.item_type_pharma;

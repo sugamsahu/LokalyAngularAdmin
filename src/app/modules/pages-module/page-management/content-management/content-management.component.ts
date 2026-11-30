@@ -13,7 +13,7 @@ export class ContentManagementComponent implements OnInit {
   languages = [];
   active = 0;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
-  pageTitle: string = "";
+  pageTitle = "";
   main: any = {};
   customer_User_Id: any = 0;
   constructor(
@@ -44,11 +44,11 @@ export class ContentManagementComponent implements OnInit {
     ).appendTo("body");
 
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var pagemgmtobj = JSON.parse(localStorage.getItem("seller_Order_obj"));
+    const pagemgmtobj = JSON.parse(localStorage.getItem("seller_Order_obj"));
 
     if (pagemgmtobj) {
       this.languages = pagemgmtobj.languages;

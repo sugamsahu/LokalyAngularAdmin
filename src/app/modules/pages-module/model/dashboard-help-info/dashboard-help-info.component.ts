@@ -36,14 +36,14 @@ export class DashboardHelpInfoComponent implements OnInit {
   }
 
   async storeTypeListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.itemCollectionService.getStoreTypeList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var selected: any = [];
-          var comma_separated_store_type_value = this.collection_info.store_category_type_id.split(",");
+          const selected: any = [];
+          const comma_separated_store_type_value = this.collection_info.store_category_type_id.split(",");
           comma_separated_store_type_value.forEach((item) => {
             response.data.forEach((element, index) => {
               if (element.category_id == item) {

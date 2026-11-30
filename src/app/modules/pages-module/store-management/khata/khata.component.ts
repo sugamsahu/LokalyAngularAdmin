@@ -19,14 +19,14 @@ import { CommonService } from 'src/app/services/common.service';
 export class KhataComponent implements OnInit {
   @ViewChild("search", { static: true }) searchbox: ElementRef;
   main:any;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search = "";
   no_data = true;
   khataList: any = [];
   sortKey: any = "";
-  isOrderBy: boolean = true
+  isOrderBy = true
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   store_label = this.generalSetting.store_label;
   helpDetails: any;
@@ -55,7 +55,7 @@ export class KhataComponent implements OnInit {
     this.show_price_same_font = this.generalSetting.show_price_same_font;
     this.amount_seperator = this.generalSetting?.amount_seperator;
     this.global_currency = this.generalSetting.currency_symbol;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -84,10 +84,10 @@ export class KhataComponent implements OnInit {
   }
 
   getKhataList(page): void {
-    var search = "";
+    let search = "";
     search = this.search;
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       page: this.page,
       search_query: search,
@@ -118,7 +118,7 @@ export class KhataComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -139,7 +139,7 @@ export class KhataComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

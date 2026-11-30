@@ -31,21 +31,21 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./select-items.component.scss"],
 })
 export class SelectItemsComponent implements OnInit {
-  @Input() comboItemSelection: boolean = false;
-  @Input() isOfferItemSelection: boolean = false;
+  @Input() comboItemSelection = false;
+  @Input() isOfferItemSelection = false;
   @Input() initialSelectedItems: any;
-  @Input() comboItemId: number = 0;
+  @Input() comboItemId = 0;
   //dinein
   @Input() IsDineInStiing: any;
   //dinein
   @Output() selectedPopupItems: EventEmitter<any> = new EventEmitter();
 
   //manage offer (start)
-  @Input() isManageOffer: boolean = false;
+  @Input() isManageOffer = false;
   //manage offer (end)
 
   @ViewChild("search", { static: true }) searchbox: ElementRef;
-  selectedItemsQty: number = 0;
+  selectedItemsQty = 0;
 
   selectedItems: any = [];
   categoryGridData: any = [];
@@ -53,23 +53,23 @@ export class SelectItemsComponent implements OnInit {
   loginUserStore = JSON.parse(localStorage.getItem("loginUserStore"));
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
 
-  count: number = 0;
-  tableSize: number = 20;
+  count = 0;
+  tableSize = 20;
   tableSizes: any = [3, 6, 9, 12];
-  search: string = "";
+  search = "";
   page = 1;
   sortKey: any = "";
-  isOrderBy: boolean = true;
-  noData: boolean = true;
+  isOrderBy = true;
+  noData = true;
   init_filter_data: any;
   filters: any;
   clearFilter: any = true;
-  showFilters: boolean = false;
+  showFilters = false;
   selectedCategory: any = {
     label: "",
     value: "",
   };
-  totalCount: number = 0;
+  totalCount = 0;
   global_currency: any;
   showPriceSameFont: any;
   showvariant: any;
@@ -135,7 +135,7 @@ export class SelectItemsComponent implements OnInit {
   }
 
   getCategoryList() {
-    let data: any = {
+    const data: any = {
       store_id: this.loginUserStore.store_id,
     };
 
@@ -143,7 +143,7 @@ export class SelectItemsComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           //#region this logic will eliminate the category where there is no count in item
-          for (var i = 0; i < response.data.length; i++) {
+          for (let i = 0; i < response.data.length; i++) {
             if (
               response.data[i].count == 0 ||
               response.data[i].category_id == 1 ||
@@ -158,13 +158,13 @@ export class SelectItemsComponent implements OnInit {
           categoryListLocal = response.data;
           //for dineIn Setting
           if (this.IsDineInStiing == 1) {
-            var selectCategory = {
+            const selectCategory = {
               label: "Excluded Items",
               value: -1,
             };
             this.categoryList.push(selectCategory);
 
-            var allcatforDineIn = {
+            const allcatforDineIn = {
               label: "All",
               value: 0,
             };
@@ -174,7 +174,7 @@ export class SelectItemsComponent implements OnInit {
 
           //manage offer (start)
           else if (this.showvariant && this.isManageOffer == true) {
-            var allcatforManageOffer = {
+            const allcatforManageOffer = {
               label: "All",
               value: 0,
             };
@@ -184,7 +184,7 @@ export class SelectItemsComponent implements OnInit {
           //manage offer (end)
           
           else {
-            var allCategory = {
+            const allCategory = {
               label: "All",
               value: 0,
             };
@@ -193,8 +193,8 @@ export class SelectItemsComponent implements OnInit {
 
           categoryListLocal.forEach((item, i) => {
             if (item.category_id != 1) {
-              var categoryLable = item.category_name;
-              var data = { label: categoryLable, value: item.category_id };
+              const categoryLable = item.category_name;
+              const data = { label: categoryLable, value: item.category_id };
               this.categoryList.push(data);
             }
           });
@@ -214,13 +214,13 @@ export class SelectItemsComponent implements OnInit {
   getItemList(page) {
     this.showFilters = false;
 
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data: any;
+    let data: any;
 
     data = {
       page: this.page,
@@ -246,10 +246,10 @@ export class SelectItemsComponent implements OnInit {
       data.min_price = this.filters.priceValue ? this.filters.priceValue : 0;
 
       if (this.filters.item_avaibility) {
-        let inStock = this.filters?.item_avaibility?.filter(
+        const inStock = this.filters?.item_avaibility?.filter(
           (x) => x.value == 0
         )[0];
-        let outOfStock = this.filters?.item_avaibility?.filter(
+        const outOfStock = this.filters?.item_avaibility?.filter(
           (x) => x.value == 1
         )[0];
 
@@ -315,7 +315,7 @@ export class SelectItemsComponent implements OnInit {
           this.count = response.count;
           this.totalCount = response.count;
 
-          var filterData = response.filter_data;
+          const filterData = response.filter_data;
 
           if (filterData?.categories?.length > 0) {
             filterData.categories.splice(0, 0, {
@@ -338,7 +338,7 @@ export class SelectItemsComponent implements OnInit {
             response.data.forEach((category) => {
               if (category.category_id != 0) {
                 category.item_variants.forEach((varient) => {
-                  var itemdata = {
+                  const itemdata = {
                     combo_item_detail_id: this.comboItemId,
                     unit_quantity: parseFloat(varient.unit_quantity),
                     Selected: 0,
@@ -372,7 +372,7 @@ export class SelectItemsComponent implements OnInit {
               }
             });
             this.selectedItems.forEach((item) => {
-              var found = this.categoryGridData.filter(
+              const found = this.categoryGridData.filter(
                 (x) => x.item_variants_id == item.item_variants_id
               )[0];
               if (found != null || found != undefined) {
@@ -392,7 +392,7 @@ export class SelectItemsComponent implements OnInit {
 
           } else {
             response.data.forEach((Category) => {
-              var itemdata = {
+              const itemdata = {
                 Selected: 0,
                 SelectedQty: 0,
                 item_image: Category.item_image,
@@ -424,7 +424,7 @@ export class SelectItemsComponent implements OnInit {
             //manage offer (end)
 
             this.selectedItems.forEach((item) => {
-              var found = this.categoryGridData.filter(
+              const found = this.categoryGridData.filter(
                 (x) => x.item_id == item.item_id
               )[0];
 
@@ -552,7 +552,7 @@ export class SelectItemsComponent implements OnInit {
 
     if (this.comboItemSelection || this.showvariant == true) {
       this.selectedItems.forEach((item) => {
-        var found = this.categoryGridData.filter(
+        const found = this.categoryGridData.filter(
           (x) => x.item_variants_id == item.item_variants_id
         )[0];
         if (found != null || found != undefined) {
@@ -562,7 +562,7 @@ export class SelectItemsComponent implements OnInit {
       });
     } else {
       this.selectedItems.forEach((item) => {
-        var found = this.categoryGridData.filter(
+        const found = this.categoryGridData.filter(
           (x) => x.item_id == item.item_id
         )[0];
 
@@ -584,7 +584,7 @@ export class SelectItemsComponent implements OnInit {
     //need to go to if and work
     if (this.comboItemSelection == true || this.showvariant == true) {
       this.selectedItems.forEach((selectedItem, i) => {
-        var found = this.categoryGridData.filter(
+        const found = this.categoryGridData.filter(
           (x) => x.item_variants_id == deletedItem.item_variants_id
         )[0];
         if (found != null || found != undefined) {
@@ -597,7 +597,7 @@ export class SelectItemsComponent implements OnInit {
     } else {
       this.selectedItems.forEach((selectedItem, i) => {
         if (selectedItem.item_id == deletedItem.item_id) {
-          var found = this.categoryGridData.filter(
+          const found = this.categoryGridData.filter(
             (x) => x.item_id == deletedItem.item_id
           )[0];
           if (found != null || found != undefined) {

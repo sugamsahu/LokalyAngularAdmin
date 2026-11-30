@@ -47,9 +47,9 @@ export class SubCategoryTypeAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -121,7 +121,7 @@ export class SubCategoryTypeAddComponent implements OnInit, AfterViewInit {
   selectedCategoryEdit = ''
   getCategoryTypeDetails() {
 
-    var data = {
+    const data = {
       sub_category_id: this.sub_category_type_id,
     };
     this.subCategoryTypeService.getById(data).subscribe({
@@ -147,7 +147,7 @@ export class SubCategoryTypeAddComponent implements OnInit, AfterViewInit {
 
   async parentCategoryListRecord() {
 
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.subCategoryTypeService.getParentCategoryList(data).subscribe({

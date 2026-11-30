@@ -19,20 +19,20 @@ import { ToastrService } from 'ngx-toastr';
 export class StockSettingsComponent implements OnInit {
 
   main;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   is_eatery: any;
   search = "";
-  no_data: boolean = true;
+  no_data = true;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   store_label = this.general_setting.store_label;
   category_grid: any = [];
   unit_list: any = [];
   unit_conversion_list: any = [];
   updated_item_list: any = [];
-  opening_stock_smaller: boolean = false;
+  opening_stock_smaller = false;
   stockMethodList = [
     { label: 'Manual Stock Management', value: 1 },
     { label: 'At Item Level', value: 2 },
@@ -65,7 +65,7 @@ export class StockSettingsComponent implements OnInit {
   ngOnInit(): void {
     this.main = this.appComponent.main;
     this.is_eatery = this.main.LoggedUserStoreInfo.iseatery;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -77,8 +77,8 @@ export class StockSettingsComponent implements OnInit {
     this.page = 1;
     this.search = "";
     this.count = 0;
-    var filterObject: any;
-    var preUrl = localStorage.getItem("Previous_URL");
+    let filterObject: any;
+    const preUrl = localStorage.getItem("Previous_URL");
     if (preUrl == "/items/item-edit") {
       filterObject = JSON.parse(localStorage.getItem("stockSetting"));
       localStorage.removeItem("stockSetting");
@@ -107,12 +107,12 @@ export class StockSettingsComponent implements OnInit {
   }
 
   getItemsList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data: any = {
+    const data: any = {
       page: this.page,
       search_query: search,
       stock_management_method: this.selectedStockMethod.value,
@@ -127,9 +127,9 @@ export class StockSettingsComponent implements OnInit {
         if (response.status == 1) {
           this.category_grid = response.data;
           this.category_grid.forEach(element => {
-            var found: any;
+            let found: any;
             if (element.item_variants[0].item_image_ids) {
-              var img = element.item_variants[0].item_image_ids.split(',');
+              const img = element.item_variants[0].item_image_ids.split(',');
               found = element.item_images.filter((image: any) => image.item_image_id == img[0])[0];
             }
             element.item_image = found?.image;
@@ -158,7 +158,7 @@ export class StockSettingsComponent implements OnInit {
         this._snackbarService.error(error);
       },
       complete: () => {
-        ;
+        
       }
     });
   }
@@ -204,7 +204,7 @@ export class StockSettingsComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.unit_list = response.data;
-          var item = {
+          const item = {
             unit_id: 0,
             name: 'Select UOM'
           };
@@ -238,7 +238,7 @@ export class StockSettingsComponent implements OnInit {
   }
 
   filterUnitConversionList(itemUnitId, varientUnitId) {
-    var conversionList = [];
+    const conversionList = [];
     this.unit_conversion_list.forEach(element => {
       if (element.from_unit_id == itemUnitId && element.to_unit_id == varientUnitId) {
         conversionList.push(element);
@@ -267,10 +267,10 @@ export class StockSettingsComponent implements OnInit {
     this.updated_item_list = this.category_grid.filter(item => item.is_update == true, true);
 
     if (this.updated_item_list.length > 0) {
-      var updateItems = [];
-      var doNotCallApi: boolean = false;
+      const updateItems = [];
+      let doNotCallApi = false;
       this.updated_item_list.forEach(el => {
-        var data: any = {};
+        let data: any = {};
         if (this.selectedStockMethod.value == 1) {
           data = {
             item_id: el.item_id,
@@ -309,7 +309,7 @@ export class StockSettingsComponent implements OnInit {
         }
         updateItems.push(data);
       })
-      var data = {
+      const data = {
         store_id: this.main.LoggedUserStoreInfo.store_id,
         user_id: this.main.LoggedUserInfo.user_id,
         items: JSON.stringify(updateItems),
@@ -336,7 +336,7 @@ export class StockSettingsComponent implements OnInit {
 
   editItem(item: any) {
     this.checkStockSettingsId = 1
-    var obj = {
+    const obj = {
       page: this.page,
       search_query: this.search,
       stock_management_method: this.selectedStockMethod,
@@ -352,7 +352,7 @@ export class StockSettingsComponent implements OnInit {
   }
 
   getUnites(allunit, unit_quantity, subItem, index) {
-    var lastIndex = allunit?.length - 1;
+    const lastIndex = allunit?.length - 1;
     if (lastIndex != index) {
       var unites: any = unit_quantity + subItem + ','
     } else {
@@ -415,7 +415,7 @@ export class StockSettingsComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -23,8 +23,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./region-master-add.component.scss"],
 })
 export class RegionMasterAddComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   no_data = true;
@@ -35,22 +35,22 @@ export class RegionMasterAddComponent implements OnInit {
   country_list: any = [];
   state_list: any = [];
   comma_separated_states_list: string[] = [];
-  multi_city: boolean = false;
+  multi_city = false;
   city_list: any = [];
   comma_separated_cities_list: string[] = [];
   comma_separated_area_list: string[] = [];
   regionList: any = [];
-  multi_country: boolean = false;
-  multi_state: boolean = false;
-  state_hide: boolean = false;
-  country_hide: boolean = false;
-  city_hide: boolean = false;
+  multi_country = false;
+  multi_state = false;
+  state_hide = false;
+  country_hide = false;
+  city_hide = false;
   @ViewChild("tagInput") tagInputRef: ElementRef;
   cityID: any;
   stateID: any;
   countryID: this;
-  stateBindData: string = "";
-  cityBindData: boolean = false;
+  stateBindData = "";
+  cityBindData = false;
   regionName: any;
   regionType: any;
   @ViewChild("searchevt", { static: false }) searchbox: ElementRef;
@@ -83,9 +83,9 @@ export class RegionMasterAddComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -222,7 +222,7 @@ export class RegionMasterAddComponent implements OnInit {
 
     if (label == "State") {
       if (tag.length > 0 && !find(this.comma_separated_states_list, tag)) {
-        var duplicateState = this.comma_separated_states_list.includes(tag)
+        const duplicateState = this.comma_separated_states_list.includes(tag)
           ? true
           : false;
         if (duplicateState == false) {
@@ -231,7 +231,7 @@ export class RegionMasterAddComponent implements OnInit {
       }
     } else if (label == "City") {
       if (tag.length > 0 && !find(this.comma_separated_cities_list, tag)) {
-        var duplicateCity = this.comma_separated_cities_list.includes(tag)
+        const duplicateCity = this.comma_separated_cities_list.includes(tag)
           ? true
           : false;
         if (duplicateCity == false) {
@@ -240,7 +240,7 @@ export class RegionMasterAddComponent implements OnInit {
       }
     } else if (label == "Area") {
       if (tag.length > 0 && !find(this.comma_separated_area_list, tag)) {
-        var duplicateArea = this.comma_separated_area_list.includes(tag)
+        const duplicateArea = this.comma_separated_area_list.includes(tag)
           ? true
           : false;
         if (duplicateArea == false) {
@@ -252,19 +252,19 @@ export class RegionMasterAddComponent implements OnInit {
 
   removeTag(tag?: string, label?: string): void {
     if (label == "State") {
-      if (!!tag) {
+      if (tag) {
         pull(this.comma_separated_states_list, tag);
       } else {
         this.state_list.splice(-1);
       }
     } else if (label == "City") {
-      if (!!tag) {
+      if (tag) {
         pull(this.comma_separated_cities_list, tag);
       } else {
         this.city_list.splice(-1);
       }
     } else if (label == "Area") {
-      if (!!tag) {
+      if (tag) {
         pull(this.comma_separated_area_list, tag);
       } else {
         this.city_list.splice(-1);
@@ -404,13 +404,13 @@ export class RegionMasterAddComponent implements OnInit {
   }
 
   GetRegionList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
 
-    var data: any = {
+    const data: any = {
       type_list: this.regionType,
       sort_field: this.sortKey,
       sort_type: this.isOrderBy ? 1 : 2,
@@ -499,7 +499,7 @@ export class RegionMasterAddComponent implements OnInit {
       is_active: this.regionName.is_active == 1 ? true : false,
     });
 
-    var data: any = {
+    const data: any = {
       type_list: Number(this.regionType) + 1,
       page: this.page,
       sortKey: this.sortKey,
@@ -569,7 +569,7 @@ export class RegionMasterAddComponent implements OnInit {
   /** while level change get region list using service */
   async LevelChange(regionType) {
     this.addRegonForm.controls["search"].setValue(null);
-    var data: any = {
+    const data: any = {
       type_list: Number(regionType) - 1,
       page: this.page,
     };
@@ -635,7 +635,7 @@ export class RegionMasterAddComponent implements OnInit {
   }
 
   getBackDetails() {
-    var data: any = {
+    const data: any = {
       type_list: Number(this.regionType - 1),
     };
     if (Number(this.regionType) == 2) {
@@ -667,7 +667,7 @@ export class RegionMasterAddComponent implements OnInit {
 
   // Add Submit
   SubmitAddForm(): void {
-    var data: any = {};
+    const data: any = {};
     if (this.multi_country == true) {
       if (
         this.addRegonForm.value.country_id == null &&
@@ -705,7 +705,7 @@ export class RegionMasterAddComponent implements OnInit {
         return;
       }
 
-      var areaData = this.comma_separated_area_list.length == 0 ? this.addRegonForm.value.comma_separated_area_id : this.comma_separated_area_list.toString();
+      const areaData = this.comma_separated_area_list.length == 0 ? this.addRegonForm.value.comma_separated_area_id : this.comma_separated_area_list.toString();
 
       data.areas = areaData;
       data.city_id = this.addRegonForm.value.city_id;
@@ -731,7 +731,7 @@ export class RegionMasterAddComponent implements OnInit {
 
   //Edit Submit
   editRegionRecord() {
-    let data = {
+    const data = {
       type_list: Number(this.regionType) - 1,
       region_id: this.regionName.id,
       name: this.addRegonForm.value.name,
@@ -776,7 +776,7 @@ export class RegionMasterAddComponent implements OnInit {
   }
 
   deleteRegionData(item) {
-    var data = {
+    const data = {
       is_active: item.is_active,
       is_deleted: true,
       name: item.name,
@@ -799,7 +799,7 @@ export class RegionMasterAddComponent implements OnInit {
     });
   }
 
-  placeholderText: string = '';
+  placeholderText = '';
   getPlaceHolderValue() {
     this.placeholderText = '';
     if (this.regionType == 2) {
@@ -816,7 +816,7 @@ export class RegionMasterAddComponent implements OnInit {
   }
 
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
 
   sortAPISide(columnName) {
     this.sortKey = columnName;

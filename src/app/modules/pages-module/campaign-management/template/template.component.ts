@@ -23,8 +23,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./template.component.scss"],
 })
 export class TemplateComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -57,11 +57,11 @@ export class TemplateComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -104,7 +104,7 @@ export class TemplateComponent implements OnInit {
   //get list
   getTamplateList(page): void {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       page: this.page,
       limit: this.table_size,
@@ -152,7 +152,7 @@ export class TemplateComponent implements OnInit {
   }
 
   deleteTemplateConfirm(campaign_templates_id) {
-    let data = {
+    const data = {
       is_deleted: 1,
       campaign_templates_id: campaign_templates_id,
     };
@@ -182,7 +182,7 @@ export class TemplateComponent implements OnInit {
   editTemplateDetails(templateid) {
     localStorage.setItem("check_duplicate", this.check_duplicate);
 
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -200,7 +200,7 @@ export class TemplateComponent implements OnInit {
   duplicateEditTemplateDetails(templateid) {
     this.check_duplicate = true
     localStorage.setItem("check_duplicate", this.check_duplicate)
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -240,7 +240,7 @@ export class TemplateComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -20,8 +20,8 @@ import { CommonService } from "src/app/services/common.service";
   styleUrls: ["./stock-report.component.scss"],
 })
 export class StockReportComponent implements OnInit, OnDestroy {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search: any;
   no_data = true;
@@ -32,7 +32,7 @@ export class StockReportComponent implements OnInit, OnDestroy {
   show_price_same_font = this.generalSetting.show_price_same_font;
   amount_seperator = this.generalSetting?.amount_seperator;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   selectedStore: any;
   storeList: any = [];
   store_label: any;
@@ -67,7 +67,7 @@ export class StockReportComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -175,7 +175,7 @@ export class StockReportComponent implements OnInit, OnDestroy {
 
   GetStockReportList(page) {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       store_id: this.store_id,
       page: this.page,
@@ -269,7 +269,7 @@ export class StockReportComponent implements OnInit, OnDestroy {
   }
 
   exportData() {
-    var data = {};
+    let data = {};
     data = {
       store_id: this.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -303,8 +303,8 @@ export class StockReportComponent implements OnInit, OnDestroy {
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return price + this.amount_seperator + decimal;
       } else {
@@ -316,7 +316,7 @@ export class StockReportComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

@@ -20,14 +20,14 @@ export class BannerSettingComponent implements OnInit {
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   sellerDetails = JSON.parse(localStorage.getItem('loginUserStore'));
   POSTS: any;
-  page: number = 1;
+  page = 1;
   search: any;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   no_data = true;
-  count: number = 0;
+  count = 0;
   banner_list: any = [];
   main: any;
   @ViewChild("search", { static: true }) searchbox: ElementRef;
@@ -38,7 +38,7 @@ export class BannerSettingComponent implements OnInit {
   store_label: string = this.generalSetting.store_label;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
 
   constructor(
     private manageStoreService: ManageStoreService,
@@ -56,13 +56,13 @@ export class BannerSettingComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
     }
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
-    var filterObject;
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    let filterObject;
     this.search = "";
     this.count = 0;
     if (localStorage.getItem("seller_Order_obj") != null && localStorage.getItem("seller_Order_obj") != undefined) {
@@ -80,7 +80,7 @@ export class BannerSettingComponent implements OnInit {
 
   getStoreBanners(page): void {
     this.page = page;
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     this.manageStoreService.getStoreBanners(data).subscribe({
@@ -104,7 +104,7 @@ export class BannerSettingComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
 
       },
     });
@@ -119,7 +119,7 @@ export class BannerSettingComponent implements OnInit {
   }
 
   editBanner(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -151,7 +151,7 @@ export class BannerSettingComponent implements OnInit {
   }
 
   deleteConfirm(id) {
-    let data = {
+    const data = {
       store_banner_id: id,
       store_id: this.sellerDetails.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -172,16 +172,16 @@ export class BannerSettingComponent implements OnInit {
       },
       complete: () => {
 
-        ;
+        
       },
     });
   }
 
   reorderBanner() {
-    var bannerDup = this.banner_list;
-    var bannersSubmit = new Array();
+    const bannerDup = this.banner_list;
+    let bannersSubmit = [];
     bannersSubmit = [];
-    var ismatch = false;
+    let ismatch = false;
 
     this.banner_list.forEach(banner => {
       bannerDup.forEach(tempBanner => {
@@ -196,7 +196,7 @@ export class BannerSettingComponent implements OnInit {
       this.toastr.error(this.translate.instant('DISPLAY_SEQUENCE_SHOULD_BE_UNIQ'));
       return;
     }
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append('store_id', this.sellerDetails.store_id);
     fd.append('user_id', this.main.LoggedUserInfo.user_id);
     fd.append('banners', JSON.stringify(bannersSubmit));
@@ -252,7 +252,7 @@ export class BannerSettingComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

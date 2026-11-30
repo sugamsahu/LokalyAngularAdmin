@@ -24,18 +24,18 @@ import { DashboardHelpInfoComponent } from "../../model/dashboard-help-info/dash
   styleUrls: ["./item-collection.component.scss"],
 })
 export class ItemCollectionComponent implements OnInit, OnDestroy {
-  noData: boolean = true;
+  noData = true;
   item_collection_list: any = [];
   main: any;
-  total_count: number = 0;
-  search: string = '';
-  page: number = 1;
-  table_size: number = 10;
-  count: number = 0;
+  total_count = 0;
+  search = '';
+  page = 1;
+  table_size = 10;
+  count = 0;
   @ViewChild("search", { static: true }) SearchEvt: ElementRef;
   destroy$ = new Subject();
-  AllowManageItem: boolean = false;
-  IsStoreManager: boolean = false;
+  AllowManageItem = false;
+  IsStoreManager = false;
   userRoleEnum = UserRoles;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
@@ -64,7 +64,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -113,7 +113,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   getSellerList() {
-    let data: any = {
+    const data: any = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -144,7 +144,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     }
     this.commonService.getStoreSetting(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -176,12 +176,12 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   getCollectionList(page) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data: any = {
+    const data: any = {
       search_query: this.search,
       page: this.page,
       limit: this.table_size
@@ -217,7 +217,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   editCollection(itemCollectionId) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -275,7 +275,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -301,7 +301,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   openinfomodel(selected: any) {
-    var data = {
+    const data = {
       seller_item_collection_id: selected.seller_item_collection_id,
     };
     this.itemService.getStoreCollectionDetails(data).subscribe({
@@ -341,7 +341,7 @@ export class ItemCollectionComponent implements OnInit, OnDestroy {
   }
 
   deleteItemConfirm(itemId) {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("seller_item_collection_id", itemId);
     this.itemService.deleteStoreItemCollection(fd).subscribe({
       next: (response: any) => {

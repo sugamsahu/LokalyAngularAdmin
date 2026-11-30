@@ -78,7 +78,7 @@ export class BannerSettingAddComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -98,7 +98,7 @@ export class BannerSettingAddComponent implements OnInit, AfterViewInit {
   }
 
   getStoreBanners(): void {
-    var data = {
+    const data = {
       page: 0,
       store_id: this.seller_details.store_id,
     };
@@ -122,7 +122,7 @@ export class BannerSettingAddComponent implements OnInit, AfterViewInit {
       error: (error) => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -131,7 +131,7 @@ export class BannerSettingAddComponent implements OnInit, AfterViewInit {
 
   /** Get store banner by id using service */
   getbyid() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id
     };
     this.manageStoreService.getStoreBanners(data).subscribe({
@@ -211,7 +211,7 @@ export class BannerSettingAddComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit() {
-    var ismatch = false;
+    let ismatch = false;
     if (this.bannerid == undefined) {
       for (var i = 0; i < this.bannerList.length; i++) {
         if (this.bannerList[i].display_id == this.formGroup.value.display_id) {
@@ -289,7 +289,7 @@ export class BannerSettingAddComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }

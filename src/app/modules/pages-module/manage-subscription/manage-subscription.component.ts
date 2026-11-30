@@ -45,7 +45,7 @@ export class ManageSubscriptionComponent implements OnInit {
   }
   // get subslist
   async subscriptiontRecord() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
     };
     await this.UsersService.getStoreSubscriptionDetails(data).subscribe({
@@ -74,7 +74,7 @@ export class ManageSubscriptionComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 2) {

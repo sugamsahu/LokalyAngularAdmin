@@ -16,8 +16,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./customer-report.component.scss"],
 })
 export class CustomerReportComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search: any;
   no_data = true;
@@ -27,7 +27,7 @@ export class CustomerReportComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   show_price_same_font = this.generalSetting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   selectedStore: any;
   storeList: any = [];
   store_label: any;
@@ -100,7 +100,7 @@ export class CustomerReportComponent implements OnInit {
   /** Get seller list using service. */
   //store list for superadmin = true
   getSellerList() {
-    var data = {
+    const data = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -173,7 +173,7 @@ export class CustomerReportComponent implements OnInit {
 
   getCustomerReportList(page) {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       store_ids: this.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
@@ -216,18 +216,18 @@ export class CustomerReportComponent implements OnInit {
 
   //image
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "16px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -235,7 +235,7 @@ export class CustomerReportComponent implements OnInit {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -278,7 +278,7 @@ export class CustomerReportComponent implements OnInit {
   }
 
   exportData() {
-    var data = {
+    const data = {
       store_ids: this.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
       is_export: 1,
@@ -308,7 +308,7 @@ export class CustomerReportComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

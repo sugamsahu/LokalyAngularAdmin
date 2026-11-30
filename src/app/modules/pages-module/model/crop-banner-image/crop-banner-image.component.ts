@@ -59,7 +59,7 @@ export class CropBannerImageComponent implements OnInit {
     this.cropFiles = [];
     this.croppedImages = [];
     let files = event.target.files;
-    var file = event.target.files[0];
+    let file = event.target.files[0];
     if (file.name.indexOf('.') > -1) {
       var extension = file.name.split(".").pop().toLowerCase();
     } else {
@@ -146,7 +146,7 @@ export class CropBannerImageComponent implements OnInit {
   }
 
   dataURLtoFile(dataurl, filename) {
-    var arr = dataurl.split(','),
+    let arr = dataurl.split(','),
       mime = arr[0].match(/:(.*?);/)[1],
       bstr = window.atob(arr[1]),
       n = bstr.length,
@@ -158,7 +158,7 @@ export class CropBannerImageComponent implements OnInit {
   }
 
   save_image() {
-    var data = {
+    const data = {
       full_image: this.imageChangedEvent,
       crop_image: this.myCroppedImage,
       crop_image_file: this.file,

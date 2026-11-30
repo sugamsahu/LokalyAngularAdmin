@@ -122,7 +122,7 @@ export class EditEmailComponent implements OnInit {
 
   ngOnInit(): void {
     this.ckeConfig.contentsCss = [window.location.origin + "/assets/ckEditor-font.css"];
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -147,7 +147,7 @@ export class EditEmailComponent implements OnInit {
 
   //get details
   getDetails() {
-    var data = {
+    const data = {
       email_template_id: this.mailId,
     };
     this.communicationService.getEmailTemplate(data).subscribe({
@@ -224,7 +224,7 @@ export class EditEmailComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.category_list = response.data;
-          var selectedCategory: number = null;
+          let selectedCategory: number = null;
           if (this.formGroup.get("category").value != null) {
             this.category_list.forEach((element) => {
               if (element.id == this.formGroup.get("category").value) {

@@ -14,7 +14,7 @@ import { UserRoles } from "src/app/enums/user-roles";
 import { Observable } from 'rxjs';
 import { AngularFirestore } from "@angular/fire/compat/firestore";
 import { ToastrService } from "ngx-toastr";
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: "app-order-details",
@@ -55,7 +55,7 @@ export class OrderDetailsModalComponent implements OnInit {
   style_obj_order_details: any;
   map: any;
   // orderdetail:any;
-  zoom: number = 20;
+  zoom = 20;
   lat: any;
   lng: any;
   store_marker: any;
@@ -170,11 +170,11 @@ export class OrderDetailsModalComponent implements OnInit {
         .filter(Boolean)
         .join(", ");
     }
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: variant.item_remark,
@@ -200,7 +200,7 @@ export class OrderDetailsModalComponent implements OnInit {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -221,7 +221,7 @@ export class OrderDetailsModalComponent implements OnInit {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (addonsPrice.is_added == true) {
                         addonName =
@@ -271,17 +271,17 @@ export class OrderDetailsModalComponent implements OnInit {
 
   PrintDIV(divId: any) {
     this.printCurrantDateTime = new Date();
-    var contents = document.getElementById(divId).innerHTML;
-    var body = document.getElementsByTagName("BODY")[0];
+    const contents = document.getElementById(divId).innerHTML;
+    const body = document.getElementsByTagName("BODY")[0];
 
     //Create a dynamic IFRAME.
-    var frame1: any = document.createElement("IFRAME");
+    const frame1: any = document.createElement("IFRAME");
     frame1.name = "frame1";
     frame1.setAttribute("style", "position:absolute;top:-1000000px");
     body.appendChild(frame1);
 
     //Create a Frame Document.
-    var frameDoc = frame1.contentWindow
+    const frameDoc = frame1.contentWindow
       ? frame1.contentWindow
       : frame1.contentDocument.document
         ? frame1.contentDocument.document
@@ -415,9 +415,9 @@ export class OrderDetailsModalComponent implements OnInit {
    * To connect the customer to store location 
    */
   async mockDirections() {
-    var is_allow_map: any = true;
-    var last_lang: any;
-    var last_long: any;
+    let is_allow_map: any = true;
+    let last_lang: any;
+    let last_long: any;
     try {
       const PermissionStatus = await navigator.permissions.query({ name: 'geolocation' });
       if (PermissionStatus.state == 'granted') {

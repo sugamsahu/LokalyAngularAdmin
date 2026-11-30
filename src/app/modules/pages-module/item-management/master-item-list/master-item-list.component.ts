@@ -31,8 +31,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class MasterItemListComponent implements OnInit {
   public formGroup: UntypedFormGroup;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size: number = environment.tableSize;
   search = "";
   no_data = true;
@@ -89,7 +89,7 @@ export class MasterItemListComponent implements OnInit {
     this.getCondition();
     this.loadForm();
     this.StoreTypeListRecord();
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -122,7 +122,7 @@ export class MasterItemListComponent implements OnInit {
 
   getCondition() {
     this.main = this.appComponent.main;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserStoreInfo = JSON.parse(
       session.getSessionLoginUserStore()
     );
@@ -172,13 +172,13 @@ export class MasterItemListComponent implements OnInit {
 
   //get store type list
   async StoreTypeListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.commonService.getMasterCategoryList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var storetypelist = response.data;
+          const storetypelist = response.data;
           storetypelist.forEach((element) => {
             if (element.iseatery == 0) {
               this.StoreList.push(element);
@@ -227,11 +227,11 @@ export class MasterItemListComponent implements OnInit {
 
   // active and inactive
   ItemActiveInActive(activeInactiveFlag) {
-    var Items = [];
+    const Items = [];
     if (this.formGroup.value.showCombineVarient == false) {
       this.default_item_list.forEach((Item) => {
         if (Item.SelectedItem == true) {
-          var item = {
+          const item = {
             item_variants_id: Item.item_variants_id,
             is_active: activeInactiveFlag,
           };
@@ -239,9 +239,9 @@ export class MasterItemListComponent implements OnInit {
         }
       });
     } else {
-      for (var i = 0; i < this.default_item_list.length; i++) {
+      for (let i = 0; i < this.default_item_list.length; i++) {
         if (this.default_item_list[i].SelectedItem == true) {
-          var item = {
+          const item = {
             item_id: this.default_item_list[i].item_id,
             is_active: activeInactiveFlag,
           };
@@ -253,7 +253,7 @@ export class MasterItemListComponent implements OnInit {
   }
 
   defaultItemListActiveInActive(Items) {
-    var fd = {
+    const fd = {
       items: Items,
       user_id: this.main.LoggedUserInfo.user_id,
     };
@@ -329,7 +329,7 @@ export class MasterItemListComponent implements OnInit {
     this.CatIDs = [];
     if (this.formGroup.value.SelectedStoreType) {
       if (!this.formGroup.value.Selectedcategory) {
-        var CatIDs = this.CategoryList.map(function (cat) {
+        const CatIDs = this.CategoryList.map(function (cat) {
           return cat.parent_category_id;
         });
         this.CatIDs = CatIDs;
@@ -346,16 +346,16 @@ export class MasterItemListComponent implements OnInit {
   //Get item list record
   varients: any = [];
   defaultItemListRecord(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {};
+    let data = {};
 
     if (this.formGroup.value.showCombineVarient == false) {
-      var data1 = {
+      const data1 = {
         user_id: this.main.LoggedUserInfo.user_id,
         sub_category_id: this.CatIDs.length > 0 ? this.CatIDs.toString() : "",
         category_id: this.formGroup.value.SelectedStoreType,
@@ -370,7 +370,7 @@ export class MasterItemListComponent implements OnInit {
       };
       data = data1;
     } else {
-      var data2 = {
+      const data2 = {
         user_id: this.main.LoggedUserInfo.user_id,
         sub_category_id: this.CatIDs.length > 0 ? this.CatIDs.toString() : "",
         category_id: this.formGroup.value.SelectedStoreType,
@@ -437,7 +437,7 @@ export class MasterItemListComponent implements OnInit {
   varientItem: any = [];
   counter = 0;
   async viewMasterItemDetail(item) {
-    var fd = {
+    const fd = {
       item_id: item.item_id,
     };
     await this.itemService.getMasterItemDetails(fd).subscribe({
@@ -447,7 +447,7 @@ export class MasterItemListComponent implements OnInit {
           this.varientItem = [];
           this.newItem = response.data[0];
           if (localStorage.getItem("masterItemDuplicate") == "false") {
-            var obj = {
+            const obj = {
               packaging_name: null,
               unit_quantity: null,
               unit_name: null,

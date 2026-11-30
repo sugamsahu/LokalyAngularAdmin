@@ -61,7 +61,7 @@ export class ManagetableAddComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -83,7 +83,7 @@ export class ManagetableAddComponent implements OnInit, AfterViewInit {
   }
 
   keyPressNumbers(event) {
-    var charCode = (event.which) ? event.which : event.keyCode;
+    const charCode = (event.which) ? event.which : event.keyCode;
     if ((charCode < 48 || charCode > 57) && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
       event.preventDefault();
       return false;
@@ -97,7 +97,7 @@ export class ManagetableAddComponent implements OnInit, AfterViewInit {
     if (!this.formGroup.valid) {
       return;
     }
-    var data = {
+    const data = {
       capacity: (this.formGroup.value.capacity).toString(),
       description: this.formGroup.value.description,
       is_active: Number(this.formGroup.value.is_active),
@@ -127,7 +127,7 @@ export class ManagetableAddComponent implements OnInit, AfterViewInit {
 
   /** Get manage table data by id using service. */
   getById() {
-    var data = {
+    const data = {
       store_table_id: this.table_id,
       store_id: this.seller_details.store_id,
       user_id: this.main.LoggedUserInfo.user_id,

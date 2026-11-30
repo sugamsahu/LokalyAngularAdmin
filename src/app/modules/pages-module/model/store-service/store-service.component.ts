@@ -38,8 +38,8 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   @Input() main: any;
   closeResult = '';
-  IsData: boolean = false;
-  storeServiceOpen: boolean = true;
+  IsData = false;
+  storeServiceOpen = true;
   store_service_form: UntypedFormGroup;
   storeServiceInfo: any;
   moment: any = moment;
@@ -48,7 +48,7 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   timediff: any;
   style_obj_store_service: any;
   minDate: Date;
-  minTime: string = '09:00';
+  minTime = '09:00';
 
   constructor(
     public modal: NgbActiveModal,
@@ -92,7 +92,7 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   }
 
   serviceModule() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     };
     this.usersService.getStoreServiceDetails(data).subscribe({
@@ -131,7 +131,7 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   submitInterval: any;
   submitStoreService(value: any) {
     this.submitInterval = true;
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
       start_date: moment(this.store_service_form.value.startdate).format(this.main.DateFormate.split(' ')[0]) + ' ' + this.store_service_form.value.timepickerFrom + ':00',
@@ -240,12 +240,12 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   }
 
   diff(s: any) {
-    var ms = s % 1000;
+    const ms = s % 1000;
     s = (s - ms) / 1000;
-    var secs = s % 60;
+    const secs = s % 60;
     s = (s - secs) / 60;
-    var mins = s % 60;
-    var hrs = (s - mins) / 60;
+    const mins = s % 60;
+    const hrs = (s - mins) / 60;
     return hrs + ':' + mins + ':' + secs;
   }
 
@@ -254,9 +254,9 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   }
 
   currentTime() {
-    var today = new Date();
+    const today = new Date();
     today.setHours(today.getHours());
-    var day = today,
+    const day = today,
       hour = (day.getHours() < 10 ? '0' : '') + day.getHours(),
       minute = (day.getMinutes() < 10 ? '0' : '') + day.getMinutes();
 
@@ -264,9 +264,9 @@ export class StoreServiceModelComponent implements OnInit, OnDestroy {
   }
 
   nextHourTime() {
-    var today = new Date();
+    const today = new Date();
     today.setHours(today.getHours() + 1);
-    var day = today,
+    const day = today,
       hour = (day.getHours() < 10 ? '0' : '') + day.getHours(),
       minute = (day.getMinutes() < 10 ? '0' : '') + day.getMinutes();
 

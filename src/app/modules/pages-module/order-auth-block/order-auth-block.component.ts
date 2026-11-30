@@ -36,9 +36,9 @@ import { ToastrService } from "ngx-toastr";
   ],
 })
 export class OrderAuthBlockComponent implements OnInit, OnDestroy {
-  page: number = 1;
-  total_count: number = 0;
-  table_size: number = 8;
+  page = 1;
+  total_count = 0;
+  table_size = 8;
   search: any;
   no_data = true;
   isOrderBy: any;
@@ -88,13 +88,13 @@ export class OrderAuthBlockComponent implements OnInit, OnDestroy {
       this.deliveryboy_label = this.general_setting.deliveryboy_label;
       this.show_customer_details_to_store =
         this.general_setting.show_customer_details_to_store == "1" ? true : false;
-      var temp = this.location.path();
-      var temp1 = temp.split("=");
+      const temp = this.location.path();
+      const temp1 = temp.split("=");
       this.store_id = temp1[1];
       this.orderitem.status = [1, 2, 3, 4, 7, 9, 10];
-      var orderList = this.general_setting.order_status_list;
+      const orderList = this.general_setting.order_status_list;
       orderList.forEach((Item: any) => {
-        var data = { label: Item.name, value: Number(Item.id) };
+        const data = { label: Item.name, value: Number(Item.id) };
         this.orderStatusList.push(data);
       });
       // server side serach
@@ -134,12 +134,12 @@ export class OrderAuthBlockComponent implements OnInit, OnDestroy {
   }
   getOrderList(pageNo: any) {
     this.page = pageNo;
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
-    var data = {
+    const data = {
       store_code: this.store_id,
       order_status: this.orderitem.status.toString(),
       page: pageNo,
@@ -238,25 +238,25 @@ export class OrderAuthBlockComponent implements OnInit, OnDestroy {
 
   getInitials(name: any) {
     if (name != undefined) {
-      var canvas: any = document.createElement("canvas");
+      const canvas: any = document.createElement("canvas");
       canvas.style.display = "none";
       canvas.width = "35";
       canvas.height = "35";
       document.body.appendChild(canvas);
-      var context = canvas.getContext("2d");
+      const context = canvas.getContext("2d");
       context.fillStyle = "#476ce8";
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.font = "16px Arial";
       context.fillStyle = "#FFFFFF";
-      var nameArray = name.split(" ");
-      var initials = "";
+      const nameArray = name.split(" ");
+      let initials = "";
       initials = initials + nameArray[0][0];
       if (initials.length > 1) {
         context.fillText(initials.toUpperCase(), 13, 22);
       } else {
         context.fillText(initials.toUpperCase(), 13, 22);
       }
-      var data = canvas.toDataURL();
+      const data = canvas.toDataURL();
       document.body.removeChild(canvas);
       return data;
     } else {

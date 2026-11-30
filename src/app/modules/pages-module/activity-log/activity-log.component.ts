@@ -29,8 +29,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./activity-log.component.scss"],
 })
 export class ActivityLogComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = 10;
   search: any;
   no_data = true;
@@ -40,7 +40,7 @@ export class ActivityLogComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   show_price_same_font = this.generalSetting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   //activity
   selectedUserTypeItem: any;
@@ -91,14 +91,14 @@ export class ActivityLogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
     this.generalCondition();
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -229,7 +229,7 @@ export class ActivityLogComponent implements OnInit {
   //get list
   async getUserList(page) {
     this.spinner.show()
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
@@ -239,12 +239,12 @@ export class ActivityLogComponent implements OnInit {
     if (parseInt(this.activityLog.store_id) > 0) {
       this.storeid = parseInt(this.activityLog.store_id);
     }
-    var log_type = this.selectedLogTypeItem?.value;
+    const log_type = this.selectedLogTypeItem?.value;
 
     this.usertype = this.selectedUserTypeItem?.value;
 
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       user_id: this.userid,
       store_id: this.storeid,
@@ -284,7 +284,7 @@ export class ActivityLogComponent implements OnInit {
 
   //seller list
   async sellerListRecord() {
-    var data = {
+    const data = {
       market_type: 2
     };
     await this.ActivityLogService.getSellerList(data).subscribe({
@@ -298,14 +298,14 @@ export class ActivityLogComponent implements OnInit {
       },
       error: (error) => { },
       complete: () => {
-        ;
+        
       },
     });
   }
   //get activity
   activityList() {
-    var selectedUserTypeValue = this.selectedUserTypeItem?.value;
-    var filtereddata = [];
+    const selectedUserTypeValue = this.selectedUserTypeItem?.value;
+    const filtereddata = [];
     if (selectedUserTypeValue == 1) {
       this.userList.forEach((value) => {
         if (value.khata_user == 0) {
@@ -327,8 +327,8 @@ export class ActivityLogComponent implements OnInit {
   changeUserType(data1) {
     this.selectedUserTypeItem = data1;
     this.getUserList(this.page);
-    var selectedUserTypeValue = this.selectedUserTypeItem?.value;
-    var filtereddata = [];
+    const selectedUserTypeValue = this.selectedUserTypeItem?.value;
+    const filtereddata = [];
     if (selectedUserTypeValue == 1) {
       this.userList.forEach((value) => {
         if (value.khata_user == 0) {
@@ -367,8 +367,8 @@ export class ActivityLogComponent implements OnInit {
 
   //opem modal
   viewActivityLogsDetail(item) {
-    var global_timezone = this.generalSetting.timezone;
-    var sessionconfig = this.appComponent.sessionConfig();
+    const global_timezone = this.generalSetting.timezone;
+    const sessionconfig = this.appComponent.sessionConfig();
     const modalRef = this.modalService.open(ActivitylogDetailsComponent, {
       size: "lg",
     });
@@ -382,7 +382,7 @@ export class ActivityLogComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

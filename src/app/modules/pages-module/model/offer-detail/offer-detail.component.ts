@@ -10,7 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 export class OfferDetailComponent implements OnInit {
 
   @Input() OfferDetail: any;
-  @Input() pos: boolean = false;
+  @Input() pos = false;
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   style_obj_offer_detail:any;
 

@@ -37,7 +37,7 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
   isSuperAdmin: boolean;
   delivery_model: any;
   isShowDeliveryBoy: boolean;
-  page: number = 1;
+  page = 1;
   seller_details = JSON.parse(localStorage.getItem("loginUserStore"));
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   platform_setting = JSON.parse(localStorage.getItem("_platform_setting"));
@@ -116,9 +116,9 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -294,14 +294,14 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
   //get storelist
   async GetStoreList() {
     this.spinner.show();
-    var data = {
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id,
     };
     await this.UsersService.getUserStoreRoles(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           this.spinner.hide();
-          var stores = [];
+          const stores = [];
           response.data.forEach((item) => {
             if (item.role_id == 2 || item.khata_user == 0) {
               stores.push(item);
@@ -309,7 +309,7 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
           });
           this.storeList = [{ label: "All", name: "All", value: 0 }];
           stores.forEach((item) => {
-            var data = {
+            const data = {
               label: item.store_name + "(" + item.name + ")",
               name: item.store_name,
               value: item.store_id,
@@ -344,7 +344,7 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
     }
 
     if (data[data.length - 1] == 0) {
-      var temp = [];
+      const temp = [];
       this.formGroup.controls["selectedstore"].setValue("");
       this.storeList.forEach((element) => {
         if (element.value != 0) {
@@ -399,7 +399,7 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
       });
     }
     else {
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("role_id", this.roleid);
       formData.append(
@@ -414,7 +414,7 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
       } else {
         formData.append("user_picture", "");
       }
-      var data = formData;
+      const data = formData;
       this.ManageUserService.addpos(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
@@ -460,7 +460,7 @@ export class ManageUserAddComponent implements OnInit, AfterViewInit {
   }
 
   validateDecimal(event) {
-    var charCode = event.keyCode;
+    const charCode = event.keyCode;
     if ((charCode < 48 || charCode > 57) && charCode != 46) {
       event.preventDefault();
     }

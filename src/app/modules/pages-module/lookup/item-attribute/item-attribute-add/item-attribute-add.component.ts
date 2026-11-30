@@ -60,9 +60,9 @@ export class ItemAttributeAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -93,18 +93,18 @@ export class ItemAttributeAddComponent implements OnInit, AfterViewInit {
   /** Get item attribute data by id using service */
   getData() {
 
-    let data = {
+    const data = {
       item_attribute_id: this.item_attribute_id,
     };
     this.itemAttributeService.get(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var newSubItemAttributes: {
+          let newSubItemAttributes: {
             sub_item_attribute_id: any,
             sub_category_id: any,
             sub_item_attribute_name: any
           };
-          var count = 1;
+          let count = 1;
           response.data.sub_item_attributes.forEach((element) => {
             newSubItemAttributes = {
               sub_item_attribute_id: element.sub_item_attribute_id,
@@ -261,7 +261,7 @@ export class ItemAttributeAddComponent implements OnInit, AfterViewInit {
       if (!this.itemAttributeForm) {
       }
 
-      let formData = new FormData()
+      const formData = new FormData()
 
       formData.append('user_id', this.main.LoggedUserInfo.user_id);
       formData.append('attribute_name', this.itemAttributeForm.value.attribute_name);

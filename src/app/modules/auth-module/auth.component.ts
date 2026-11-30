@@ -15,9 +15,9 @@ export class AuthComponent implements OnInit, OnDestroy {
   constructor(private router: Router) { }
 
   ngOnInit() {
-    var html = document.getElementsByTagName("html")[0];
+    const html = document.getElementsByTagName("html")[0];
     html.classList.add("auth-layout");
-    var body = document.getElementsByTagName("body")[0];
+    const body = document.getElementsByTagName("body")[0];
     body.classList.add("bg-default");
     this.routerSubscription = this.router.events.subscribe((event) => {
       this.isCollapsed = true;
@@ -25,9 +25,9 @@ export class AuthComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy() {
     this.routerSubscription?.unsubscribe();
-    var html = document.getElementsByTagName("html")[0];
+    const html = document.getElementsByTagName("html")[0];
     html.classList.remove("auth-layout");
-    var body = document.getElementsByTagName("body")[0];
+    const body = document.getElementsByTagName("body")[0];
     body.classList.remove("bg-default");
   }
 }

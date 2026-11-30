@@ -50,12 +50,12 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
   general_setting: any = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   @ViewChild('cursor') cursor: ElementRef;
   userRoleEnum = UserRoles;
-  AllowManageItem: boolean = false;
-  isStoreManager: boolean = false;
+  AllowManageItem = false;
+  isStoreManager = false;
   croppedImages: any;
   cropFiles: any;
   session = this.appComponent.sessionConfig();
-  admin_combo: boolean = false;
+  admin_combo = false;
   tempCombo: any = [];
 
   constructor(
@@ -130,7 +130,7 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     }
 
@@ -151,13 +151,13 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getComboData() {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_id", this.itemId);
     this.itemService.getComboItemData(fd).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          let res = response.data;
+          const res = response.data;
           this.comboItemData = res;
           this.formGroup.patchValue({
             picture: res.item_image,
@@ -175,9 +175,9 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
           }
 
           this.comboItemData.combo_items?.forEach(comboItem => {
-            var comboVarientArray = [];
+            const comboVarientArray = [];
             comboItem.combo_variants.forEach(comboVarient => {
-              var data = {
+              const data = {
                 "combo_item_detail_id": comboVarient.combo_item_detail_id,
                 "item_id": comboVarient.item_id,
                 "item_variants_id": comboVarient.item_variants_id,
@@ -240,7 +240,7 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   formArrayControlError() {
-    var flag = false
+    let flag = false
     for (let index = 0; index < this.formGroup.controls["itemCombo"]["controls"].length; index++) {
       if (this.formGroup.controls["itemCombo"]["controls"][index].value.combo_variants.length == 0) {
         flag = true
@@ -372,7 +372,7 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onSubmit() {
-    var is_valid: boolean = true;
+    let is_valid = true;
     this.formGroup.get("itemCombo").value.forEach(element => {
       if (element.combo_item_name == '' || element.quantity == null) {
         is_valid = false;
@@ -402,7 +402,7 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
         }
       });
     } else {
-      var flag = false
+      let flag = false
       for (let index = 0; index < this.formGroup.controls["itemCombo"]["controls"].length; index++) {
         if (this.formGroup.controls["itemCombo"]["controls"][index].value.combo_variants.length == 0) {
           flag = true
@@ -412,11 +412,11 @@ export class ComboItemAddComponent implements OnInit, AfterViewInit, OnDestroy {
         this.toastr.error("Please specify the Combo Item Details (Name, Quantity)");
         return
       }
-      let formdata = this.formGroup.value;
+      const formdata = this.formGroup.value;
       if (formdata.picture == "assets/icons/no_image.svg") {
         formdata.picture = 'null';
       }
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("user_id", this.main.LoggedUserInfo.user_id);
       fd.append("store_id", this.main.LoggedUserStoreInfo.store_id);
       fd.append("item_id", this.itemId != undefined ? this.itemId : 0);

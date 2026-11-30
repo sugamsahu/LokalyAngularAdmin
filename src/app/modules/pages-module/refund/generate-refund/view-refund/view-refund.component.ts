@@ -149,7 +149,7 @@ export class ViewRefundComponent implements OnInit {
   }
 
   getRefundOrderDetails() {
-    var data = {
+    const data = {
       order_cancellation_id: this.refundorderId,
     }
     this.generateRefundServices.getRefundOrderDetails(data).subscribe({
@@ -160,7 +160,7 @@ export class ViewRefundComponent implements OnInit {
           if (this.vieworder != null) {
             this.vieworder.items?.forEach(Item => {
               if (Item != undefined) {
-                var refund_total = Number(Number(Item.item_quantity) * Number(Item.price)).toFixed(2)
+                const refund_total = Number(Number(Item.item_quantity) * Number(Item.price)).toFixed(2)
                 this.refundOrderDetails.refund_item_total = Number(Number(this.refundOrderDetails.refund_item_total) + Number(refund_total)).toFixed(2)
                 Item.item_quantity = Number(Item.item_quantity).toFixed(0);
               }
@@ -220,7 +220,7 @@ export class ViewRefundComponent implements OnInit {
   }
   /** Get order details using service */
   PageLoadData(orderId) {
-    var data = {
+    const data = {
       order_id: orderId,
     }
     this.generateRefundServices.getOrderDetails(data).subscribe({
@@ -338,7 +338,7 @@ export class ViewRefundComponent implements OnInit {
     this.date.revisedDateTime = '';
     if (this.orderdetail.order_status == 1) { }
 
-    var itemdetails = [];
+    const itemdetails = [];
     if (this.vieworder.refund_thru == 1) {
       this.payment_type = 'Payment Credit In ' + this.generalSetting.khata_label;
     }
@@ -362,7 +362,7 @@ export class ViewRefundComponent implements OnInit {
       }
       Item.item_variants?.forEach(variant => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_id: Item.item_id,
             item_variants_id: variant.item_variants_id,
             order_item_id: variant.order_item_id,
@@ -420,8 +420,8 @@ export class ViewRefundComponent implements OnInit {
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return price + this.amount_seperator + decimal;
       } else {

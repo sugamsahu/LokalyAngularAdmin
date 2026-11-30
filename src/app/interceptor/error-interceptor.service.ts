@@ -23,7 +23,7 @@ export class ErrorInterceptorService implements HttpInterceptor {
         if (err.status === 401) {
           this._snackbarService.error("request authentication error");
         } else if (err.status === 400) {
-          const message: string = "something is wrong try again later.";
+          const message = "something is wrong try again later.";
           this._snackbarService.error(message);
         }
         const error = err.error.message || err.statusText;

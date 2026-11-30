@@ -151,16 +151,16 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   sidebarCategoryId: any;
   @ViewChild("cursor") cursor: ElementRef;
   userRoleEnum = UserRoles;
-  AllowManageItem: boolean = false;
-  isStoreManager: boolean = false;
-  isSuperAdmin: boolean = false;
+  AllowManageItem = false;
+  isStoreManager = false;
+  isSuperAdmin = false;
   storeIdOfItemSubmission: any = 0;
-  disableData: boolean = true;
+  disableData = true;
   session = this.appComponent.sessionConfig();
   stock_mgmt: any
   @ViewChild('mySelectElement', { static: false }) mySelectElement: ElementRef;
   @ViewChild('blurFocus') blurFocus: ElementRef;
-  masterItem: boolean = false;
+  masterItem = false;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   review_rating_module: any;
@@ -225,12 +225,12 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     font_defaultLabel: 'Celias',
     fontSize_defaultLabel: '16'
   };
-  active_tab: string = 'DESCRIPTION';
-  tab_active: boolean = false;
+  active_tab = 'DESCRIPTION';
+  tab_active = false;
   store_type: any;// use for hide and display item type
   amount_seperator: any;
   masterAttributeList: any = [];
-  is_invalid_keyword: boolean = false;
+  is_invalid_keyword = false;
   CollectionItemList: any = [];
   TempItemtagList: any = [];
   
@@ -271,7 +271,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
         );
       }
       else {
-        var stockSettingCheck: any = localStorage.getItem("checkStockSettingsId")
+        const stockSettingCheck: any = localStorage.getItem("checkStockSettingsId")
         if (stockSettingCheck == 1 && stockSettingCheck != null) {
           this.itemId = this.cryptoService.decryptIdValue(
             "stockSettingId" + this.main.LoggedUserStoreInfo?.store_id?.toString(),
@@ -398,7 +398,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
         );
       }
       else {
-        var stockSettingCheck: any = localStorage.getItem("checkStockSettingsId")
+        const stockSettingCheck: any = localStorage.getItem("checkStockSettingsId")
         if (stockSettingCheck == 1 && stockSettingCheck != null) {
           this.itemId = this.cryptoService.decryptIdValue(
             "stockSettingId" + this.main.LoggedUserStoreInfo?.store_id?.toString(),
@@ -528,7 +528,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id,
     };
 
@@ -605,19 +605,19 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get master choices list
   getMasterChoiceList() {
-    var data = {};
+    const data = {};
     this.itemService.getMasterChoiceList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           this.masterChoiceList = response.data;
-          for (var i = 0; i < this.masterChoiceList.length; i++) {
-            var field =
+          for (let i = 0; i < this.masterChoiceList.length; i++) {
+            const field =
               "selectedSubChoice" +
               this.masterChoiceList[i].choice_id.toString();
             this[field] = { selected: undefined };
 
             for (
-              var j = 0;
+              let j = 0;
               j < this.masterChoiceList[i].choice_prices.length;
               j++
             ) {
@@ -637,7 +637,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get master addon list
   getMasterAddOnList() {
-    var data = {};
+    const data = {};
     this.itemService.getMasterAddOnList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -672,7 +672,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get collection item list
   getItemCollectionList() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id
         ? this.main.LoggedUserStoreInfo?.store_id
         : this.session_store_id,
@@ -701,7 +701,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get data by item id
   async getItemData() {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("item_id", this.itemId);
     this.loadForm();
     await this.itemService.getItemDetails(fd).subscribe({
@@ -720,7 +720,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
           this.varientItem = [];
           this.newItem.item_variants.forEach((value: any, key: any) => {
-            var obj: any = {};
+            const obj: any = {};
 
             obj.packaging_name = value.packaging_name != null ? value.packaging_name : "-";
             obj.packaging_name = obj.packaging_name == "Packaging" ? "-" : obj.packaging_name;
@@ -748,10 +748,10 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
             obj.out_of_stock = value.out_of_stock
             obj.hide_variant = value.hide_variant
 
-            var addedChoices = [];
+            const addedChoices = [];
             if (value.choices !== null && value.choices) {
               value.choices.forEach((value1: any, key: any) => {
-                var adchoice = {
+                const adchoice = {
                   choice_id: value1.default_choice_id,
                   choice_name: value1.variant_choice_name,
                   choice_price_id: value1.default_choice_price_id,
@@ -764,15 +764,15 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
               });
             }
 
-            var addMasterChoice = [];
+            const addMasterChoice = [];
             this.masterChoiceList.forEach((value1: any, key1: any) => {
               addedChoices.forEach((value2, key2) => {
                 if (value1.choice_id == value2.choice_id) {
-                  var found = addMasterChoice.filter(
+                  const found = addMasterChoice.filter(
                     (x) => x.choice_id == value2.choice_id
                   )[0];
                   if (found == null || found == undefined) {
-                    var ch = {
+                    const ch = {
                       choice_id: value1.choice_id,
                       choice_name: value1.choice_name,
                       description: value1.description,
@@ -788,10 +788,10 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
             obj.selectedChoicePriceList = addMasterChoice;
             obj.displayChoiceList = addedChoices;
 
-            var addedAdd = [];
+            const addedAdd = [];
             if (value.addons != null) {
               value.addons.forEach((value1: any, key: any) => {
-                var ad = {
+                const ad = {
                   addon_id: value1.default_addon_id,
                   addon_name: value1.variant_addon_name,
                   addon_price_id: value1.default_addon_price_id,
@@ -804,15 +804,15 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
               });
             }
 
-            var addMasterAddOn = [];
+            const addMasterAddOn = [];
             this.masterAddOnList.forEach((value1: any, key1: any) => {
               addedAdd.forEach((value2, key2) => {
                 if (value1.addon_id == value2.addon_id) {
-                  var found = addMasterAddOn.filter(
+                  const found = addMasterAddOn.filter(
                     (x) => x.addon_id == value2.addon_id
                   )[0];
                   if (found == null || found == undefined) {
-                    var ad = {
+                    const ad = {
                       addon_id: value1.addon_id,
                       addon_name: value1.addon_name,
                       description: value1.description,
@@ -865,18 +865,18 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
             (x) => x.value == response.data.item_type
           );
 
-          var newItemTags_ids = [];
+          const newItemTags_ids = [];
 
           if (this.newItem.item_tag) {
             
-            var item_tags: any = [];
+            let item_tags: any = [];
             item_tags =
             this.newItem.item_tag.item_tags != ""
             ? this.newItem.item_tag.item_tags.toString().split(",")
             : "";
             if(item_tags){
               item_tags?.forEach((catID: any) => {
-                var tagDetails = this.tag_item_list.filter(
+                const tagDetails = this.tag_item_list.filter(
                   (x) => x.item_tag_id == catID
                 )[0];
                 if (tagDetails) {
@@ -888,10 +888,10 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
           this.newItem.tag_ids = newItemTags_ids;
 
-          var newItemCollection_ids = [];
+          const newItemCollection_ids = [];
 
           if (this.newItem.item_collection.item_collection_id != "") {
-            var item_collection: any = [];
+            let item_collection: any = [];
             item_collection =
               this.newItem.item_collection.item_collection_id != ""
                 ? this.newItem.item_collection.item_collection_id
@@ -899,7 +899,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
                   .split(",")
                 : "";
             item_collection.forEach((catID: any) => {
-              var collectionDetails = this.CollectionItemList.filter(
+              const collectionDetails = this.CollectionItemList.filter(
                 (x) => x.item_collection_id == Number(catID)
               )[0];
               if (collectionDetails) {
@@ -924,7 +924,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   //get master attribute list
   async getMasterAttributes() {
     this.masterAttributeList = [];
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id
         ? this.main.LoggedUserStoreInfo?.store_id
         : this.session_store_id,
@@ -934,7 +934,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach((attribute: any) => {
-            var data: any = {
+            const data: any = {
               attribute_name: attribute.attribute_name,
               item_attribute_id: Number(attribute.item_attribute_id),
               sub_attribute_type: attribute.sub_attribute_type,
@@ -960,11 +960,11 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
                 });
               } else {
                 varient.item_attribute.forEach((attribute: any, i) => {
-                  var objAttributeDetails = this.masterAttributeList.filter(
+                  const objAttributeDetails = this.masterAttributeList.filter(
                     (x) => x.item_attribute_id == attribute.item_attribute_id
                   )[0];
 
-                  var data = {
+                  const data = {
                     selectedAttribute: objAttributeDetails,
                     selectedSubAttribute: [],
                   };
@@ -973,10 +973,10 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
                       .split(",")
                       .map(Number);
                   } else {
-                    var index = 0;
-                    var colorArray = attribute.sub_item_attributes?.split(",");
+                    let index = 0;
+                    const colorArray = attribute.sub_item_attributes?.split(",");
                     colorArray?.forEach((colorCode: any) => {
-                      var objData = { text: colorCode, id: index };
+                      const objData = { text: colorCode, id: index };
                       data.selectedSubAttribute.push(objData);
                       index++;
                     });
@@ -1063,7 +1063,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     if (this.newItem.automatic_collection.item_collection_id != "") {
-      let selectedItemCollectionAutomatic =
+      const selectedItemCollectionAutomatic =
         this.newItem.automatic_collection.map((x) => x.collection_name);
       if (
         selectedItemCollectionAutomatic[0] == 0 ||
@@ -1147,7 +1147,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   async getCategoryList() {
-    let data: any = {
+    const data: any = {
       store_id: this.main.LoggedUserStoreInfo?.store_id,
     };
     this.categoryList = [];
@@ -1158,8 +1158,8 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
           categoryListLocal = response.data;
           categoryListLocal.forEach((item, i) => {
             if (item.category_id != 1 && item.category_id != 2) {
-              var categoryLable = item.category_name;
-              var data = { label: categoryLable, value: item.category_id };
+              const categoryLable = item.category_name;
+              const data = { label: categoryLable, value: item.category_id };
               this.categoryList.push(data);
             }
           });
@@ -1167,7 +1167,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
             this.getItemData();
           }
           else {
-            var sideCategoryId = true;
+            let sideCategoryId = true;
 
             if (this.sidebarCategoryId == 0 || this.sidebarCategoryId == 1) {
               sideCategoryId = false
@@ -1222,7 +1222,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   async getSubCategoryList() {
     this.subCategoryList = [];
 
-    let data: any = {
+    const data: any = {
       store_id: this.main.LoggedUserStoreInfo?.store_id,
       category_id:
         this.selectedCategory != undefined
@@ -1233,10 +1233,10 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     await this.subCategoryService.get(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          let subCategoryListLocal = response.data;
+          const subCategoryListLocal = response.data;
 
           subCategoryListLocal.forEach((item) => {
-            var data = {
+            const data = {
               label: item.sub_category_name,
               value: item.sub_category_id,
               category_id: item.category_id,
@@ -1271,7 +1271,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   //Item tag list
   getItemTagList() {
     this.tag_item_list = [];
-    var data = {
+    const data = {
       category_id: this.categoryId,
     };
     this.itemTagService.get(data).subscribe({
@@ -1356,7 +1356,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       this.imageArray.push(this.createImageItems(item));
       this.formGroup.updateValueAndValidity();
       if (this.itemId == 0) {
-        var tempItem: any = {
+        const tempItem: any = {
           image: item.crop_image,
           file: item.crop_image_file,
           item_image_id: 0,
@@ -1396,8 +1396,8 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   drop(event: CdkDragDrop<any[]>) {
-    var events: any = event
-    var image: any = this.newItem.item_images[events.previousContainer.data.index];
+    const events: any = event
+    let image: any = this.newItem.item_images[events.previousContainer.data.index];
     if ((image.type == 2 || image.type == 3) && events.container.data.index == 0) {
       this.toastr.error(this.translate.instant("THE_DEFAULT_VIEW_SHOULD_BE_AN_IMAGE"));
       return;
@@ -1420,7 +1420,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //add image to api
   ManageItemImages(tempItem, type?) {
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_id", this.itemId);
     fd.append("display_id", this.newItem.item_images.length + 1);
@@ -1450,10 +1450,10 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   //delete image from api
   DeleteItemImages(tempItem, index) {
     if (tempItem.item_image_id == 0) {
-      var allow_image_delete: boolean = true;
+      let allow_image_delete = true;
       if (this.varientItem.length > 0) {
         this.varientItem.forEach(variant => {
-          var variant_images: any = [];
+          let variant_images: any = [];
           variant_images = variant.item_image_ids.split(',');
           if (variant_images.length > 0) {
             if (variant_images[0] == tempItem.file.name) {
@@ -1472,7 +1472,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       }
 
     }
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("user_id", this.main.LoggedUserInfo.user_id);
     fd.append("item_image_id", tempItem.item_image_id);
 
@@ -1491,17 +1491,17 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   OpenImageInNewTab(element) {
     if (this.itemId > 0) {
-      var item = this.newItem.item_images.filter((item) => item.item_image_id == element.item_image_id)[0];
-      var link: any;
+      const item = this.newItem.item_images.filter((item) => item.item_image_id == element.item_image_id)[0];
+      let link: any;
       link = item.type == 1 || item.type == 2 ? item.image : item.image.changingThisBreaksApplicationSecurity;
       window.open(link, "_blank");
       return;
     }
 
-    var image = new Image();
+    const image = new Image();
     image.src = element.image;
 
-    var w = window.open("");
+    const w = window.open("");
     w.document.write(image.outerHTML);
   }
 
@@ -1514,7 +1514,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.unitList = response.data;
-           var item: any = {};
+           const item: any = {};
           item.unit_id = 0;
           item.name = "Select UOM";
           this.unitList.splice(0, 0, item);
@@ -1527,7 +1527,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get collection list
   getCollectionList() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo?.store_id,
       collection_type: 1,
     };
@@ -1601,7 +1601,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     else {
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("user_id", this.main.LoggedUserInfo.user_id);
       fd.append(
         "brand_name",
@@ -1709,9 +1709,9 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         }
       } else {
-        var item_images_order = [];
+        const item_images_order = [];
         for (i = 0; i < this.newItem.item_images.length; i++) {
-          var dataaa = {
+          const dataaa = {
             display_id: i + 1,
             item_image_id: this.newItem.item_images[i].item_image_id,
           };
@@ -1738,14 +1738,14 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
         };
       };
 
-      var all_variant: any = cloneDeep(this.varientItem);
-      var is_variant_image: boolean = true;
+      const all_variant: any = cloneDeep(this.varientItem);
+      let is_variant_image = true;
       all_variant.forEach((element, i) => {
-        var tem_item_attribute = [];
+        const tem_item_attribute = [];
         if (element.item_attribute.length > 0) {
           if (element.item_attribute[0].selectedAttribute.item_attribute_id) {
             element.item_attribute?.forEach((attribute) => {
-              var data: any = {
+              const data: any = {
                 item_attribute_id: attribute?.selectedAttribute?.item_attribute_id ? attribute?.selectedAttribute?.item_attribute_id : attribute?.item_attribute_id,
                 sub_attribute_type: attribute?.selectedAttribute?.sub_attribute_type ? attribute?.selectedAttribute?.sub_attribute_type : attribute?.sub_attribute_type,
                }
@@ -1795,7 +1795,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
         return;
       }
 
-      var tempVariantItem = JSON.stringify(all_variant, getCircularReplacer());
+      const tempVariantItem = JSON.stringify(all_variant, getCircularReplacer());
 
       fd.append("item_variation", tempVariantItem);
 
@@ -1835,7 +1835,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       }
 
 
-      var data = fd;
+      const data = fd;
       if (this.newItem != undefined && this.newItem.is_approved == 0) {
         this.finalSubmitItem(data);
       }
@@ -1888,7 +1888,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         } else {
           this.spinner.hide('home');
-          var message =
+          const message =
             "<ul> <li>Stock details of one or more of your variant is not correct. </li> <li> Please note the following for Stock managed at Item Level: </li> <li> a. All variant should have a UOM defined </li> <li> b. All variant should have a unit conversion if it's UOM is different from Item Stock UOM </li> </ul>";
 
           if (
@@ -1917,18 +1917,18 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     this.varientItem.forEach((vrient) => {
       vrient.item_attribute.forEach((el) => {
         if (el.selectedAttribute.sub_attribute_type == 1) {
-          let data = {
+          const data = {
             item_attribute_id: el.selectedAttribute.item_attribute_id,
             sub_attribute_type: el.selectedAttribute.sub_attribute_type,
             sub_item_attributes: el.selectedSubAttribute.toString(),
           };
           el = data;
         } else {
-          var colorCode = [];
+          const colorCode = [];
           el.selectedSubAttribute.forEach((se) => {
             colorCode.push(se.text);
           });
-          let data = {
+          const data = {
             item_attribute_id: el.selectedAttribute.item_attribute_id,
             sub_attribute_type: el.selectedAttribute.sub_attribute_type,
             sub_item_attributes: colorCode.toString(),
@@ -1951,7 +1951,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   changeStockUnit(item) {
-    var unit_id = {
+    const unit_id = {
       unit_id: this.formGroup.value.unitId,
       name: "",
     };
@@ -1974,7 +1974,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get reason list
   GetReasonList(reasonType) {
-    var data = {
+    const data = {
       reason_type: reasonType,
     };
     this.rejectedStatus = data.reason_type;
@@ -1985,8 +1985,8 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
           let reasonListLocal: any;
           reasonListLocal = response.data;
           reasonListLocal.forEach((item, i) => {
-            var reasonLable = item.reason;
-            var data = {
+            const reasonLable = item.reason;
+            const data = {
               label: reasonLable,
               value: item.reason_id,
             };
@@ -2024,8 +2024,8 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
         this.getUnitList();
         if (response.status == 1) {
           this.packageingList = response.data;
-          var c = this.packageingList.length + 1;
-          var item: any = {};
+          const c = this.packageingList.length + 1;
+          const item: any = {};
           item.packaging_name = "Packaging";
           item.packaging_id = 0;
           this.packageingList.splice(0, 0, item);
@@ -2038,8 +2038,8 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
   //get ytax group list
   async GetTaxGroupList() {
-    var search = "";
-    var data = {
+    const search = "";
+    const data = {
       page: 0,
       search_query: search,
       sort_type: 1,
@@ -2117,7 +2117,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     this.newvarient.is_stock_added = item.is_stock_added;
     this.newvarient.item_image_ids = item.item_image_ids;
 
-    var manualStock = this.formGroup.get("stockManagementMethod").value;
+    const manualStock = this.formGroup.get("stockManagementMethod").value;
 
     const modalRef = this.modalService.open(AddEditVariantModelComponent, {
       size: "lg-950",
@@ -2278,7 +2278,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       );
       return;
     }
-    var manualStock = this.formGroup.get("stockManagementMethod").value;
+    const manualStock = this.formGroup.get("stockManagementMethod").value;
     const modalRef = this.modalService.open(AddEditVariantModelComponent, {
       size: "lg-950",
       backdrop: 'static',
@@ -2371,7 +2371,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
       "<style>.mat-ink-bar{ top: 0px !important; height: 3px !important;} .mat-tab-label:focus,.mat-tab-label:active{ background-color: white !important;}</style>"
     ).appendTo("body");
   }
-  isDivDisabled: boolean = true;
+  isDivDisabled = true;
 
   cancelClick() {
     history.back();
@@ -2427,7 +2427,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 2) {
@@ -2459,12 +2459,12 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
     modalRef.componentInstance.for_url = true;
     modalRef.componentInstance.Note.subscribe((link) => {
       if (this.itemId == 0) {
-        var new_file: any = {
+        const new_file: any = {
           name: new Date().getTime() + '_' + link,
           originalName: link,
         }
 
-        var url = {
+        const url = {
           image: this.sanitizer.bypassSecurityTrustResourceUrl(link),
           file: new_file,
           item_image_id: 0,
@@ -2487,7 +2487,7 @@ export class ItemEditComponent implements OnInit, OnDestroy, AfterViewInit {
 
     modalRef.componentInstance.video.subscribe((video) => {
       if (this.itemId == 0) {
-        var url = {
+        const url = {
           image: video.url,
           file: video.file,
           item_image_id: 0,

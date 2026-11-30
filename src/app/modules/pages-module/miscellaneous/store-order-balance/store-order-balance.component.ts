@@ -32,7 +32,7 @@ export class StoreOrderBalanceComponent implements OnInit {
   storeid: any = 0;
   customerMobile = '';
   seller_subscription_id: any;
-  onSaveButton: boolean = false;
+  onSaveButton = false;
   general_setting = JSON.parse(localStorage.getItem('LoggedUserSettings'));
   global_currency = this.general_setting.currency_symbol;
   store_label = this.general_setting.store_label;
@@ -77,10 +77,10 @@ export class StoreOrderBalanceComponent implements OnInit {
     this.creditWallet = undefined;
     this.help_details = undefined;
 
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -121,7 +121,7 @@ export class StoreOrderBalanceComponent implements OnInit {
 
   async sellerList() {
 
-    var data = {
+    const data = {
     };
     await this.storeorderBalanceService.getStoreDetailsByName(data).subscribe({
       next: (response: any) => {
@@ -179,7 +179,7 @@ export class StoreOrderBalanceComponent implements OnInit {
     }
   }
 
-  isOtherAmount: boolean = false;
+  isOtherAmount = false;
   updateOrderAmount(value: any) {
     this.isOtherAmount = false;
     if (value == '6') {
@@ -291,7 +291,7 @@ export class StoreOrderBalanceComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

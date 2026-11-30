@@ -66,9 +66,9 @@ export class TaxGroupAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -206,14 +206,14 @@ export class TaxGroupAddComponent implements OnInit, AfterViewInit {
   }
   /** Get tax group details by it's id using service.  */
   getDetails() {
-    let data = {
+    const data = {
       tax_group_id: this.tax_group_id,
     };
     this.TaxGroupService.getDetailsTax(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           response.data.tax_zones.forEach((element) => {
-            var data = {
+            const data = {
               tax_zone_id: element.tax_zone_id,
               tax_value: element.tax_value,
               tax_zone_name: element.tax_zone_name,
@@ -239,7 +239,7 @@ export class TaxGroupAddComponent implements OnInit, AfterViewInit {
   }
 
   async TaxzoneListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.TaxGroupService.getTaxzoneList(data).subscribe({

@@ -14,8 +14,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class ViewStockReportComponent implements OnInit {
   ItemId: any = 0;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   search: any;
   no_data = true;
@@ -25,7 +25,7 @@ export class ViewStockReportComponent implements OnInit {
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   show_price_same_font = this.generalSetting.show_price_same_font;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   itemDetails: any = [];
   store_id: any;
   selectedVariant: any;
@@ -61,7 +61,7 @@ export class ViewStockReportComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -75,7 +75,7 @@ export class ViewStockReportComponent implements OnInit {
 
   GetStockReportDetail(page) {
     this.page = page;
-    var data: any = {};
+    let data: any = {};
     data = {
       item_id: this.ItemId,
       page: this.page,

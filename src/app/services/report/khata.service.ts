@@ -9,8 +9,8 @@ export class KhataService {
   constructor(private ajaxService: AjaxService) { }
 
   getKhataList(data: {}): Observable<any> {
-    var userData = JSON.parse(localStorage.getItem("loginUser"));
-    var role =
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role =
       userData.role_id == 1
         ? "admin"
         : userData.role_id == 6
@@ -20,8 +20,8 @@ export class KhataService {
   }
 
   getCustomerList(data: {}): Observable<any> {
-    var userData = JSON.parse(localStorage.getItem("loginUser"));
-    var role =
+    const userData = JSON.parse(localStorage.getItem("loginUser"));
+    const role =
       userData.role_id == 1
         ? "admin"
         : userData.role_id == 6

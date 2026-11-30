@@ -37,7 +37,7 @@ export class UploadImagesComponent implements OnInit {
 
   onSelect(event: any): void {
     event.addedFiles.forEach(element => {
-      var file = element;
+      const file = element;
       if (file.name.indexOf('.') > -1) {
         var extension = file.name.split(".").pop().toLowerCase();
       } else {

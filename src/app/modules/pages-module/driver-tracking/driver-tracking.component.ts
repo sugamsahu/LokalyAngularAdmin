@@ -24,7 +24,7 @@ export class DriverTrackingComponent implements OnInit {
   deliveryboy_label: any;
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   sellerDetails = JSON.parse(localStorage.getItem("loginUserStore"));
-  zoom: number = 12;
+  zoom = 12;
   lng: any;
   lat: any;
   mapLink: string;
@@ -36,7 +36,7 @@ export class DriverTrackingComponent implements OnInit {
   main: any;
   sessionConfig = this.appComponent.sessionConfig();
   session = this.appComponent.sessionConfig();
-  selected_active_store: number = 0;
+  selected_active_store = 0;
   map_center_latitude: number;
   map_center_longitude: number;
   selected_location_name: any;
@@ -52,7 +52,7 @@ export class DriverTrackingComponent implements OnInit {
   helpDetails: any;
   deliveryboy_name: any;
   elem;
-  screenfull: boolean = true;
+  screenfull = true;
 
   // Map (@angular/google-maps). The map is created once index.html's Maps API is ready.
   mapsReady = false;
@@ -103,13 +103,13 @@ export class DriverTrackingComponent implements OnInit {
       this.router.navigate(['/dashboard']);
       return;
     }
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
     if (window.innerWidth > 700) {
-      var sidebarOpen: any = true;
+      let sidebarOpen: any = true;
       sidebarOpen = localStorage.getItem('sidebarOpen');
       if (sidebarOpen == "true") {
         $('.navbar-toggler').click();
@@ -128,7 +128,7 @@ export class DriverTrackingComponent implements OnInit {
   }
 
   getDeliveryBoyList() {
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
     };
     this.orderService.getDeliveryBoyList(data).subscribe({
@@ -144,7 +144,7 @@ export class DriverTrackingComponent implements OnInit {
     this.spinner.show()
     this.driver_tracking_status = null
     this.count = 0
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
       role_id: 3,
       user_id: this.selected_driver,
@@ -157,7 +157,7 @@ export class DriverTrackingComponent implements OnInit {
         this.count = response.count;
         this.deliveryboy_order_details = this.deliveryboy_order_list.filter((x: any) => (x.deliveryboy_id == this.selected_driver) && x.order_status == 4);
         this.deliveryboy_order_details.forEach((item: any) => {
-          let marker = {
+          const marker = {
             latitude: parseFloat(item.to_latitude ? item.to_latitude : '23.0225'),
             longitude: parseFloat(item.to_longitude ? item.to_longitude : '72.5714'),
             draggable: false,
@@ -295,9 +295,9 @@ export class DriverTrackingComponent implements OnInit {
     const element = this.myScrollGroup.nativeElement.querySelector('.active-shop');
     this.myScrollGroup.nativeElement.scrollTop = 0;
     if (element) {
-      var headerOffset = 220;
-      var elementPosition = element.getBoundingClientRect().top;
-      var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const headerOffset = 220;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
       try {
         this.myScrollGroup.nativeElement.scrollTop = offsetPosition;
         this.cdr.detectChanges();
@@ -306,18 +306,18 @@ export class DriverTrackingComponent implements OnInit {
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "16px Arial";
     context.fillStyle = "#FFFFFF";
-    var nameArray = name?.split(" ");
-    var initials = "";
+    const nameArray = name?.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -325,7 +325,7 @@ export class DriverTrackingComponent implements OnInit {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -340,7 +340,7 @@ export class DriverTrackingComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 2) {

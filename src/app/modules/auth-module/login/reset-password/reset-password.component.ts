@@ -21,7 +21,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
   afterOtpSend: any = 0;
   count: any = 60;
   private countdown: ReturnType<typeof setInterval>;
-  countdownFlag: boolean = false;
+  countdownFlag = false;
   eMail: '';
   reset_password_style: any
 
@@ -61,11 +61,11 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
   }
 
   moveFocus(event, nextElement) {
-    var charCode = event.keyCode;
+    const charCode = event.keyCode;
     if (event) {
       const allowedCharacters = /^[a-zA-Z0-9]*$/;
       // Check if the entered character matches the allowed pattern.
-      var a: any = Number(event.target.value)
+      const a: any = Number(event.target.value)
       if (!allowedCharacters.test(a)) {
         event.preventDefault();
         return;
@@ -102,7 +102,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
 
   validateNumber(event: any) {
     const pattern = /[0-9\+\-\ ]/;
-    let inputChar = String.fromCharCode(event.charCode);
+    const inputChar = String.fromCharCode(event.charCode);
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
     }
@@ -126,7 +126,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
 
     else {
       this.spinner.show();
-      var data = {
+      const data = {
         isLogin: 0,
         phone: this.resetForm.value.eMail,
         source: "web"
@@ -136,7 +136,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
         next: (response: any) => {
           if (response.status == 1) {
             this.afterOtpSend = 1;
-            var _this = this;
+            const _this = this;
             clearInterval(this.countdown);
             this.countdown = setInterval(function () {
               if (_this.count > 0)
@@ -178,7 +178,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
 
     else {
       this.spinner.show();
-      var otpData = {
+      const otpData = {
         otp: this.verificationForm.value.a + this.verificationForm.value.b + this.verificationForm.value.c + this.verificationForm.value.d,
         phone: this.resetForm.value.eMail
       }
@@ -205,7 +205,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
     this.spinner.show();
     this.verificationForm.reset();
     this.count = 60;
-    var otpData = {
+    const otpData = {
       isLogin: 0,
       phone: this.resetForm.value.eMail,
       source: "web"
@@ -245,7 +245,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
 
     else {
       this.spinner.show();
-      var updateData = {
+      const updateData = {
         password: this.updatePasswordForm.value.new_password,
         confirm_password: this.updatePasswordForm.value.confirm_password,
         phone: this.resetForm.value.eMail

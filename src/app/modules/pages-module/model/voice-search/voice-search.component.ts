@@ -2,7 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ChangeDetect
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { ToastrService } from 'ngx-toastr';
 
-declare var webkitSpeechRecognition: any;
+declare let webkitSpeechRecognition: any;
 
 @Component({
   selector: 'app-voice-search',
@@ -26,7 +26,7 @@ export class VoiceSearchComponent implements OnInit {
   }
 
   voiceSearch() {
-      let that = this;
+      const that = this;
       that.isVoiceSearch = true;
       that.voiceNotAllow = false;
       if ("webkitSpeechRecognition" in window) {

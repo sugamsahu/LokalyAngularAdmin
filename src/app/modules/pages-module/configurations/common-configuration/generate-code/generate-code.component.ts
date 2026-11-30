@@ -19,7 +19,7 @@ export class GenerateCodeComponent implements OnInit {
   @Input() SendpaymentCode: any = [];
   @Input() SendrefundCode: any = [];
   @Input() SendcancelCode: any = [];
-  @Input() addSID: boolean = false;
+  @Input() addSID = false;
   @Input() order_no_format: any;
   codeDateFormatList = [
     { label: 'DDmmyyyy', value: 1 },

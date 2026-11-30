@@ -26,8 +26,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./manage-customer.component.scss"],
 })
 export class ManageCustomerComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -41,7 +41,7 @@ export class ManageCustomerComponent implements OnInit {
   currency_icon = this.general_setting.currency_symbol;
   amount_seperator = this.general_setting.amount_seperator;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   is_super_admin: boolean;
   help_details: any;
@@ -73,7 +73,7 @@ export class ManageCustomerComponent implements OnInit {
     ) {
       this.is_super_admin = true;
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -108,12 +108,12 @@ export class ManageCustomerComponent implements OnInit {
   }
 
   customerList(page): void {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data = {};
+    let data = {};
     if (this.is_super_admin == false) {
       data = {
         page: this.page,
@@ -151,25 +151,25 @@ export class ManageCustomerComponent implements OnInit {
           // handle error
         },
         complete: () => {
-          ;
+          
         },
       });
   }
 
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "18px Arial";
     context.fillStyle = "#FFFFFF";
     context.textAlign = "center";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -177,7 +177,7 @@ export class ManageCustomerComponent implements OnInit {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -194,7 +194,7 @@ export class ManageCustomerComponent implements OnInit {
     modalRef.componentInstance.cid = cid;
     modalRef.componentInstance.totaloverdue = totaloverdue;
     modalRef.componentInstance.sellerDetails = this.seller_details;
-    var data = {};
+    const data = {};
   }
 
   onSearchChange(value) {
@@ -211,7 +211,7 @@ export class ManageCustomerComponent implements OnInit {
   }
 
   editCustomer(cid, customerUserId) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -246,7 +246,7 @@ export class ManageCustomerComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -299,7 +299,7 @@ export class ManageCustomerComponent implements OnInit {
   }
 
   deleteCustomerConfirm(id) {
-    let data = {
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id,
       customer_id: id,
     };
@@ -316,7 +316,7 @@ export class ManageCustomerComponent implements OnInit {
         this.toastr.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }

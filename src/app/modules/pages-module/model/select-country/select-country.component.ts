@@ -52,7 +52,7 @@ export class SelectCountryComponent implements OnInit {
     }
     if (this.sendCountry.length > 0) {
       this.sendCountry.forEach((element) => {
-        var tempobj = {
+        const tempobj = {
           id: element.country_id || element.id,
           name: element.country_name || element.name,
         };
@@ -97,10 +97,10 @@ export class SelectCountryComponent implements OnInit {
         if (response.status == 1) {
           this.spinner.hide();
           this.countryList = [{ id: 0, name: "All" }];
-          var commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(',') : null;
+          const commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(',') : null;
           if (commonCountry) {
             commonCountry.forEach(country => {
-              var objCountry = response.data.filter((x) => x.id == country.toString())[0]
+              const objCountry = response.data.filter((x) => x.id == country.toString())[0]
               this.countryList.push(objCountry)
             })
           }
@@ -129,8 +129,8 @@ export class SelectCountryComponent implements OnInit {
     }
 
     this.countryIds.forEach((idName) => {
-      var filterData;
-      var duplicate;
+      let filterData;
+      let duplicate;
 
       this.SelectedCountry.forEach((element) => {
         if (element.id == idName) {
@@ -149,7 +149,7 @@ export class SelectCountryComponent implements OnInit {
       }
 
       if (filterData) {
-        var data = {
+        const data = {
           id: filterData.id,
           name: filterData.name,
         };

@@ -60,16 +60,16 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   loginUser = JSON.parse(localStorage.getItem("loginUser"));
   store_email = this.sellerDetails.store_id + "@lokaly.in";
   store_pswd = "login12*";
-  activechatflag: boolean = false;
+  activechatflag = false;
   uid: any = localStorage.getItem("UID");
   group_data: any;
   groupArray: any = [];
   mainGroupArray: any = [];
   order_Data: any = [];
   orderDetails: any = [];
-  display: number = 0;
-  messageflag: boolean = false;
-  search: string = "";
+  display = 0;
+  messageflag = false;
+  search = "";
   clickOrderDetail: any;
   messages: any = [];
   usersCollection: any;
@@ -88,13 +88,13 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   orderItem: any = [];
   file: any;
   orderdetaill: any = [];
-  isAllowAddItemOrder: boolean = false;
+  isAllowAddItemOrder = false;
   screen_width: any;
-  showEmojiPicker: boolean = false;
+  showEmojiPicker = false;
   @ViewChild("scrollToBottm") private myScrollContainer: ElementRef;
   iseatery: number;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  mainGroupCount: number = 0;
+  mainGroupCount = 0;
 
   constructor(
     private fireAuth: AngularFireAuth,
@@ -120,13 +120,13 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
     this.iseatery = this.main.LoggedUserStoreInfo.iseatery;
-    var sessionConfig = this.appComponent.sessionConfig();
+    const sessionConfig = this.appComponent.sessionConfig();
     this.ProcessOrderOrderId = sessionConfig.decryptIdValue(
       "ProcessOrderOrderId" + this.sellerDetails.store_id.toString(),
       this.main.CryptoKey
@@ -187,7 +187,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
             });
             this.groupArray.forEach((item) => {
               if (item != null) {
-                var test = item.substr(0, item.indexOf("_"));
+                const test = item.substr(0, item.indexOf("_"));
                 if (test != undefined) {
                   this.mainGroupArray.push(test);
                 }
@@ -268,10 +268,10 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
                   this.cdr.detectChanges()
                   if (this.mainGroupArray.length == this.display) {
                     this.messageflag = true;
-                    var selectedOrder = undefined;
+                    let selectedOrder = undefined;
                     if (this.ProcessOrderOrderId != undefined) {
                       // Done just use it
-                      for (var i = 0; i <= this.orderDetails.length; i++) {
+                      for (let i = 0; i <= this.orderDetails.length; i++) {
                         if (
                           this.orderDetails[i]?.orderId ==
                           this.ProcessOrderOrderId
@@ -335,7 +335,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   isJSON(data) {
-    var ret = true;
+    let ret = true;
     try {
       JSON.parse(data);
     } catch (e) {
@@ -345,7 +345,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   filterResult() {
-    var searchFilter = null;
+    let searchFilter = null;
     if (this.search != "") {
       searchFilter = this.orderDetails.filter((item) => {
         return (
@@ -391,8 +391,8 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
                 : "";
             }
             if (this.data.type == 5) {
-              let paramString = this.data.message.split('/messages%2F')[1];
-              let params_arr = paramString.split('?')[0];
+              const paramString = this.data.message.split('/messages%2F')[1];
+              const params_arr = paramString.split('?')[0];
               this.data.message_name = decodeURIComponent(params_arr)
             }
             if (this.data.type == 3 || this.data.type == 2) {
@@ -464,9 +464,9 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   scrollToElement() {
     const element = this.myScrollGroup.nativeElement.querySelector('.activeChat');
     if (element) {
-      var headerOffset = 220;
-      var elementPosition = element.getBoundingClientRect().top;
-      var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const headerOffset = 220;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
       try {
         this.myScrollGroup.nativeElement.scrollTop = offsetPosition;
         this.cdr.detectChanges();
@@ -634,9 +634,9 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   addStoreItemsInChat(items) {
-    var objSelectedItems = [];
+    const objSelectedItems = [];
     items.forEach((Item) => {
-      var objcategoryItemdetail: any = {
+      const objcategoryItemdetail: any = {
         category_id: Item.category_id,
         category_name: Item.category_name,
         sub_category_id: Item.sub_category_id,
@@ -654,7 +654,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
       Item.is_added = 1;
       Item.item_image = Item.ImageObject[0].image;
       objcategoryItemdetail.item_variants = [];
-      var isAddedVarient = false;
+      let isAddedVarient = false;
 
       if (objSelectedItems.length > 0) {
         objSelectedItems.forEach((objItem) => {
@@ -710,7 +710,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
           res.data.items.forEach((Item) => {
             Item.item_variants.forEach((variant) => {
               if (variant.is_added == 1) {
-                var item_data: any = {
+                const item_data: any = {
                   item_image: variant.variant_image,
                   item_name: Item.item_name,
                   brand_name: Item.brand_name,
@@ -826,11 +826,11 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   clickedOutside(): void {
     this.showEmojiPicker = false;
   }
-  viewOrder: boolean = false;
+  viewOrder = false;
 
   viewCustomerOrderDetail(details: any, flag: any) {
     this.viewOrder = flag;
-    var data = {
+    const data = {
       order_id: details.orderId,
     };
 
@@ -951,11 +951,11 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
       // Pick Time  End
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: variant.item_remark,
@@ -982,7 +982,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -1006,7 +1006,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (
                         addonsPrice.is_added == true ||
@@ -1069,7 +1069,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -1147,8 +1147,8 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   updateChatCount() {
-    var role = this.loginUser.role_id == 1 || this.loginUser.role_id == 6 ? "admin" : "store";
-    var data: any = {
+    const role = this.loginUser.role_id == 1 || this.loginUser.role_id == 6 ? "admin" : "store";
+    const data: any = {
       user_id: this.main.LoggedUserInfo.user_id,
       order_id: this.clickOrderDetail.orderId,
       group_id: this.clickOrderDetail.groupId,
@@ -1173,7 +1173,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
 
   sendChatNotification(type: any, message) {
     if (this.generalSetting.chat_notification_seller == 1) {
-      var data: any = {
+      const data: any = {
         user_id: this.main.LoggedUserInfo.user_id,
         role_id: this.loginUser.role_id,
         order_id: this.clickOrderDetail.orderId,
@@ -1232,7 +1232,7 @@ export class ChatSupportComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

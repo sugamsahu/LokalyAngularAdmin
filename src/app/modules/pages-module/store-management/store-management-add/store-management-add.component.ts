@@ -28,7 +28,7 @@ import { CryptoService } from "src/app/services/custom/crypto.service";
 import { ToastrService } from "ngx-toastr";
 import { ItemService } from "src/app/services/item.service";
 import { NgxSpinnerService } from "ngx-spinner";
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: "app-store-management-add",
@@ -41,9 +41,9 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   @ViewChild("gstUploadFile") gstUploadFile!: ElementRef;
   public store_mgmt: UntypedFormGroup;
   public store_subscription: UntypedFormGroup;
-  page: number = 1;
-  count: number = 0;
-  tableSize: number = 20;
+  page = 1;
+  count = 0;
+  tableSize = 20;
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   adminDetails = JSON.parse(localStorage.getItem("loginUser"));
@@ -137,7 +137,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   whatsappURL: string;
   eateryfordinein = 1
   disabledData;
-  inputPinocodeType: string = "text";
+  inputPinocodeType = "text";
   displayModule: any = true;
   customer_User_Id: any = 0;
   superAdmin: any;
@@ -182,7 +182,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var admin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 2 ? true : false
+    const admin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 || this.main.LoggedUserInfo.role_id == 2 ? true : false
     if (!admin) {
       this.router.navigate(['/dashboard']);
     }
@@ -265,14 +265,14 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     this.stock_mgmt = this.generalSetting.stock_mgmt;
 
     this.loadform();
-    var dashstartdate = new Date();
+    const dashstartdate = new Date();
 
     this.dashstartdate = moment(dashstartdate).format(
       this.main.DateFormate.split(" ")[0]
     );
-    var enddDateee = new Date();
-    var enddDate = new Date(enddDateee.setMonth(enddDateee.getMonth() + 1));
-    var dashenddate = new Date(enddDate.setDate(enddDate.getDate() - 1));
+    const enddDateee = new Date();
+    const enddDate = new Date(enddDateee.setMonth(enddDateee.getMonth() + 1));
+    const dashenddate = new Date(enddDate.setDate(enddDate.getDate() - 1));
     this.dashenddate = moment(dashenddate).format(
       this.main.DateFormate.split(" ")[0]
     );
@@ -344,7 +344,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   restrictNumeric(event: any) {
     if (!this.allow_alphanumeric_pincode) {
-      var charCode = event.keyCode;
+      const charCode = event.keyCode;
       if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
@@ -415,9 +415,9 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     if (!mapElement) {
       return;
     }
-    let that = this;
-    var latLng = new google.maps.LatLng(that.tempLat, that.tempLng);
-    var mapOptions = {
+    const that = this;
+    const latLng = new google.maps.LatLng(that.tempLat, that.tempLng);
+    const mapOptions = {
       zoom: 17,
       center: latLng,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
@@ -438,17 +438,17 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       that.geocodePosition(that.marker.getPosition());
     });
 
-    var input = document.getElementById("pac-input");
-    var autocomplete = new google.maps.places.Autocomplete(input);
+    const input = document.getElementById("pac-input");
+    const autocomplete = new google.maps.places.Autocomplete(input);
     autocomplete.bindTo("bounds", that.map);
 
-    var locationButton = document.getElementById("currentLocation");
+    const locationButton = document.getElementById("currentLocation");
     that.latitude = that.marker.getPosition().lat();
     that.longitude = that.marker.getPosition().lng();
 
     autocomplete.addListener("place_changed", function () {
       that.marker.setVisible(false);
-      var place = autocomplete.getPlace();
+      const place = autocomplete.getPlace();
       if (!place.geometry) {
         window.alert("No details available for input: '" + place.name + "'");
         return;
@@ -463,7 +463,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       that.marker.setPosition(place.geometry.location);
       that.marker.setVisible(true);
 
-      var address = "";
+      let address = "";
       if (place.address_components) {
         address = [
           (place.address_components[0] &&
@@ -540,7 +540,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   }
 
   geocodePosition(pos) {
-    let that = this;
+    const that = this;
     this.geocoder.geocode(
       {
         latLng: pos,
@@ -552,8 +552,8 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
           this.marker.formatted_address =
             "Cannot determine address at this location.";
         }
-        var latitude = that.marker.getPosition().lat();
-        var longitude = that.marker.getPosition().lng();
+        const latitude = that.marker.getPosition().lat();
+        const longitude = that.marker.getPosition().lng();
 
         that.latitude = latitude;
         that.longitude = longitude;
@@ -572,7 +572,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   }
 
   editTimeSetLatitudeLongitude(lat, lng) {
-    var latLng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
+    const latLng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
     this.marker = new google.maps.Marker({
       map: this.map,
       position: latLng,
@@ -584,7 +584,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
 
   async categoryListRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.commonService.getMasterCategoryList(data).subscribe({
@@ -605,13 +605,13 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   async getCuisinesList() {
-    var data = {};
+    const data = {};
     await this.commonService.getCuisinesList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -624,7 +624,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -656,7 +656,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   async editSaller() {
     await this.subscriptionHistoryRecord();
-    var data = {
+    const data = {
       store_id: parseInt(this.storeid),
     };
     this.storeservice.getSellerDetails(data).subscribe({
@@ -707,8 +707,8 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
               (element) => element.category_id == Number(response.data.store_category_id))[0];
             this.store_mgmt.controls["store_category_id"].setValue(
               response.data.store_category_id);
-            var ids = response.data.cuisine_ids?.split(",");
-            var temp = [];
+            const ids = response.data.cuisine_ids?.split(",");
+            const temp = [];
             ids?.forEach((element) => {
               temp.push(Number(element));
             });
@@ -835,13 +835,13 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          var commonCountry =
+          const commonCountry =
             this.generalSetting.country != undefined
               ? this.generalSetting.country.split(",")
               : null;
           if (commonCountry) {
             commonCountry.forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -850,7 +850,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
             });
           } else {
             this.main.country.split(",").forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -863,7 +863,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -899,7 +899,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
         error: () => {
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -918,7 +918,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
         error: () => {
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -936,7 +936,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
         error: () => {
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -952,7 +952,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -1023,7 +1023,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   uploadPicture = function (uploadType) {
     this.imageUploadType = uploadType;
-    var fileInput;
+    let fileInput;
     if (this.imageUploadType == "userPicture") {
       fileInput = document.getElementById("userUploadFile");
     } else if (this.imageUploadType == "filename") {
@@ -1036,7 +1036,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   };
 
   async GetOrderSettingsList(item) {
-    var data = {
+    const data = {
       page: item,
     };
     await this.storeservice.getOrderSettingsList(data).subscribe({
@@ -1048,13 +1048,13 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   async subscriptionsListRecord() {
-    var data = {}
+    const data = {}
     await this.storeservice.getsubscriptionsListRecord(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -1064,14 +1064,14 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   async subscriptionHistoryRecord() {
 
-    var data = {
+    const data = {
       store_id: parseInt(this.storeid),
     };
 
@@ -1088,14 +1088,14 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
           this.cdr.detectChanges();
           if (this.main.DateFormate.split(" ")[0] == "DD-MM-YYYY") {
-            var subScriptionStartDate = this.subscriptionHistoryList[0].subscription_startdate
+            const subScriptionStartDate = this.subscriptionHistoryList[0].subscription_startdate
             var newStartDate = Number(subScriptionStartDate.split('-').reverse().join("-").slice(0, 10).split('-').join(''))
 
-            var toDayDate = moment(new Date().getTime()).format(
+            const toDayDate = moment(new Date().getTime()).format(
               this.DateFormateFromServerSide().split(" ")[0]
             );
 
-            var subScriptionEndDate = this.subscriptionHistoryList[0].subscription_enddate != null ? toDayDate : toDayDate
+            const subScriptionEndDate = this.subscriptionHistoryList[0].subscription_enddate != null ? toDayDate : toDayDate
             var newEndDate = Number(subScriptionEndDate.split('-').reverse().join("-").slice(0, 10).split('-').join(''))
 
             var newDate = Number(toDayDate.split('-').reverse().join("-").slice(0, 10).split('-').join(''))
@@ -1106,12 +1106,12 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
             if (newStartDate > newDate) {
               this.subscriptionHistoryList[0].isFuture = true;
             }
-            var todate;
+            let todate;
             if (newDate >= newDate) {
               todate = newDate
             }
 
-            var tempdata
+            let tempdata
             if (newEndDate != null) {
               tempdata = newEndDate
             }
@@ -1141,7 +1141,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -1169,7 +1169,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     });
   }
   deleteSubscriptionConfirm(seller_subscription_id) {
-    let data = {
+    const data = {
       user_id: this.adminDetails.user_id,
       seller_subscription_id: seller_subscription_id,
       store_id: Number(this.editdetails.store_id)
@@ -1254,7 +1254,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     modalRef.componentInstance.fees.subscribe((details) => {
 
       this.payDetails = [];
-      var payList = [
+      const payList = [
         { id: 1, name: this.translate.instant("FLAT") },
         { id: 2, name: this.translate.instant("PERCENT") },
       ];
@@ -1380,7 +1380,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("is_agree", this.store_mgmt.value.is_agree == true ? "true" : "false");
     fd.append(
       "offer_module",
@@ -1470,7 +1470,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     fd.append("store_name", this.store_mgmt.value.store_name);
 
     if (this.main.LoggedUserInfo.role_id == 1) {
-      var is_super_admin: any = 1;
+      const is_super_admin: any = 1;
       fd.append("is_super_admin", is_super_admin);
     }
     if (
@@ -1515,8 +1515,8 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
         "subscription_startdate",
         moment(new Date()).format(this.DateFormateFromServerSideOnlyDateReturn())
       );
-      var subscriptionenddateee = new Date();
-      var subscription_enddateee = new Date(
+      const subscriptionenddateee = new Date();
+      const subscription_enddateee = new Date(
         subscriptionenddateee.setMonth(subscriptionenddateee.getMonth() + 1)
       );
       if (this.dates != undefined) {
@@ -1604,7 +1604,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       fd.append("is_super_admin", '1');
     }
 
-    var data = fd;
+    const data = fd;
     if (this.storeManage_Behalf == "false") {
 
       if (this.sellerid == undefined) {
@@ -1633,7 +1633,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
             "storeManage_storeID" + this.main.LoggedUserInfo.role_id.toString()
           );
           this.toastr.success(response.message);
-          let storeAdmin = this.main.LoggedUserInfo.role_id == 2 ? true : false
+          const storeAdmin = this.main.LoggedUserInfo.role_id == 2 ? true : false
           if (this.store_mgmt.value.is_importable && this.main.LoggedUserInfo.role_id == 6) {
             this.getMasterSubCategoryList(response.data)
           } else if (storeAdmin) {
@@ -1652,14 +1652,14 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
         this.toastr.error(error);
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   getMasterSubCategoryList(store_id: any) {
     this.spinner.show('home');
-    let data: any = {
+    const data: any = {
       category_id: this.store_mgmt.value.store_category_id,
       market_type: 1,
       store_id: store_id,
@@ -1667,7 +1667,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     this.itemService.getDefaultStoreSubCategoryList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          let sub_category: any = [];
+          const sub_category: any = [];
           response.data.forEach((element: any) => {
             sub_category.push(element.sub_category_id)
           });
@@ -1681,14 +1681,14 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   getMasterItemList(sub_category_ids: any, store_id: any) {
     this.spinner.show('home');
-    let data: any = {
+    const data: any = {
       sub_category_id: sub_category_ids.toString(),
       store_id: store_id,
     };
     this.itemService.getMasterItemList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          let selected_import_items: any = [];
+          const selected_import_items: any = [];
           response.data.forEach((cat: any) => {
             cat.items.forEach((sub_cat: any) => {
               sub_cat.is_added = 1;
@@ -1708,7 +1708,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   manageMasterImportItems(selected_import_items: any, store_id: any) {
     this.spinner.show('home');
-    let data: any = {
+    const data: any = {
       item_ids: JSON.stringify(selected_import_items),
       seller_id: store_id,
       store_id: selected_import_items[0].seller_id,
@@ -1718,7 +1718,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.toastr.success(response.message);
-          let storeAdmin = this.main.LoggedUserInfo.role_id == 2 ? true : false
+          const storeAdmin = this.main.LoggedUserInfo.role_id == 2 ? true : false
           if (storeAdmin) {
             this.router.navigate([`/dashboard`])
               .then(() => {
@@ -1744,7 +1744,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     if (!this.store_mgmt.value.phone) {
       return
     }
-    var data = {
+    const data = {
       phone: this.store_mgmt.value.phone,
     };
     await this.storeservice.checkSeller(data).subscribe({
@@ -1757,7 +1757,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -1766,7 +1766,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     if (!this.store_mgmt.value.phone) {
       return
     }
-    var data = {
+    const data = {
       phone: this.store_mgmt.value.phone,
     };
     await this.storeservice.checkSeller(data).subscribe({
@@ -1779,7 +1779,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -1815,7 +1815,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     }
     this.cdr.detectChanges();
   }
-  isImageDelete: boolean = false
+  isImageDelete = false
   removeLogoImage() {
     this.myCroppedImageShow = undefined;
     this.myCroppedImage = undefined;
@@ -1832,7 +1832,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   }
 
   shareUrl() {
-    var Url = this.generalSetting.website_url;
+    const Url = this.generalSetting.website_url;
     this.UrL =
       Url + "/store/" + this.editdetails.store_slug + "/" + this.editdetails.store_id;
     this.whatsappURL =
@@ -1856,7 +1856,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
     history.back();
   }
 
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   sortKey: any = "";
   sort(columnName) {
     this.sortKey = columnName;
@@ -1868,7 +1868,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
 
   validateNumber(event: any) {
     const pattern = /[0-9\+\-\ ]/;
-    let inputChar = String.fromCharCode(event.charCode);
+    const inputChar = String.fromCharCode(event.charCode);
     if (event.keyCode != 8 && !pattern.test(inputChar)) {
       event.preventDefault();
     }
@@ -1882,7 +1882,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
   }
 
   async getPhoneList() {
-    var data = {};
+    const data = {};
     await this.storeservice.getStorePhoneList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
@@ -1892,13 +1892,13 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       error: () => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   selectPhone(item: any) {
-    var store: any = this.phone_list.filter((phone: any) => phone.phone_no == item)[0];
+    const store: any = this.phone_list.filter((phone: any) => phone.phone_no == item)[0];
     this.tempSellerid = store.user_id;
     this.sellerid = store.user_id;
     this.storeid = store.store_id;

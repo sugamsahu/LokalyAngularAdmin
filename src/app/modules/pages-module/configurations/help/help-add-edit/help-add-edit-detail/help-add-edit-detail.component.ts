@@ -31,7 +31,7 @@ export class HelpAddEditDetailComponent implements OnInit {
   is_duplicate: any;
   public contentForm: UntypedFormGroup;
   @ViewChild("cursor") cursor: ElementRef;
-  fileSizeError: boolean = false;
+  fileSizeError = false;
   customer_User_Id: any = 0;
   constructor(
     private formBuilder: UntypedFormBuilder,
@@ -198,7 +198,7 @@ export class HelpAddEditDetailComponent implements OnInit {
   }
 
   async getDetails() {
-    var data: any = {
+    const data: any = {
       module_key: this.module_key_Id,
       language_id: this.languageDetail.language_id
     };
@@ -332,7 +332,7 @@ export class HelpAddEditDetailComponent implements OnInit {
           if (response.data) {
             this.module_key_Id = response.data.module_key.toString();
             if (this.languageDetail.sequence_no == 1) {
-              let activeData: any = {
+              const activeData: any = {
                 is_active: response.data.is_active,
                 is_super_admin: response.data.is_super_admin
               }
@@ -340,7 +340,7 @@ export class HelpAddEditDetailComponent implements OnInit {
             }
           } else {
             if (this.languageDetail.sequence_no == 1) {
-              let activeData: any = {
+              const activeData: any = {
                 is_active: this.contentForm.controls["is_active"].value,
                 is_super_admin: this.contentForm.controls["is_super_admin"].value
               }

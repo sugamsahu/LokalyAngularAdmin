@@ -15,10 +15,10 @@ import { ToastrService } from 'ngx-toastr';
 
 export class OrderSettingsListComponent implements OnInit {
 
-  page: number = 1;
-  total_count: number = 0;
+  page = 1;
+  total_count = 0;
   order_settings_list: any = [];
-  count: number = 0;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -31,7 +31,7 @@ export class OrderSettingsListComponent implements OnInit {
 
   main: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   searchText: string;
 
@@ -49,12 +49,12 @@ export class OrderSettingsListComponent implements OnInit {
   ngOnInit() {
     this.main = this.appComponent.main;
     this.main.LoggedUserInfo = JSON.parse(this.sessionConfig.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -90,13 +90,13 @@ export class OrderSettingsListComponent implements OnInit {
   }
 
   GetOrderSettingsList(pageNo) {
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = pageNo;
     this.page = pageNo;
-    var data = {
+    const data = {
       search_query: this.search,
       page: this.page,
     }
@@ -124,7 +124,7 @@ export class OrderSettingsListComponent implements OnInit {
   }
 
   editOrderSettingsDetail(orderSettingId) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -159,7 +159,7 @@ export class OrderSettingsListComponent implements OnInit {
   }
 
   deleteOrderSettingsConfirm(orderSettingId: any) {
-    var data = {
+    const data = {
       user_id: this.admin_details.user_id,
       order_setting_id: orderSettingId,
     };
@@ -175,7 +175,7 @@ export class OrderSettingsListComponent implements OnInit {
         // handle error
       },
       complete: () => {
-        ;
+        
       },
     });
   }

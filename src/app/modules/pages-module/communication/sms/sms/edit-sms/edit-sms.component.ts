@@ -70,7 +70,7 @@ export class EditSmsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -95,7 +95,7 @@ export class EditSmsComponent implements OnInit {
 
   /** Get sms details using service */
   getDetails() {
-    var data = {
+    const data = {
       sms_id: this.smsId
     }
     this.communicationService.getSMSTemplate(data).subscribe({
@@ -154,7 +154,7 @@ export class EditSmsComponent implements OnInit {
       },
       complete: () => {
         this.spinner.hide();
-        ;
+        
       },
     });
   }
@@ -183,7 +183,7 @@ export class EditSmsComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.category_list = response.data;
-          var selectedCategory: number = null;
+          let selectedCategory: number = null;
           if (this.formGroup.get("category").value != null) {
             this.category_list.forEach((element) => {
               if (element.id == this.formGroup.get("category").value) {

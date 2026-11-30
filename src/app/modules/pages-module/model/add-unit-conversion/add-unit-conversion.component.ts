@@ -25,7 +25,7 @@ export class AddUnitConversionModelComponent implements OnInit {
   fromUnitTypeList: any = [];
   toUnitTypeList: any = [];
   @Output() selectedConversion: EventEmitter<any> = new EventEmitter();
-  isDivDisabled: boolean = true;
+  isDivDisabled = true;
   style_obj_add_unit_conversion:any;
 
   constructor(
@@ -50,7 +50,7 @@ export class AddUnitConversionModelComponent implements OnInit {
   }
   /** Get Item Unit List using service. */
   async unitTypeUnitNameRecord() {
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.UnitConversionService.getItemUnitList(data).subscribe({
@@ -70,7 +70,7 @@ export class AddUnitConversionModelComponent implements OnInit {
         this.toastr.error(this.translate.instant(error.message));
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -113,7 +113,7 @@ export class AddUnitConversionModelComponent implements OnInit {
         this.toastr.error(this.translate.instant('PLEASE_ENTER_TO_UNIT_VALUE'));
       }
     } else {
-      let data = {
+      const data = {
         conversation_name: this.formGroup.value.conversation_name,
         from_unit_value: this.formGroup.value.from_unit_value,
         to_unit_value: this.formGroup.value.to_unit_value,
@@ -135,7 +135,7 @@ export class AddUnitConversionModelComponent implements OnInit {
           this.toastr.error(this.translate.instant(error.message));
         },
         complete: () => {
-          ;
+          
         },
       });
     }

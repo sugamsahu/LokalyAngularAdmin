@@ -25,8 +25,8 @@ export class ProofOfDeliveryComponent implements OnInit {
   }
 
   getImageName(path){
-    let Arr = path.split('/');
-    let len = Arr.length - 1;
+    const Arr = path.split('/');
+    const len = Arr.length - 1;
     return Arr[len];
   }
 

@@ -12,8 +12,8 @@ import { CommonService } from "src/app/services/common.service";
 })
 export class WalletReportListComponent implements OnInit {
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize = environment.tableSize;
   no_data = true;
   @Input() details: any;
@@ -48,7 +48,7 @@ export class WalletReportListComponent implements OnInit {
   walletReportListforParticular: any = [];
   GetWalletReportforParticular(page) {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       from_date: this.fromDate,
       to_date: this.toDate,
@@ -77,7 +77,7 @@ export class WalletReportListComponent implements OnInit {
   }
 
   exportData() {
-    var data = {};
+    let data = {};
     data = {
       from_date: this.fromDate,
       to_date: this.toDate,

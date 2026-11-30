@@ -62,9 +62,9 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -95,11 +95,11 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
   }
   //language
   async getLanguageList() {
-    var data = {};
+    const data = {};
     await this.SettingsService.getLanguageList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var default_language = this.generalSetting.language_codes.split(',')
+          const default_language = this.generalSetting.language_codes.split(',')
 
           default_language.forEach(lan => {
             response.data.forEach((item) => {
@@ -125,7 +125,7 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
   /** Get profile details using service */
   //getrecord
   async getDetails() {
-    let data = {
+    const data = {
       user_id: this.main.LoggedUserInfo.user_id,
     };
     this.SettingsService.getProfileDetails(data).subscribe({
@@ -197,7 +197,7 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
         this.scrollToFirstInvalidControl();
       });
     } else {
-      let formData = new FormData();
+      const formData = new FormData();
       formData.append("user_id", this.main.LoggedUserInfo.user_id);
       formData.append("name", this.formGroup.value.name);
       formData.append("phone", this.formGroup.value.phone);
@@ -220,7 +220,7 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
         formData.append("user_picture", this.main.LoggedUserInfo.user_picture);
       }
 
-      var data = formData;
+      const data = formData;
       this.SettingsService.addEditProfile(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
@@ -272,7 +272,7 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id,
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

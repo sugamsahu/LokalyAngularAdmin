@@ -68,15 +68,15 @@ export class StoreLinkComponent implements OnInit {
 
   //get link
   getStorelink() {
-    var data: any = {};
+    const data: any = {};
     if (this.Role_id == 6 || this.Role_id == 1) {
-      var sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
+      const sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
       data.store_id = sellerDetailForUniqLink.store_id;
       if (sellerDetailForUniqLink.store_id > 0) {
         this.GetStoreUniqCode(data);
       }
       else {
-        var objdata = {}
+        const objdata = {}
         this.GetPlatformUniqCode(objdata);
       }
     }
@@ -91,7 +91,7 @@ export class StoreLinkComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           if (this.Role_id == 6 || this.Role_id == 1) {
-            var sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
+            const sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
             if (sellerDetailForUniqLink.store_id > 0) {
               this.storeUniqCode = response.data.store_code;
               this.isActiveCode = response.data.is_store_link_active;
@@ -120,7 +120,7 @@ export class StoreLinkComponent implements OnInit {
         if (response.status == 1) {
 
           if (this.Role_id == 6 || this.Role_id == 1) {
-            var sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
+            const sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
             if (sellerDetailForUniqLink.store_id > 0) {
               this.storeUniqCode = response.data.store_code;
               this.isActiveCode = response.data.is_store_link_active;
@@ -145,7 +145,7 @@ export class StoreLinkComponent implements OnInit {
 
   //manage link
   async ManageStoreOrderLink(url, isActive) {
-    var data = {
+    const data = {
       is_store_link_active: isActive,
       store_link: url,
       store_id: null,
@@ -153,11 +153,11 @@ export class StoreLinkComponent implements OnInit {
       is_platform_link_active: null,
     };
     if (this.Role_id == 6 || this.Role_id == 1) {
-      var sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
+      const sellerDetailForUniqLink = JSON.parse(localStorage.getItem('UniqLinkSellerDetails'));
       if (sellerDetailForUniqLink.store_id > 0) {
         data.store_id = sellerDetailForUniqLink.store_id;
       } else {
-        var objdata = {
+        const objdata = {
           platform_link: url,
           is_platform_link_active: isActive,
         };
@@ -205,9 +205,9 @@ export class StoreLinkComponent implements OnInit {
 
   //create link
   GenerateLink() {
-    var webAdmin_URL = this.webadmin_url;
+    const webAdmin_URL = this.webadmin_url;
     // var UrL = webAdmin_URL + "#/ordertracking?storeid=" + this.storeUniqCode;
-    var UrL = webAdmin_URL + "/ordertracking?storeid=" + this.storeUniqCode;
+    const UrL = webAdmin_URL + "/ordertracking?storeid=" + this.storeUniqCode;
 
     this.formGroup.controls["UrL"].setValue(UrL);
 
@@ -218,10 +218,10 @@ export class StoreLinkComponent implements OnInit {
     }
   }
 
-  get_new_url: boolean = false;
+  get_new_url = false;
   //copy link
   copyURL(isActive) {
-    let elementText: any = $("#UrL").val();
+    const elementText: any = $("#UrL").val();
     if (isActive) {
       this.clipboardService.copyFromContent(elementText);
       this.toastr.success(this.translate.instant("URL_COPIED_TO_CLIPBOARD"));
@@ -252,7 +252,7 @@ export class StoreLinkComponent implements OnInit {
     });
   }
   Confirm() {
-    let elementText = $("#UrL").val();
+    const elementText = $("#UrL").val();
     this.router.navigate(["/dashboard"]);
 
     this.ManageStoreOrderLink(elementText, 0);

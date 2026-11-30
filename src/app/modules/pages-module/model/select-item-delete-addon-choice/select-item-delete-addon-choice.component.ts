@@ -41,7 +41,7 @@ export class SelectItemDeleteAddonChoiceComponent implements OnInit {
   }
 
   getselectedSubChoice = function (ch2) {
-    var choices = ch2.choice_prices.filter(function (ch) {
+    const choices = ch2.choice_prices.filter(function (ch) {
       return ch.is_added == 1;
     });
     if (choices.length > 0) {
@@ -58,8 +58,8 @@ export class SelectItemDeleteAddonChoiceComponent implements OnInit {
 
   priceFormatter(value: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       if (this.show_price_same_font == 1) {
         return this.global_currency + price + this.amount_seperator + decimal;
       } else {

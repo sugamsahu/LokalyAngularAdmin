@@ -162,13 +162,13 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   item: any = [];
   activityLogslist: any = [];
   tableSize: number = environment.tableSize;
-  showCalender: boolean = false;
+  showCalender = false;
   CalendarDate: any = new Date();
-  viewOrder: boolean = false;
+  viewOrder = false;
   taxAndChargesTotalToolTip: any;
   dienInModule: any;
   posModule: any;
-  count: number = 0;
+  count = 0;
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   pendingColor = '#F8B931'
@@ -176,22 +176,22 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   readyColor = '#DD11E0'
   deliveredColor = '#8FB038'
   rejectColor = '#FF7364'
-  show_list: boolean = true;
-  show_map: boolean = false;
+  show_list = true;
+  show_map = false;
   dateType: string;
   month: string;
   weekStart: string;
   weekEnd: string;
   day: string;
-  show_day: boolean = false;
-  show_month: boolean = false;
-  show_week: boolean = false;
-  todayButtonClicked: boolean = true;
-  zoom: number = 15;
+  show_day = false;
+  show_month = false;
+  show_week = false;
+  todayButtonClicked = true;
+  zoom = 15;
   delivery_type: any = 0;
   // initial center position for the map
-  lat: number = 23.0225;
-  lng: number = 72.5714;
+  lat = 23.0225;
+  lng = 72.5714;
   map_event_list: any = [];
   delivery_color = '#AC232A';
   express_delivery_color = '#DD11E0';
@@ -202,7 +202,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   view_order_id: any;
   isFilterIcon: any = false;
   interval: NodeJS.Timer;
-  is_sidebar_open: boolean = false;
+  is_sidebar_open = false;
 
   // Map view (@angular/google-maps). The map is created once index.html's Maps API is ready.
   mapsReady = false;
@@ -255,7 +255,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
 
   ngOnInit(): void {
     this.mapsLoader.load().then(() => { this.mapsReady = true; this.cdr.detectChanges(); }).catch(() => { });
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin && this.platform_setting.delivery_model == 1) {
       this.router.navigate(['/dashboard']);
       return;
@@ -337,9 +337,9 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     }
     this.posModule = this.seller_details.pos;
     this.dienInModule = this.seller_details.dine_in;
-    var orderList = this.general_setting.order_status_list;
+    const orderList = this.general_setting.order_status_list;
     orderList.forEach((Item: any) => {
-      var data = { label: Item.name, value: Number(Item.id) };
+      const data = { label: Item.name, value: Number(Item.id) };
       this.orderStatusList.push(data);
     });
     if ((this.general_setting.dinein_module == 0 && this.dienInModule == 0) || (this.general_setting.dinein_module == 1 && this.dienInModule == 0)) {
@@ -391,7 +391,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
         .join(", ");
     }
 
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -433,7 +433,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   eventByOrderDetail(flag, info) {
-    var filterData = this.orderList.filter(
+    const filterData = this.orderList.filter(
       (order) => order.order_no === info.event.title
     );
     this.viewCustomerOrderDetail(filterData[0], flag);
@@ -455,7 +455,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
 
   viewCustomerOrderDetail(details: any, flag) {
     this.viewOrder = flag;
-    var data = {
+    const data = {
       order_id: details.order_id,
     };
     this.orderService.getOrderDetails(data).subscribe({
@@ -492,12 +492,12 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     this.show_list = false;
     this.show_map = true;
     this.getOrderList(1);
-    var isResizing = false;
-    var lastX = 0;
+    let isResizing = false;
+    let lastX = 0;
 
     this.interval = setInterval(() => {
       if (this.show_map) {
-        var container = document.getElementById("container"),
+        const container = document.getElementById("container"),
           left = document.getElementById("left_panel"),
           right = document.getElementById("right_panel"),
           handle = document.getElementById("drag");
@@ -514,13 +514,13 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
           if (!isResizing) {
             return;
           }          
-          var dx = e.clientX - lastX;
+          const dx = e.clientX - lastX;
           lastX = e.clientX;
 
-          var newLeftWidth = left.offsetWidth + dx;
-          var newRightWidth = container.offsetWidth - newLeftWidth;
+          const newLeftWidth = left.offsetWidth + dx;
+          const newRightWidth = container.offsetWidth - newLeftWidth;
           
-          var minWidth = 0;
+          const minWidth = 0;
           if (newLeftWidth > minWidth && newRightWidth > minWidth) {
             left.style.width = newLeftWidth + "px";
             right.style.width = newRightWidth + "px";
@@ -550,7 +550,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     }
     else {
       this.orderTypeList[index].is_active = this.orderTypeList[index].is_active == 0 ? 1 : 0;
-      var is_all_true = this.orderTypeList.filter((status: any) => status.is_active == 0);
+      const is_all_true = this.orderTypeList.filter((status: any) => status.is_active == 0);
       if (is_all_true.length == 1) {
         this.orderTypeList[0].is_active = this.orderTypeList[0].is_active == 0 ? 1 : 0;
       } else {
@@ -559,7 +559,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
       }
     }
     this.orderList = []
-    var tempStatusList = this.orderTypeList.filter((status: any) => status.is_active == 1);
+    const tempStatusList = this.orderTypeList.filter((status: any) => status.is_active == 1);
     this.delivery_type = tempStatusList.map((x: any) => x.value).toString();
     if (this.delivery_type) {
       this.isFilterIcon = true;
@@ -570,7 +570,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   onDateClick(event) {
-    let calendarApi = this.calendarComponent.getApi();
+    const calendarApi = this.calendarComponent.getApi();
     calendarApi.changeView('timeGridDay', event.dateStr);
   }
   /** Open OrderDetailsModalComponent modal */
@@ -593,7 +593,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   printPackingOrderSummaryDetail(details: any, isordersummary: any) {
-    var data: any = {
+    const data: any = {
       order_id: details.order_id,
     };
     if (isordersummary == 2) {
@@ -735,11 +735,11 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
       // Pick Time  End
     }
 
-    var itemdetails = [];
+    const itemdetails = [];
     this.orderdetail.items.forEach((Item: any) => {
       Item.item_variants.forEach((variant: any) => {
         if (variant.is_added == 1) {
-          var item_data: any = {
+          const item_data: any = {
             item_name: Item.item_name,
             location: Item.location,
             item_remark: variant.item_remark,
@@ -766,7 +766,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
             item_data.choices_addons = null;
           }
 
-          var choices_addons = [];
+          let choices_addons = [];
           if (Item.combo_variants != null) {
             item_data.combo_variants = Item.combo_variants;
             if (item_data.combo_variants) {
@@ -790,7 +790,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
                 }
                 if (combo.addons) {
                   combo.addons.forEach((addon: any) => {
-                    var addonName = "";
+                    let addonName = "";
                     addon.addon_prices.forEach((addonsPrice) => {
                       if (
                         addonsPrice.is_added == true ||
@@ -829,7 +829,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   taxAndChargesToolTip(global_currency, packaging_cost, order_tax) {
-    var taxAndChargesTotalToolTip = "";
+    let taxAndChargesTotalToolTip = "";
     if (Number(packaging_cost) > 0 && Number(order_tax) <= 0) {
       taxAndChargesTotalToolTip =
         "<div>Store Packaging Cost: " +
@@ -866,7 +866,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   getselectedSubChoice = function (ch2) {
-    var choices = ch2.choice_prices.filter(function (ch) {
+    const choices = ch2.choice_prices.filter(function (ch) {
       return ch.is_added == 1;
     });
     if (choices.length > 0) {
@@ -892,7 +892,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     const formats = dayFirst
       ? ["DD-MM-YYYY HH:mm:ss", "DD-MM-YYYY HH:mm", "DD-MM-YYYY"]
       : ["MM-DD-YYYY HH:mm:ss", "MM-DD-YYYY HH:mm", "MM-DD-YYYY"];
-    let parsed = moment(text, [...formats, "YYYY-MM-DD HH:mm:ss", "YYYY-MM-DD HH:mm", moment.ISO_8601], true);
+    const parsed = moment(text, [...formats, "YYYY-MM-DD HH:mm:ss", "YYYY-MM-DD HH:mm", moment.ISO_8601], true);
     if (!parsed.isValid()) {
       return null;
     }
@@ -902,12 +902,12 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   async getOrderList(pageNo: any) {
     this.spinner.show();
     this.page = pageNo;
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
-    var data: any = {
+    const data: any = {
       store_id: this.seller_details.store_id,
       user_id: this.seller_details.user_id,
       order_status: this.orderitem.status.toString(),
@@ -960,7 +960,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
           });
           this.eventList = [];
           this.orderList.forEach((Item: any, index) => {
-            var data: any = {};
+            const data: any = {};
             data.title = Item.order_no;
             data.orderDetail = Item;
             data.allDay = false;
@@ -1011,7 +1011,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
                 }
               }
             } else if (Item.delivery_type == 5) {
-              var orderDate = Item.order_date?.substring(
+              const orderDate = Item.order_date?.substring(
                 0,
                 Item.order_date.length - 4
               );
@@ -1032,7 +1032,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
                   Item.delivery_pickup_time != "" &&
                   Item.delivery_pickup_time != "-"
                 ) {
-                  var deliveryPickupTime = Item.delivery_pickup_time.substring(
+                  const deliveryPickupTime = Item.delivery_pickup_time.substring(
                     0,
                     Item.delivery_pickup_time.length - 4
                   );
@@ -1086,25 +1086,25 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
 
   getInitials(name: any) {
     if (name != undefined) {
-      var canvas: any = document.createElement("canvas");
+      const canvas: any = document.createElement("canvas");
       canvas.style.display = "none";
       canvas.width = "25";
       canvas.height = "25";
       document.body.appendChild(canvas);
-      var context = canvas.getContext("2d");
+      const context = canvas.getContext("2d");
       context.fillStyle = "#476ce8";
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.font = "16px Arial";
       context.fillStyle = "#FFFFFF";
-      var nameArray = name.split(" ");
-      var initials = "";
+      const nameArray = name.split(" ");
+      let initials = "";
       initials = initials + nameArray[0][0];
       if (initials.length > 1) {
         context.fillText(initials.toUpperCase(), 8, 22);
       } else {
         context.fillText(initials.toUpperCase(), 8, 19);
       }
-      var data = canvas.toDataURL();
+      const data = canvas.toDataURL();
       document.body.removeChild(canvas);
       return data;
     } else {
@@ -1179,17 +1179,17 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
 
   PrintDIV(divId: any) {
     this.printCurrantDateTime = moment(new Date()).format(this.main.DateFormate);
-    var contents = document.getElementById(divId).innerHTML;
-    var body = document.getElementsByTagName("BODY")[0];
+    const contents = document.getElementById(divId).innerHTML;
+    const body = document.getElementsByTagName("BODY")[0];
 
     //Create a dynamic IFRAME.
-    var frame1: any = document.createElement("IFRAME");
+    const frame1: any = document.createElement("IFRAME");
     frame1.name = "frame1";
     frame1.setAttribute("style", "position:absolute;top:-1000000px");
     body.appendChild(frame1);
 
     //Create a Frame Document.
-    var frameDoc = frame1.contentWindow
+    const frameDoc = frame1.contentWindow
       ? frame1.contentWindow
       : frame1.contentDocument.document
         ? frame1.contentDocument.document
@@ -1235,9 +1235,9 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   editOrderDetail(orderId) {
-    var limitData = this.selected.perPage
+    const limitData = this.selected.perPage
 
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       status: this.orderitem.status,
@@ -1285,7 +1285,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
 
 
   exportData() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       user_id: this.seller_details.user_id,
       order_status: this.orderitem.status.toString(),
@@ -1316,7 +1316,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -1385,7 +1385,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     switch (this.dateType) {
       case 'month': {
         this.month = moment(this.month, 'MMMM YYYY').subtract(1, 'month').format('MMMM YYYY');
-        let month_current = moment(new Date()).format('MMMM YYYY')
+        const month_current = moment(new Date()).format('MMMM YYYY')
         if (this.month == month_current) {
           this.todayButtonClicked = true;
         } else {
@@ -1409,7 +1409,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
       }
       case 'day': {
         this.day = moment(this.day, 'MMMM D, YYYY').subtract(1, 'day').format('MMMM D, YYYY');
-        let currentDay = moment().format('MMMM D, YYYY');
+        const currentDay = moment().format('MMMM D, YYYY');
         if (this.day == currentDay) {
           this.todayButtonClicked = true;
         } else {
@@ -1427,7 +1427,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     switch (this.dateType) {
       case 'month': {
         this.month = moment(this.month, 'MMMM YYYY').add(1, 'month').format('MMMM YYYY');
-        let month_current = moment(new Date()).format('MMMM YYYY')
+        const month_current = moment(new Date()).format('MMMM YYYY')
         if (this.month == month_current) {
           this.todayButtonClicked = true;
         } else {
@@ -1451,7 +1451,7 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
       }
       case 'day': {
         this.day = moment(this.day, 'MMMM D, YYYY').add(1, 'day').format('MMMM D, YYYY');
-        let currentDay = moment().format('MMMM D, YYYY');
+        const currentDay = moment().format('MMMM D, YYYY');
         if (this.day == currentDay) {
           this.todayButtonClicked = true;
         } else {
@@ -1485,16 +1485,16 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
     this.todayButtonClicked = true;
     this.mapDisplayOrderWise();
   }
-  show_delivery_count: number = 0;
-  show_pickup_count: number = 0;
-  show_express_delivery_count: number = 0;
+  show_delivery_count = 0;
+  show_pickup_count = 0;
+  show_express_delivery_count = 0;
   mapDisplayOrderWise() {
     this.map_event_list = [];
     this.orderList.forEach((order: any, index) => {
       // delivery_pickup_time comes in the platform's date format (e.g. "25-11-2026 17:28:33 IST");
       // parsing it without a format gave "Invalid date", so no order ever reached the map.
       const pickupDate = this.toCalendarDate(order.delivery_pickup_time);
-      let momentObject: any = pickupDate ? pickupDate.split(" ") : '';
+      const momentObject: any = pickupDate ? pickupDate.split(" ") : '';
       if (this.dateType == 'month' && order.delivery_pickup_time && this.month == moment(momentObject[0]).format('MMMM YYYY')) {
         this.map_event_list.push(order)
         if (this.map_event_list != null && this.map_event_list != undefined) {
@@ -1502,10 +1502,10 @@ export class SellerOrderListComponent implements OnInit,OnDestroy {
           this.map_center_longitude = this.map_event_list[0].to_longitude;
         }
       }
-      let date1: any = moment(moment(momentObject[0]).format('MMM DD, YYYY'), "MMM DD, YYYY");
-      let date2: any = moment(moment(momentObject[0]).format('MMM DD, YYYY'), "MMM DD YYYY");
-      let week_start: any = moment(this.weekStart, "MMM DD, YYYY")
-      let week_end: any = moment(this.weekEnd, "MMM DD, YYYY")
+      const date1: any = moment(moment(momentObject[0]).format('MMM DD, YYYY'), "MMM DD, YYYY");
+      const date2: any = moment(moment(momentObject[0]).format('MMM DD, YYYY'), "MMM DD YYYY");
+      const week_start: any = moment(this.weekStart, "MMM DD, YYYY")
+      const week_end: any = moment(this.weekEnd, "MMM DD, YYYY")
       if (this.dateType == 'week' && week_start <= date1 && week_end >= date2) {
         this.map_event_list.push(order)
       }

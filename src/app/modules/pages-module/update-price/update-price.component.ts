@@ -32,8 +32,8 @@ export class UpdatePriceComponent implements OnInit {
   category_grid: any = [];
   category_id = 0;
   table_size = environment.tableSize;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   search: any;
   errrval: any = [];
   updatedItemList: any = [];
@@ -41,7 +41,7 @@ export class UpdatePriceComponent implements OnInit {
   searchText: any;
   category_customer_icon: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   storeLabel: any;
   no_data = true;
@@ -49,7 +49,7 @@ export class UpdatePriceComponent implements OnInit {
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   loginStore = JSON.parse(localStorage.getItem("loginUserStore"));
-  display_note: boolean = false;
+  display_note = false;
   constructor(
     public translate: TranslateService,
     private appComponent: AppComponent,
@@ -69,17 +69,17 @@ export class UpdatePriceComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.category_customer_icon =
       this.main.LoggedUserStoreInfo.category_customer_icon;
     this.storeLabel = this.general_setting.store_label;
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -90,8 +90,8 @@ export class UpdatePriceComponent implements OnInit {
       this.table_size = filterObject.limit;
     }
     this.getItemsList(this.page);
-    var itemApproval: any = this.general_setting.item_approval_shop_type.split(',');
-    var is_available_cat = itemApproval.filter((x) => x == this.loginStore.category_id);
+    const itemApproval: any = this.general_setting.item_approval_shop_type.split(',');
+    const is_available_cat = itemApproval.filter((x) => x == this.loginStore.category_id);
     if (is_available_cat != '') {
       this.display_note = true
     }
@@ -121,13 +121,13 @@ export class UpdatePriceComponent implements OnInit {
 
   getItemsList(page: any): void {
     this.spinner.show();
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
 
-    var data: any = {
+    const data: any = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       category_id: this.category_id,
       page: this.page,
@@ -144,9 +144,9 @@ export class UpdatePriceComponent implements OnInit {
         if (response.status == 1) {
           this.spinner.hide();
           this.category_grid = [];
-          var tempData = response.data;
+          const tempData = response.data;
           this.totalCount = response.count
-          for (var i = 0; i < tempData.length; i++) {
+          for (let i = 0; i < tempData.length; i++) {
             if (tempData[i].item_variants.length == 1) {
               var found: any;
               if (tempData[i].item_variants[0].item_image_ids) {
@@ -189,7 +189,7 @@ export class UpdatePriceComponent implements OnInit {
               };
               var imageObject: any = [];
               if (found) {
-                let obj: any = {
+                const obj: any = {
                   image: found.image,
                   thumbImage: found.image,
                   type: found.type
@@ -200,7 +200,7 @@ export class UpdatePriceComponent implements OnInit {
               this.category_grid.push(item);
             } else {
               for (
-                var v = 0;
+                let v = 0;
                 v < tempData[i].item_variants.length;
                 v++
               ) {
@@ -245,7 +245,7 @@ export class UpdatePriceComponent implements OnInit {
                 };
                 var imageObject: any = [];
                 if (found) {
-                  let obj: any = {
+                  const obj: any = {
                     image: found.image,
                     thumbImage: found.image,
                     type: found.type
@@ -271,7 +271,7 @@ export class UpdatePriceComponent implements OnInit {
   }
 
   sideMenuClose() {
-    var sidebarOpne: any = true;
+    let sidebarOpne: any = true;
     sidebarOpne = localStorage.getItem('sidebarOpen');
     return sidebarOpne;
   }
@@ -279,22 +279,22 @@ export class UpdatePriceComponent implements OnInit {
   /** update item data  */
   updateItem(itemVarientId: any, item_id: any) {
     this.errrval = [];
-    var updatedPrice: any =
+    let updatedPrice: any =
       $("#price-" + itemVarientId).val() != "NaN"
         ? $("#price-" + itemVarientId).val()
         : "0.00";
-    var updatedDiscountedPrice: any = $(
+    let updatedDiscountedPrice: any = $(
       "#discountedPrice-" + itemVarientId
     ).val();
-    var oldPrice: any = $("#price-" + itemVarientId).val();
-    var oldDiscountedPrice: any = $("#discountedPrice-" + itemVarientId).val();
+    let oldPrice: any = $("#price-" + itemVarientId).val();
+    let oldDiscountedPrice: any = $("#discountedPrice-" + itemVarientId).val();
 
     updatedPrice = Number(updatedPrice).toFixed(2);
     updatedDiscountedPrice = Number(updatedDiscountedPrice).toFixed(2);
     oldPrice = Number(oldPrice).toFixed(2);
     oldDiscountedPrice = Number(oldDiscountedPrice).toFixed(2);
 
-    var ItemDetail: any = this.category_grid.filter(
+    const ItemDetail: any = this.category_grid.filter(
       (elem) => elem.item_variants_id == itemVarientId
     )[0];
     if (updatedDiscountedPrice > updatedPrice) {
@@ -401,7 +401,7 @@ export class UpdatePriceComponent implements OnInit {
     }
 
     if (this.updatedItemList?.length > 0) {
-      var data = {
+      const data = {
         store_id: this.main.LoggedUserStoreInfo.store_id,
         user_id: this.main.LoggedUserInfo.user_id,
         item_prices: JSON.stringify(this.updatedItemList),
@@ -478,7 +478,7 @@ export class UpdatePriceComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

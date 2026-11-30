@@ -55,7 +55,7 @@ export class UnitTypeAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -94,14 +94,14 @@ export class UnitTypeAddComponent implements OnInit, AfterViewInit {
       },
       complete: () => {
 
-        ;
+        
       },
     });
   }
 
   getUnitTypeDetails() {
 
-    var data = {
+    const data = {
       unit_id: this.unit_type_id,
     };
 
@@ -121,7 +121,7 @@ export class UnitTypeAddComponent implements OnInit, AfterViewInit {
 
       },
       complete: () => {
-        ;
+        
 
       },
     });

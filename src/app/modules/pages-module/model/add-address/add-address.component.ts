@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CommonService } from 'src/app/services/common.service';
 import { CustomerService } from 'src/app/services/customer.service';
 import { ToastrService } from 'ngx-toastr';
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: 'app-add-address',
@@ -37,7 +37,7 @@ export class AddAddressComponent implements OnInit {
   allow_alphanumeric_pincode: any;
   pincode_length: any;
   use_google_map: any;
-  loading: boolean = false;
+  loading = false;
   change_tag_option: any = 'home';
   data: any;
   is_first_load = 0;
@@ -110,16 +110,16 @@ export class AddAddressComponent implements OnInit {
    * To saw the google map
    */
   initMap() {
-    let that = this;
-    var latLng: any = new google.maps.LatLng(that.latitude, that.longitude);
+    const that = this;
+    const latLng: any = new google.maps.LatLng(that.latitude, that.longitude);
 
-    var mapOptions: any = {
+    const mapOptions: any = {
       zoom: 17,
       center: latLng,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       draggable: true,
     };
-    var temp: any = document.getElementById('google-maps-add');
+    const temp: any = document.getElementById('google-maps-add');
     that.map = new google.maps.Map(temp, mapOptions);
     that.info_window = new google.maps.InfoWindow();
     that.marker = new google.maps.Marker({
@@ -138,14 +138,14 @@ export class AddAddressComponent implements OnInit {
       that.geocodePosition(that.marker.getPosition());
     });
 
-    var input: any = document.getElementById('pac-input');
-    var autocomplete = new google.maps.places.Autocomplete(input);
+    const input: any = document.getElementById('pac-input');
+    const autocomplete = new google.maps.places.Autocomplete(input);
     autocomplete.bindTo('bounds', that.map);
-    var locationButton: any = document.getElementById('currentLocation');
+    const locationButton: any = document.getElementById('currentLocation');
     // Work while place changed and search other location
     google.maps.event.addListener(autocomplete, 'place_changed', function () {
       that.marker.setVisible(false);
-      var place = autocomplete.getPlace();
+      const place = autocomplete.getPlace();
       if (!place.geometry) {
         window.alert("No details available for input: '" + place.name + "'");
         return;
@@ -160,7 +160,7 @@ export class AddAddressComponent implements OnInit {
       that.marker.setPosition(place.geometry.location);
       that.marker.setVisible(true);
 
-      var address: any = '';
+      let address: any = '';
       if (place.address_components) {
         address = [
           (place.address_components[0] &&
@@ -225,7 +225,7 @@ export class AddAddressComponent implements OnInit {
 */
   restrictNumeric(event: any) {
     if (!this.allow_alphanumeric_pincode) {
-      var charCode = event.keyCode;
+      const charCode = event.keyCode;
       if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
@@ -243,16 +243,16 @@ export class AddAddressComponent implements OnInit {
    */
   autoComplete() {
     this.mapsAPILoader.load().then(() => {
-      let autocomplete = new google.maps.places.Autocomplete(
+      const autocomplete = new google.maps.places.Autocomplete(
         this.searchElementRef.nativeElement
       );
       autocomplete.addListener('place_changed', () => {
         this.ngZone.run(() => {
-          let place = autocomplete.getPlace();
+          const place = autocomplete.getPlace();
           if (place.geometry === undefined || place.geometry === null) {
             return;
           }
-          var data: any = {
+          const data: any = {
             lat: place.geometry.location.lat(),
             lng: place.geometry.location.lng(),
           };
@@ -273,7 +273,7 @@ export class AddAddressComponent implements OnInit {
    */
   geocodePosition(pos?: any, isAllow?: any) {
     this.geocoder = new google.maps.Geocoder();
-    let that = this;
+    const that = this;
     this.geocoder.geocode(
       {
         latLng: pos,
@@ -322,7 +322,7 @@ export class AddAddressComponent implements OnInit {
             this.user_lat = position.coords.latitude;
             this.user_long = position.coords.longitude;
 
-            var data: any
+            let data: any
 
             this.latitude = this.user_lat;
             this.longitude = this.user_long;
@@ -337,7 +337,7 @@ export class AddAddressComponent implements OnInit {
         (error: any) => {
           this.latitude = this.default_location_lat;
           this.longitude = this.default_location_long;
-          var data = {
+          const data = {
             lat: this.default_location_lat,
             lng: this.default_location_long,
           };
@@ -410,15 +410,15 @@ export class AddAddressComponent implements OnInit {
     this.commonService
       .getCountryList()
       .subscribe((response) => {
-        var commonCountry = this.global_setting.country != undefined ? this.global_setting.country.split(',') : null;
+        const commonCountry = this.global_setting.country != undefined ? this.global_setting.country.split(',') : null;
         if (commonCountry) {
           commonCountry.forEach(country => {
-            var objCountry = response.data.filter((x) => x.id == country.toString())[0]
+            const objCountry = response.data.filter((x) => x.id == country.toString())[0]
             this.country_list.push(objCountry)
           })
         }
 
-        var temp_stateID: any = this.country_list.filter(
+        const temp_stateID: any = this.country_list.filter(
           (x: any) => x.name.toLowerCase() == this.data?.country.toLowerCase()
         )[0];
         this.formGroup.controls['country'].setValue(temp_stateID?.id);
@@ -432,7 +432,7 @@ export class AddAddressComponent implements OnInit {
   getStates(countryID: any) {
     this.commonService.getStateList(countryID).subscribe((response) => {
       this.state_list = response.data;
-      var stateID = this.state_list?.filter(
+      const stateID = this.state_list?.filter(
         (x: any) => x.name.toLowerCase() == this.data?.state_name.toLowerCase()
       )[0];
       this.formGroup.controls['state'].setValue(stateID?.id);
@@ -446,7 +446,7 @@ export class AddAddressComponent implements OnInit {
   getCities(StateID: any) {
     this.commonService.getCityList(StateID).subscribe((response) => {
       this.city_list = response.data;
-      var cityID = this.city_list?.filter(
+      const cityID = this.city_list?.filter(
         (x: any) => x.name.toLowerCase() == this.data?.address.toLowerCase()
       )[0];
 
@@ -462,7 +462,7 @@ export class AddAddressComponent implements OnInit {
     this.commonService.getAreaList(cityID).subscribe((response) => {
       this.area_list = response.data;
       if (this.data?.area_name) {
-        var areaID = this.area_list?.filter(
+        const areaID = this.area_list?.filter(
           (x: any) => x.name.toLowerCase() == this.data?.area_name.toLowerCase()
         )[0];
         this.formGroup.controls['area'].setValue(areaID?.id);
@@ -474,13 +474,13 @@ export class AddAddressComponent implements OnInit {
   * To set the address in the form
   */
   setAddress(element: any, isAllow: any) {
-    var address = element[0];
-    var formatted_address = '';
-    var country = '';
-    var zipcode = '';
-    var street_address = '';
-    var state = '';
-    var area = '';
+    const address = element[0];
+    let formatted_address = '';
+    let country = '';
+    let zipcode = '';
+    let street_address = '';
+    let state = '';
+    let area = '';
     address.address_components?.forEach((element: any) => {
       if (element.types[0] == 'landmark') {
         street_address = element.long_name;

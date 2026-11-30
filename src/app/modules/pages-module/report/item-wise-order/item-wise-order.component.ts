@@ -19,8 +19,8 @@ import { ToastrService } from "ngx-toastr";
 })
 export class ItemWiseOrderComponent implements OnInit {
   main;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   tableSize: number = environment.tableSize;
   itemWoseOrderForm: UntypedFormGroup;
   generalSetting: any = JSON.parse(localStorage.getItem("LoggedUserSettings"));
@@ -81,7 +81,7 @@ export class ItemWiseOrderComponent implements OnInit {
       selectedCustomerItem: new UntypedFormControl(null),
       order_status: new UntypedFormControl(null),
     });
-    var Ids = [1, 2, 9];
+    const Ids = [1, 2, 9];
     this.itemWoseOrderForm.controls.order_status.setValue(Ids);
     this.itemWoseOrderForm.get("fromDate").valueChanges.subscribe((val) => {
       this.getDate(val);
@@ -122,7 +122,7 @@ export class ItemWiseOrderComponent implements OnInit {
         ];
         if (this.dienIn == 0) {
           this.orderStatusList = this.orderStatusList.filter((x) => x.value != 9 && x.value != 10)
-          var Ids = [1, 2];
+          const Ids = [1, 2];
           this.itemWoseOrderForm.controls.order_status.setValue(Ids);
         }
         if (this.pos == 0) {
@@ -155,13 +155,13 @@ export class ItemWiseOrderComponent implements OnInit {
     this.stockInwardService.getStoreList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var stores = response.data.filter(
+          const stores = response.data.filter(
             (item) => item.role_id == 2 && item.khata_user == 0
           );
 
           stores.forEach((el) => {
             if (el.role_id == 2) {
-              var data = {
+              const data = {
                 label: el.store_name + "(" + el.name + ")",
                 value: el.store_id,
               };
@@ -190,7 +190,7 @@ export class ItemWiseOrderComponent implements OnInit {
   }
 
   getCustomerList() {
-    var data: any = {
+    const data: any = {
       user_id: this.main.LoggedUserInfo.user_id,
     };
     if (this.itemWoseOrderForm.value.selectedStoreItem != 0) {
@@ -200,7 +200,7 @@ export class ItemWiseOrderComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach((item) => {
-            var data = { label: item.name, value: item.user_id };
+            const data = { label: item.name, value: item.user_id };
             this.customerList.push(data);
           });
           this.itemWoseOrderForm.controls.selectedCustomerItem.setValue(
@@ -215,7 +215,7 @@ export class ItemWiseOrderComponent implements OnInit {
   }
   /** Select order status from dropdown of order status */
   onStatusSelect() {
-    let len = this.itemWoseOrderForm.value.order_status.length - 1;
+    const len = this.itemWoseOrderForm.value.order_status.length - 1;
     if (this.itemWoseOrderForm.value.order_status[len] == 0) {
       this.tempOrderDuringStatus = [];
 
@@ -243,7 +243,7 @@ export class ItemWiseOrderComponent implements OnInit {
 
   getOrderList(page) {
     this.page = page;
-    var data: any = {
+    const data: any = {
       from_date: moment(new Date(this.itemWoseOrderForm.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.itemWoseOrderForm.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       store_ids: this.itemWoseOrderForm.value.selectedStoreItem,
@@ -302,7 +302,7 @@ export class ItemWiseOrderComponent implements OnInit {
 
   /** Export item wise order report using service  */
   exportData() {
-    var data: any = {
+    const data: any = {
       from_date: moment(new Date(this.itemWoseOrderForm.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.itemWoseOrderForm.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       store_ids: this.itemWoseOrderForm.value.selectedStoreItem,
@@ -336,7 +336,7 @@ export class ItemWiseOrderComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -364,8 +364,8 @@ export class ItemWiseOrderComponent implements OnInit {
 
   commaFormatter(value: any, amount_seperator: any) {
     if (value) {
-      var price = value.toString().split(".")[0];
-      var decimal = value.toString().split(".")[1];
+      const price = value.toString().split(".")[0];
+      const decimal = value.toString().split(".")[1];
       return price + amount_seperator + decimal;
     }
     else {

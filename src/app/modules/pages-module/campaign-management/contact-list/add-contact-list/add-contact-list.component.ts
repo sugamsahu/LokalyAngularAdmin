@@ -30,8 +30,8 @@ import { ToastrService } from "ngx-toastr";
 export class AddContactListComponent implements OnInit, AfterViewInit {
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   public formGroup: UntypedFormGroup;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   search: any;
   no_data = true;
@@ -48,7 +48,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
   isExecuted: any = 0;
   isDuplicate: string;
   manage_call: any;
-  user_count: number = 0;
+  user_count = 0;
   contact_list_name: any;
 
   constructor(
@@ -67,7 +67,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
     this.translate.addLangs(["it", "en", "de"]);
     this.translate.setDefaultLang(localStorage.getItem("select_lan") || "en");
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -89,7 +89,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.loadForm();
     if (this.campaign_contact_id) {
@@ -117,7 +117,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
   //get contact list
   getContactList(page): void {
     this.page = page;
-    var data = {};
+    let data = {};
     data = {
       campaign_contacts_id: this.campaign_contact_id,
     };
@@ -169,7 +169,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
     if (this.campaign_contact_id && this.contact_list_name == this.formGroup.value.contact_list_name) {
       this.addContactModel()
     } else {
-      var data = {};
+      let data = {};
       data = {
         contact_list_name: search,
       };
@@ -245,7 +245,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
   }
 
   deleteContactConfirm(item) {
-    let data = {
+    const data = {
       is_delete_all: 1,
       campaign_contacts_id: Number(this.campaign_contact_id),
     };
@@ -285,7 +285,7 @@ export class AddContactListComponent implements OnInit, AfterViewInit {
   }
 
   deleteConfirm(item) {
-    let data = {
+    const data = {
       contacts_users_list_id: item,
     };
     this.ContactListService.deleteCampaignContacts(data).subscribe({

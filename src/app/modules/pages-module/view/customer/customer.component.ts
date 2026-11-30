@@ -10,7 +10,7 @@ import { DemoStoreService } from "src/app/services/configuration/demo-store.serv
 import { environment } from 'src/environments/environment';
 import * as Highcharts from 'highcharts';
 // import highcharts3D from 'highcharts/highcharts-3d';
-declare var require: any;
+declare let require: any;
 const More = require('highcharts/highcharts-more');
 More(Highcharts);
 
@@ -53,7 +53,7 @@ export class CustomerComponent implements OnInit {
   tableSize = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any = [];
-  count: number = 0;
+  count = 0;
   card_search_id: any;
   search_card_data: any;
   link_value: any;
@@ -86,13 +86,13 @@ export class CustomerComponent implements OnInit {
     this.main = this.appComponent.main;
     if (this.main.LoggedUserInfo.role_id != 6) {
       this.visualisation_data = JSON.parse(localStorage.getItem("visualisation_details"));
-      var data = this.visualisation_data.filter((x: any) => x.url_path == window.location.pathname.split('/')[2]);
+      const data = this.visualisation_data.filter((x: any) => x.url_path == window.location.pathname.split('/')[2]);
       if (data.length > 0 && this.generalSetting.visualization_module == 1) {
         this.viewId = data[0].master_view_id;
       } else {
         this.router.navigate(["/dashboard"])
       }
-      var display_view_name = this.route.snapshot.params['slug'];
+      const display_view_name = this.route.snapshot.params['slug'];
       this.view_display_name = this.visualisation_data.filter(x => x.url_path == display_view_name)[0];
       this.show_store_specific = this.view_display_name.specific_to;
       this.filter_name = this.view_display_name.filter_name;
@@ -130,7 +130,7 @@ export class CustomerComponent implements OnInit {
   }
 
   onSearchValue(cardId: any, searchQuery: any, index: any) {
-    let data = {
+    const data = {
       master_view_detail_id: cardId,
       searchQuery: searchQuery,
       index: index
@@ -150,9 +150,9 @@ export class CustomerComponent implements OnInit {
         this.view_details = ''
         this.all_card_details = [];
         this.visualisation_data = JSON.parse(localStorage.getItem("visualisation_details"));
-        var data = this.visualisation_data.filter((x: any) => x.url_path == window.location.pathname.split('/')[2]);
+        const data = this.visualisation_data.filter((x: any) => x.url_path == window.location.pathname.split('/')[2]);
         this.viewId = data[0]?.master_view_id;
-        var display_view_name = this.route.snapshot.params['slug'];
+        const display_view_name = this.route.snapshot.params['slug'];
         this.view_display_name = this.visualisation_data.filter(x => x.url_path == display_view_name)[0];
         this.show_store_specific = this.view_display_name.specific_to;
         this.filter_name = this.view_display_name.filter_name;
@@ -171,7 +171,7 @@ export class CustomerComponent implements OnInit {
     this.view_details = [];
     this.selected_view_filter_name = null;
     this.all_card_details = [];
-    var data = {
+    const data = {
       store_id: this.selected_store ? this.selected_store.store_id : this.main.LoggedUserStoreInfo.store_id,
       viewId: this.viewId,
     };
@@ -247,7 +247,7 @@ export class CustomerComponent implements OnInit {
                   element.cardDatas = []
                   element.coloumns_to_view = element.coloumns_to_view.split(", ");
                   element.cardData.forEach((row_item: any) => {
-                    let columns_data = Object.values(row_item)
+                    const columns_data = Object.values(row_item)
                     element.cardDatas.push(columns_data);
                   });
                   if (element.paging_limit) {
@@ -471,7 +471,7 @@ export class CustomerComponent implements OnInit {
   }
 
   updatePageNumbers(totalPages: number) {
-    let pageNumbers = [];
+    const pageNumbers = [];
     for (let i = 1; i <= totalPages; i++) {
       pageNumbers.push(i);
     }
@@ -479,7 +479,7 @@ export class CustomerComponent implements OnInit {
   }
 
   GeStoreList() {
-    var data = {
+    const data = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -505,7 +505,7 @@ export class CustomerComponent implements OnInit {
 
   searchCard(page: any, searchQuery: any, index: any, card_id?: any) {
     this.search[index] = searchQuery;
-    var data: any = {
+    const data: any = {
       master_view_detail_id: this.card_search_id ? this.card_search_id : card_id,
       page: page,
       search_query: searchQuery,
@@ -521,7 +521,7 @@ export class CustomerComponent implements OnInit {
           this.search_card_data = response.data
           this.search_card_data.cardDatas = [];
           this.search_card_data.cardData.forEach((row_item: any) => {
-            let columns_card_data = Object.values(row_item)
+            const columns_card_data = Object.values(row_item)
             this.search_card_data.cardDatas.push(columns_card_data);
           });
 
@@ -561,7 +561,7 @@ export class CustomerComponent implements OnInit {
   linkDetailsView(card_view: any, card_link_id: any) {
     if (card_view) {
       localStorage.setItem("linkID", card_link_id);
-      var data = {
+      const data = {
         store_id: this.selected_store ? this.selected_store.store_id : this.main.LoggedUserStoreInfo.store_id,
         viewId: card_view,
       };

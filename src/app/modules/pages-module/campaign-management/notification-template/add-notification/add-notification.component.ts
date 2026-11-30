@@ -355,10 +355,10 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
   changeDate(item) {
     const date = new Date(item);
     if (this.formGroup.value.selectedrecursive == 1) {
-      var endDate = moment(date).add(1, "day").toString();
+      const endDate = moment(date).add(1, "day").toString();
       this.formGroup.controls["enddate"].setValue(new Date(endDate));
     } else if (this.formGroup.value.selectedrecursive == 2) {
-      var enddate = moment(date).add(7, "day").toString();
+      const enddate = moment(date).add(7, "day").toString();
       this.formGroup.controls["enddate"].setValue(new Date(enddate));
     } else if (this.formGroup.value.selectedrecursive == 3) {
       var month = moment(date).add(1, "month").toString();
@@ -366,7 +366,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
     } else if (this.formGroup.value.selectedrecursive == 4) {
       var month = moment(date).add(1, "year").toString();
       this.formGroup.controls["enddate"].setValue(new Date(month));
-      var yearday: any = new Date();
+      let yearday: any = new Date();
       yearday = yearday.setDate(yearday.getDate() + 1);
       this.yearDate = moment(yearday).format("MM-DD");
     }
@@ -392,7 +392,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
           }
 
           if (this.sms_campaign_id) {
-            var states = [];
+            const states = [];
             this.state_list.forEach((element) => {
               this.state_Ids.forEach((id) => {
                 if (element.id == id) {
@@ -431,7 +431,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
           }
 
           if (this.sms_campaign_id) {
-            var citis = [];
+            const citis = [];
             this.city_list.forEach((element) => {
               this.city_Ids.forEach((id) => {
                 if (element.id == id) {
@@ -466,7 +466,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
           }
 
           if (this.sms_campaign_id) {
-            var areas = [];
+            const areas = [];
             this.area_list.forEach((element) => {
               this.area_ids.forEach((id) => {
                 if (element.id == id) {
@@ -489,7 +489,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
     this.selectedState = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         this.state_list.forEach((data) => {
           if (data.id != 0) {
             temp.push(data.name);
@@ -516,7 +516,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
     this.selectedCity = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         //it should be commented when api eroor will fixx
         this.city_list.forEach((item) => {
           if (item.id == 0) {
@@ -543,7 +543,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
     this.selectedArea = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         this.area_list.forEach((data) => {
           if (data.id != 0) {
             temp.push(data);
@@ -581,7 +581,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
   //get store type list
   async storeTypeListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.commonService.getMasterCategoryList(data).subscribe({
@@ -596,7 +596,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
             });
           });
           if (this.sms_campaign_id) {
-            var types = [];
+            const types = [];
             this.store_type_list.forEach((element) => {
               this.store_typeIds.forEach((id) => {
                 if (element.id == id) {
@@ -652,7 +652,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
   //get store/user list
   async userListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       user_type: this.selectedusertype,
       city_id: this.selectedCity,
       area_id: this.selectedArea,
@@ -807,7 +807,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
 
   //get details
   async getDetails() {
-    var data = {
+    const data = {
       campaign_id: this.sms_campaign_id,
     };
     await this.NotificationTemplateService.getSMSNotificationsList(
@@ -915,7 +915,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
       this.toastr.error(this.translate.instant("ENTER_ALL_REQUIRED_FIELDS"));
       return;
     } else {
-      let formData = new FormData();
+      const formData = new FormData();
       if (this.sms_campaign_id) {
         formData.append("campaign_id", this.sms_campaign_id);
       }
@@ -967,7 +967,7 @@ export class AddNotificationComponent implements OnInit, AfterViewInit {
         formData.append("current_time", moment(current_time).format("HH:mm"));
       }
 
-      var data = formData;
+      const data = formData;
       this.NotificationTemplateService.manageSMSNotification(
         data
       ).subscribe({

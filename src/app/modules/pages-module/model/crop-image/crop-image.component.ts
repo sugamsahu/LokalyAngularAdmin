@@ -16,8 +16,8 @@ export class CropImageComponent implements OnInit {
   croppedImage: any = '';
   croppedImageName: any = '';
   imageFile: any = null;
-  cropWidth: number = 1;
-  cropHeight: number = 1;
+  cropWidth = 1;
+  cropHeight = 1;
   tempcrop: any;
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   style_obj_crop_image: any;
@@ -65,7 +65,7 @@ export class CropImageComponent implements OnInit {
   }
 
   dataURLtoFile(dataurl, filename) {
-    var arr = dataurl.split(','),
+    let arr = dataurl.split(','),
       mime = arr[0].match(/:(.*?);/)[1],
       bstr = window.atob(arr[1]),
       n = bstr.length,
@@ -98,7 +98,7 @@ export class CropImageComponent implements OnInit {
   }
 
   uploadImages() {
-    var data = {
+    const data = {
       full_image: this.imageChangedEvent,
       crop_image: this.myCroppedImage,
       crop_image_file: this.file,

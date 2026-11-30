@@ -33,7 +33,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
   myCroppedImageShow: any;
   myCroppedImage: string;
   cropped_item_image: string;
-  isCroppedImage: boolean = false;
+  isCroppedImage = false;
   croppedImages: any;
   cropFiles: any;
   style_obj_easy_script:any;
@@ -89,7 +89,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
   }
 
   async getStoreList() {
-    var data = {
+    const data = {
       is_verified: 2,
       khata_user: 0,
       market_type: 2
@@ -132,7 +132,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
       next: (response: any) => {
         if (response.status == 1) {
           if (this.buttonValue != 6) {
-            var data = response.data;
+            const data = response.data;
             this.categoryList = [{ category_id: 0, name: "All" }];
 
             response.data.forEach(element => {
@@ -145,7 +145,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
           } else {
             this.categoryList = [];
             this.rearragneCatList = [];
-            for (var i = 0; i < response.data.length; i++) {
+            for (let i = 0; i < response.data.length; i++) {
               if (response.data[i].count == 0 || response.data[i].category_id == 1 || response.data[i].category_id == 2) {
                 response.data.splice(i, 1);
                 i--;
@@ -163,8 +163,8 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
       }
     })
 
-    var tempStoreList = this.storeList.filter((x) => x.store_id == event)
-    var tempStoreName;
+    const tempStoreList = this.storeList.filter((x) => x.store_id == event)
+    let tempStoreName;
     if (tempStoreList.length > 0) {
       tempStoreList.forEach(el => {
         tempStoreName = el.store_name + ' (' + el.manager_name + ') '
@@ -264,7 +264,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
   }
 
   exportToExcel() {
-    var data = {
+    const data = {
       store_id: this.data.store_id,
       category_id: this.categoryIdData == undefined ? 0 : this.categoryIdData,
       user_id: this.main.LoggedUserInfo.user_id
@@ -286,7 +286,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
   }
 
   downloadExcel() {
-    let Heading = [['Variant_ID', 'Category', 'Sub Category', 'ITEM_NAME', 'Variant', 'MRP', 'DISCOUNTED_PRICE']];
+    const Heading = [['Variant_ID', 'Category', 'Sub Category', 'ITEM_NAME', 'Variant', 'MRP', 'DISCOUNTED_PRICE']];
     const wb = XLSX.utils.book_new();
     const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet([]);
 
@@ -295,7 +295,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
 
     XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
 
-    let filename: string = this.modalEasyScriptForm.controls['SelectedStore'].value.split("(")[0] + "Update Items.xlsx";
+    const filename: string = this.modalEasyScriptForm.controls['SelectedStore'].value.split("(")[0] + "Update Items.xlsx";
     XLSX.writeFile(wb, filename);
   }
 
@@ -343,7 +343,7 @@ export class EasyScriptModalComponent implements OnInit, OnDestroy {
       return;
     }
 
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append('user_id', this.main.LoggedUserInfo.user_id);
     fd.append('store_id', this.data.store_id);
 

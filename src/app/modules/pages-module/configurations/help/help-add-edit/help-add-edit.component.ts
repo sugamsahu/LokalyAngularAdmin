@@ -22,8 +22,8 @@ export class HelpAddEditComponent implements OnInit {
     private router: Router,
     private cryptoService: CryptoService,
   ) {
-    var pagemgmtobj = JSON.parse(localStorage.getItem("seller_Order_obj"));
-    var languageList = JSON.parse(localStorage.getItem("languageList"));
+    const pagemgmtobj = JSON.parse(localStorage.getItem("seller_Order_obj"));
+    const languageList = JSON.parse(localStorage.getItem("languageList"));
     if (pagemgmtobj) {
       this.languages = pagemgmtobj.languages;
       this.active = 1;
@@ -57,7 +57,7 @@ export class HelpAddEditComponent implements OnInit {
       this.content_id = 0;
     }
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -65,7 +65,7 @@ export class HelpAddEditComponent implements OnInit {
 
   //language
   async getLanguageList() {
-    var data = {};
+    const data = {};
     await this.settingsService.getLanguageList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {

@@ -15,12 +15,12 @@ export class OrderRefundDetailsComponent implements OnInit {
   @Input() viewRefundDetail: any = [];
   @Input() main: any;
   @Input() session: any;
-  total_count: number = 0;
+  total_count = 0;
   refundData: any = []
-  page: number = 1;
+  page = 1;
   search: any
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   isSuperAdmin = false;
   sellerDetails = JSON.parse(localStorage.getItem('loginUserStore'));
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));

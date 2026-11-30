@@ -27,7 +27,7 @@ export class AddViewComponent implements OnInit {
   firstIndexValue: any;
   view_list: any;
   view_count: any;
-  bgColor: string = '#FFFFFF';
+  bgColor = '#FFFFFF';
   max_length: any = 20;
   check_status: any = 0;
   @ViewChild('cursor') cursor: ElementRef;
@@ -156,14 +156,14 @@ export class AddViewComponent implements OnInit {
     }
     this.view_table_details.emit(this.add_view_form);
     if (this.view_card_data?.coloumns_to_view) {
-      var validselected = this.view_card_data.coloumns_to_view.split(",")
+      const validselected = this.view_card_data.coloumns_to_view.split(",")
       this.add_view_form.get('columns_view').patchValue(validselected);
 
     }
   }
 
   GetViewList() {
-    var data = {
+    const data = {
       allow_linking: 1,
       specific_to: this.specific_to_value
     };
@@ -177,7 +177,7 @@ export class AddViewComponent implements OnInit {
           if (this.view_list.length > 0 && !this.view_card_data) {
             this.add_view_form.get('link_view')?.setValue(this.view_list[0].master_view_id);
           } else {
-            var link_view_data = this.view_list.filter((x: any) => x.master_view_id == this.view_card_data.link_view)
+            const link_view_data = this.view_list.filter((x: any) => x.master_view_id == this.view_card_data.link_view)
             if (link_view_data) {
               this.add_view_form.get('link_view').setValue(link_view_data[0]?.master_view_id ? link_view_data[0].master_view_id : "")
             }
@@ -193,7 +193,7 @@ export class AddViewComponent implements OnInit {
   }
 
   Validate(label?: any) {
-    var data: any = {
+    const data: any = {
       query: this.add_view_form.value.query_text
     }
     this.commonService.checkValidation(data).subscribe({
@@ -420,7 +420,7 @@ export class AddViewComponent implements OnInit {
       this.toastr.error(this.translate.instant("MANDATORY_FIELDS_BEFORE_SAVING"));
     } else {
       if (this.check_status == 1) {
-        var obj: any = {
+        const obj: any = {
           card_name: this.add_view_form.value.card_name,
           column_span: this.add_view_form.value.column_span,
           filter_query: this.add_view_form.value.filter_query,
@@ -475,7 +475,7 @@ export class AddViewComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.generalSetting.LoggedUserInfo.role_id == 1 || this.generalSetting.LoggedUserInfo.role_id == 6 || this.generalSetting.LoggedUserInfo.role_id == 2) {

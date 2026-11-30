@@ -12,7 +12,7 @@ import { ToastrService } from "ngx-toastr";
 })
 export class AvailableOffersComponent implements OnInit {
   @Input() offerList: any;
-  @Input() pos: boolean = false;
+  @Input() pos = false;
   @Output() offerCode: EventEmitter<any> = new EventEmitter();
   generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   style_obj_available_offer:any;

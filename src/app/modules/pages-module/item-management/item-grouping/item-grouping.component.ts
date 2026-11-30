@@ -21,18 +21,18 @@ import { ToastrService } from "ngx-toastr";
 })
 export class ItemGroupingComponent implements OnInit, OnDestroy {
   destroy$ = new Subject();
-  noData: boolean = true;
-  total_count: number = 0;
+  noData = true;
+  total_count = 0;
   item_group_list: any = [];
   main: any;
-  search: string = '';
-  page: number = 1;
+  search = '';
+  page = 1;
   table_size: number = environment.tableSize;
-  count: number = 0;
+  count = 0;
   @ViewChild("search", { static: true }) SearchEvt: ElementRef;
   userRoleEnum = UserRoles
-  isStoreManager: boolean = false;
-  AllowManageItem: boolean = false;
+  isStoreManager = false;
+  AllowManageItem = false;
   @ViewChild("search", { static: true }) searchbox: ElementRef;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
@@ -54,12 +54,12 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -97,7 +97,7 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id
     }
     this.commonService.getStoreSetting(data).pipe(takeUntil(this.destroy$)).subscribe({
@@ -125,7 +125,7 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
 
   getItemGroups(page) {
     this.page = page;
-    var data = {
+    const data = {
       store_id: this.main.LoggedUserStoreInfo.store_id,
       search_query: this.search,
       page: this.page
@@ -168,7 +168,7 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
   }
 
   deleteItemConfirm(itemId) {
-    var data = {
+    const data = {
       user_id: this.main.LoggedUserStoreInfo.user_id,
       item_recommend_id: itemId,
     };
@@ -189,7 +189,7 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
   }
 
   editGroup(itemRecommandId) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -213,7 +213,7 @@ export class ItemGroupingComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

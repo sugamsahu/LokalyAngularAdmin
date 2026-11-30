@@ -25,7 +25,7 @@ export class KhataSettingsComponent implements OnInit, AfterViewInit {
   @ViewChild('cursor') cursor;
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
-  skipShow: boolean = true;
+  skipShow = true;
   pos_allowed: any;
 
   constructor(
@@ -45,7 +45,7 @@ export class KhataSettingsComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -64,7 +64,7 @@ export class KhataSettingsComponent implements OnInit, AfterViewInit {
   }
 
   async getStoreKhataSettings() {
-    var data = { store_id: this.seller_details.store_id };
+    const data = { store_id: this.seller_details.store_id };
     await this.manageStoreService
       .getStoreKhataSettings(data)
       .subscribe({
@@ -129,7 +129,7 @@ export class KhataSettingsComponent implements OnInit, AfterViewInit {
   }
 
   async submitKhataDetails() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       user_id: this.main.LoggedUserInfo.user_id,
       overdue_limit: this.formGroup.value.overdue_limit,
@@ -152,13 +152,13 @@ export class KhataSettingsComponent implements OnInit, AfterViewInit {
         },
 
         complete: () => {
-          ;
+          
         },
       });
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

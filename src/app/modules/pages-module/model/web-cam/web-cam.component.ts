@@ -26,7 +26,7 @@ export class WebCamComponent implements AfterViewInit {
   }
 
   onValueChanges(result) {
-    var sound = new Audio('assets/icons/barcode.wav');
+    const sound = new Audio('assets/icons/barcode.wav');
     if (result.codeResult.code?.length >= 12) {
       sound.play();
       this.barcodeValue = result.codeResult.code;

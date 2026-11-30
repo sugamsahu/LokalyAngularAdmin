@@ -22,10 +22,10 @@ export class SavedOrdersComponent implements OnInit, OnDestroy {
   saved_order: any = [];
   private destroy$ = new Subject();
   search: any;
-  page: number = 1;
+  page = 1;
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   tableSize: number = environment.tableSize;
-  count: number = 0;
+  count = 0;
   no_data = true;
   style_obj_saved_orders: any
   show_price_same_font: any;
@@ -70,7 +70,7 @@ export class SavedOrdersComponent implements OnInit, OnDestroy {
   // View saved orders
   async view_saved_orders(page) {
     this.page = page;
-    var data = {
+    const data = {
       store_id: this.sellerDetails.store_id,
       search_query: this.search,
       page: this.page,
@@ -103,19 +103,19 @@ export class SavedOrdersComponent implements OnInit, OnDestroy {
 
   //image
   getInitials(name) {
-    var canvas = document.createElement("canvas");
+    const canvas = document.createElement("canvas");
     canvas.style.display = "none";
     canvas.width = 35;
     canvas.height = 35;
     document.body.appendChild(canvas);
-    var context = canvas.getContext("2d");
+    const context = canvas.getContext("2d");
     context.fillStyle = "#476ce8";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.font = "18px Arial";
     context.fillStyle = "#FFFFFF";
     context.textAlign = "center";
-    var nameArray = name.split(" ");
-    var initials = "";
+    const nameArray = name.split(" ");
+    let initials = "";
     initials = initials + nameArray[0][0];
     initials = initials == "undefined" ? "U" : initials;
     if (initials.length > 1) {
@@ -123,7 +123,7 @@ export class SavedOrdersComponent implements OnInit, OnDestroy {
     } else {
       context.fillText(initials.toUpperCase(), 13, 22);
     }
-    var data = canvas.toDataURL();
+    const data = canvas.toDataURL();
     document.body.removeChild(canvas);
     return data;
   }
@@ -147,7 +147,7 @@ export class SavedOrdersComponent implements OnInit, OnDestroy {
   }
 
   deleteTagMasterConfirm(cart_group_id, user_id) {
-    var data = {
+    const data = {
       user_id: user_id,
       cart_group_id: cart_group_id,
       cart_type: 3,
@@ -169,7 +169,7 @@ export class SavedOrdersComponent implements OnInit, OnDestroy {
   }
 
   vieworderdetails(item) {
-    var is_cart = true;
+    const is_cart = true;
     localStorage.setItem('is_cart', JSON.stringify(is_cart));
     localStorage.setItem('customerdetails', JSON.stringify(item.customer))
     localStorage.setItem('cart_group_id', item.cart_group_id)

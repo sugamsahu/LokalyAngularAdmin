@@ -51,7 +51,7 @@ export class PagesComponent implements OnInit {
   }
 
   userRolesEnum = UserRoles;
-  loadSidebar: boolean = false;
+  loadSidebar = false;
 
   ngOnInit() {
     $('.page-footer').css({ 'display': 'none' })
@@ -80,12 +80,12 @@ export class PagesComponent implements OnInit {
   }
 
   getStoreManagerSettings() {
-    var data = {
+    const data = {
       store_id: this.loginUserStoreData?.store_id
     }
     this.commonService.getStoreSetting(data).subscribe({
       next: (response: any) => {
-        var manageItemImportData = response.data.manage_item;
+        const manageItemImportData = response.data.manage_item;
         localStorage.setItem("allowItemImportData", JSON.stringify(manageItemImportData));
         this.loadSidebar = true;
       },
@@ -98,8 +98,8 @@ export class PagesComponent implements OnInit {
   
   @HostListener('window:scroll', ['$event'])
   onScroll(event: any) {
-    let pos = (document.documentElement.scrollTop || document.body.scrollTop) + document.documentElement.offsetHeight;
-    let max = document.documentElement.scrollHeight;
+    const pos = (document.documentElement.scrollTop || document.body.scrollTop) + document.documentElement.offsetHeight;
+    const max = document.documentElement.scrollHeight;
     if ((pos + 10) >= max) {
       $('.page-footer').css({ 'display': 'block' })
     } else {

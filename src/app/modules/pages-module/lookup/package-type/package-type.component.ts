@@ -18,8 +18,8 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ['./package-type.component.scss']
 })
 export class PackageTypeComponent implements OnInit {
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   table_size = environment.tableSize;
   tableSizes: any = [3, 6, 9, 12];
   search: any;
@@ -27,7 +27,7 @@ export class PackageTypeComponent implements OnInit {
   no_data = true;
   main: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
 
   @ViewChild("searchevt", { static: true }) searchbox: ElementRef;
   help_details: any;
@@ -51,11 +51,11 @@ export class PackageTypeComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var filterObject;
+    let filterObject;
     this.page = 1;
     this.search = "";
     this.count = 0;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -98,13 +98,13 @@ export class PackageTypeComponent implements OnInit {
   GetPackTypeList(page): void {
 
 
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
 
     this.page = page;
-    var data = {
+    const data = {
       page: this.page,
       search_query: this.search,
       limit: this.table_size,
@@ -130,7 +130,7 @@ export class PackageTypeComponent implements OnInit {
 
       },
       complete: () => {
-        ;
+        
 
       },
     });
@@ -144,7 +144,7 @@ export class PackageTypeComponent implements OnInit {
   }
 
   editPackageTypeDetail(id) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -175,7 +175,7 @@ export class PackageTypeComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

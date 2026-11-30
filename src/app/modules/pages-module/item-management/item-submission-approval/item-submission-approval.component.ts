@@ -30,15 +30,15 @@ import { ToastrService } from "ngx-toastr";
 })
 export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
-  page: number = 1;
-  count: number = 0;
-  table_size: number = 20;
+  page = 1;
+  count = 0;
+  table_size = 20;
   tableSizes: any = [3, 6, 9, 12];
   search = "";
   no_data = true;
   main: any;
   is_super_admin: boolean;
-  is_item_approval: boolean = false;
+  is_item_approval = false;
   userRoleEnum = UserRoles;
   @ViewChild("search", { static: true }) searchbox: ElementRef;
   selectedCategory: any = {
@@ -49,13 +49,13 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   userId: any;
   storeId: any;
   CategoryGridData: any = [];
-  total_count: number = 0;
+  total_count = 0;
   show_price_same_font: any;
   general_setting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   global_currency: any;
   sidebarCategoryId: any;
   sortKey: any = "";
-  isOrderBy: boolean = true;
+  isOrderBy = true;
   store_label: any;
   subCategoryList: any = [];
   selectedSubCategory: any = {
@@ -67,7 +67,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   init_filter_data: any;
   filters: any;
   clearFilter: any = true;
-  showFilters: boolean = false;
+  showFilters = false;
   session_store_id = localStorage.getItem("adminselectedstore");
   help_details: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
@@ -89,7 +89,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   ) {
     this.main = this.appComponent.main;
     this.translate.addLangs(["it", "en", "de"]);
-    this.translate.setDefaultLang(localStorage.getItem("select_lan") || 'en');;
+    this.translate.setDefaultLang(localStorage.getItem("select_lan") || 'en');
   }
 
   ngOnInit(): void {
@@ -99,7 +99,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
     this.show_price_same_font = this.general_setting.show_price_same_font;
     this.global_currency = this.general_setting.currency_symbol;
     this.store_label = this.general_setting.store_label;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -115,9 +115,9 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
         : this.main.LoggedUserInfo.role_id == this.userRoleEnum.Admin
           ? true
           : false;
-    var preUrl = localStorage.getItem("Previous_URL");
-    let previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
-    var filterObject: any;
+    const preUrl = localStorage.getItem("Previous_URL");
+    const previousURL = preUrl.slice(0, preUrl.lastIndexOf("/"));
+    let filterObject: any;
     this.page = 1;
     this.search = "";
     this.count = 0;
@@ -173,12 +173,12 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   getItemList(page: any) {
     this.spinner.show();
     this.showFilters = false;
-    var search = "";
+    let search = "";
     if (this.search != "" && this.search != undefined && this.search != null) {
       search = this.search;
     }
     this.page = page;
-    var data: any;
+    let data: any;
     data = {
       page: this.page,
       search_query: search,
@@ -193,11 +193,11 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
         if (response.status == 1) {
           this.showFilters = true;
           this.CategoryGridData = [];
-          var data = {
+          const data = {
             items: response.data,
           };
           this.CategoryGridData.push(data);
-          var filterData = response.filter_data;
+          const filterData = response.filter_data;
           if (filterData?.categories?.length > 0) {
             filterData.categories.splice(0, 0, {
               category_name: "All",
@@ -215,7 +215,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
           this.CategoryGridData[0].items.forEach((Item: any) => {
             Item.iseatery = Item.is_eatery;
             delete Item.is_eatery;
-            var varientInitialcount = 0;
+            let varientInitialcount = 0;
             Item.checked = false;
             Item.item_variants.forEach((varients) => {
               varients.unit_quantity =
@@ -223,12 +223,12 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
                   ? ""
                   : parseFloat(varients.unit_quantity);
               if (varients.item_image_ids) {
-                var imageObject: any = [];
-                var img = varients.item_image_ids.split(',');
+                const imageObject: any = [];
+                const img = varients.item_image_ids.split(',');
                 img.forEach((vraiant_image: any) => {
-                  var found = Item.item_images.filter((item: any) => item.item_image_id == vraiant_image)[0];
+                  const found = Item.item_images.filter((item: any) => item.item_image_id == vraiant_image)[0];
                   if (found) {
-                    let obj: any = {
+                    const obj: any = {
                       image: found.image,
                       thumbImage: found.image,
                       type: found.type
@@ -266,8 +266,8 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   }
 
   approveItems(id: any) {
-    var data: any;
-    var ids: any = [];
+    let data: any;
+    const ids: any = [];
     this.CategoryGridData[0].items.forEach((element: any) => {
       if (element.checked == true) {
         ids.push(element.item_id)
@@ -294,8 +294,8 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   }
 
   rejectItems(id: any) {
-    var data: any;
-    var ids: any = [];
+    let data: any;
+    const ids: any = [];
     this.CategoryGridData[0].items.forEach((element: any) => {
       if (element.checked == true) {
         ids.push(element.item_id)
@@ -339,7 +339,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   addItem() { }
 
   editItem(categoryItem: any) {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       limit: this.table_size,
@@ -360,7 +360,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   }
 
   localStorageSetData() {
-    var obj = {
+    const obj = {
       page: this.page,
       search: this.search,
       listdataBySearch: this.filters,
@@ -413,7 +413,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -441,7 +441,7 @@ export class ItemSubmissionApprovalComponent implements OnInit, OnDestroy {
 
   sideMenuClose() {
     if (window.innerWidth > 700) {
-      var sidebarOpne: any = true;
+      let sidebarOpne: any = true;
       sidebarOpne = localStorage.getItem('sidebarOpen');
       if (sidebarOpne == "true") {
         $('.navbar-toggler').click();

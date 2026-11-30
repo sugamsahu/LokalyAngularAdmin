@@ -42,14 +42,14 @@ export class AddAddonsModelComponent implements OnInit {
       return;
     }
 
-    var existaddon = this.selectedAddOnPriceList.filter((ad: any) => ad.addon_id == this.selectedAddOn);
+    const existaddon = this.selectedAddOnPriceList.filter((ad: any) => ad.addon_id == this.selectedAddOn);
 
     if (existaddon.length > 0) {
       this.toastr.error(this.translate.instant('ADDON_ALREADY_SELECTED'));
       return;
     }
 
-    var addons = this.masterAddOnList.filter((ad: any) => ad.addon_id == this.selectedAddOn);
+    const addons = this.masterAddOnList.filter((ad: any) => ad.addon_id == this.selectedAddOn);
     this.addOnPriceList.emit(addons);
     this.selectedAddOn = undefined;
     this.modal.close();

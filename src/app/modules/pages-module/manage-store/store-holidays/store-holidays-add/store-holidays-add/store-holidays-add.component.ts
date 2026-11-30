@@ -64,7 +64,7 @@ export class StoreholidaysAddComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
@@ -134,7 +134,7 @@ export class StoreholidaysAddComponent implements OnInit, AfterViewInit {
         this.toastr.error(this.translate.instant('SELECT_ATLEAST_ONE_DELIVERY_MODE'));
         return;
       }
-      let formData = new FormData();
+      const formData = new FormData();
       if (this.seller_holiday_id > 0 || this.seller_holiday_id) {
         formData.append("seller_holiday_id", this.seller_holiday_id);
       }
@@ -189,7 +189,7 @@ export class StoreholidaysAddComponent implements OnInit, AfterViewInit {
           this.holiday_details.seller_holiday_id
         );
       }
-      var data = formData;
+      const data = formData;
       this.manageStoreService.saveStoreHoliday(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {
@@ -203,7 +203,7 @@ export class StoreholidaysAddComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
 
@@ -214,7 +214,7 @@ export class StoreholidaysAddComponent implements OnInit, AfterViewInit {
   /** Get data by id using service */
   //edit by id
   getbyid() {
-    var data = {
+    const data = {
       store_id: this.holiday_details.store_id,
     };
 
@@ -246,7 +246,7 @@ export class StoreholidaysAddComponent implements OnInit, AfterViewInit {
 
       },
       complete: () => {
-        ;
+        
         this.formGroup.get("from_date").valueChanges.subscribe((val) => {
           this.FromDateValidation(val);
         });

@@ -36,7 +36,7 @@ export class AddContactComponent implements OnInit {
   //for condition
   main: any;
   sellerDetails = JSON.parse(localStorage.getItem("loginUserStore"));
-  generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));;
+  generalSetting = JSON.parse(localStorage.getItem("LoggedUserSettings"));
   PlatformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
   allow_khata: any;
   platform_name: any;
@@ -169,17 +169,17 @@ export class AddContactComponent implements OnInit {
   //get country
   async countryListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.CommonService.getCountryList().subscribe({
       next: (response: any) => {
         if (response.status == 1) {
           this.spinner.hide();
-          var commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(',') : null;
+          const commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(',') : null;
           if (commonCountry) {
             commonCountry.forEach(country => {
-              var objCountry = response.data.filter((x) => x.id == country.toString())[0]
+              const objCountry = response.data.filter((x) => x.id == country.toString())[0]
               this.countryList.push(objCountry)
             })
           }
@@ -293,7 +293,7 @@ export class AddContactComponent implements OnInit {
     this.selectedState = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["state_id"].setValue(temp);
         this.stateList.forEach((data) => {
@@ -359,7 +359,7 @@ export class AddContactComponent implements OnInit {
     this.selectedCity = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["city_id"].setValue(temp);
 
@@ -426,7 +426,7 @@ export class AddContactComponent implements OnInit {
     this.selectedArea = [];
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["area_id"].setValue(temp);
         this.areaList.forEach((data) => {
@@ -502,7 +502,7 @@ export class AddContactComponent implements OnInit {
   //get store type list
   async StoreTypeListRecord() {
     this.spinner.show();
-    var data = {
+    const data = {
       token_type: 1,
     };
     await this.CommonService.getMasterCategoryList(data).subscribe({
@@ -594,7 +594,7 @@ export class AddContactComponent implements OnInit {
   //get store list
   async usersListRecord() {
     this.spinner.show();
-    var data: any = {
+    const data: any = {
       user_type: this.selectedusertype,
       country_id: this.formGroup.value.country_id,
       store_type: this.selectedStoreType.toString(),
@@ -657,7 +657,7 @@ export class AddContactComponent implements OnInit {
 
     item.forEach((element) => {
       if (element.id == 0) {
-        var temp: any = [];
+        const temp: any = [];
         temp.push(element);
         this.formGroup.controls["user_list"].setValue(temp);
         this.userList.forEach((data) => {
@@ -677,12 +677,12 @@ export class AddContactComponent implements OnInit {
       }
     });
   }
-  scrolling: boolean = false;
+  scrolling = false;
   scrollTop: number;
   scrollHeight: number;
   elementHeight: number;
-  atBottom: boolean = false;
-  scrollTimeout: number = 100;
+  atBottom = false;
+  scrollTimeout = 100;
 
   onScroll(e: any) {
     this.scrolling = true;
@@ -828,7 +828,7 @@ export class AddContactComponent implements OnInit {
     }
     // this.spinner.show();
 
-    let formData = new FormData();
+    const formData = new FormData();
     formData.append("contact_list_name", this.contactListname);
     formData.append(
       "campaign_contacts_id",
@@ -845,7 +845,7 @@ export class AddContactComponent implements OnInit {
     }
     formData.append("is_active", this.active);
 
-    var data = formData;
+    const data = formData;
       this.ContactListService.manageCampaignContacts(data).subscribe({
         next: (response: any) => {
           if (response.status == 1) {

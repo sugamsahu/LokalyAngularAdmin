@@ -103,8 +103,8 @@ export class subscriptionAddComponent implements OnInit {
   subscriptionEndDateString: string;
   allowForEdit = 0;
   startDateData: any;
-  enableEndDate: boolean = false;
-  enableStartDate: boolean = false;
+  enableEndDate = false;
+  enableStartDate = false;
   style_obj_subsciption_add: any;
   sessionConfig: any;
 
@@ -201,7 +201,7 @@ export class subscriptionAddComponent implements OnInit {
           this.EditsubscriptionDetails.subscription_fees
         );
       }
-      var endDateData = moment(this.EditsubscriptionDetails.subscription_enddate, this.DateFormateFromServerSide()).toDate()
+      const endDateData = moment(this.EditsubscriptionDetails.subscription_enddate, this.DateFormateFromServerSide()).toDate()
       this.store_subscription.controls["subscription_enddate"].setValue(new Date(endDateData));
       this.store_subscription.controls['subscription_duration'].setValue(
         this.subscriptionDurationList.find((x) => x.id === this.EditsubscriptionDetails.subscription_duration).id
@@ -323,7 +323,7 @@ export class subscriptionAddComponent implements OnInit {
       }
     }
     if (this.sellerid != undefined) {
-      var AddSubscriptionData = {
+      const AddSubscriptionData = {
         user_id: parseInt(this.sellerid),
         subscription_id: this.store_subscription.value.subscription,
         subscription_startdate: moment(
@@ -396,7 +396,7 @@ export class subscriptionAddComponent implements OnInit {
           ).format(this.DateFormateFromServerSideOnlyDateReturn());
         }
         //date
-        var date = [];
+        const date = [];
         if (
           this.subscriptionStartDateString &&
           !this.subscriptionEndDateString
@@ -415,7 +415,7 @@ export class subscriptionAddComponent implements OnInit {
           this.subscriptionData.emit(date);
         }
         //other details
-        var details = [];
+        const details = [];
         if (this.store_subscription.value.subscription == 5) {
           details.push({
             nameID: this.store_subscription.value.pay_type,

@@ -29,7 +29,7 @@ import { SpinnerService } from "src/app/services/custom/spinner.service";
 import { AddressBookComponent } from "../../model/address-book/address-book.component";
 import { ToastrService } from "ngx-toastr";
 
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: "app-manage-customer-add",
@@ -127,7 +127,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.allow_alphanumeric_pincode = this.general_setting.allow_alphanumeric_pincode;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.isSuperAdmin = false;
     if (
@@ -199,13 +199,13 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         if (response.status == 1) {
           this.spinner.hide();
           this.country_list = [];
-          var commonCountry =
+          const commonCountry =
             this.general_setting.country != undefined
               ? this.general_setting.country.split(",")
               : null;
           if (commonCountry) {
             commonCountry.forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -214,7 +214,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
             });
           } else {
             this.main.country.split(",").forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -225,7 +225,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         }
         if (this.customerId == undefined) {
           if (this.isSuperAdmin) {
-            var country_code = this.general_setting?.country.split(',');
+            const country_code = this.general_setting?.country.split(',');
             this.formGroup.controls['country_id'].setValue(country_code[0]?.toString());
           } else {
             this.formGroup.controls['country_id'].setValue(this.seller_details?.country_id?.toString());
@@ -236,7 +236,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
       error: (error) => {
       },
       complete: () => {
-        ;
+        
       },
     });
   }
@@ -259,7 +259,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         error: (error) => {
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -276,7 +276,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
             this.area_list = [];
             this.city_list = response.data;
             if (!this.customerId && this.exist == 0 && this.setData) {
-              var cityID: any = this.city_list.filter((x: any) => (x.name).toLowerCase() == (this.setData.address).toLowerCase())[0];
+              const cityID: any = this.city_list.filter((x: any) => (x.name).toLowerCase() == (this.setData.address).toLowerCase())[0];
               if (cityID) {
                 this.formGroup.controls['city_id'].setValue(cityID.id);
                 if (this.formGroup.value.country_id == 101) {
@@ -295,7 +295,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         error: (error) => {
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -311,7 +311,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
             this.area_list = [];
             this.area_list = response.data;
             if (!this.customerId && this.exist == 0 && this.setData) {
-              var areaID: any = this.area_list.filter((x: any) => (x.name).toLowerCase() == (this.setData.area_name).toLowerCase())[0];
+              const areaID: any = this.area_list.filter((x: any) => (x.name).toLowerCase() == (this.setData.area_name).toLowerCase())[0];
               if (areaID) {
                 this.formGroup.controls['area_id'].setValue(areaID.id);
               } else {
@@ -323,7 +323,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         error: (error) => {
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -336,7 +336,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
             this.userLat = position.coords.latitude;
             this.userLong = position.coords.longitude;
 
-            var data: any
+            let data: any
             if (this.customerId) {
               this.userLat = this.latitude;
               this.userLong = this.longitude;
@@ -358,13 +358,13 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         },
         (error: any) => {
           if (!this.customerId) {
-            var data = {
+            const data = {
               lat: this.defaultLocationLat,
               lng: this.defaultLocationLong,
             };
             this.geocodePosition(data, 1);
           } else {
-            var mapData = {
+            const mapData = {
               lat: Number(this.latitude),
               lng: Number(this.longitude)
             };
@@ -379,7 +379,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
 
   getCustomerDetailsAdmin() {
     this.spinner.show();
-    var data: any = {};
+    const data: any = {};
     data.user_id = this.customerId;
     this.customerService.getStoreCustomerList(data, this.isSuperAdmin).subscribe({
       next: (response: any) => {
@@ -455,7 +455,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
 
   getCustomerDetails() {
     this.spinner.show();
-    var data = {};
+    let data = {};
     if (
       this.customerId ||
       (this.customer_User_Id != undefined && this.customer_User_Id != 0)
@@ -553,7 +553,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
   }
 
   editTimeSetLatitudeLongitude(lat, lng) {
-    var latLng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
+    const latLng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
     this.marker = new google.maps.Marker({
       map: this.map,
       position: latLng,
@@ -681,7 +681,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
     if (event.keyCode == 65 || event.keyCode == 67 || event.keyCode == 17) {
       return
     }
-    var data = {
+    const data = {
       store_id: this.seller_details ? this.seller_details.store_id : "0",
       phone: this.formGroup.value.phone,
     };
@@ -756,13 +756,13 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         this.loadformwithoutPhone();
       },
       complete: () => {
-        ;
+        
       },
     });
   }
 
   async getStoreKhataSettings() {
-    var data = { store_id: this.seller_details.store_id };
+    const data = { store_id: this.seller_details.store_id };
     await this.manageStoreService
       .getStoreKhataSettings(data)
       .subscribe({
@@ -776,7 +776,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
           // handle error
         },
         complete: () => {
-          ;
+          
         },
       });
   }
@@ -787,7 +787,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
     }
     if (label == 'cycle') {
       this.formGroup.controls['payment_cycle_number'].setValue(this.khataSetting.number);
-      var type = this.durationList.filter((x) => x.unit_id == this.khataSetting.unit_id)[0];
+      const type = this.durationList.filter((x) => x.unit_id == this.khataSetting.unit_id)[0];
       this.formGroup.controls['payment_cycle'].setValue(type.unit_id);
     }
   }
@@ -813,7 +813,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
   }
 
   viewAddress(): void { // Get default address of user
-    let profile: any = {
+    const profile: any = {
       user_id: this.customer_User_Id,
     }
     this.customerService.getUserAddress(profile).subscribe({
@@ -835,7 +835,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
 
   restrictNumeric(event: any) {
     if (!this.allow_alphanumeric_pincode) {
-      var charCode = event.keyCode;
+      const charCode = event.keyCode;
       if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
@@ -849,21 +849,21 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
   }
 
   initMap() {
-    let that = this;
+    const that = this;
     // The store's position is not always in the stored login data; fall back to the platform default.
     let lat = parseFloat(that.latitude), lng = parseFloat(that.longitude);
     if (!isFinite(lat) || !isFinite(lng)) {
       lat = that.defaultLocationLat;
       lng = that.defaultLocationLong;
     }
-    var latLng: any = new google.maps.LatLng(lat, lng);
-    var mapOptions: any = {
+    const latLng: any = new google.maps.LatLng(lat, lng);
+    const mapOptions: any = {
       zoom: 17,
       center: latLng,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
       draggable: true,
     };
-    var temp: any = document.getElementById('google-maps');
+    const temp: any = document.getElementById('google-maps');
     that.map = new google.maps.Map(temp, mapOptions);
     that.infoWindow = new google.maps.InfoWindow();
     that.marker = new google.maps.Marker({
@@ -883,14 +883,14 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
 
     // This page's search box is #search (wired up in autoComplete()); #pac-input only
     // exists on the store pages this code was copied from.
-    var input: any = document.getElementById('pac-input');
-    var autocomplete = input ? new google.maps.places.Autocomplete(input) : null;
+    const input: any = document.getElementById('pac-input');
+    const autocomplete = input ? new google.maps.places.Autocomplete(input) : null;
     if (autocomplete) autocomplete.bindTo('bounds', that.map);
-    var locationButton: any = document.getElementById('currentLocation');
+    const locationButton: any = document.getElementById('currentLocation');
     // Work while place changed and search other location
     if (autocomplete) google.maps.event.addListener(autocomplete, 'place_changed', function () {
       that.marker.setVisible(false);
-      var place = autocomplete.getPlace();
+      const place = autocomplete.getPlace();
       if (!place.geometry) {
         window.alert("No details available for input: '" + place.name + "'");
         return;
@@ -905,7 +905,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
       that.marker.setPosition(place.geometry.location);
       that.marker.setVisible(true);
 
-      var address = '';
+      let address = '';
       if (place.address_components) {
         address = [
           (place.address_components[0] &&
@@ -971,16 +971,16 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
    */
   autoComplete() {
     this.mapsAPILoader.load().then(() => {
-      let autocomplete = new google.maps.places.Autocomplete(
+      const autocomplete = new google.maps.places.Autocomplete(
         this.searchElementRef.nativeElement
       );
       autocomplete.addListener('place_changed', () => {
         this.ngZone.run(() => {
-          let place = autocomplete.getPlace();
+          const place = autocomplete.getPlace();
           if (place.geometry === undefined || place.geometry === null) {
             return;
           }
-          var data = {
+          const data = {
             lat: place.geometry.location.lat(),
             lng: place.geometry.location.lng(),
           };
@@ -1000,7 +1000,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
    */
   geocodePosition(pos?: any, isAllow?: any) {
     this.geocoder = new google.maps.Geocoder();
-    let that = this;
+    const that = this;
     this.geocoder.geocode(
       {
         latLng: pos,
@@ -1035,13 +1035,13 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
   }
 
   setAddress(element: any, isAllow: any) {
-    var address = element[0];
-    var formatted_address = '';
-    var country = '';
-    var zipcode = '';
-    var street_address = '';
-    var state = '';
-    var area = '';
+    const address = element[0];
+    let formatted_address = '';
+    let country = '';
+    let zipcode = '';
+    let street_address = '';
+    let state = '';
+    let area = '';
     address.address_components?.forEach((element: any) => {
       if (element.types[0] == 'landmark') {
         street_address = element.long_name;
@@ -1074,7 +1074,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
       state_name: state,
       area_name: area
     };
-    var countryFoundInList = this.country_list?.filter(
+    const countryFoundInList = this.country_list?.filter(
       (item: any) => item.name.toLowerCase() == country.toLowerCase()
     )[0];
     if (!this.customerId) { // for add address
@@ -1088,8 +1088,8 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
   * Load the form data when open first time
   */
   loadLocationData(data: any) {
-    var countryID: any = this.country_list.filter((x: any) => (x.name).toLowerCase() == (data.country).toLowerCase())[0];
-    var sateteID: any = this.state_list.filter((x: any) => (x.name).toLowerCase() == (data.state_name).toLowerCase())[0];
+    const countryID: any = this.country_list.filter((x: any) => (x.name).toLowerCase() == (data.country).toLowerCase())[0];
+    const sateteID: any = this.state_list.filter((x: any) => (x.name).toLowerCase() == (data.state_name).toLowerCase())[0];
     this.formGroup.controls['address'].setValue(data.house_address);
     this.formGroup.controls['address2'].setValue(data.street_add);
     this.formGroup.controls['country_id'].setValue(countryID.id);
@@ -1167,7 +1167,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         return;
       }
 
-      var fd = new FormData();
+      const fd = new FormData();
       fd.append("is_super_admin", this.isSuperAdmin ? '1' : '0');
       if (this.isSuperAdmin) {
         fd.append("customer_user_id", this.customer_User_Id == 0 ? '' : this.customer_User_Id);
@@ -1228,7 +1228,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
           this._snackbarService.error(error);
         },
         complete: () => {
-          ;
+          
         },
       });
     }

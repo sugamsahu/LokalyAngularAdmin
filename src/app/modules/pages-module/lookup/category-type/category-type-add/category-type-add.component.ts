@@ -58,9 +58,9 @@ export class CategoryTypeAddComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -101,7 +101,7 @@ export class CategoryTypeAddComponent implements OnInit, AfterViewInit {
   }
 
   async getCategoryTypeDetails() {
-    var data = {
+    const data = {
       parent_category_id: this.category_type_id,
     };
     await this.categoryTypeService.getById(data).subscribe({
@@ -235,7 +235,7 @@ export class CategoryTypeAddComponent implements OnInit, AfterViewInit {
         this.toastr.error(this.translate.instant('PLEASE_SELECT_CATEGORY_LOGO'));
         return;
       }
-      var fd = new FormData()
+      const fd = new FormData()
       if (this.category_type_id) {
         fd.append("parent_category_id", this.formGroup.value.parent_category_id)
       }

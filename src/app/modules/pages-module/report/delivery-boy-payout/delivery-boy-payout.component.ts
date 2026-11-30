@@ -20,8 +20,8 @@ import { CommonService } from 'src/app/services/common.service';
 export class DeliveryBoyPayoutComponent implements OnInit {
 
   main;
-  page: number = 1;
-  count: number = 0;
+  page = 1;
+  count = 0;
   deliveryBoyPayoutForm: UntypedFormGroup;
   sellerDetails = JSON.parse(localStorage.getItem("loginUserStore"));
   generalSetting: any = JSON.parse(localStorage.getItem('LoggedUserSettings'));
@@ -37,7 +37,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
   deliveryReportConsolidatedList: any = [];
   deliveryReportDetailedList: any = [];
   show_customer_details_to_store: boolean;
-  pageSize: number = 10;
+  pageSize = 10;
   helpDetails: any;
   language_id = localStorage.getItem("select_lan_id") || "1";
   show_price_same_font: any;
@@ -61,14 +61,14 @@ export class DeliveryBoyPayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
     this.show_price_same_font = this.generalSetting.show_price_same_font;
     this.amount_seperator = this.generalSetting?.amount_seperator;
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
     this.show_customer_details_to_store = this.generalSetting.show_customer_details_to_store == '1' ? true : false;
     this.loadForm();
@@ -132,8 +132,8 @@ export class DeliveryBoyPayoutComponent implements OnInit {
   }
 
   changeOrderStatus() {
-    var temp = [];
-    let len = this.deliveryBoyPayoutForm.value.order_status.length;
+    const temp = [];
+    const len = this.deliveryBoyPayoutForm.value.order_status.length;
     if (this.deliveryBoyPayoutForm.value.order_status[Number(len) - 1] == 0) {
       this.orderStatusList.filter((x) => x.value !== 0).forEach(el => {
         temp.push(el.value);
@@ -149,10 +149,10 @@ export class DeliveryBoyPayoutComponent implements OnInit {
     this.siService.getStoreList(data).subscribe({
       next: (response: any) => {
         if (response.status == 1) {
-          var stores = response.data.filter((item) => item.role_id == 2 && item.khata_user == 0);
+          const stores = response.data.filter((item) => item.role_id == 2 && item.khata_user == 0);
           stores.forEach(el => {
             if (el.role_id == 2) {
-              var data = { label: el.store_name + '(' + el.name + ')', value: el.store_id };
+              const data = { label: el.store_name + '(' + el.name + ')', value: el.store_id };
               this.storeList.push(data);
             }
           })
@@ -178,7 +178,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
   }
 
   async getDeliveryBoyList() {
-    var data: any = {};
+    const data: any = {};
 
     if (this.deliveryBoyPayoutForm.value.selectedStoreItem == 0) {
       data.store_id = this.main.LoggedUserStoreInfo.store_id;
@@ -191,7 +191,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           response.data.forEach(element => {
-            var data = {};
+            let data = {};
 
             if (element.role_id == 2) {
               data = { label: element.name + ' (Store Owner)', value: element.user_id };
@@ -224,7 +224,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
     this.deliveryReportConsolidatedList = [];
     this.deliveryReportDetailedList = [];
 
-    var data: any = {
+    const data: any = {
       from_date: moment(new Date(this.deliveryBoyPayoutForm.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.deliveryBoyPayoutForm.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       store_ids: this.deliveryBoyPayoutForm.value.selectedStoreItem,
@@ -244,7 +244,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
           this.deliveryReportConsolidatedList = response.data;
           this.deliveryReportConsolidatedList.forEach(el => {
             el.orders.forEach(order => {
-              var data: any = {};
+              const data: any = {};
               data.user_picture = el.user_picture;
               data.name = el.name;
               data.order_Date = order.transaction_date.split(' ')[0];
@@ -295,7 +295,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
 
   /** Export delivery boy payout report using service*/
   exportData() {
-    var data: any = {
+    const data: any = {
       from_date: moment(new Date(this.deliveryBoyPayoutForm.value.fromDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       to_date: moment(new Date(this.deliveryBoyPayoutForm.value.toDate)).format(this.DateFormateFromServerSideOnlyDateReturn()),
       store_ids: this.deliveryBoyPayoutForm.value.selectedStoreItem,
@@ -332,7 +332,7 @@ export class DeliveryBoyPayoutComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {

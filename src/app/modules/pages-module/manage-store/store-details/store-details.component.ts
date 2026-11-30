@@ -15,7 +15,7 @@ import { BannerService } from "src/app/services/configuration/banner.service";
 import { ReveiwRatingComponent } from "../../model/reveiw-rating/reveiw-rating.component";
 import { StoreSetupModelComponent } from "../../model/store-setup-model/store-setup-model.component";
 import { ToastrService } from "ngx-toastr";
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: 'app-store-details',
@@ -81,8 +81,8 @@ export class StoreDetailsComponent implements OnInit {
   store_detail: any;
   review_rating_module: any;
   show_review_rating: any;
-  skipShow: boolean = true;
-  error: boolean = false
+  skipShow = true;
+  error = false
 
   constructor(
     private toastr: ToastrService,
@@ -104,7 +104,7 @@ export class StoreDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.main = this.appComponent.main;
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
     } else if (this.seller_details.user_role_confirm == '0' && (!this.setup_steps || this.setup_steps<'1')) {
@@ -181,9 +181,9 @@ export class StoreDetailsComponent implements OnInit {
       return;
     }
 
-    let that = this;
-    var latLng = new google.maps.LatLng(that.latitude, that.longitude);
-    var mapOptions = {
+    const that = this;
+    const latLng = new google.maps.LatLng(that.latitude, that.longitude);
+    const mapOptions = {
       zoom: 17,
       center: latLng,
       mapTypeId: google.maps.MapTypeId.ROADMAP,
@@ -198,16 +198,16 @@ export class StoreDetailsComponent implements OnInit {
       draggable: true,
     });
 
-    var input = document.getElementById("pac-input");
-    var autocomplete = new google.maps.places.Autocomplete(input);
+    const input = document.getElementById("pac-input");
+    const autocomplete = new google.maps.places.Autocomplete(input);
     autocomplete.bindTo("bounds", that.map);
 
-    var locationButton = document.getElementById("currentLocation");
+    const locationButton = document.getElementById("currentLocation");
 
     //Work while place changed and search other location
     google.maps.event.addListener(autocomplete, "place_changed", function () {
       that.marker.setVisible(false);
-      var place = autocomplete.getPlace();
+      const place = autocomplete.getPlace();
       if (!place.geometry) {
         window.alert("No details available for input: '" + place.name + "'");
         return;
@@ -222,7 +222,7 @@ export class StoreDetailsComponent implements OnInit {
       that.marker.setPosition(place.geometry.location);
       that.marker.setVisible(true);
 
-      var address = "";
+      let address = "";
       if (place.address_components) {
         address = [
           (place.address_components[0] &&
@@ -246,7 +246,7 @@ export class StoreDetailsComponent implements OnInit {
         ].join(" ");
       }
 
-      var latLngString =
+      const latLngString =
         that.marker.getPosition().lat() +
         " , " +
         that.marker.getPosition().lng();
@@ -290,7 +290,7 @@ export class StoreDetailsComponent implements OnInit {
 
     //Newly added code for drag and dragend on map
     google.maps.event.addListener(that.map, "drag", function (event) {
-      var center = that.map.getCenter();
+      const center = that.map.getCenter();
       // Retrieve the latitude and longitude
       that.latitude = center.lat();
       that.longitude = center.lng();
@@ -300,7 +300,7 @@ export class StoreDetailsComponent implements OnInit {
 
     google.maps.event.addListener(that.map, "dragend", function () {
       // Get the updated center position of the map
-      var center = that.map.getCenter();
+      const center = that.map.getCenter();
 
       // Retrieve the latitude and longitude
       that.latitude = center.lat();
@@ -315,7 +315,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   geocodePosition(pos?) {
-    let that = this;
+    const that = this;
     this.geocoder.geocode(
       {
         latLng: pos,
@@ -328,7 +328,7 @@ export class StoreDetailsComponent implements OnInit {
           that.marker.formatted_address =
             "Cannot determine address at this location.";
         }
-        var latLngString =
+        const latLngString =
           that.marker.getPosition().lat() +
           " , " +
           that.marker.getPosition().lng();
@@ -349,7 +349,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   editTimeSetLatitudeLongitude(lat, lng) {
-    var latLng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
+    const latLng = new google.maps.LatLng(parseFloat(lat), parseFloat(lng));
     this.marker = new google.maps.Marker({
       map: this.map,
       position: latLng,
@@ -451,7 +451,7 @@ export class StoreDetailsComponent implements OnInit {
 
   uploadPicture = function (uploadType) {
     this.imageUploadType = uploadType;
-    var fileInput;
+    let fileInput;
     if (this.imageUploadType == "userPicture") {
       fileInput = document.getElementById("userUploadFile");
     } else if (this.imageUploadType == "filename") {
@@ -480,7 +480,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   async focusfn() {
-    var data = {
+    const data = {
       phone: this.store_detail_mgmt.value.phone,
     };
     await this.storeservice.checkSeller(data).subscribe({
@@ -496,7 +496,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   shareUrl(sellerDetail) {
-    var Url = this.general_setting.website_url;
+    const Url = this.general_setting.website_url;
     this.UrL = Url + "/store/" + sellerDetail.store_slug + "/" + sellerDetail.store_id;
     this.whatsappURL =
       "https://api.whatsapp.com/send/?phone&text=" + this.UrL + "&app_absent=0";
@@ -517,7 +517,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   async editStore() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       checkConfirm: 1
     };
@@ -559,7 +559,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   getReviewRating() {
-    var data = {
+    const data = {
       store_id: this.seller_details.store_id,
       user_id: "0",
       business_hours: "0",
@@ -583,13 +583,13 @@ export class StoreDetailsComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          var commonCountry =
+          const commonCountry =
             this.general_setting.country != undefined
               ? this.general_setting.country.split(",")
               : null;
           if (commonCountry) {
             commonCountry.forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -598,7 +598,7 @@ export class StoreDetailsComponent implements OnInit {
             });
           } else {
             this.main.country.split(",").forEach((country) => {
-              var objCountry = response.data.filter((s) =>
+              const objCountry = response.data.filter((s) =>
                 s.id.includes(country.toString())
               );
               if (objCountry) {
@@ -752,7 +752,7 @@ export class StoreDetailsComponent implements OnInit {
       });
       return;
     }
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append('user_id', this.main.LoggedUserInfo.user_id);
     fd.append('store_id', this.seller_details.store_id);
     fd.append('contact_number', this.store_detail_mgmt.value.phone);
@@ -780,7 +780,7 @@ export class StoreDetailsComponent implements OnInit {
     }
     fd.append('city_id', this.store_detail_mgmt.value.city_id);
     fd.append('zipcode', this.store_detail_mgmt.value.zipcode);
-    var data = fd;
+    const data = fd;
     if (this.sellerid == undefined) {
       this.finalsubmit(data, 'add');
     } else {
@@ -811,7 +811,7 @@ export class StoreDetailsComponent implements OnInit {
 
   restrictNumeric(event: any) {
     if (!this.allow_alphanumeric_pincode) {
-      var charCode = event.keyCode;
+      const charCode = event.keyCode;
       if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
@@ -844,7 +844,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   getHelpDetails(): void {
-    let data: any = {
+    const data: any = {
       language_id: this.language_id
     };
     if (this.main.LoggedUserInfo.role_id == 1) {
@@ -871,7 +871,7 @@ export class StoreDetailsComponent implements OnInit {
   }
 
   validateDecimal(event: any) {
-    var charCode = event.keyCode;
+    const charCode = event.keyCode;
     if ((charCode < 48 || charCode > 57)) {
       event.preventDefault();
     }

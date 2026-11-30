@@ -53,9 +53,9 @@ export class WholesaleappAddComponent implements OnInit {
 
 
   ngOnInit(): void {
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -98,7 +98,7 @@ export class WholesaleappAddComponent implements OnInit {
   }
 
   async getWholesaleAppData() {
-    var data = {
+    const data = {
       customer_business_id: this.customer_business_id,
     };
     await this.wholesaleappService.getById(data).subscribe({

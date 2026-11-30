@@ -90,9 +90,9 @@ export class ReasonMasterAddComponent implements OnInit, AfterViewInit {
     if (this.stock_mgmt == 1) {
       this.orderStatusList.push({ label: 'Stock Damage', value: '6' })
     }
-    var session = this.appComponent.sessionConfig();
+    const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
-    var superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
+    const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (!superAdmin) {
       this.router.navigate(['/dashboard']);
     }
@@ -106,7 +106,7 @@ export class ReasonMasterAddComponent implements OnInit, AfterViewInit {
   }
 
   orderTypeChanged() {
-    var temp = []
+    const temp = []
     if (this.formGroup.value.allSelected == true) {
       this.ordertypeList.forEach(element => {
         temp.push(element.value)
@@ -120,7 +120,7 @@ export class ReasonMasterAddComponent implements OnInit, AfterViewInit {
   roleFromEdit = [];
   async getData() {
 
-    let data = {
+    const data = {
       reason_id: this.reason_id,
     };
     await this.reasonMasterservice.get(data).subscribe({
@@ -168,7 +168,7 @@ export class ReasonMasterAddComponent implements OnInit, AfterViewInit {
       },
       complete: () => {
         this.RoleChange();
-        ;
+        
       },
     });
   }
@@ -197,7 +197,7 @@ export class ReasonMasterAddComponent implements OnInit, AfterViewInit {
   }
 
   userRole = UserRoles;
-  myRoles: string = '';
+  myRoles = '';
   RoleChange() {
     // Initialize myRoles as an empty string
     this.myRoles = '';
@@ -249,8 +249,8 @@ export class ReasonMasterAddComponent implements OnInit, AfterViewInit {
       });
     } else {
       let data: any;
-      var formValue = this.formGroup.value
-      var reasonType = formValue.reason_type
+      const formValue = this.formGroup.value
+      const reasonType = formValue.reason_type
 
 
       if (reasonType == 1 || reasonType == 2 || reasonType == 3 || reasonType == 4 || reasonType == 5 || reasonType == 7) {
