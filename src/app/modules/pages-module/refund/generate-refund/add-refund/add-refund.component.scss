@@ -9,7 +9,7 @@
   -ms-flex: 1;
   flex: 1;
   padding-left: 15px;
-  border-left: 1px solid #ddd;
+  border-left: 1px solid var(--lk-gray-250);
 }
 
 .add-refund-order-number {
@@ -56,7 +56,7 @@ $border-light: rgba(#ffffff, 0.2);
 }
 
 .table-responsive .table tr th {
-  background: #e8e8e8;
+  background: var(--lk-gray-150);
   font-weight: bold;
 }
 

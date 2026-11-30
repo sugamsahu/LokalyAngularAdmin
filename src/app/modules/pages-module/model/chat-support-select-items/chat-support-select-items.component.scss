@@ -18,8 +18,8 @@
     a,
     &:hover,
     &:focus {
-      color: #fff !important;
-      background-color: #080808;
+      color: var(--lk-white) !important;
+      background-color: var(--lk-gray-950);
     }
   }
 }

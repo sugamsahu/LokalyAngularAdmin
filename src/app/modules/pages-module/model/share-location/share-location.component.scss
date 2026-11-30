@@ -2,13 +2,13 @@
     .form-control{
         border-radius: 0;
         border: none;
-        border-color: #000 !important;
+        border-color: var(--lk-black) !important;
         border-bottom: 1px solid;
         box-shadow: none !important;
         color: #7c7c7c;
         background-color: transparent;
         padding: 5px 0px;
-        color: #000;
+        color: var(--lk-black);
         height: 45px;
     }
     .btn{

@@ -1,0 +1,71 @@
+// Design tokens: the colours, gradients, fonts, corner radii and shadows the
+// admin panel uses, as CSS variables. Use these instead of writing hex values
+// or font names in component styles.
+//
+// The values match what the screens use today. Near-identical greys are kept
+// separate for now; merging them changes how screens look, so that is done
+// screen by screen.
+
+:root {
+  // Brand. The platform settings set these at start-up (app.component.ts), so
+  // each platform can have its own colours; the values here are the fallbacks.
+  --lk-brand: var(--css_button_business_default, #24c9fc);
+  --lk-brand-contrast: var(--css_button_business_font, #ffffff);
+  --lk-brand-soft: var(--css_button_business_alternative, #aedeff);
+  // The default brand blue, written as a fixed value in some screens. These
+  // places don't follow the platform's brand colour.
+  --lk-blue-fixed: #24c9fc;
+
+  // Neutrals, lightest to darkest.
+  --lk-white: #ffffff;
+  --lk-gray-50: #f7f7f7;
+  --lk-gray-75: #f0f3f4; // page background (slightly blue)
+  --lk-gray-100: #ededed;
+  --lk-gray-150: #e8e8e8;
+  --lk-gray-175: #e4e4e4;
+  --lk-gray-200: #e0e0e0;
+  --lk-gray-225: #dee2e6; // Bootstrap's border grey
+  --lk-gray-250: #dddddd;
+  --lk-gray-300: #cccccc;
+  --lk-gray-500: #999999;
+  --lk-gray-700: #555555;
+  --lk-gray-750: #495057; // Bootstrap's input text
+  --lk-gray-850: #2f383d; // sidebar
+  --lk-gray-950: #080808;
+  --lk-black: #000000;
+  --lk-navy: #253443; // card and section headers
+
+  // Accents.
+  --lk-orange: #f7931e; // active menu item
+  --lk-green: #39a935;
+  --lk-red: #ac232a;
+  --lk-yellow: #ffcd3e;
+
+  // Dashboard and order-count cards.
+  --lk-gradient-yellow: linear-gradient(to top, #f7b132, #f8b931, #f8c131, #f8ca31, #f7d232);
+  --lk-gradient-blue: linear-gradient(to top, #249afc, #00a7ff, #00b3ff, #00befe, #24c9fc);
+  --lk-gradient-green: linear-gradient(to top, #8baa37, #8fb138, #94b73a, #98be3b, #9cc53d);
+  --lk-gradient-red: linear-gradient(to top, #fe6665, #ff7164, #ff7b63, #ff8564, #fe8f65);
+
+  // Fonts (the Celias faces are declared in styles.scss).
+  --lk-font: "Celias-light";
+  --lk-font-regular: "Celias";
+  --lk-font-medium: "Celias-medium";
+  --lk-font-bold: "Celias-Bold";
+
+  // Corner radius and shadows (the Argon theme's values).
+  --lk-radius-sm: 0.25rem;
+  --lk-radius: 0.375rem;
+  --lk-radius-lg: 0.5rem;
+  --lk-shadow-sm: 0 0 0.5rem rgba(136, 152, 170, 0.075);
+  --lk-shadow: 0 0 2rem 0 rgba(136, 152, 170, 0.15);
+  --lk-shadow-lg: 0 0 3rem rgba(136, 152, 170, 0.175);
+
+  // Spacing scale, for new and refreshed screens.
+  --lk-space-1: 4px;
+  --lk-space-2: 8px;
+  --lk-space-3: 12px;
+  --lk-space-4: 16px;
+  --lk-space-5: 24px;
+  --lk-space-6: 32px;
+}

@@ -5,7 +5,7 @@
   padding: 10px 0px 10px 10px;
   border-radius: 5px;
   background: white;
-  border: 1px #cccccc solid;
+  border: 1px var(--lk-gray-300) solid;
 
   & .tag-item {
     line-height: 20px;
@@ -41,7 +41,7 @@
   padding: 4px 0px 5px 3px;
   border-radius: 5px;
   background: white;
-  border: 1px #cccccc solid;
+  border: 1px var(--lk-gray-300) solid;
 
   & .tag-item {
     line-height: 20px;
@@ -178,8 +178,8 @@
 }
 
 .inactive-tab {
-  background-color: #f0f3f4;
-  border-top: 3px solid #f0f3f4;
+  background-color: var(--lk-gray-75);
+  border-top: 3px solid var(--lk-gray-75);
 }
 
 .f-22px {

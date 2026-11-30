@@ -1,6 +1,6 @@
 .orphan-profile-item {
     padding: 10px 0px 10px 0px;
-    box-shadow: 0px 1px 1px 2px #cccccc;
+    box-shadow: 0px 1px 1px 2px var(--lk-gray-300);
     opacity: 1.0;
     color: #2c2c2c;
     display: block;
@@ -33,8 +33,8 @@
     line-height: 40px;
     text-align: center;
     border-radius: 50%;
-    border: solid 1px #e8e8e8;
-    background: #fff;
+    border: solid 1px var(--lk-gray-150);
+    background: var(--lk-white);
     margin-right: 20px;
 }
 
@@ -51,8 +51,8 @@
     line-height: 40px;
     text-align: center;
     border-radius: 50%;
-    border: solid 1px #e8e8e8;
-    background: #fff;
+    border: solid 1px var(--lk-gray-150);
+    background: var(--lk-white);
     margin-right: 20px;
 }
 
@@ -75,8 +75,8 @@
     line-height: 40px;
     text-align: center;
     border-radius: 50%;
-    border: solid 1px #e8e8e8;
-    background: #fff;
+    border: solid 1px var(--lk-gray-150);
+    background: var(--lk-white);
     margin-right: 20px;
 }
 

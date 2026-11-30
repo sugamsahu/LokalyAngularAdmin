@@ -37,7 +37,7 @@ select.form-control.variants {
 }
 
 .hmpage-most-pop-pbox {
-    border: 1px solid #f0f3f4;
+    border: 1px solid var(--lk-gray-75);
     cursor: pointer;
 }
 
@@ -59,7 +59,7 @@ b.hmpage-most-pop-pbox {
 
 // item thumb image
 .itemThemb {
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--lk-gray-200);
     border-radius: 50%;
     overflow: hidden;
     margin: 10px auto 0 auto;

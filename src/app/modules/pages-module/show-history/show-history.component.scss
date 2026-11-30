@@ -67,11 +67,11 @@
 }
 
 #ask-lokaly .colorforbackground {
-    background-color: #F7F7F7;
+    background-color: var(--lk-gray-50);
 }
 
 #ask-lokaly .colorforbackground {
-    background-color: #F7F7F7;
+    background-color: var(--lk-gray-50);
 }
 
 #ask-lokaly .col-btn-pos {
@@ -85,7 +85,7 @@
 
 // svg classes
 #ask-lokaly .cls-1 {
-    fill: #FFCD3E !important;
+    fill: var(--lk-yellow) !important;
 }
 
 #ask-lokaly .cls-2 {
@@ -150,7 +150,7 @@
 
 
 #ask-lokaly .show-history {
-    background-color: #ffcd3e;
+    background-color: var(--lk-yellow);
     border-radius: 6px;
 }
 
@@ -200,7 +200,7 @@
     width: 100px;
     /* Adjust the width as needed */
     background-color: white;
-    border: 1px solid #ccc;
+    border: 1px solid var(--lk-gray-300);
     border-radius: 4px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     padding: 0;

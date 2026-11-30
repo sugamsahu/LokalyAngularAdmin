@@ -28,7 +28,7 @@
 
 // chat screen css
 .chat-screen {
-    background-color: #fff;
+    background-color: var(--lk-white);
     padding-bottom: 15px;
     position: relative;
 }
@@ -88,7 +88,7 @@
 .chat-screen .people-list .media {
     -ms-flex-align: center;
     align-items: center;
-    background-color: #fff;
+    background-color: var(--lk-white);
     border-radius: 7.2px;
     padding-bottom: 15px;
     padding-top: 15px;
@@ -104,7 +104,7 @@
 .chat-screen .people-list .profile-pic {
     height: 70px;
     width: 70px;
-    background-color: #fff;
+    background-color: var(--lk-white);
     border: 1px solid #35424B;
     border-radius: 7.2px;
     position: relative;
@@ -124,7 +124,7 @@
 }
 
 .chat-screen .people-list h5 {
-    font-family: 'celias';
+    font-family: var(--lk-font-regular);
     font-size: 12px;
     margin-bottom: 0px;
     color: #808080;
@@ -132,19 +132,19 @@
 
 
 .chat-screen .people-list .location {
-    font-family: 'celias';
+    font-family: var(--lk-font-regular);
     font-size: 12px;
-    color: #000000;
+    color: var(--lk-black);
     margin-bottom: 0px;
 }
 
 .chat-screen .chat {
     margin-top: 20px;
     width: calc(100% - 15px);
-    background: #F7F7F7;
+    background: var(--lk-gray-50);
     border-top-right-radius: 5px;
     border-bottom-right-radius: 5px;
-    color: #000000;
+    color: var(--lk-black);
     border-radius: 7.2px;
     border: 1px solid #E6E6E6;
     overflow: hidden;
@@ -165,7 +165,7 @@
 .chat-screen .chat .profile-pic {
     height: 40px;
     width: 40px;
-    background-color: #fff;
+    background-color: var(--lk-white);
     border: 1px solid #35424B;
     border-radius: 5px;
     position: relative;
@@ -186,9 +186,9 @@
 }
 
 .chat-screen .chat .chat-header .chat-about {
-    color: #000000;
+    color: var(--lk-black);
     font-size: 20px;
-    font-family: 'Celias-Medium';
+    font-family: var(--lk-font-medium);
     display: -ms-flexbox;
     display: flex;
     -ms-flex-align: center;
@@ -272,12 +272,12 @@
 }
 
 .chat-screen .chat .chat-history .message {
-    color: #000000;
+    color: var(--lk-black);
     padding: 10px 15px;
     font-size: 15px;
     border-radius: 7px;
     position: relative;
-    background-color: #fff;
+    background-color: var(--lk-white);
     box-shadow: 0 0 3px 0.5px rgb(0, 0, 0, .05);
 }
 
@@ -298,7 +298,7 @@
 }
 
 .chat-screen .chat .chat-listing li.sender .message:after {
-    border-right-color: #ffffff;
+    border-right-color: var(--lk-white);
     border-bottom-color: transparent;
     left: -10px;
 }
@@ -346,7 +346,7 @@
 }
 
 .chat-screen .message.message-seen path {
-    fill: #24c9fc;
+    fill: var(--lk-blue-fixed);
 }
 
 .chat-screen .msg-bottom {
@@ -363,7 +363,7 @@
 }
 
 .chat-screen .msg-bottom .form-inline {
-    background-color: #fff;
+    background-color: var(--lk-white);
     border-radius: 7.2px;
 }
 
@@ -753,7 +753,7 @@
     font-size: 12px;
     font-weight: bold;
     line-height: 1;
-    color: #fff;
+    color: var(--lk-white);
     text-align: center;
     white-space: nowrap;
     background-color: rgb(51, 185, 18);
@@ -773,7 +773,7 @@
     top: -4px;
     height: 20px;
     width: 20px;
-    color: #fff !important;
+    color: var(--lk-white) !important;
     right: 6px;
     padding: 5px 5px;
     border-radius: 50%;
@@ -952,7 +952,7 @@ img.emoji {
 }
 
 .emoji-items-wrap1 {
-    background: #ffffff;
+    background: var(--lk-white);
     padding: 5px 2px 5px 5px;
 }
 
@@ -1140,7 +1140,7 @@ img.emoji {
 
 .chat-screen .chat .chat-history .message h5 {
     font-size: 16px;
-    font-family: "Celias-medium";
+    font-family: var(--lk-font-medium);
 }
 
 .map-icon-chatbox i {

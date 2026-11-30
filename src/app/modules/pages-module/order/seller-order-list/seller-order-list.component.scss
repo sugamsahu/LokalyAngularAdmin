@@ -18,30 +18,30 @@
 }
 
 .theme-box .inner-row>[class*="col-"]:nth-child(1) .statics-box {
-    background-image: linear-gradient(to top, #f7b132, #f8b931, #f8c131, #f8ca31, #f7d232);
+    background-image: var(--lk-gradient-yellow);
 }
 
 .theme-box .inner-row>[class*="col-"]:nth-child(2) .statics-box {
-    background-image: linear-gradient(to top, #249afc, #00a7ff, #00b3ff, #00befe, #24c9fc);
+    background-image: var(--lk-gradient-blue);
 }
 
 .theme-box .inner-row>[class*="col-"]:nth-child(3) .statics-box {
-    background-image: linear-gradient(to top, #8baa37, #8fb138, #94b73a, #98be3b, #9cc53d);
+    background-image: var(--lk-gradient-green);
 }
 
 .theme-box .inner-row>[class*="col-"]:nth-child(4) .statics-box {
-    background-image: linear-gradient(to top, #fe6665, #ff7164, #ff7b63, #ff8564, #fe8f65);
+    background-image: var(--lk-gradient-red);
 }
 
 .theme-box .statics-box h3 {
-    color: #fff;
+    color: var(--lk-white);
     margin-top: 0px;
     margin-bottom: 0px;
 }
 
 
 .theme-box .statics-box {
-    color: #fff;
+    color: var(--lk-white);
     padding: 15px 20px;
     z-index: 1;
 }
@@ -51,7 +51,7 @@
 }
 
 .theme-box .statics-box h2 {
-    color: #fff;
+    color: var(--lk-white);
 }
 
 .theme-box .icon-bg {
@@ -144,7 +144,7 @@ ngb-panel {
 
 .show-date-time-map {
     font-size: 24px;
-    font-family: 'Celias-bold';
+    font-family: var(--lk-font-bold);
 }
 
 .show-date-type {
@@ -223,7 +223,7 @@ ngb-panel {
     justify-content: space-between;
     padding: 10px 20px;
     padding-bottom: 0px;
-    background: #f7f7f7;
+    background: var(--lk-gray-50);
 }
 
 .frame-wrapper {
@@ -360,7 +360,7 @@ ngb-panel {
 }
 
 .filter-dropdown-order-main a {
-    color: #000;
+    color: var(--lk-black);
     text-decoration: none;
 }
 
@@ -393,7 +393,7 @@ ngb-panel {
 }
 
 .color-black{
-    color: #000 !important;
+    color: var(--lk-black) !important;
 }
 
 .filter-line-icon span {
@@ -412,7 +412,7 @@ ngb-panel {
         display: block;
     }
     .theme-box .statics-box {
-        color: #fff;
+        color: var(--lk-white);
         padding: 5px 10px;
         z-index: 0;
     }
@@ -571,7 +571,7 @@ ngb-panel {
         width: 0px;
         height: 15%;
         cursor: ew-resize;
-        background-color: #fff;
+        background-color: var(--lk-white);
     }
 
     ::ng-deep .map-view-order-details app-seller-process-order .card.shadow .panel-body {

@@ -4,8 +4,8 @@
         li{
             list-style: none;
             label{
-                color: #000;
-                font-family: 'Celias';
+                color: var(--lk-black);
+                font-family: var(--lk-font-regular);
                 font-weight: 800;
                 margin-top: 10px;
             }
@@ -36,8 +36,8 @@
     .payment-details-model-top-right{
         h4{
             font-size: 16px;
-            font-family: Celias-Medium;
-            color: #000;
+            font-family: var(--lk-font-medium);
+            color: var(--lk-black);
             margin-bottom: 5px;
             cursor: pointer;
             img{
@@ -48,13 +48,13 @@
         }
         h5{
             font-size: 13px;
-            color: #000;
-            font-family: Celias;
+            color: var(--lk-black);
+            font-family: var(--lk-font-regular);
             margin-bottom: 5px;
         }
         h6{
             font-size: 13px;
-            font-family: Celias;
+            font-family: var(--lk-font-regular);
             margin-bottom: 0;
         }
     }

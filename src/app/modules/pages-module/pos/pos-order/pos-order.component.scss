@@ -34,7 +34,7 @@
 }
 
 .colorforbackground {
-    background-color: #F7F7F7;
+    background-color: var(--lk-gray-50);
 }
 
 .collapseButton {
@@ -48,7 +48,7 @@
 
 // svg classes
 .cls-1 {
-    fill: #FFCD3E !important;
+    fill: var(--lk-yellow) !important;
 }
 
 .cls-2 {
@@ -142,13 +142,13 @@
 .scrolling-table {
     max-height: 100%;
     overflow-y: auto;
-    background-color: #F7F7F7;
+    background-color: var(--lk-gray-50);
 }
 
 
 .scrolling-table td {
     border-top: none !important;
-    color: #000;
+    color: var(--lk-black);
 }
 
 .item-list-sidebar .list-items td {
@@ -190,7 +190,7 @@
 
 .total-pricing-table {
     width: 100%;
-    color: #000;
+    color: var(--lk-black);
 }
 
 .tip-top {
@@ -199,7 +199,7 @@
 
 .digit-display {
     font-weight: bold;
-    font-family: Celias-medium;
+    font-family: var(--lk-font-medium);
 }
 
 .offer:hover {
@@ -210,7 +210,7 @@
 .after-apply-wt {
     padding-right: 3%;
     font-weight: bold;
-    font-family: Celias-medium;
+    font-family: var(--lk-font-medium);
     color: #39a935
 }
 
@@ -246,7 +246,7 @@
 
 ::ng-deep .mat-tab-label-active,
 .cdk-mouse-focused {
-    background-color: #ededed;
+    background-color: var(--lk-gray-100);
 }
 
 .scrl {
@@ -561,8 +561,8 @@ body {
     position: relative;
     left: -3px;
     top: 12%;
-    border: 1px solid #ccc;
-    box-shadow: 0 0 1px #ccc;
+    border: 1px solid var(--lk-gray-300);
+    box-shadow: 0 0 1px var(--lk-gray-300);
     border-radius: 50%;
     height: 100px;
     width: 100px;
@@ -684,7 +684,7 @@ body {
             position: absolute;
             background-color: red;
             background: red;
-            color: #fff;
+            color: var(--lk-white);
             padding: 2px 4px;
             bottom: 20px;
             z-index: 9;
@@ -716,7 +716,7 @@ body {
 
         .item-rating-top-box {
             background: #00602B;
-            color: #fff;
+            color: var(--lk-white);
             display: inline-flex;
             position: absolute;
             top: 10px;
@@ -725,8 +725,8 @@ body {
             border-radius: 0px 5px 5px 0px;
 
             svg {
-                color: #fff;
-                fill: #fff;
+                color: var(--lk-white);
+                fill: var(--lk-white);
                 margin-right: 5px;
                 width: 11px;
                 height: 11px;
@@ -795,7 +795,7 @@ body {
         }
 
         h5 {
-            color: #ac232a;
+            color: var(--lk-red);
             font-size: 13px;
             font-weight: 500;
             margin-bottom: 5px;

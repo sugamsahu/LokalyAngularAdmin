@@ -1,5 +1,5 @@
 .bg-demo-video-layer {
-  background: #000;
+  background: var(--lk-black);
   width: 100%;
   height: 100%;
   z-index: 9999;
@@ -32,7 +32,7 @@ td.table-br-left {
   padding: 10px 0px 10px 10px;
   border-radius: 5px;
   background: white;
-  border: 1px #cccccc solid;
+  border: 1px var(--lk-gray-300) solid;
 
   & .tag-item {
     line-height: 20px;
@@ -68,7 +68,7 @@ td.table-br-left {
   padding: 4px 0px 5px 3px;
   border-radius: 5px;
   background: white;
-  border: 1px #cccccc solid;
+  border: 1px var(--lk-gray-300) solid;
 
   & .tag-item {
     line-height: 20px;
@@ -141,7 +141,7 @@ td.table-br-left {
   border-right: 40px solid transparent;
 
   i {
-    color: #fff;
+    color: var(--lk-white);
     font-size: 22px;
     position: absolute;
     left: 3px;

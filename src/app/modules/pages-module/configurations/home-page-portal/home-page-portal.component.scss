@@ -1,6 +1,6 @@
 // .selectedPurchaseIcon {
-//     background-color: #24c9fc;
-//     color: #fff;
+//     background-color: var(--lk-blue-fixed);
+//     color: var(--lk-white);
 //     border-radius: 50%;
 //     top: -5px;
 //     right: -15px;
@@ -62,7 +62,7 @@ input::-webkit-inner-spin-button {
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.5;
-    color: #495057;
+    color: var(--lk-gray-750);
     border: 1px solid #ced4da;
     border-radius: .25rem;
 }

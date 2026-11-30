@@ -5,7 +5,7 @@
 }
 
 #common-config .accordion-item {
-  background-color: #fff;
+  background-color: var(--lk-white);
   border: 0px solid rgba(0, 0, 0, .125) !important;
   box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.25) !important
 }
@@ -27,7 +27,7 @@
   padding: 4px 0px 5px 3px;
   border-radius: 5px;
   background: white;
-  border: 1px #cccccc solid;
+  border: 1px var(--lk-gray-300) solid;
 
   & .tag-item {
     line-height: 20px;
@@ -125,7 +125,7 @@
   padding: 10px 0px 10px 10px;
   border-radius: 5px;
   background: white;
-  border: 1px #cccccc solid;
+  border: 1px var(--lk-gray-300) solid;
 
   & .tag-item {
     line-height: 20px;

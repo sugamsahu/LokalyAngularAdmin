@@ -8,7 +8,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #fff;
+  background: var(--lk-white);
 }
 
 /* Handle */
@@ -23,7 +23,7 @@
 
 // navigation bar css
 .navbar {
-  background-color: #2f383d !important;
+  background-color: var(--lk-gray-850) !important;
   color: white;
 }
 
@@ -45,7 +45,7 @@
 .nav-link:hover,
 .nav-link:focus,
 .nav-link:active {
-  color: #f7931e !important;
+  color: var(--lk-orange) !important;
 }
 
 .down-arrow {
@@ -61,7 +61,7 @@
   top: 12px;
   padding: 0;
   text-align: center;
-  color: #ffffff;
+  color: var(--lk-white);
   transition: transform 0.2s linear;
 
 }
@@ -72,7 +72,7 @@
 
 .navbar-nav .nav-item .active>a,
 .nav-item-child .nav-item.active a {
-  color: #fff !important;
+  color: var(--lk-white) !important;
 }
 
 .navbar .navbar-nav>li>div>.nav-link {
@@ -162,12 +162,12 @@
 
 @media (max-width:767px) {
   .navbar-collapse {
-    background-color: #2f383d !important;
+    background-color: var(--lk-gray-850) !important;
     color: white;
   }
 
   .navbar-collapse .navbar-toggler span {
-    background: #fff !important;
+    background: var(--lk-white) !important;
   }
 
   .navbar-brand {

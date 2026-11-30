@@ -1,7 +1,7 @@
 ::ng-deep #cke_editor1.cke_inner.cke_contents iframe html body p {
-  font-family: "Celias-light" !important;
+  font-family: var(--lk-font) !important;
 }
 
 ::ng-deep p {
-  font-family: "Celias-light";
+  font-family: var(--lk-font);
 }

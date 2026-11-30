@@ -32,7 +32,7 @@
             position: absolute;
             background-color: red;
             background: red;
-            color: #fff;
+            color: var(--lk-white);
             padding: 2px 4px;
             bottom: 20px;
             z-index: 9;
@@ -118,7 +118,7 @@
         }
 
         h5 {
-            color: #ac232a;
+            color: var(--lk-red);
             font-size: 13px;
             font-weight: 500;
             margin-bottom: 5px;

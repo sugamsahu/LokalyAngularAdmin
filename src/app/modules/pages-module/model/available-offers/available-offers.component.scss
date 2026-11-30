@@ -16,7 +16,7 @@
 // discount offer css
 .discount-offers {
     margin: 25px 0px;
-    border: 1px solid #f0f3f4;
+    border: 1px solid var(--lk-gray-75);
     padding: 10px;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .details {
-    color: #f7931e;
+    color: var(--lk-orange);
 }
 
 .details:hover {

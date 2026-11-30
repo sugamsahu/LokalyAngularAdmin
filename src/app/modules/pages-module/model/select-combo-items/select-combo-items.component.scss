@@ -32,12 +32,12 @@
 }
 
 .selectedItem {
-    border-color: #24c9fc !important;
+    border-color: var(--lk-blue-fixed) !important;
 }
 
 .selectedPurchaseIcon {
-    background-color: #24c9fc;
-    color: #fff;
+    background-color: var(--lk-blue-fixed);
+    color: var(--lk-white);
     border-radius: 50%;
     top: -5px;
     right: -5px;
@@ -52,7 +52,7 @@
 .sr-no {
     height: 40px;
     width: 40px;
-    color: #fff;
+    color: var(--lk-white);
     border-radius: 50%;
     background-color: #b5aeae;
     flex: 0 0 40px;
@@ -107,8 +107,8 @@
         a,
         &:hover,
         &:focus {
-            color: #fff !important;
-            background-color: #080808;
+            color: var(--lk-white) !important;
+            background-color: var(--lk-gray-950);
         }
     }
 }
@@ -116,7 +116,7 @@
 .itemThemb {
     width: 150px;
     height: 150px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--lk-gray-200);
     border-radius: 50%;
     overflow: hidden;
     margin: 10px auto 0 auto;
@@ -162,7 +162,7 @@
 }
 
 .hmpage-most-pop-pbox {
-    border: 1px solid #f0f3f4;
+    border: 1px solid var(--lk-gray-75);
     cursor: pointer;
 }
 

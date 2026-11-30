@@ -1,7 +1,7 @@
 .category-list {
   width: 500px;
   max-width: 100%;
-  border: solid 1px #ccc;
+  border: solid 1px var(--lk-gray-300);
   min-height: 500px;
   display: block;
   background: white;
@@ -84,8 +84,8 @@
   }
   border-radius: 5px;
   width: 94%;
-  background: #ccc;
-  border: dotted 3px #999;
+  background: var(--lk-gray-300);
+  border: dotted 3px var(--lk-gray-500);
   min-height: 37px;
   margin-top: 11px;
   padding: 5px 9px;
@@ -93,7 +93,7 @@
 }
 
 .notActive{
-  background-color: #ccc;
+  background-color: var(--lk-gray-300);
 }
 
 .panel-title {

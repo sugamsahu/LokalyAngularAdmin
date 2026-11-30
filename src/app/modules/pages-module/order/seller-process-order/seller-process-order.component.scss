@@ -18,7 +18,7 @@
     -ms-flex: 1;
     flex: 1;
     padding-left: 15px;
-    border-left: 1px solid #ddd;
+    border-left: 1px solid var(--lk-gray-250);
 }
 
 .profile-media .profile-box {
@@ -33,9 +33,9 @@
     width: 120px;
     height: 120px;
     display: inline-block;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--lk-gray-200);
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: var(--lk-white);
 }
 
 .profile-media .profile-box img {
@@ -99,7 +99,7 @@
 }
 
 tfoot tr {
-    background: #e8e8e8;
+    background: var(--lk-gray-150);
 }
 
 ul {
@@ -115,7 +115,7 @@ li {
 .item-thumb-order {
     width: 30px;
     height: 30px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--lk-gray-200);
     border-radius: 50%;
     overflow: hidden;
     margin: 0px auto 0 auto;
@@ -157,8 +157,8 @@ mat-icon {
 }
 
 .process-order-item-table .table-responsive::-webkit-scrollbar-thumb {
-    background-color: #ccc;
-    border: 2px solid #ccc;
+    background-color: var(--lk-gray-300);
+    border: 2px solid var(--lk-gray-300);
 }
 
 .stock-less {

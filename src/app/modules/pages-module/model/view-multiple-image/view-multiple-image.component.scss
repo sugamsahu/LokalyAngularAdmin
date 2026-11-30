@@ -14,11 +14,11 @@ ngb-carousel .wrapper>img {
 }
 
 ::ng-deep i.fa.fa-angle-left {
-  color: #000000 !important;
+  color: var(--lk-black) !important;
 }
 
 ::ng-deep i.fa.fa-angle-right{
-  color: #000000 !important;
+  color: var(--lk-black) !important;
 }
 .btn-primary {
   color: var(--css_button_business_font)!important;

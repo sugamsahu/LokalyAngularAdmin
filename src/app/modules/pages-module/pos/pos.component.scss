@@ -22,9 +22,9 @@
     width: 120px;
     height: 120px;
     display: inline-block;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--lk-gray-200);
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: var(--lk-white);
 }
 
 .profile-media .profile-box img {
@@ -76,7 +76,7 @@
 }
 
 .itemThemb {
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--lk-gray-200);
     border-radius: 50%;
     overflow: hidden;
     margin: 10px auto 0 auto;
@@ -110,7 +110,7 @@ select.form-control.variants {
 }
 
 .hmpage-most-pop-pbox {
-    border: 1px solid #f0f3f4;
+    border: 1px solid var(--lk-gray-75);
     cursor: pointer;
 }
 

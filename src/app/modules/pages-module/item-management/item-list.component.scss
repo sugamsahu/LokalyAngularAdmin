@@ -202,8 +202,8 @@
   position: relative;
   left: -3px;
   top: 12%;
-  border: 1px solid #ccc;
-  box-shadow: 0 0 1px #ccc;
+  border: 1px solid var(--lk-gray-300);
+  box-shadow: 0 0 1px var(--lk-gray-300);
   border-radius: 50%;
   height: 100px;
   width: 100px;
@@ -305,7 +305,7 @@
 
 ::ng-deep .mat-tab-label-active,
 .cdk-mouse-focused {
-  background-color: #ededed;
+  background-color: var(--lk-gray-100);
 }
 
 .subcat-slid {
@@ -766,7 +766,7 @@ body {
       position: absolute;
       background-color: red;
       background: red;
-      color: #fff;
+      color: var(--lk-white);
       padding: 2px 4px;
       bottom: 20px;
       z-index: 9;
@@ -798,7 +798,7 @@ body {
 
     .item-rating-top-box {
       background: #00602B;
-      color: #fff;
+      color: var(--lk-white);
       display: inline-flex;
       position: absolute;
       top: 10px;
@@ -807,8 +807,8 @@ body {
       border-radius: 0px 5px 5px 0px;
 
       svg {
-        color: #fff;
-        fill: #fff;
+        color: var(--lk-white);
+        fill: var(--lk-white);
         margin-right: 5px;
         width: 11px;
         height: 11px;
@@ -866,7 +866,7 @@ body {
     }
 
     h5 {
-      color: #ac232a;
+      color: var(--lk-red);
       font-size: 13px;
       font-weight: 500;
       margin-bottom: 5px;

@@ -40,7 +40,7 @@
     .ofr-rtng{
         margin-left: 5px;
         font-weight: 600;
-        font-family: 'Celias';
+        font-family: var(--lk-font-regular);
     }
 }
 .modal-header .alt-rating{
@@ -56,7 +56,7 @@
     .ofr-rtng{
         margin-left: 5px;
         font-weight: 600;
-        font-family: 'Celias';
+        font-family: var(--lk-font-regular);
     }
 }
 .customer-review-top{
@@ -70,7 +70,7 @@
     h5{
         font-size: 13px;
         margin-bottom: 0px;
-        font-family: "Celias-medium";
+        font-family: var(--lk-font-medium);
         font-weight: 500;
     }
     h6{
@@ -91,7 +91,7 @@
         .ofr-rtng{
             margin-left: 5px;
             font-weight: 600;
-            font-family: 'Celias';
+            font-family: var(--lk-font-regular);
         }
     }
     .alt-rating{
@@ -107,7 +107,7 @@
         .ofr-rtng{
             margin-left: 5px;
             font-weight: 600;
-            font-family: 'Celias';
+            font-family: var(--lk-font-regular);
         }
     }
 }
@@ -122,7 +122,7 @@
 
 .modal-body .empty-review{
     font-size: 16px;
-    font-family: celias-bold;
+    font-family: var(--lk-font-bold);
     text-align: center !important;
     display: flex;
     align-items: center;

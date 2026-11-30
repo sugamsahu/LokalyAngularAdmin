@@ -34,7 +34,7 @@
 }
 
 .navbar-nav .profile-id a {
-    font-family: "Celias";
+    font-family: var(--lk-font-regular);
     font-size: 14px;
     line-height: 1.4;
     padding: 5px 10px !important;
@@ -64,7 +64,7 @@
     top: -4px;
     height: 20px;
     width: 20px;
-    color: #fff !important;
+    color: var(--lk-white) !important;
     right: -4px;
     border-radius: 50%;
     background-color: red;
@@ -103,7 +103,7 @@
 }
 
 .profile-id>a::after {
-    border: solid #000;
+    border: solid var(--lk-black);
     border-width: 0 1px 1px 0;
     display: inline-block;
     padding: 3px;

@@ -1,3 +1,6 @@
+// Design tokens (colours, fonts, radii, shadows): src/theme/_tokens.scss
+@import "theme/tokens";
+
 /* The Syncfusion material theme is included once, through the "styles" list in angular.json. */
 /* You can add global styles to this file, and also import other style files */
 
@@ -131,22 +134,22 @@
 
 // common font css start
 .celias-regular {
-  font-family: "Celias";
+  font-family: var(--lk-font-regular);
   font-weight: normal;
 }
 
 .celias-medium {
-  font-family: "Celias-Medium";
+  font-family: var(--lk-font-medium);
   font-weight: 500;
 }
 
 .Celias-bold {
-  font-family: "Celias-Bold";
+  font-family: var(--lk-font-bold);
   font-weight: bold;
 }
 
 .Celias-light {
-  font-family: "Celias-Light";
+  font-family: var(--lk-font);
   font-weight: 300;
 }
 
@@ -222,35 +225,35 @@ html {
   position: relative;
 }
 body {
-  font-family: "Celias-light" !important;
+  font-family: var(--lk-font) !important;
   min-height: 100%;
 }
 .mat-tab-label, .mat-tab-link{
-  font-family: "Celias-Bold" !important;
+  font-family: var(--lk-font-bold) !important;
 }
 .mat-body, .mat-body-1, .mat-typography .mat-body, .mat-typography .mat-body-1{
-  font-family: "Celias" !important;
+  font-family: var(--lk-font-regular) !important;
 }
 .mat-typography{
-  font-family: "Celias-light" !important;
+  font-family: var(--lk-font) !important;
 }
 .mat-h3, .mat-subheading-2, .mat-typography .mat-h3, .mat-typography .mat-subheading-2, .mat-typography h3{
-  font-family: "Celias" !important;
+  font-family: var(--lk-font-regular) !important;
 }
 .mat-h2, .mat-title, .mat-typography .mat-h2, .mat-typography .mat-title, .mat-typography h2{
-  font-family: "Celias-Bold" !important;
+  font-family: var(--lk-font-bold) !important;
 }
 .mat-h1, .mat-headline, .mat-typography .mat-h1, .mat-typography .mat-headline, .mat-typography h1{
-  font-family: "Celias-Medium" !important;
+  font-family: var(--lk-font-medium) !important;
 }
 .mat-h4, .mat-subheading-1, .mat-typography .mat-h4, .mat-typography .mat-subheading-1, .mat-typography h4, .mat-option{
-  font-family: "Celias-light" !important;
+  font-family: var(--lk-font) !important;
 }
 // .mat-option{
-//   font-family: "Celias-light" !important;
+//   font-family: var(--lk-font) !important;
 // }
 .mat-h5, .mat-typography .mat-h5, .mat-typography h5{
-  font-family: "Celias-light" !important;
+  font-family: var(--lk-font) !important;
   font-size: 14px;
 }
 .main-content {
@@ -310,7 +313,7 @@ body {
 
 .panel-title {
   font-size: 18px;
-  color: #2f383d;
+  color: var(--lk-gray-850);
   font-weight: 500;
 }
 
@@ -447,7 +450,7 @@ ngb-modal-backdrop {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #fff;
+  background: var(--lk-white);
 }
 
 /* Handle */
@@ -472,7 +475,7 @@ ngb-modal-backdrop {
   padding: 50px 0;
   top: 0;
   left: 0;
-  background: #f0f3f4;
+  background: var(--lk-gray-75);
   background-size: cover;
   will-change: transform;
   background-image: url(./assets/img/5.jpg);
@@ -612,9 +615,9 @@ label.custom-radio>span {
     display: none;
     position: absolute;
     font-size: 32px;
-    background: #ffffff;
+    background: var(--lk-white);
     cursor: pointer;
-    color: #f7931e;
+    color: var(--lk-orange);
     top: -11px;
     right: -11px;
     height: 26px;
@@ -729,7 +732,7 @@ ng-select.ng-select.ng-select-multiple {
 }
 
 .table thead th {
-  background: #e8e8e8;
+  background: var(--lk-gray-150);
   font-weight: 500;
   vertical-align: middle;
 }
@@ -759,13 +762,13 @@ body {
 }
 
 .descending {
-  background: #e8e8e8 url(./assets/icons/descending_icon.svg) no-repeat !important;
+  background: var(--lk-gray-150) url(./assets/icons/descending_icon.svg) no-repeat !important;
   background-position: right center !important;
   background-size: 22px !important;
 }
 
 .aescending {
-  background: #e8e8e8 url(./assets/icons/ascending_icon.svg) no-repeat !important;
+  background: var(--lk-gray-150) url(./assets/icons/ascending_icon.svg) no-repeat !important;
   background-position: right center !important;
   background-size: 22px !important;
 }
@@ -1304,7 +1307,7 @@ span.mb-0.text-sm {
   font-size: 1rem;
   color: #212529;
   text-align: left;
-  background-color: #fff;
+  background-color: var(--lk-white);
   border: 0;
   border-radius: 0;
   border-top-left-radius: calc(0.25rem - 1px);
@@ -1376,7 +1379,7 @@ span.mb-0.text-sm {
 
 @media (max-width: 767px) {
   .humbergar {
-    background-color: #fff !important;
+    background-color: var(--lk-white) !important;
   }
 
   body .dashboard-new-mobile-class,
@@ -1393,7 +1396,7 @@ span.mb-0.text-sm {
 
   .humbergar::after,
   .humbergar::before {
-    background-color: #fff !important;
+    background-color: var(--lk-white) !important;
   }
 
   .cdk-global-overlay-wrapper .cdk-overlay-pane {
@@ -1449,21 +1452,21 @@ span.mb-0.text-sm {
   }
 
   .mobile-sidebar-top-new .ng-select .ng-select-container {
-    color: #fff !important;
+    color: var(--lk-white) !important;
     background-color: transparent !important;
     border: 1px solid transparent !important;
   }
 
   .mobile-sidebar-top-new .ng-select .ng-arrow-wrapper:hover .ng-arrow {
-    border-top-color: #fff !important;
+    border-top-color: var(--lk-white) !important;
   }
 
   .mobile-sidebar-top-new .ng-select .ng-arrow-wrapper .ng-arrow {
-    border-color: #fff transparent transparent;
+    border-color: var(--lk-white) transparent transparent;
   }
 
   .mobile-sidebar-top-new .ng-select.ng-select-opened>.ng-select-container .ng-arrow {
-    border-color: transparent transparent #fff !important;
+    border-color: transparent transparent var(--lk-white) !important;
   }
 
   body .common-card-mobile-space {
@@ -1518,8 +1521,8 @@ span.mb-0.text-sm {
   }
 
   .table-responsive::-webkit-scrollbar-thumb {
-    background-color: #000000;
-    border: 2px solid #555555;
+    background-color: var(--lk-black);
+    border: 2px solid var(--lk-gray-700);
   }
 
   .desc-details table th,

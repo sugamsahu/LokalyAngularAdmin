@@ -13,7 +13,7 @@
     -ms-flex: 1;
     flex: 1;
     padding-left: 15px;
-    border-left: 1px solid #ddd;
+    border-left: 1px solid var(--lk-gray-250);
 }
 
 
@@ -29,9 +29,9 @@
     width: 120px;
     height: 120px;
     display: inline-block;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--lk-gray-200);
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: var(--lk-white);
 }
 
 .profile-media .profile-box img {
