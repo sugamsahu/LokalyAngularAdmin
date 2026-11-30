@@ -120,3 +120,82 @@ body {
 .header.bg-gradient-danger {
   background: transparent !important;
 }
+
+// Order status badges: <span class="lk-status" [attr.data-status]="item.order_status">.
+// Status numbers come from the API (orderDetailService: 1 Pending ... 11 Completed).
+.lk-status {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--lk-status-progress-text);
+  background-color: var(--lk-status-progress-bg);
+}
+.lk-status[data-status="1"] {
+  color: var(--lk-status-waiting-text);
+  background-color: var(--lk-status-waiting-bg);
+}
+.lk-status[data-status="5"],
+.lk-status[data-status="11"] {
+  color: var(--lk-status-done-text);
+  background-color: var(--lk-status-done-bg);
+}
+.lk-status[data-status="6"],
+.lk-status[data-status="7"] {
+  color: var(--lk-status-problem-text);
+  background-color: var(--lk-status-problem-bg);
+}
+.lk-status[data-status="8"] {
+  color: var(--lk-status-cancelled-text);
+  background-color: var(--lk-status-cancelled-bg);
+}
+
+// Row action icons (view, edit, print, ...): grey until hovered, so the list
+// itself stands out. They are coloured SVG images, hence the filter.
+.list-action-image {
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+a:hover > .list-action-image,
+.list-action-image:hover {
+  filter: none;
+  opacity: 1;
+}
+// The order history action is an inline SVG rather than an image.
+.order-history svg {
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+.order-history:hover svg {
+  filter: none;
+  opacity: 1;
+}
+
+// Fields with an icon (login, search boxes): one outlined box around icon and
+// input, like the other fields.
+.input-group-alternative {
+  border: 1px solid var(--lk-line-strong);
+  border-radius: var(--lk-radius-md);
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-group-alternative .form-control,
+.input-group-alternative .input-group-text {
+  border: 0;
+  box-shadow: none;
+}
+.input-group-alternative:focus-within {
+  border-color: var(--lk-brand);
+  box-shadow: var(--lk-focus-ring);
+}
+
+// Login card: the inner panel has the brand's light colour as background;
+// round it with the card so the corners stay rounded.
+.body-bg-login .card-body {
+  border-radius: inherit;
+}

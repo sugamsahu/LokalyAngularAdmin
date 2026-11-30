@@ -468,7 +468,7 @@
                       </td>
                       <td class="text-wrap">
                         <span>{{ item.delivery_type_val }}</span><br />
-                        <span>{{ item.order_status_val }}</span>
+                        <span class="lk-status" [attr.data-status]="item.order_status">{{ item.order_status_val }}</span>
                       </td>
                       <td class="text-center text-wrap">
                         {{ item.zipcode }}

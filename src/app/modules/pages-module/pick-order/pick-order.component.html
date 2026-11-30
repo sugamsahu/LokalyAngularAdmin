@@ -282,7 +282,7 @@
                     <span>{{ item.delivery_type_val }}</span>
                   </td>
                   <td class="">
-                    <span>{{ item.order_status_val }}</span>
+                    <span class="lk-status" [attr.data-status]="item.order_status">{{ item.order_status_val }}</span>
                   </td>
                   <td class="">
                     {{ item.order_packed_percentage }}

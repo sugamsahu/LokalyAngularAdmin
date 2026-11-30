@@ -320,10 +320,17 @@ export class AppComponent {
           this.main.LoggedUserInfo = loginUser ? JSON.parse(loginUser) : [];
           this.main.LoggedUserStoreInfo = localStorage.getItem("loginUserStore");
           this.GetPlatFormSetting();
+          // Brand colours from the platform settings; an empty setting falls back
+          // to the built-in default, so buttons never end up without a colour.
+          const colourOr = (value: any, fallback: string) =>
+            value != null && String(value).trim() !== "" ? value : fallback;
+          const brandColour = colourOr(response.data.css_button_business_default, "#24C9FC");
+          const brandFont = colourOr(response.data.css_button_business_font, "#ffffff");
+          const brandAlternative = colourOr(response.data.css_button_business_alternative, "#AEDEFF");
           this.styleObj = {
-            "--css_button_business_default": response.data.css_button_business_default,
-            "--css_button_business_font": response.data.css_button_business_font,
-            "--css_button_business_alternative": response.data.css_button_business_alternative,
+            "--css_button_business_default": brandColour,
+            "--css_button_business_font": brandFont,
+            "--css_button_business_alternative": brandAlternative,
             "--default_rating_color_code_text": response.data.default_rating_color_code_text,
             "--default_rating_color_code_bg": response.data.default_rating_color_code_bg,
             "--alternate_color_code_text": response.data.alternate_color_code_text,
@@ -345,8 +352,8 @@ export class AppComponent {
           $("#LoginPageLogoSideMenu").attr("src", response.data.logo);
           this.main.DateFormate = response.data.date_format_web;
 
-          document.documentElement.style.setProperty('--some-var', response.data.css_button_business_default);
-          document.documentElement.style.setProperty('--font', response.data.css_button_business_font);
+          document.documentElement.style.setProperty('--some-var', brandColour);
+          document.documentElement.style.setProperty('--font', brandFont);
 
           //   .bg-gradient-danger {
           //     background: linear-gradient(87deg, #f5365c 0, #f56036 100%) !important;
@@ -360,85 +367,85 @@ export class AppComponent {
 
           $(
             "<style>button.fc-dayGridMonth-button.fc-button.fc-button-primary.fc-button-active { background-color: " +
-            response.data.css_button_business_default +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandColour +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>button.fc-timeGridWeek-button.fc-button.fc-button-primary.fc-button-active { background-color: " +
-            response.data.css_button_business_default +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandColour +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>button.fc-timeGridDay-button.fc-button.fc-button-primary.fc-button-active { background-color: " +
-            response.data.css_button_business_default +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandColour +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>button.fc-next-button.fc-button.fc-button-primary { background-color: " +
-            response.data.css_button_business_default +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandColour +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>button.fc-today-button.fc-button.fc-button-primary { background-color: " +
-            response.data.css_button_business_default +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandColour +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>button.fc-prev-button.fc-button.fc-button-primary { background-color: " +
-            response.data.css_button_business_default +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandColour +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>.fc .fc-button-primary { background-color: " +
-            response.data.css_button_business_alternative +
-            " !important; color:" + response.data?.css_button_business_font + "!important;border:none!important }</style>"
+            brandAlternative +
+            " !important; color:" + brandFont + "!important;border:none!important }</style>"
           ).appendTo("body");
           $(
             "<style>.header.bg-gradient-danger { background: linear-gradient(87deg," +
-            response.data.css_button_business_default +
+            brandColour +
             " 0," +
-            response.data.css_button_business_alternative +
+            brandAlternative +
             " 100%)!important;}</style>"
           ).appendTo("body");
           $(
             "<style>.top-nav { background: linear-gradient(87deg," +
-            response.data.css_button_business_default +
+            brandColour +
             " 0," +
-            response.data.css_button_business_alternative +
+            brandAlternative +
             " 100%)!important;}</style>"
           ).appendTo("body");
           $(
             "<style>.sa-confirm-button-container .confirm { color: " +
-            response.data?.css_button_business_font +
+            brandFont +
             " !important;background-color: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important;border-color: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important; }</style>"
           ).appendTo("body");
           $(".globleSVGColorButtonChnage svg path").css({
-            fill: response.data?.css_button_business_font,
+            fill: brandFont,
           });
           $(
             "<style>.nav.nav-tabs > li.active > a { border-top: 2px solid " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important;}</style>"
           ).appendTo("body");
           $(
             "<style>.nav-tabs .nav-link.active { border-top: 2px solid " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important;}</style>"
           ).appendTo("body");
           $(
             "<style>li.current.ng-star-inserted { background-color: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important;}</style>"
           ).appendTo("body");
           $(
             "<style>button.accordion-button.ng-star-inserted { background-color: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important;border-color: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important; }</style>"
           ).appendTo("body");
           $(".defaultRatingColor svg path").css({
@@ -456,10 +463,10 @@ export class AppComponent {
 
           $(
             "<style>.ngx-slider-selection {background: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important; }" +
             ".ngx-slider-pointer {background-color: " +
-            response.data.css_button_business_default +
+            brandColour +
             " !important; }" +
             "</style>"
           ).appendTo("body");
