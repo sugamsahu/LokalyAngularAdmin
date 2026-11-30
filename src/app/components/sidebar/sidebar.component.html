@@ -1,14 +1,15 @@
-<nav class="navbar navbar-expand-md navbar-vertical navbar-light" id="sidenav-main" style="z-index: 1030;">
+<nav class="navbar navbar-expand-md navbar-vertical navbar-light" id="sidenav-main" style="z-index: 1030;"
+  [class.show]="menuState.open$ | async">
   <div class="container-fluid">
     <!-- Toggler -->
-    <button class="navbar-toggler test" type="button" (click)="isCollapsed = false;dtectChanges()"
-      aria-controls="sidenav-collapse-main">
+    <button class="navbar-toggler test" type="button" (click)="isCollapsed = !isCollapsed"
+      aria-controls="sidenav-collapse-main" [attr.aria-expanded]="!isCollapsed" aria-label="Menu">
       <div class="humbergar"></div>
     </button>
 
     <!-- Brand -->
     <a class="navbar-brand">
-      <img id="LoginPageLogoSideMenu" src="assets/icons/logo.svg" class="navbar-brand-img" alt="..." />
+      <img id="LoginPageLogoSideMenu" [src]="logoSrc" class="navbar-brand-img" alt="Logo" />
     </a>
     <!-- User -->
     <ul class="mobile-sidebar-top-new nav align-items-center d-md-none">
@@ -28,11 +29,11 @@
         <div class="row">
           <div class="col-6 collapse-brand">
             <a class="navbar-brand">
-              <img id="LoginPageLogoSideMenu" src="assets/icons/logo.svg" class="navbar-brand-img" alt="..." />
+              <img id="LoginPageLogoSideMenu" [src]="logoSrc" class="navbar-brand-img" alt="Logo" />
             </a>
           </div>
           <div class="col-6 collapse-close">
-            <button type="button" class="navbar-toggler" (click)="isCollapsed = !isCollapsed">
+            <button type="button" class="navbar-toggler" (click)="isCollapsed = true" aria-label="Close menu">
               <span></span>
               <span></span>
             </button>

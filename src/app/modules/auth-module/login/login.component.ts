@@ -12,6 +12,7 @@ import { ResetPasswordComponent } from "./reset-password/reset-password.componen
 import { MessagingService } from "src/app/push-notification-service/messaging-service";
 import { takeUntil } from 'rxjs/operators';
 import { SpinnerService } from "src/app/services/custom/spinner.service";
+import { MenuStateService } from "src/app/services/menu-state.service";
 import { ToastrService } from "ngx-toastr";
 @Component({
   selector: "app-login",
@@ -37,6 +38,7 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
+    private menuState: MenuStateService,
     private appComponent: AppComponent,
     private usersService: UsersService,
     private router: Router,
@@ -64,7 +66,7 @@ export class LoginComponent implements OnInit {
       history.pushState(null, '');
     });
 
-    $("body").removeClass("menu-open");
+    this.menuState.close();
     $("footer").hide();
     $(".main-content").css("padding-bottom", "0");
     $(".main-content").css("margin-top", "0");

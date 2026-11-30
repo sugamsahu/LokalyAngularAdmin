@@ -1537,8 +1537,10 @@ span.mb-0.text-sm {
     z-index: 9;
   }
 
+  // Height of the fixed top bar on phones (menu bar + store bar), so the
+  // page starts below it.
   .main-content-for-mobile-class {
-    margin-top: 119px;
+    margin-top: 131px;
     margin-bottom: 40px;
   }
 }

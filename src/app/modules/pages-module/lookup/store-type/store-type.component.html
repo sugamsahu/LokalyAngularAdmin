@@ -49,68 +49,70 @@
           </div>
         </div>
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th class="text-center">{{'IMAGE'|translate}}</th>
-              <th [ngClass]="
-                  sortKey == 'category_name'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('category_name')" class="pl-15px">
-                {{store_label+' '}}{{ "TYPE" | translate }}
-              </th>
-              <th>{{ "CATEGORY_LABEL" | translate }}</th>
-              <th *ngIf="is_display_is_eatery">{{ "EATERY_KEY" | translate }}</th>
-              <th *ngIf="is_display_whole_sale">{{ "WHOLESALE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of store_type_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>
-                <div class="item-thumb-order" style="border-radius:unset">
-                  <img class="item-image onScrl" alt="" [src]="item.category_big_icon">
-                </div>
-              </td>
-              <td class="pl-15px">
-                <span class="cursor-pointer" (click)="editStoreTypeDetail(item.category_id)">{{ item.category_name
-                  }}</span>
-              </td>
-              <td>
-                {{ item.category_label }}
-              </td>
-
-              <td *ngIf="is_display_is_eatery">
-                <span *ngIf="item.iseatery==1">{{"YES"| translate}}</span>
-                <span *ngIf="item.iseatery==0">{{"NO"| translate}}</span>
-              </td>
-
-              <td *ngIf="is_display_whole_sale">
-                <span *ngIf="item.is_whole_seller==1">{{"YES"| translate}}</span>
-                <span *ngIf="item.is_whole_seller==0">{{"NO"| translate}}</span>
-              </td>
-
-              <td class="text-center">
-                <span>
-                  <a (click)="editStoreTypeDetail(item.category_id)"><img class="list-action-image cursor-pointer"
-                      src="./assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="text-center">{{'IMAGE'|translate}}</th>
+                <th [ngClass]="
+                    sortKey == 'category_name'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('category_name')" class="pl-15px">
+                  {{store_label+' '}}{{ "TYPE" | translate }}
+                </th>
+                <th>{{ "CATEGORY_LABEL" | translate }}</th>
+                <th *ngIf="is_display_is_eatery">{{ "EATERY_KEY" | translate }}</th>
+                <th *ngIf="is_display_whole_sale">{{ "WHOLESALE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of store_type_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>
+                  <div class="item-thumb-order" style="border-radius:unset">
+                    <img class="item-image onScrl" alt="" [src]="item.category_big_icon">
+                  </div>
+                </td>
+                <td class="pl-15px">
+                  <span class="cursor-pointer" (click)="editStoreTypeDetail(item.category_id)">{{ item.category_name
+                    }}</span>
+                </td>
+                <td>
+                  {{ item.category_label }}
+                </td>
+  
+                <td *ngIf="is_display_is_eatery">
+                  <span *ngIf="item.iseatery==1">{{"YES"| translate}}</span>
+                  <span *ngIf="item.iseatery==0">{{"NO"| translate}}</span>
+                </td>
+  
+                <td *ngIf="is_display_whole_sale">
+                  <span *ngIf="item.is_whole_seller==1">{{"YES"| translate}}</span>
+                  <span *ngIf="item.is_whole_seller==0">{{"NO"| translate}}</span>
+                </td>
+  
+                <td class="text-center">
+                  <span>
+                    <a (click)="editStoreTypeDetail(item.category_id)"><img class="list-action-image cursor-pointer"
+                        src="./assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

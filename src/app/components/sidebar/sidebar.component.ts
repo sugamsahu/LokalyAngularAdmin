@@ -3,7 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   OnInit, OnDestroy } from "@angular/core";
-import { Router } from "@angular/router";
+import { NavigationEnd, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { AppComponent } from "src/app/app.component";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
@@ -21,6 +21,7 @@ import { CommonService } from "src/app/services/common.service";
 import { Subject, takeUntil } from "rxjs";
 import { NgEventBus } from "ng-event-bus";
 import { SpinnerService } from "src/app/services/custom/spinner.service";
+import { MenuStateService } from "src/app/services/menu-state.service";
 declare interface RouteInfo {
   path: string;
   title: string;
@@ -66,7 +67,10 @@ export var isCollapsed = "flase";
 export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   private destroy$ = new Subject();
   public menuItems: any[];
-  public isCollapsed = false; // the first router event sets it to false anyway; starting at true caused NG0100
+  // Phones only: whether the drop-down menu panel is closed. It starts closed
+  // and closes again after each page change.
+  public isCollapsed = true;
+  logoSrc = "assets/icons/logo.svg";
   main: any;
   subscriptionDetails = JSON.parse(localStorage.getItem("subscriptionDetails"));
   platformSetting = JSON.parse(localStorage.getItem("_platform_setting"));
@@ -151,7 +155,6 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
   savingItemList: any = [];
   selected_show_save_item: any;
   lngCodeWithId: any = [];
-  sidebar_open: any = false;
   is_view: boolean;
   view_management: boolean;
   selected_view_details: any;
@@ -170,7 +173,8 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     private commonService: CommonService,
     private cdr: ChangeDetectorRef,
     private eventBus: NgEventBus,
-    private spinner: SpinnerService
+    private spinner: SpinnerService,
+    public menuState: MenuStateService
   ) {
     this.translate.addLangs(["it", "en", "de"]);
     this.translate.setDefaultLang(localStorage.getItem("select_lan") || "en");
@@ -205,7 +209,8 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     this.stockManage = this.generalSetting.stock_mgmt;
     this.show_customer_details_to_store =
       this.generalSetting.show_customer_details_to_store;
-    $("#LoginPageLogoSideMenu").attr("src", this.generalSetting.logo);
+    // Platform logo, or the Lokaly logo when the setting is empty.
+    this.logoSrc = this.generalSetting?.logo || this.logoSrc;
     $(".copyright").children("p").text(this.generalSetting.footer_copyright);
     this.main = this.appComponent.main;
     const session = this.appComponent.sessionConfig();
@@ -2360,7 +2365,9 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     });
 
     this.router.events.pipe(takeUntil(this.destroy$)).subscribe((event) => {
-      this.isCollapsed = false;
+      if (event instanceof NavigationEnd) {
+        this.isCollapsed = true;
+      }
     });
     this.getLanguageList();
   }
@@ -2627,11 +2634,12 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     this.catId = "";
   }
 
-  sidebarCollapse(item: any) {
-    if (window.outerWidth < 700 && !item?.subMenu) {
-      setTimeout(() => {
-        $('.navbar-toggler').click();
-      }, 500);
+  // Phones: close the menu after picking a page (a heading that only opens
+  // its sub-menu keeps it open). Picking the page already shown doesn't
+  // navigate, so the page-change handler wouldn't close it.
+  sidebarCollapse(item?: any) {
+    if (!item?.subMenu?.length) {
+      this.isCollapsed = true;
     }
   }
   menuChange(menuItem, index, catId) {
@@ -2645,19 +2653,6 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
         "urlcategoryid" + this.main.LoggedUserStoreInfo.store_id.toString(),
         this.main.CryptoKey
       );
-    }
-  }
-
-  dtectChanges() {
-    this.sidebar_open = this.sidebar_open == false ? true : false;
-    localStorage.setItem('sidebarOpen', this.sidebar_open);
-    const temp: any = this.sidebar_open;
-    this.commonService.AClicked(temp);
-    this.eventBus.cast('onCollapse');
-    if (this.sidebar_open == true) {
-      $(".notification-icon-img").css("right", "0");
-    } else {
-      $(".notification-icon-img").css("right", "100px");
     }
   }
 

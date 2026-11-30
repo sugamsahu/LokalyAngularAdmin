@@ -17,6 +17,7 @@ import { CookieService } from "ngx-cookie-service";
 import { UserRoles } from "src/app/enums/user-roles";
 import { CommonService } from "src/app/services/common.service";
 import { ToastrService } from "ngx-toastr";
+import { MenuStateService } from "src/app/services/menu-state.service";
 
 @Component({
   selector: "app-navbar",
@@ -62,7 +63,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private eventBus: NgEventBus,
     private cookieService: CookieService,
-    public commonService: CommonService
+    public commonService: CommonService,
+    public menuState: MenuStateService
   ) {
     this.location = location;
     this.translate.setDefaultLang(localStorage.getItem("select_lan") || "en");
@@ -75,10 +77,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".notification-icon-img").css("right", "100px");
-    $(".navbar-toggler").click(function () {
-      $("#sidenav-main").toggleClass("show");
-      $("body").toggleClass("menu-open");
-    });
     this.listTitles = ROUTES.filter((listTitle) => listTitle);
     this.main = this.appComponent.main;
     this.PlatformSetting = JSON.parse(
@@ -122,12 +120,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
   }
 
+  // The menu button in the top bar (tablet and desktop).
   dtectChanges() {
-    this.sidebar_open = this.sidebar_open == false ? true : false;
-    localStorage.setItem('sidebarOpen', this.sidebar_open);
-    const temp: any = this.sidebar_open;
-    this.commonService.AClicked(temp);
-    this.eventBus.cast('onCollapse');
+    this.menuState.toggle();
+    this.sidebar_open = this.menuState.isOpen;
     if (this.sidebar_open == true) {
       $(".notification-icon-img").css("right", "0");
     } else {
@@ -145,7 +141,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
     localStorage.clear();
     this.router.navigate([`/auth/login`]);
-    $("body").removeClass("menu-open");
+    this.menuState.close();
     $("footer").hide();
     $(".main-content").css("padding-bottom", "0");
     if (this.isSuperAdmin == true) {

@@ -8,6 +8,7 @@ import { MomentDateAdapter } from "@angular/material-moment-adapter";
 import { AppComponent } from "src/app/app.component";
 import { Router } from '@angular/router';
 import { CommonService } from "src/app/services/common.service";
+import { MenuStateService } from "src/app/services/menu-state.service";
 import { UserRoles } from "src/app/enums/user-roles";
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 export const MY_FORMATS = {
@@ -44,6 +45,7 @@ export class PagesComponent implements OnInit {
   constructor(
     private appComponent: AppComponent,
     private router: Router,
+    private menuState: MenuStateService,
     public commonService: CommonService,
     library: FaIconLibrary
   ) {
@@ -67,7 +69,7 @@ export class PagesComponent implements OnInit {
     } else {
       localStorage.clear();
       this.router.navigate([`/auth/login`]);
-      $("body").removeClass("menu-open");
+      this.menuState.close();
       $("footer").hide();
       $(".main-content").css("padding-bottom", "0");
     }

@@ -194,6 +194,21 @@ a:hover > .list-action-image,
   box-shadow: var(--lk-focus-ring);
 }
 
+// Phones and tablets: tables wider than the screen scroll sideways inside their
+// card. A soft shadow on the edge that has more columns shows that it scrolls;
+// the white "local" layers move with the content and cover the shadow once
+// that edge is reached.
+@media (max-width: 991px) {
+  .table-responsive {
+    background:
+      linear-gradient(to right, var(--lk-surface) 30%, transparent) left center / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--lk-surface) 30%, transparent) right center / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(16, 24, 40, 0.14), transparent) left center / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(16, 24, 40, 0.14), transparent) right center / 14px 100% no-repeat scroll;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 // Login card: the inner panel has the brand's light colour as background;
 // round it with the card so the corners stay rounded.
 .body-bg-login .card-body {

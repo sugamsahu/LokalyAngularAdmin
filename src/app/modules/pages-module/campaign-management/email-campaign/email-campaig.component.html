@@ -43,46 +43,48 @@
           </div>
         </div>
         <!-- table data -->
-        <table class="table">
-          <thead>
-            <tr>
-              <th>{{ "NAME" | translate }}</th>
-              <th>{{ "CRITERIA" | translate }}</th>
-              <th class="text-center">{{ "SHCEDULAR" | translate }}</th>
-              <th>{{ "AREA" | translate }}</th>
-              <th>{{ "CITY" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of email_campaign_list
-                  | searchFilter : searchText
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>{{ item.campaign_name }}</td>
-              <td>{{ item.criteria }}</td>
-              <td class="text-center">
-                <span *ngIf="item.schedule == 0">{{ "NO" | translate }}</span><span *ngIf="item.schedule == 1">{{ "YES"
-                  | translate }}</span>
-              </td>
-              <td>{{ item.area_name }}</td>
-              <td>{{ item.city_name }}</td>
-              <td class="text-center">
-                <span>
-                  <a *ngIf="SellerFlagIndex != 5" (click)="editEmailDetails(item.campaign_id)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ "NAME" | translate }}</th>
+                <th>{{ "CRITERIA" | translate }}</th>
+                <th class="text-center">{{ "SHCEDULAR" | translate }}</th>
+                <th>{{ "AREA" | translate }}</th>
+                <th>{{ "CITY" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of email_campaign_list
+                    | searchFilter : searchText
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>{{ item.campaign_name }}</td>
+                <td>{{ item.criteria }}</td>
+                <td class="text-center">
+                  <span *ngIf="item.schedule == 0">{{ "NO" | translate }}</span><span *ngIf="item.schedule == 1">{{ "YES"
+                    | translate }}</span>
+                </td>
+                <td>{{ item.area_name }}</td>
+                <td>{{ item.city_name }}</td>
+                <td class="text-center">
+                  <span>
+                    <a *ngIf="SellerFlagIndex != 5" (click)="editEmailDetails(item.campaign_id)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

@@ -348,8 +348,11 @@ export class AppComponent {
             "LoggedUserSettings",
             JSON.stringify(response.data)
           );
-          $("#LoginPageLogo").attr("src", response.data.logo);
-          $("#LoginPageLogoSideMenu").attr("src", response.data.logo);
+          // Keep the built-in logos when the platform has no logo set.
+          if (response.data.logo) {
+            $("#LoginPageLogo").attr("src", response.data.logo);
+            $("#LoginPageLogoSideMenu").attr("src", response.data.logo);
+          }
           this.main.DateFormate = response.data.date_format_web;
 
           document.documentElement.style.setProperty('--some-var', brandColour);
