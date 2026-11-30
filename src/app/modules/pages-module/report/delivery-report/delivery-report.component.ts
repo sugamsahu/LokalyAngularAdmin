@@ -69,12 +69,12 @@ export class DeliveryReportComponent implements OnInit {
   ngOnInit(): void {
     this.show_price_same_font = this.generalSetting.show_price_same_font;
     this.amount_seperator = this.generalSetting?.amount_seperator;
+    this.loadForm();
     const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    this.loadForm();
     this.getStoreList();
     this.getHelpDetails();
   }

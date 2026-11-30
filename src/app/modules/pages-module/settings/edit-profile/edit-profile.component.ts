@@ -64,12 +64,12 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     const session = this.appComponent.sessionConfig();
     this.main.LoggedUserInfo = JSON.parse(session.getSessionLoginUser());
+    this.loadform();
     const superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (superAdmin) {
       this.router.navigate(['/dashboard']);
       return;
     }
-    this.loadform();
     this.getLanguageList();
     this.getDetails();
     this.getHelpDetails();

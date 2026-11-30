@@ -330,8 +330,8 @@ export class ItemConfigurationComponent implements OnInit {
     const data: any = {};
     this.commonConfigurationServices.itemConfiguaration(data).subscribe({
       next: (response: any) => {
-        if (response.status == 1) {
-          this.spinner.hide();
+        this.spinner.hide();
+        if (response.status == 1 && Array.isArray(response.data) && response.data.length > 0 && response.data[0]) {
           this.top_tier.top_sub_tier = [];
           this.bottom_tier.bottom_sub_tier = [];
           const dataArray = Object.keys(response.data[0]).map((key, index) => ({

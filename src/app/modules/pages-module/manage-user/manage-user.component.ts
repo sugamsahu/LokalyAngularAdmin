@@ -260,8 +260,8 @@ export class ManageUserComponent implements OnInit {
         this.userlist = this.userlist.filter((x) => x.value !== 6);
       }
     }
-    this.selectedstoremanager = this.userlist[0];
-    this.isstoremanager = this.userlist[0].value;
+    this.selectedstoremanager = this.userlist[0] || null;
+    this.isstoremanager = this.userlist[0]?.value ?? null;
     if (this.isstoremanager == 1) {
       this.roleid = 5;
     } else if (this.isstoremanager == 2) {
