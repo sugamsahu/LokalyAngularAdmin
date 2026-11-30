@@ -61,6 +61,22 @@
   --lk-shadow: 0 0 2rem 0 rgba(136, 152, 170, 0.15);
   --lk-shadow-lg: 0 0 3rem rgba(136, 152, 170, 0.175);
 
+  // Refreshed look (src/theme/components.scss): page, lines, text and focus.
+  --lk-page-bg: #f5f7fa;
+  --lk-surface: #ffffff;
+  --lk-surface-muted: #f8fafc; // table headers, disabled fields
+  --lk-line: #eaecf0; // dividers, card borders
+  --lk-line-strong: #d0d5dd; // field borders
+  --lk-text-strong: #101828;
+  --lk-text: #344054;
+  --lk-text-muted: #667085;
+  --lk-text-subtle: #98a2b3; // placeholders
+  --lk-focus-ring: 0 0 0 3px color-mix(in srgb, var(--lk-brand) 22%, transparent);
+  --lk-radius-md: 8px;
+  --lk-radius-card: 12px;
+  --lk-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.05);
+  --lk-shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.18);
+
   // Spacing scale, for new and refreshed screens.
   --lk-space-1: 4px;
   --lk-space-2: 8px;

@@ -1,0 +1,122 @@
+// Shared look for the building blocks every screen uses: page, cards, tables,
+// form fields, buttons, popups and empty states. Built on the design tokens
+// (_tokens.scss). Loaded last in angular.json, after the Argon theme and the
+// other libraries, so these rules win where they overlap.
+
+// The tokens themselves are loaded through styles.scss.
+
+body {
+  background-color: var(--lk-page-bg);
+  color: var(--lk-text);
+}
+
+// Cards
+.card {
+  border: 1px solid var(--lk-line);
+  border-radius: var(--lk-radius-card);
+}
+.card.shadow {
+  box-shadow: var(--lk-shadow-card) !important;
+}
+.card > .card-header {
+  background-color: var(--lk-surface);
+  border-bottom: 1px solid var(--lk-line) !important;
+  border-radius: var(--lk-radius-card) var(--lk-radius-card) 0 0;
+  padding: 16px 20px;
+}
+.panel-title {
+  color: var(--lk-text-strong);
+}
+
+// Tables
+.table {
+  color: var(--lk-text);
+}
+.table thead th {
+  background-color: var(--lk-surface-muted);
+  color: var(--lk-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  border-top: 0;
+  border-bottom: 1px solid var(--lk-line);
+  vertical-align: middle;
+}
+.table td {
+  border-top: 1px solid var(--lk-line);
+  vertical-align: middle;
+}
+.table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--lk-surface-muted) 70%, transparent);
+}
+
+// Form fields
+.form-control,
+.form-control-alternative {
+  background-color: var(--lk-surface);
+  border: 1px solid var(--lk-line-strong);
+  border-radius: var(--lk-radius-md);
+  box-shadow: none;
+  color: var(--lk-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.form-control::placeholder {
+  color: var(--lk-text-subtle);
+}
+.form-control:focus,
+.form-control-alternative:focus {
+  border-color: var(--lk-brand);
+  box-shadow: var(--lk-focus-ring);
+}
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: var(--lk-surface-muted);
+  color: var(--lk-text-muted);
+}
+.ng-select .ng-select-container {
+  border-color: var(--lk-line-strong);
+  border-radius: var(--lk-radius-md);
+}
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  border-color: var(--lk-brand);
+  box-shadow: var(--lk-focus-ring);
+}
+
+// Buttons
+.btn {
+  border-radius: var(--lk-radius-md);
+}
+.btn:focus,
+.btn.focus {
+  box-shadow: var(--lk-focus-ring);
+}
+
+// Popups
+.modal-backdrop.show {
+  background-color: var(--lk-text-strong);
+  opacity: 0.45;
+}
+.modal-content {
+  border: 0;
+  border-radius: var(--lk-radius-card);
+  box-shadow: var(--lk-shadow-pop);
+}
+.modal-header {
+  border-bottom: 1px solid var(--lk-line);
+}
+.modal-footer {
+  border-top: 1px solid var(--lk-line);
+}
+
+// Empty lists ("No record found")
+.no-record-found {
+  color: var(--lk-text-muted);
+  font-size: 0.95rem;
+  padding: 24px 0;
+}
+
+// The coloured strip behind the top of each page (Argon's red-orange
+// "bg-gradient-danger" header): removed for the cleaner look, so the page
+// background shows through.
+.header.bg-gradient-danger {
+  background: transparent !important;
+}

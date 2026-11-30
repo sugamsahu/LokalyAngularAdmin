@@ -49,7 +49,8 @@
 }
 
 .card-head {
-  background-color: var(--lk-navy);
+  background-color: var(--lk-surface);
+  border-bottom: 1px solid var(--lk-line);
   padding: 20px 15px;
 }
 
@@ -64,9 +65,9 @@
 }
 
 .theme-box {
-  border-radius: 5px;
+  border-radius: var(--lk-radius-card);
   overflow: hidden;
-  border: 0;
+  border: 1px solid var(--lk-line);
   margin-bottom: 25px;
   height: calc(100% - 25px);
 }
@@ -76,7 +77,8 @@
 }
 
 .theme-box .card-header {
-  background-color: var(--lk-navy);
+  background-color: var(--lk-surface);
+  border-bottom: 1px solid var(--lk-line);
   padding: 20px 15px;
 }
 
@@ -1145,4 +1147,14 @@ rect.highcharts-background {
     position: relative;
     height: auto;
   }
+}
+// Section headers: white with dark text and icons (the icons are white SVGs).
+.card-head .media-title,
+.theme-box .card-header .media-title {
+  color: var(--lk-text-strong);
+}
+.card-head img,
+.theme-box .card-header img {
+  filter: brightness(0);
+  opacity: 0.7;
 }
