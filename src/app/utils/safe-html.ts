@@ -7,9 +7,9 @@ import * as DOMPurifyModule from "dompurify";
 // DOMPurify removes scripts, event handlers and javascript: links but keeps
 // styling, which Angular's own sanitizer would strip.
 
-// The package's ES build has a default export while its types use `export =`;
-// accept either shape.
-const DOMPurify: DOMPurifyModule.DOMPurifyI =
+// DOMPurify 3 ships its own types; depending on the bundler the module comes
+// with or without a default export, so accept either shape.
+const DOMPurify: DOMPurifyModule.DOMPurify =
   (DOMPurifyModule as any).default || (DOMPurifyModule as any);
 
 // Links that open a new tab must not get a handle on the panel window.
