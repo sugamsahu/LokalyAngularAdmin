@@ -8,6 +8,7 @@
     "build:walocal": "ng build --configuration=walocal",
     "build:watest": "ng build --configuration=watest",
     "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "lint": "ng lint",
     "e2e": "ng e2e",
     "install:clean": "rm -rf node_modules/ && rm -rf package-lock.json && npm install && npm start"
