@@ -72,8 +72,8 @@
                     </label>
                   </div>
                   <div class="col-sm-4">
-                    <input type="checkbox" class="cursor-pointer" class="cursor-pointer" name="is_whole_seller" formControlName="is_whole_seller" />
-                  </div>
+                    <label class="lk-check"><input type="checkbox" class="cursor-pointer" class="cursor-pointer" name="is_whole_seller" formControlName="is_whole_seller" />
+                  </label></div>
                 </div>
 
                 <div class="form-group row clearfix">
@@ -102,8 +102,8 @@
                     </label>
                   </div>
                   <div class="col-sm-4">
-                    <input type="checkbox" class="cursor-pointer" class="cursor-pointer" name="iseatery" formControlName="iseatery" />
-                  </div>
+                    <label class="lk-check"><input type="checkbox" class="cursor-pointer" class="cursor-pointer" name="iseatery" formControlName="iseatery" />
+                  </label></div>
                 </div>
 
                 <div class="form-group row clearfix">
@@ -195,7 +195,7 @@
                         {{ "BANNER" | translate }}
                       </a>
 
-                      <input type="file" class="cursor-pointer" #fileInput (click)="fileInput.click()" [hidden]="true"
+                      <input id="inputFirstName" type="file" class="cursor-pointer" #fileInput (click)="fileInput.click()" [hidden]="true"
                         (change)="onFileChange($event, 'Store_banner')" />
                     </div>
                   </div>

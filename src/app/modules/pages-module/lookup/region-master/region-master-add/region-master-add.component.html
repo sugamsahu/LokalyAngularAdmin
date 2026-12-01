@@ -87,10 +87,10 @@
                   <div class="col-sm-4" style="padding-top: 7px" *ngIf="state_hide != true" [ngClass]="{
                       disableddivv: addRegonForm.value.country_id == null
                     }">
-                    <input type="checkbox" class="cursor-pointer" (change)="CommaSeparatedStateChanged('State', $event)"
+                    <label class="lk-check"><input type="checkbox" class="cursor-pointer" (change)="CommaSeparatedStateChanged('State', $event)"
                       formControlName="stateCheck" />
                     {{ "ADD_STATE_ADD_MULTIPLE_USING_COMMA" | translate }}
-                    &nbsp;
+                    &nbsp;</label>
                   </div>
                 </div>
               </div>
@@ -139,10 +139,10 @@
                           addRegonForm.value.country_id != null &&
                           addRegonForm.value.country_id == 101
                         ">
-                        <input type="checkbox" class="cursor-pointer" (change)="CommaSeparatedCityChanged('City', $event)"
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" (change)="CommaSeparatedCityChanged('City', $event)"
                           formControlName="cityCheck" />
                         {{ "ADD_CITY_ADD_MULTIPLE_USING_COMMA" | translate }}
-                        &nbsp;
+                        &nbsp;</label>
                       </div>
                     </div>
                   </div>
@@ -365,8 +365,8 @@
                       <label class="control-label">{{"IS_ACTIVE" | translate}}</label>
                     </div>
                     <div class="col-sm-5 mt-4" style="margin-right: -3mm">
-                      <input type="checkbox" class="cursor-pointer" formControlName="is_active" />
-                    </div>
+                      <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="is_active" />
+                    </label></div>
                   </div>
 
                   <div class="form-group row clearfix">

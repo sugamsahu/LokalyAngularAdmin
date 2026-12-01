@@ -66,7 +66,7 @@
           </div>
           <div class="row align-items-center manage-user-header-top">
             <div class="col-xl-3 col-lg-3 col-md-3 col-6">
-                <ng-select required [searchable]="false" [clearable]="false" [(ngModel)]="selectedstoremanager"
+                <ng-select [a11yLabel]="'USER_TYPE' | translate" required [searchable]="false" [clearable]="false" [(ngModel)]="selectedstoremanager"
                   (change)="ChangeManager($event)">
                   <ng-option *ngFor="let item of userlist" [value]="item">
                     {{ item.label }}

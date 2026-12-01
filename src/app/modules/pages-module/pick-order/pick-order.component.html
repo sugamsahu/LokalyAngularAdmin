@@ -359,7 +359,7 @@
               </div>
               <div>
                 {{ "PER_PAGE_LIMIT" | translate }}:
-                <ng-select [searchable]="false" [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
+                <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" [searchable]="false" [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
                   (change)="limitChange($event)">
                   <ng-option *ngFor="let item of perPages" [value]="item.id">
                     {{ item.name }}

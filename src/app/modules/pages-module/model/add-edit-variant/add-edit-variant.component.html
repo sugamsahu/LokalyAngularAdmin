@@ -222,8 +222,8 @@
       <div class="col-md-12 mb-4">
         <div class="form-group row clearfix">
           <div class="col-sm-1 pl-0">
-            <input type="checkbox" class="cursor-pointer" formControlName="hide_variant" [value]="checkboxData" />
-          </div>
+            <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="hide_variant" [value]="checkboxData" />
+          </label></div>
           <div class="col-md-3">
             <span *ngIf="!masterItem">
               {{ "HIDE_VARIANT" | translate }}
@@ -233,8 +233,8 @@
             </span>
           </div>
           <div class="col-sm-1" *ngIf="manustockData==1 && !masterItem">
-            <input type="checkbox" class="cursor-pointer" formControlName="out_of_stock" [value]="checkboxData" />
-          </div>
+            <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="out_of_stock" [value]="checkboxData" />
+          </label></div>
           <div class="col-md-3" *ngIf="manustockData==1 && !masterItem">
             <span>
               {{ "OUT_OF_STOCK" | translate }}

@@ -734,32 +734,32 @@
                       {{ "PRESCRIPTION" | translate }}
                     </div>
                     <div class="col-xl-8 col-lg-8 col-md-8 col-12">
-                      <input type="checkbox" class="cursor-pointer" formControlName="prescription" />
-                      {{ "PRESCRIPTION" | translate }}
+                      <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="prescription" />
+                      {{ "PRESCRIPTION" | translate }}</label>
                     </div>
                   </div>
                   <!-- HIDE_ITEM_FROM -->
                   <!-- <div class="form-group row clearfix" *ngIf="is_item_approval == 0 && !masterItem">
                     <div class="col-md-2 control-label"></div>
                     <div class="col-sm-8">
-                      <input type="checkbox" class="cursor-pointer" formControlName="mask_price" />
-                      {{ "HIDE_ITEM_FROM" | translate }} {{ store_label }}
+                      <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="mask_price" />
+                      {{ "HIDE_ITEM_FROM" | translate }} {{ store_label }}</label>
                     </div>
                   </div> -->
                   <!-- OUT_OF_STOCK -->
                   <!-- <div class="form-group row clearfix" *ngIf="formGroup.get('stockManagementMethod').value == 1">
                     <div class="col-md-2 control-label"></div>
                     <div class="col-sm-8">
-                      <input type="checkbox" class="cursor-pointer" formControlName="out_of_stock" />
-                      {{ "OUT_OF_STOCK" | translate }}
+                      <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="out_of_stock" />
+                      {{ "OUT_OF_STOCK" | translate }}</label>
                     </div>
                   </div> -->
                   <!-- ADD_TO_BEST_SELLER -->
                   <div class="row margin-bottom-1rem" *ngIf="!masterItem">
                     <div class="col-xl-2 col-lg-2 col-md-2 col-12 control-label"></div>
                     <div class="col-xl-8 col-lg-8 col-md-8 col-12">
-                      <input type="checkbox" class="cursor-pointer" formControlName="featured_type" />
-                      {{ "ADD_TO_BEST_SELLER" | translate }}
+                      <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="featured_type" />
+                      {{ "ADD_TO_BEST_SELLER" | translate }}</label>
                     </div>
                   </div>
                   <!-- REMARKS -->

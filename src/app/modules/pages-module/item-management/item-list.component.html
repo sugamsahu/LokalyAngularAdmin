@@ -1119,9 +1119,9 @@
                 </div>
 
                 <!-- active-inactive section for master item -->
-                <div class="master-active-item" *ngIf="masterList"><input type="checkbox" class="cursor-pointer"
+                <div class="master-active-item" *ngIf="masterList"><label class="lk-check"><input type="checkbox" class="cursor-pointer"
                     [(ngModel)]="categoryItem.SelectedItem" />
-                </div>
+                </label></div>
 
                 <!-- 3 dot section for except master item -->
                 <div class="master-active-item" *ngIf="!masterList">

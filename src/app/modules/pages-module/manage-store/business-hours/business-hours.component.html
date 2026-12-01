@@ -116,38 +116,38 @@
                     <div class="col-xl-10 col-lg-10 col-md-10 col-12">
                       <div class="pull-left"
                         [class]="mondis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="mon" id="mon" />
-                        &nbsp;{{ "MON" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="mon" id="mon" />
+                        &nbsp;{{ "MON" | translate }}</label>
                       </div>
                       <div class="pull-left"
                         [class]="tuedis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="tue" id="tue" />
-                        &nbsp;{{ "TUE" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="tue" id="tue" />
+                        &nbsp;{{ "TUE" | translate }}</label>
                       </div>
                       <div class="pull-left"
                         [class]="weddis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="wed" id="wed" />
-                        &nbsp;{{ "WED" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="wed" id="wed" />
+                        &nbsp;{{ "WED" | translate }}</label>
                       </div>
                       <div class="pull-left"
                         [class]="thrudis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="thru" id="thru" />
-                        &nbsp;{{ "THU" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="thru" id="thru" />
+                        &nbsp;{{ "THU" | translate }}</label>
                       </div>
                       <div class="pull-left"
                         [class]="fridis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="fri" id="fri" />
-                        &nbsp;{{ "FRI" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="fri" id="fri" />
+                        &nbsp;{{ "FRI" | translate }}</label>
                       </div>
                       <div class="pull-left"
                         [class]="satdis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="sat" id="sat" />
-                        &nbsp;{{ "SAT" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="sat" id="sat" />
+                        &nbsp;{{ "SAT" | translate }}</label>
                       </div>
                       <div class="pull-left"
                         [class]="sundis == false && hourList.length != 0 ? 'd-none' : 'disableddiv'">
-                        <input type="checkbox" class="cursor-pointer" formControlName="sun" id="sun" />
-                        &nbsp;{{ "SUN" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="sun" id="sun" />
+                        &nbsp;{{ "SUN" | translate }}</label>
                       </div>
                     </div>
                   </div>
@@ -177,20 +177,20 @@
                         <h4>{{ "BUSINESS_HOURS_1" | translate }}</h4>
                       </div>
                       <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                        <input type="checkbox" class="cursor-pointer" formControlName="isDeliveryMorning" />
-                        {{ "DELIVERY" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isDeliveryMorning" />
+                        {{ "DELIVERY" | translate }}</label>
                       </div>
                       <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                        <input type="checkbox" class="cursor-pointer" formControlName="isExpressDeliveryMorning" />
-                        {{ "EXPRESS_DELIVERY" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isExpressDeliveryMorning" />
+                        {{ "EXPRESS_DELIVERY" | translate }}</label>
                       </div>
                       <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                        <input type="checkbox" class="cursor-pointer" formControlName="isPickUpMorning" />
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isPickUpMorning" />
                         {{
                         iseatery == 1
                         ? ("TAKE_AWAY" | translate)
                         : ("PICKUP" | translate)
-                        }}
+                        }}</label>
                       </div>
                     </div>
                     <div class="row select-time-for-business-hours">
@@ -225,20 +225,20 @@
                         <h4>{{ "BUSINESS_HOURS_2" | translate }}</h4>
                       </div>
                       <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                        <input type="checkbox" class="cursor-pointer" formControlName="isDeliveryEvening" />
-                        {{ "DELIVERY" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isDeliveryEvening" />
+                        {{ "DELIVERY" | translate }}</label>
                       </div>
                       <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                        <input type="checkbox" class="cursor-pointer" formControlName="isExpressDeliveryEvening" />
-                        {{ "EXPRESS_DELIVERY" | translate }}
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isExpressDeliveryEvening" />
+                        {{ "EXPRESS_DELIVERY" | translate }}</label>
                       </div>
                       <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                        <input type="checkbox" class="cursor-pointer" formControlName="isPickUpEvening" />
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isPickUpEvening" />
                         {{
                         iseatery == 1
                         ? ("TAKE_AWAY" | translate)
                         : ("PICKUP" | translate)
-                        }}
+                        }}</label>
                       </div>
                     </div>
                     <div class="row select-time-for-business-hours">

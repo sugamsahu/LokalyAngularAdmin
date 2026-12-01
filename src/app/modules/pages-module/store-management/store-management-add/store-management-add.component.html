@@ -371,7 +371,7 @@
                   </div>
                   <div class="col-sm-8">
                     <div class="pt-10px f-14px">
-                      <input *ngIf="IsAddressFileUploaded" formControlName="filename" name="filename" type="file"
+                      <input id="inputFirstName" *ngIf="IsAddressFileUploaded" formControlName="filename" name="filename" type="file"
                         valid-file #addressUploadFile (click)="uploadPicture('filename')" class="cursor-pointer"
                         (change)="fileChange($event)" />
 
@@ -455,8 +455,8 @@
                   }}</label>
               </div>
               <div class="col-sm-4">
-                <input type="checkbox" class="cursor-pointer" name="demo_user" formControlName="demo_user" />
-              </div>
+                <label class="lk-check"><input type="checkbox" class="cursor-pointer" name="demo_user" formControlName="demo_user" />
+              </label></div>
             </div>
           </div>
 
@@ -652,8 +652,8 @@
                   </span>
                 </div>
                 <div class="col-sm-4">
-                  <input type="checkbox" class="cursor-pointer" id="is_importable" name="is_importable" formControlName="is_importable" />
-                </div>
+                  <label class="lk-check"><input type="checkbox" class="cursor-pointer" id="is_importable" name="is_importable" formControlName="is_importable" />
+                </label></div>
               </div>
             </div>
           </div>
@@ -669,8 +669,8 @@
                     "SHOW" | translate}}{{" " +store_label +" on marketplace"}}</span>
                 </div>
                 <div class="col-sm-4">
-                  <input type="checkbox" class="cursor-pointer" name="is_searchable" formControlName="is_searchable" />
-                </div>
+                  <label class="lk-check"><input type="checkbox" class="cursor-pointer" name="is_searchable" formControlName="is_searchable" />
+                </label></div>
               </div>
             </div>
           </div>
@@ -685,7 +685,7 @@
                   <span class="control-label">{{ "SPONSORED_STORE" | translate }} {{ store_label }}</span>
                 </div>
                 <div class="col-sm-4">
-                  <input type="checkbox" class="cursor-pointer" name="is_sponsored" formControlName="is_sponsored" />&nbsp;&nbsp;
+                  <label class="lk-check"><input type="checkbox" class="cursor-pointer" name="is_sponsored" formControlName="is_sponsored" />&nbsp;&nbsp;</label>
                 </div>
               </div>
             </div>
@@ -700,8 +700,8 @@
                     }}</a></span>
               </div>
               <div class="col-sm-4" *ngIf="!sellerid">
-                <input type="checkbox" class="cursor-pointer" name="is_agree" formControlName="is_agree" />
-              </div>
+                <label class="lk-check"><input type="checkbox" class="cursor-pointer" name="is_agree" formControlName="is_agree" />
+              </label></div>
             </div>
           </div>
 

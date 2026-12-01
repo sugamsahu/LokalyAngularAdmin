@@ -1,3 +1,4 @@
+import { NgSelectLabelDirective } from '../../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -20,6 +21,7 @@ const COMMON = [
   ReactiveFormsModule,
   NgbModule,
   NgSelectModule,
+  NgSelectLabelDirective,
   TranslateModule,
   NgxPaginationModule,
   NgxSpinnerModule,

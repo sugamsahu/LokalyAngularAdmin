@@ -216,3 +216,20 @@ a:hover > .list-action-image,
 .body-bg-login .card-body {
   border-radius: inherit;
 }
+
+// Checkbox with its text, wrapped in a <label> so screen readers read the text
+// and clicking the text ticks the box. Looks the same as the old bare text.
+label.lk-check {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+// The checkbox is locked (store managers): the text must not tick it either.
+label.lk-check.lk-check-locked {
+  pointer-events: none;
+  cursor: default;
+}

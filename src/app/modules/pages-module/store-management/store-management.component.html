@@ -47,7 +47,7 @@
             <div class="col-lg-2">
               <div class="form-group">
                 <div *ngIf="isSellerStatusShow">
-                  <ng-select [clearable]="false" [(ngModel)]="selectedSellerItem" (change)="changeSellerType($event)">
+                  <ng-select [a11yLabel]="'SELLER_TYPE' | translate" [clearable]="false" [(ngModel)]="selectedSellerItem" (change)="changeSellerType($event)">
                     <ng-option *ngFor="let item of sellerTypeList" [value]="item">{{ item.label }}</ng-option>
                   </ng-select>
                 </div>

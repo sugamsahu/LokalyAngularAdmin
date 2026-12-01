@@ -1,3 +1,4 @@
+import { NgSelectLabelDirective } from '../../../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HelpComponent } from "./help.component";
@@ -24,6 +25,7 @@ import { CKEditorModule } from "ckeditor4-angular";
     NgbModule,
     AngularEditorModule,
     NgSelectModule,
+    NgSelectLabelDirective,
     CKEditorModule,
     RouterModule.forChild([
       { path: "", component: HelpComponent },

@@ -75,7 +75,7 @@
           </label>
         </div>
         <div class="col-sm-8">
-          <input *ngIf="contentForm.get('attachment_link').value == ''" name="attachment" type="file" class="cursor-pointer"
+          <input id="inputFirstName" *ngIf="contentForm.get('attachment_link').value == ''" name="attachment" type="file" class="cursor-pointer"
             (change)="selectFile($event, 'attachment')" />
           <a *ngIf="contentForm.get('attachment_link').value != ''"
             href="{{ contentForm.get('attachment_link').value }}" target="_blank">{{ "attachment" | translate }}</a>
@@ -105,8 +105,8 @@
           </label>
         </div>
         <div class="col-md-2">
-          <input type="checkbox" class="cursor-pointer" [disabled]="true" formControlName="is_active" id="active" />
-        </div>
+          <label class="lk-check"><input type="checkbox" class="cursor-pointer" [disabled]="true" formControlName="is_active" id="active" />
+        </label></div>
       </div>
     </div>
 
@@ -118,9 +118,9 @@
           </label>
         </div>
         <div class="col-md-2">
-          <input type="checkbox" class="cursor-pointer" [disabled]="(languageDetail?.sequence_no!=1)?true:false"
+          <label class="lk-check"><input type="checkbox" class="cursor-pointer" [disabled]="(languageDetail?.sequence_no!=1)?true:false"
             formControlName="is_super_admin" id="is_super_admin" />
-        </div>
+        </label></div>
       </div>
     </div>
 

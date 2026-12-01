@@ -1,3 +1,4 @@
+import { NgSelectLabelDirective } from '../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
@@ -104,6 +105,7 @@ import { ColumnsToViewSequenceComponent } from './model/columns-to-view-sequence
     FormsModule,
     NgbModule,
     NgSelectModule,
+    NgSelectLabelDirective,
     ReactiveFormsModule,
     ClipboardModule,
     NgxPaginationModule,

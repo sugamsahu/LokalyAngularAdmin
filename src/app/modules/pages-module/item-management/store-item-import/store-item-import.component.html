@@ -225,7 +225,7 @@
                     }}</label>
                 </div>
                 <div class="col-sm-4">
-                  <input #excelUpload type="file" class="cursor-pointer" (change)="SelectFile($event)" *ngIf="!NewExcelRows.length > 0" />
+                  <input id="inputLastName" #excelUpload type="file" class="cursor-pointer" (change)="SelectFile($event)" *ngIf="!NewExcelRows.length > 0" />
                   <span *ngIf="NewExcelRows.length > 0">{{fileName}}</span>
                 </div>
               </div>
@@ -434,7 +434,7 @@
                         <div class="d-flex justify-content-between">
                           <div>
                             <span class="d-flex">{{ "PER_PAGE_LIMIT" | translate }}:
-                              <ng-select class="ml-2" style="width: 70px !important;" [searchable]="false"
+                              <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" class="ml-2" style="width: 70px !important;" [searchable]="false"
                                 [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
                                 (change)="limitChange()">
                                 <ng-option *ngFor="let item of perPages" [value]="item.id">
@@ -593,7 +593,7 @@
                         <div class="d-flex justify-content-between">
                           <div>
                             <span class="d-flex">{{ "PER_PAGE_LIMIT" | translate }}:
-                              <ng-select class="ml-2" style="width: 70px !important;" [searchable]="false"
+                              <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" class="ml-2" style="width: 70px !important;" [searchable]="false"
                                 [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
                                 (change)="limitChange()">
                                 <ng-option *ngFor="let item of perPages" [value]="item.id">
@@ -745,7 +745,7 @@
                         <div class="d-flex justify-content-between">
                           <div>
                             <span class="d-flex">{{ "PER_PAGE_LIMIT" | translate }}:
-                              <ng-select class="ml-2" style="width: 70px !important;" [searchable]="false"
+                              <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" class="ml-2" style="width: 70px !important;" [searchable]="false"
                                 [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
                                 (change)="limitChange()">
                                 <ng-option *ngFor="let item of perPages" [value]="item.id">
@@ -908,7 +908,7 @@
                         <div class="d-flex justify-content-between">
                           <div>
                             <span class="d-flex">{{ "PER_PAGE_LIMIT" | translate }}:
-                              <ng-select class="ml-2" style="width: 70px !important;" [searchable]="false"
+                              <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" class="ml-2" style="width: 70px !important;" [searchable]="false"
                                 [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
                                 (change)="limitChange()">
                                 <ng-option *ngFor="let item of perPages" [value]="item.id">
@@ -1089,7 +1089,7 @@
                         <div class="d-flex justify-content-between">
                           <div>
                             <span class="d-flex">{{ "PER_PAGE_LIMIT" | translate }}:
-                              <ng-select class="ml-2" style="width: 70px !important;" [searchable]="false"
+                              <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" class="ml-2" style="width: 70px !important;" [searchable]="false"
                                 [multiple]="false" [clearable]="false" [(ngModel)]="selectedPerPage"
                                 (change)="limitChange()">
                                 <ng-option *ngFor="let item of perPages" [value]="item.id">
@@ -1193,10 +1193,10 @@
                   <div class="row pt-2">
                     <div class="col-sm-2">
                       <div class="store-list">
-                        <input type="checkbox" class="cursor-pointer" id="{{cat.parent_category_name}}" [checked]="cat.is_added"
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" id="{{cat.parent_category_name}}" [checked]="cat.is_added"
                           (change)="onSubCategoryChange($event, cat)" [value]="cat.sub_category_id"
                           class="cursor-pointer">
-                      </div>
+                      </label></div>
                     </div>
                     <div class="col-md-10">
                       <label for="{{cat.parent_category_name}}" class="control-label">{{
@@ -1302,9 +1302,9 @@
                     <div class="row">
                       <div class="col-sm-2">
                         <div style="margin-left: 25px;">
-                          <input type="checkbox" class="cursor-pointer" (change)="onItemSelectionChange($event, item)" id="{{item.item_id}}"
+                          <label class="lk-check"><input type="checkbox" class="cursor-pointer" (change)="onItemSelectionChange($event, item)" id="{{item.item_id}}"
                             [checked]="item.is_added" [value]="item.item_id" class="cursor-pointer">
-                        </div>
+                        </label></div>
                       </div>
                       <div class="col-md-10">
                         <label for="{{item.item_id}}" class="control-label">{{item.item_full_name}}</label>

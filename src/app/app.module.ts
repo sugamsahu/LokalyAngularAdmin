@@ -1,3 +1,4 @@
+import { NgSelectLabelDirective } from './utils/ng-select-label.directive';
 import { LoaderIntercepterService } from "./interceptor/loader-intercepter.service";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { NgModule } from "@angular/core";
@@ -37,6 +38,7 @@ import { NgImageSliderModule } from "ng-image-slider";
     ReactiveFormsModule,
     RouterModule,
     NgSelectModule,
+    NgSelectLabelDirective,
     AppRoutingModule,
     NgxSpinnerModule,
     ToastrModule.forRoot({

@@ -61,16 +61,16 @@
               </div>
               <div class="row mb-3">
                 <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                  <input type="checkbox" class="cursor-pointer" formControlName="isDelivery" />
-                  {{ "DELIVERY" | translate }}
+                  <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isDelivery" />
+                  {{ "DELIVERY" | translate }}</label>
                 </div>
                 <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                  <input type="checkbox" class="cursor-pointer" formControlName="isExpressDelivery" />
-                  {{ "EXPRESS_DELIVERY" | translate }}
+                  <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isExpressDelivery" />
+                  {{ "EXPRESS_DELIVERY" | translate }}</label>
                 </div>
                 <div class="col-xl-2 col-lg-2 col-md-2 col-4">
-                  <input type="checkbox" class="cursor-pointer" formControlName="isPickUp" />
-                  {{ iseatery == 1 ? ("TAKE_AWAY" | translate) : ("PICKUP" | translate)}}
+                  <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isPickUp" />
+                  {{ iseatery == 1 ? ("TAKE_AWAY" | translate) : ("PICKUP" | translate)}}</label>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-6 col-12"></div>
               </div>
@@ -83,14 +83,14 @@
                 ">
                 <div class="row mb-3">
                   <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                    <input type="checkbox" class="cursor-pointer" formControlName="allow_cancellation" />
-                    {{ "ALLOW_CUSTOMER_CANCEL_ORDER" | translate }}
+                    <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="allow_cancellation" />
+                    {{ "ALLOW_CUSTOMER_CANCEL_ORDER" | translate }}</label>
                   </div>
                 </div>
                 <div class="row mb-3">
                   <div class="col-xl-6 col-lg-6 col-md-6 col-12">
-                    <input type="checkbox" class="cursor-pointer" formControlName="isAcceptAfterClose" />
-                    {{ "ACCEPT_ORDER_AFTER_CLOSING" | translate }}
+                    <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="isAcceptAfterClose" />
+                    {{ "ACCEPT_ORDER_AFTER_CLOSING" | translate }}</label>
                   </div>
                   <div class="col-xl-6 col-lg-6 col-md-6 col-12"></div>
                 </div>
@@ -277,21 +277,21 @@
                           <div class="col-xl-12 col-lg-12 col-md-12 col-12 mb-1">
                             <input type="radio" id="inputdeliverycharges" class="form-check-input cursor-pointer" [value]="1"
                               name="delivery_charge_type" formControlName="delivery_charge_type" />
-                            <span class="form-check-label">{{
+                            <label class="form-check-label lk-check" for="inputdeliverycharges">{{
                               "DELIVERY_CHARGE_ALWAYE_APPLICABLE" | translate
                               }}
-                            </span>
+                            </label>
                           </div>
                         </div>
                         <div class="row margin-bottom-1rem ml-2">
                           <div class="col-xl-12 col-lg-12 col-md-12 col-12 mb-1">
-                            <input type="radio" class="form-check-input cursor-pointer" [value]="2" name="delivery_charge_type"
+                            <input id="delivery_charge_type_2" type="radio" class="form-check-input cursor-pointer" [value]="2" name="delivery_charge_type"
                               formControlName="delivery_charge_type" />
-                            <span class="form-check-label">{{
+                            <label class="form-check-label lk-check" for="delivery_charge_type_2">{{
                               "DELIVERY_CHARGE_ONLY_APPLICABLE_BELOW_MINIMUM"
                               | translate
                               }}
-                            </span>
+                            </label>
                           </div>
                         </div>
                         <div class="row margin-bottom-1rem">
@@ -684,8 +684,8 @@
                         </div>
                         <div class="row margin-bottom-1rem">
                           <div class="col-xl-8 col-lg-8 col-md-8 col-12">
-                            <input type="checkbox" class="cursor-pointer" formControlName="allowScheduling" />
-                            {{ "ALLOW_ORDER_SCHEDULING" | translate }}
+                            <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="allowScheduling" />
+                            {{ "ALLOW_ORDER_SCHEDULING" | translate }}</label>
                           </div>
                         </div>
                         <div class="row margin-bottom-1rem" *ngIf="delivery_form.value.allowScheduling == true">
@@ -865,21 +865,21 @@
                         </div>
                         <div class="row margin-bottom-1rem ml-2">
                           <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                            <input type="radio" [value]="1" formControlName="express_delivery_charge_type"
+                            <input id="express_delivery_charge_type_1" type="radio" [value]="1" formControlName="express_delivery_charge_type"
                               class="form-check-input cursor-pointer" />
-                            <span class="form-check-label">{{
+                            <label class="form-check-label lk-check" for="express_delivery_charge_type_1">{{
                               "DELIVERY_CHARGE_ALWAYE_APPLICABLE" | translate
-                              }}</span>
+                              }}</label>
                           </div>
                         </div>
                         <div class="row margin-bottom-1rem ml-2">
                           <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                            <input type="radio" [value]="2" formControlName="express_delivery_charge_type"
+                            <input id="express_delivery_charge_type_2" type="radio" [value]="2" formControlName="express_delivery_charge_type"
                               class="form-check-input cursor-pointer" />
-                            <span class="form-check-label">{{
+                            <label class="form-check-label lk-check" for="express_delivery_charge_type_2">{{
                               "DELIVERY_CHARGE_ONLY_APPLICABLE_BELOW_MINIMUM"
                               | translate
-                              }}</span>
+                              }}</label>
                           </div>
                         </div>
                         <div class="row margin-bottom-1rem">
@@ -1504,12 +1504,12 @@
                         </div>
                         <div class="row margin-bottom-1rem">
                           <div class="col-xl-8 col-lg-8 col-md-8 col-12">
-                            <input type="checkbox" class="cursor-pointer" formControlName="allowPickupScheduling" />
+                            <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="allowPickupScheduling" />
                             {{
                             iseatery == 1
                             ? ('ALLOW_TAKE_AWAY_SCHEDULING' | translate)
                             : ('ALLOW_PICKUP_SCHEDULING' | translate)
-                            }}
+                            }}</label>
                           </div>
                         </div>
                         <div class="row margin-bottom-1rem" *ngIf="delivery_form.value.allowPickupScheduling == true">

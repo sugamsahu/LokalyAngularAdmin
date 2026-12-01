@@ -28,8 +28,8 @@
                             <div class="col-md-12">
                                 <div class="form-group row clearfix">
                                     <div class="col-sm-4">
-                                        <input type="checkbox" class="cursor-pointer" formControlName="allow_wallet" />
-                                        {{'ALLOW_WALLET_CREATION_BY_CUSTOMERS'|translate}}
+                                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="allow_wallet" />
+                                        {{'ALLOW_WALLET_CREATION_BY_CUSTOMERS'|translate}}</label>
                                     </div>
                                     <div class="col-sm-4">
 
@@ -40,8 +40,8 @@
                             <div class="col-md-12" [ngClass]="{'disableddiv': walletForm.value.allow_wallet == ''}">
                                 <div class="form-group row clearfix">
                                     <div class="col-sm-4">
-                                        <input type="checkbox" class="cursor-pointer" formControlName="allow_credit" />
-                                        {{'ALLOW_WALLET_CREDIT'|translate}}
+                                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="allow_credit" />
+                                        {{'ALLOW_WALLET_CREDIT'|translate}}</label>
                                     </div>
                                     <div class="col-sm-4">
 
@@ -78,8 +78,8 @@
                                 [ngClass]="{'disableddiv': walletForm.value.allow_credit == '' || walletForm.value.allow_wallet == ''}">
                                 <div class="form-group row clearfix">
                                     <div class="col-sm-4">
-                                        <input type="checkbox" class="cursor-pointer" formControlName="is_credit_chargable" />
-                                        {{'CHARGES_APPLICABLE_FOR_WALLET_CREDIT'|translate}}
+                                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="is_credit_chargable" />
+                                        {{'CHARGES_APPLICABLE_FOR_WALLET_CREDIT'|translate}}</label>
                                     </div>
                                     <div class="col-sm-8">
 
@@ -116,8 +116,8 @@
                             <div class="col-md-12" [ngClass]="{'disableddiv': walletForm.value.allow_wallet == ''}">
                                 <div class="form-group row clearfix">
                                     <div class="col-sm-4">
-                                        <input type="checkbox" class="cursor-pointer" formControlName="is_transfer_chargable" />
-                                        {{'ALLOW_WALLET_TRANSFER_TO_OTHER_USERS'|translate}}
+                                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="is_transfer_chargable" />
+                                        {{'ALLOW_WALLET_TRANSFER_TO_OTHER_USERS'|translate}}</label>
                                     </div>
                                     <div class="col-sm-8">
 

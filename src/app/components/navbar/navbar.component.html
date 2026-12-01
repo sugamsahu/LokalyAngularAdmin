@@ -33,7 +33,7 @@
             <ul class="navbar-nav ml-auto align-items-center" style="display: contents">
               <!-- link -->
               <li *ngIf="savingItemList.length > 1" class="">
-                <ng-select [searchable]="false" [multiple]="false" [clearable]="false"
+                <ng-select [a11yLabel]="'LANGUAGE' | translate" [searchable]="false" [multiple]="false" [clearable]="false"
                   [(ngModel)]="selected_show_save_item" class="" ng-disabled="false" (change)="changeLanguage($event)">
                   <ng-option *ngFor="let format of savingItemList" [value]="format">
                     {{ format }}

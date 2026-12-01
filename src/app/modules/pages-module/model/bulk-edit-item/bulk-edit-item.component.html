@@ -78,7 +78,7 @@
                         <div *ngIf="!no_data" class="d-flex justify-content-center pt-3">
                             <div class="item-count d-flex text-nowrap" style="margin-left: 10px;">
                                 {{ "PER_PAGE_LIMIT" | translate }}:
-                                <ng-select class="w-75 ml-2" [searchable]="false" [multiple]="false" [clearable]="false"
+                                <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" class="w-75 ml-2" [searchable]="false" [multiple]="false" [clearable]="false"
                                     [(ngModel)]="selectedPerPage" (change)="limitChange()">
                                     <ng-option *ngFor="let item of perPages" [value]="item.id">
                                         {{ item.name }}

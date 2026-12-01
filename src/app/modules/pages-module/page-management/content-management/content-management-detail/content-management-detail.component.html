@@ -168,7 +168,7 @@
             </label>
           </div>
           <div class="col-sm-4">
-            <input *ngIf="contentForm.get('download_file_link').value == ''" formControlName="download_file"
+            <input id="inputFirstName" *ngIf="contentForm.get('download_file_link').value == ''" formControlName="download_file"
               name="download_file" type="file" class="cursor-pointer" (change)="selectFile($event, 'download_file')" />
             <a *ngIf="contentForm.get('download_file_link').value != ''"
               href="{{ contentForm.get('download_file_link').value }}" target="_blank">{{ "SHOW_DOWNLOAD_FILE" |

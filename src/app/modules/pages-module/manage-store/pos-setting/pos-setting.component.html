@@ -25,20 +25,20 @@
             <!-- POS_ALLOWED -->
             <div class="row margin-bottom-1rem">
               <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                <input type="checkbox" class="cursor-pointer" formControlName="pos_allowed" [ngClass]="{
+                <label class="lk-check" [class.lk-check-locked]="IsStoreManager == 1"><input type="checkbox" class="cursor-pointer" formControlName="pos_allowed" [ngClass]="{
                       disableddiv: IsStoreManager == 1
                     }" />
-                {{ "POS_ALLOWED" | translate }}
+                {{ "POS_ALLOWED" | translate }}</label>
               </div>
             </div>
             <div [ngClass]="{ disableddiv: formGroup.value.pos_allowed == false }">
               <!-- GUEST_CUSTOMER_ALLOWED -->
               <div class="row margin-bottom-1rem">
                 <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                  <input type="checkbox" class="cursor-pointer" formControlName="pos_guest_customer" [ngClass]="{
+                  <label class="lk-check" [class.lk-check-locked]="IsStoreManager == 1"><input type="checkbox" class="cursor-pointer" formControlName="pos_guest_customer" [ngClass]="{
                         disableddiv: IsStoreManager == 1
                       }" />
-                  {{ "GUEST_CUSTOMER_ALLOWED" | translate }}
+                  {{ "GUEST_CUSTOMER_ALLOWED" | translate }}</label>
                 </div>
               </div>
               <!-- PACKAGING_COST_ORDER -->
@@ -59,37 +59,37 @@
               <!-- APPLY_MIN_MAX -->
               <div class="row margin-bottom-1rem">
                 <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                  <input type="checkbox" class="cursor-pointer" formControlName="pos_min_max" [ngClass]="{
+                  <label class="lk-check" [class.lk-check-locked]="IsStoreManager == 1"><input type="checkbox" class="cursor-pointer" formControlName="pos_min_max" [ngClass]="{
                         disableddiv: IsStoreManager == 1
                       }" />
-                  {{ "APPLY_MIN_MAX" | translate }}
+                  {{ "APPLY_MIN_MAX" | translate }}</label>
                 </div>
               </div>
               <!-- APPLY_OFFER -->
               <div class="row margin-bottom-1rem">
                 <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                  <input type="checkbox" class="cursor-pointer" formControlName="pos_offer" [ngClass]="{
+                  <label class="lk-check" [class.lk-check-locked]="IsStoreManager == 1"><input type="checkbox" class="cursor-pointer" formControlName="pos_offer" [ngClass]="{
                         disableddiv: IsStoreManager == 1
                       }" />
-                  {{ "APPLY_OFFER" | translate }}
+                  {{ "APPLY_OFFER" | translate }}</label>
                 </div>
               </div>
               <!-- APPLY_WALLET -->
               <div class="row margin-bottom-1rem">
                 <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                  <input type="checkbox" class="cursor-pointer" formControlName="pos_wallet" [ngClass]="{
+                  <label class="lk-check" [class.lk-check-locked]="IsStoreManager == 1"><input type="checkbox" class="cursor-pointer" formControlName="pos_wallet" [ngClass]="{
                         disableddiv: IsStoreManager == 1
                       }" />
-                  {{ "APPLY_WALLET" | translate }}
+                  {{ "APPLY_WALLET" | translate }}</label>
                 </div>
               </div>
               <!-- APPLY_ITEM_LEVEL_PACKING_COST -->
               <div class="row margin-bottom-1rem">
                 <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                  <input type="checkbox" class="cursor-pointer" formControlName="pos_allow_item_packaging" [ngClass]="{
+                  <label class="lk-check" [class.lk-check-locked]="IsStoreManager == 1"><input type="checkbox" class="cursor-pointer" formControlName="pos_allow_item_packaging" [ngClass]="{
                         disableddiv: IsStoreManager == 1
                       }" />
-                  {{ "APPLY_ITEM_LEVEL_PACKING_COST" | translate }}
+                  {{ "APPLY_ITEM_LEVEL_PACKING_COST" | translate }}</label>
                 </div>
               </div>
               <!-- EXCLUDE_ITEMS_FROM_POS -->

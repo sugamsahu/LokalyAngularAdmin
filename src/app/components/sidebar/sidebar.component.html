@@ -14,7 +14,7 @@
     <!-- User -->
     <ul class="mobile-sidebar-top-new nav align-items-center d-md-none">
       <li *ngIf="savingItemList.length > 1" class="">
-        <ng-select [searchable]="false" [multiple]="false" [clearable]="false" [(ngModel)]="selected_show_save_item"
+        <ng-select [a11yLabel]="'LANGUAGE' | translate" [searchable]="false" [multiple]="false" [clearable]="false" [(ngModel)]="selected_show_save_item"
           class="" ng-disabled="false" (change)="change_lan($event)">
           <ng-option *ngFor="let format of savingItemList" [value]="format">
             {{ format }}

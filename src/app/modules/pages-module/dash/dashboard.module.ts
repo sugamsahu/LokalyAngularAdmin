@@ -1,3 +1,4 @@
+import { NgSelectLabelDirective } from '../../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -29,6 +30,7 @@ import { DashboardSearch } from "../dashboard-search/dashboard-search";
     RouterModule.forChild([{ path: "", component: DashComponent }]),
     NgbModule,
     NgSelectModule,
+    NgSelectLabelDirective,
     TranslateModule,
     NgxPaginationModule,
     NgxSpinnerModule,

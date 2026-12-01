@@ -260,8 +260,8 @@
                           {{"FOR_CUSTOMER"| translate}}</label>
                       </div>
                       <div class="col-sm-8">
-                        <input type="checkbox" class="cursor-pointer" formControlName="add_khata" />
-                      </div>
+                        <label class="lk-check"><input type="checkbox" class="cursor-pointer" formControlName="add_khata" />
+                      </label></div>
                     </div>
                   </div>
                   <div *ngIf="formGroup.value.add_khata && !isSuperAdmin && general_setting.allow_khata"

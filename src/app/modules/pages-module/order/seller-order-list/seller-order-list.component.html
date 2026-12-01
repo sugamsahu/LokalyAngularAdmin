@@ -150,7 +150,7 @@
                           </div>
 
                           <div class="col-md-6">
-                            <ng-select [(ngModel)]="orderitem.status" [searchable]="true" [multiple]="true"
+                            <ng-select [a11yLabel]="'ORDER_STATUS' | translate" [(ngModel)]="orderitem.status" [searchable]="true" [multiple]="true"
                               [clearable]="false" (change)="ChangeOrderStatus($event)">
                               <ng-option *ngFor="let item of orderStatusList" [value]="item.value">
                                 {{ item.label }}
@@ -656,7 +656,7 @@
 
                 <div class="d-flex seller-entries-page" *ngIf="total_count > 0">
                   {{ "PER_PAGE_LIMIT" | translate }}:
-                  <ng-select style="width: 80px; margin-top: -5px; margin-left: 5px" [searchable]="false"
+                  <ng-select [a11yLabel]="'PER_PAGE_LIMIT' | translate" style="width: 80px; margin-top: -5px; margin-left: 5px" [searchable]="false"
                     [multiple]="false" [clearable]="false" [(ngModel)]="selected.perPage"
                     (change)="limitChange($event)">
                     <ng-option *ngFor="let item of perPages" [value]="item.id">
