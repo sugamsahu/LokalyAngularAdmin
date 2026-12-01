@@ -12,7 +12,7 @@
             <h3 *ngIf="!from_seller_list" class="panel-title mb-0">
               <span class="panel-title">
                 <span class="head-img" style="width: 35px !important; padding-right: 5px !important">
-                  <img src="assets/icons/process_order2.svg" />
+                  <img src="assets/icons/process_order2.svg" alt="" />
                 </span>
                 <span class="align-text-top" *ngIf="orderId > 0">{{ "ORDER_DETAILS" | translate }} (Type:
                   {{ orderdetail?.DeliveryType }}) (Status:
@@ -55,11 +55,11 @@
                 <div class="profile-media">
                   <div class="profile-box">
                     <img *ngIf="orderdetail.customer.user_picture != ''"
-                      src="{{ orderdetail.customer.user_picture }}" />
+                      src="{{ orderdetail.customer.user_picture }}" alt="" />
                     <img *ngIf="
                         orderdetail.customer.user_picture == null ||
                         orderdetail.customer.user_picture == ''
-                      " src="assets/img/no_available.jpg" />
+                      " src="assets/img/no_available.jpg" alt="" />
                   </div>
                   <div class="profile-body" *ngIf="orderdetail.customer">
                     <div class="dt-row">
@@ -275,7 +275,7 @@
                                 item.item_remark != 'NULL' &&
                                 item.item_remark != ''
                               ">
-                                  <img src="assets/icons/ic_add_note.svg" style="width: 2%" />
+                                  <img src="assets/icons/ic_add_note.svg" style="width: 2%" alt="" />
                                   {{ item.item_remark }}</span>
                               </div>
                             </div>
@@ -1234,7 +1234,7 @@
                       </span>
                     </label>
                     <a (click)="viewRefund(orderdetail.refund)"><img class="list-action-image viewImage cursor-pointer"
-                        src="assets/icons/view.svg" /></a>
+                        src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                   </div>
                 </div>
               </div>
@@ -1331,7 +1331,7 @@
                             <td class="text-center">
                               <a href="javascript:void(0)" (click)="openimage(imagedetail.order_image)">
                                 <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                                  title="{{ 'VIEW' | translate }}" />
+                                  title="{{ 'VIEW' | translate }}" [alt]="'VIEW' | translate" />
                               </a>
                             </td>
                           </tr>
@@ -1667,7 +1667,7 @@
                             <td class="text-center">
                               <a href="javascript:void(0)" (click)="openimage(item.pod_image)">
                                 <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                                  title="{{ 'VIEW' | translate }}" />
+                                  title="{{ 'VIEW' | translate }}" [alt]="'VIEW' | translate" />
                               </a>
                             </td>
                           </tr>
@@ -1828,7 +1828,7 @@
                             <td class="text-center">
                               <a href="javascript:void(0)" (click)="openimage(imagedetail.pod_image)">
                                 <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                                  title="{{ 'VIEW' | translate }}" />
+                                  title="{{ 'VIEW' | translate }}" [alt]="'VIEW' | translate" />
                               </a>
                             </td>
                           </tr>

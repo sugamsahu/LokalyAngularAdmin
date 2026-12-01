@@ -9,7 +9,7 @@
             <div class="card shadow">
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0">
-                        <span class="head-img pt-1 w-35px"><img src="assets/icons/asklokaly_box-icon.svg" /></span>
+                        <span class="head-img pt-1 w-35px"><img src="assets/icons/asklokaly_box-icon.svg" alt="" /></span>
                         <span class="align-text-top">
                             {{helpDetails?.title ? helpDetails?.title: "Ask Lokaly" | translate }}
                         </span>
@@ -104,11 +104,11 @@
                                     <span>
                                         <a (click)="editView(view_data.id)" title="Edit">
                                             <img class="list-action-image cursor-pointer"
-                                                src="assets/icons/edit_icon.svg" />
+                                                src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" />
                                         </a>&nbsp;
                                         <a (click)="deleteViewList(view_data.id)" title="Delete">
                                             <img class="list-action-image cursor-pointer"
-                                                src="assets/icons/delete_icon.svg" />
+                                                src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" />
                                         </a>
                                     </span>
                                 </td>

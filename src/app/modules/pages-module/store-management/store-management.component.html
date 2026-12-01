@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/store_list.svg" /></span>
+            <span class="head-img"><img src="assets/icons/store_list.svg" alt="" /></span>
             <span class="align-text-top" *ngIf="!helpDetails?.title">{{ store_label + " " }}{{ "LIST" | translate }} {{
               sellerFlag | translate }}</span>
             <span class="align-text-top" *ngIf="helpDetails?.title"> {{ helpDetails?.title}}</span>
@@ -194,16 +194,16 @@
                       " (click)="
                         editSellerDetail(item.user_id, item.store_id, false)
                       " title="{{'EDIT' |translate}}"><img class="list-action-image cursor-pointer"
-                        src="assets/icons/edit_icon.svg" /></a>
+                        src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     <a *ngIf="
                         sellerFlagIndex != 5 && isEditDeleteCreatePencil == true
                       " title="{{'EDIT' |translate}}" (click)="
                         editSellerDetail(item.user_id, item.store_id, false)
-                      "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                      "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     <a *ngIf="
                         sellerFlagIndex != 5 && isEditDeleteCreatePencil == true
                       " title="{{'DELETE' |translate}}" (click)="deleteSeller(item.store_id)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                     <a *ngIf="sellerFlagIndex == 5" title="{{ 'RESTORE' | translate }}"
                       (click)="restoreSeller(item.store_id)"><i class="fas fa-undo cursor-pointer"></i></a>
                     <span>
@@ -211,17 +211,17 @@
                         (click)="
                           downloadPDFForBannerAndPoster(item.store_id, 'Banner')
                         " data-value="{{ item.banner }}">
-                        <img class="list-action-image cursor-pointer" src="assets/icons/pdf_download.svg" />
+                        <img class="list-action-image cursor-pointer" src="assets/icons/pdf_download.svg" [alt]="'DOWNLOAD' | translate" />
                       </a>
                       <a target="" *ngIf="sellerFlagIndex == 3 && hidePDF" title="{{ 'DOWNLOAD_POSTER' | translate }}"
                         (click)="
                           downloadPDFForBannerAndPoster(item.store_id, 'Poster')
                         ">
-                        <img class="list-action-image cursor-pointer" src="assets/icons/pdf_download.svg" />
+                        <img class="list-action-image cursor-pointer" src="assets/icons/pdf_download.svg" [alt]="'DOWNLOAD' | translate" />
                       </a>
                     </span>
                     <a target="" title="{{ 'SHARE' | translate }}{{ ' ' + store_label }}" (click)="shareUrl(item)">
-                      <img class="list-action-image cursor-pointer" src="assets/icons/store_share.svg" />
+                      <img class="list-action-image cursor-pointer" src="assets/icons/store_share.svg" [alt]="'SHARE' | translate" />
                     </a>
                     <a target="" title="{{ 'CREATE' | translate }}{{ ' ' + store_label }}" *ngIf="
                         sellerFlagIndex != 5 && isEditDeleteCreatePencil == true

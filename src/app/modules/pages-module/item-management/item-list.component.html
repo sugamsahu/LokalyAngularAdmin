@@ -11,7 +11,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header row m-0">
             <h3 *ngIf="!masterList" class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/item_list2.svg" /></span>
+              <span class="head-img"><img src="assets/icons/item_list2.svg" alt="" /></span>
               <span class="align-text-top">
                 {{help_details?.title ? help_details?.title: store_label + ' ' + ("ITEMS_LIST" | translate)}}
               </span>
@@ -21,7 +21,7 @@
                 (click)="openHelpInfoModel('dashboard')" />
             </h3>
             <h3 *ngIf="masterList" class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/master_item_list.svg" /></span>
+              <span class="head-img"><img src="assets/icons/master_item_list.svg" alt="" /></span>
               <span class="align-text-top">
                 {{help_details?.title ? help_details?.title: "MASTER_ITEMS" | translate }}
               </span>
@@ -616,13 +616,13 @@
                   <td *ngIf="!masterList" class="text-left" (click)="editItem(categoryItem)">
                     <div class="vegNonvegIcon">
                       <img *ngIf="categoryItem.item_type == 1" class="vegImage mr-1" src="assets/icons/veg-01.svg"
-                        title="Veg" />
+                        title="Veg" [alt]="'VEG' | translate" />
                       <img *ngIf="categoryItem.item_type == 2" class="nonVegImage mr-1"
-                        src="assets/icons/non_veg_01.svg" style="width: 15px" title="Non Veg" />
+                        src="assets/icons/non_veg_01.svg" style="width: 15px" title="Non Veg" [alt]="'NON_VEG' | translate" />
                       <img *ngIf="categoryItem.item_type == 3" class="eggImage" src="assets/icons/egg_01.svg"
-                        style="width: 15px" title="Contains Egg" />
+                        style="width: 15px" title="Contains Egg" alt="Egg" />
                       <img *ngIf="categoryItem.prescription==1" class="prescriptionImage1"
-                        src="assets/icons/prescription_01.svg" title="Prescription" />
+                        src="assets/icons/prescription_01.svg" title="Prescription" [alt]="'PRESCRIPTION' | translate" />
                       <img *ngIf="categoryItem.SelectedItemVarient.hide_variant" class="vegImage mr-1"
                         src="assets/icons/mask_01.svg" title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" />
                       <img *ngIf="categoryItem.SelectedItemVarient.out_of_stock" class="vegImage mr-1"
@@ -630,7 +630,7 @@
                         iseatery == '0'
                           ? ('OUT_OF_STOCK'| translate)
                           : ('SOLD_OUT' | translate)
-                      }}" />
+                      }}" [alt]="'OUT_OF_STOCK' | translate" />
 
                     </div>
                   </td>
@@ -907,7 +907,7 @@
                     <div class="box_detail_last">
                       <div *ngIf="sidebarCategoryId != 2" ngbDropdown class="d-inline-block"
                         [open]="categoryItem.optionsOpen">
-                        <i class="fa fa-ellipsis-v optionElipsis" aria-expanded="false" ngbDropdownToggle (click)="
+                        <i class="fa fa-ellipsis-v optionElipsis" role="button" tabindex="0" aria-label="Options" ngbDropdownToggle (click)="
                             categoryItem.optionsOpen = !categoryItem.optionsOpen
                           "></i>
                         <div ngbDropdownMenu [ngClass]="{'dropdown-menu-condtional': categoryItem.applyCss}">
@@ -991,7 +991,7 @@
                       </div>
                       <div *ngIf="sidebarCategoryId == 2" ngbDropdown class="d-inline-block"
                         [open]="categoryItem.optionsOpen">
-                        <i class="fa fa-ellipsis-v optionElipsis" aria-expanded="false" ngbDropdownToggle (click)="
+                        <i class="fa fa-ellipsis-v optionElipsis" role="button" tabindex="0" aria-label="Options" ngbDropdownToggle (click)="
                             categoryItem.optionsOpen = !categoryItem.optionsOpen
                           "></i>
                         <div ngbDropdownMenu [ngClass]="{'dropdown-menu-condtional': categoryItem.applyCss}">
@@ -1041,7 +1041,7 @@
 
                   <td *ngIf="masterList" class="text-center text-wrap" style="white-space: inherit">
                     <a (click)="itemDetailsModal(categoryItem.item_id)"><img class="list-action-image cursor-pointer"
-                        src="assets/icons/view.svg" /></a>
+                        src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                   </td>
 
                   <td *ngIf="masterList" class="text-center text-wrap">
@@ -1126,7 +1126,7 @@
                 <!-- 3 dot section for except master item -->
                 <div class="master-active-item" *ngIf="!masterList">
                   <div ngbDropdown class="d-inline-block" [open]="categoryItem.optionsOpen">
-                    <i class="fa fa-ellipsis-v optionElipsis" style="margin-top: 0 ;" aria-expanded="false"
+                    <i class="fa fa-ellipsis-v optionElipsis" role="button" tabindex="0" aria-label="Options" style="margin-top: 0 ;" aria-expanded="false"
                       ngbDropdownToggle (click)="categoryItem.optionsOpen = !categoryItem.optionsOpen"></i>
                     <div ngbDropdownMenu>
                       <button ngbDropdownItem (click)="shareUrl(categoryItem)">
@@ -1209,18 +1209,18 @@
                 <!-- different icon section -->
                 <div class="veg-nonveg-item">
                   <img *ngIf="categoryItem.SelectedItemVarient.ImageObject?.length>1" class="imageCaresoul ml-1"
-                    src="assets/icons/images-solid.svg" />
+                    src="assets/icons/images-solid.svg" alt="" />
                   <img *ngIf="categoryItem.SelectedItemVarient.hide_variant" class="ml-1" src="assets/icons/mask_01.svg"
-                    title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" />
+                    title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" alt="" />
                   <img *ngIf="categoryItem.SelectedItemVarient.out_of_stock" class="ml-1"
                     src="assets/icons/out_of_stock_01.svg" title="{{ iseatery == '0' ? ('OUT_OF_STOCK' | translate): ('SOLD_OUT' | translate)
-                  }}" />
+                  }}" [alt]="'OUT_OF_STOCK' | translate" />
                   <img *ngIf="categoryItem.item_type == 1" class="vegImagetile ml-1" src="assets/icons/veg-01.svg"
-                    title="Veg">
+                    title="Veg" [alt]="'VEG' | translate">
                   <img *ngIf="categoryItem.item_type == 2" class="nonVegImage ml-1" src="assets/icons/non_veg_01.svg"
-                    title="Non Veg">
+                    title="Non Veg" [alt]="'NON_VEG' | translate">
                   <img *ngIf="categoryItem.item_type == 3" class="eggImage ml-1" width="110%"
-                    src="assets/icons/egg_01.svg" title="Contains Egg">
+                    src="assets/icons/egg_01.svg" title="Contains Egg" alt="Egg">
                 </div>
               </div>
 
@@ -1425,7 +1425,7 @@
           </div>
 
           <span class="fullscreenwith" (click)="scrool_to_first()">
-            <button id="scroll_top_item" (click)="scrool_to_first()"
+            <button id="scroll_top_item" (click)="scrool_to_first()" aria-label="Back to top"
               [class]="sideMenuClose() =='true' || sideMenuClose() ==true ? 'scroll-top-item':'scroll-top-item1'"
               class="mb-4 btn btn-with-icon save-profile">
               <svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 448 512">

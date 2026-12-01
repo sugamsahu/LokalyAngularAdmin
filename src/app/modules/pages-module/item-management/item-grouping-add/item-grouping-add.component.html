@@ -13,7 +13,7 @@
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
               <span class="head-img">
-                <img src="assets/icons/add_group.svg" />
+                <img src="assets/icons/add_group.svg" alt="" />
               </span>
               <span class="align-text-top" *ngIf="item_group_id > 0">
                 {{ "EDIT_ITEM_GROUP" | translate }}
@@ -98,7 +98,7 @@
                 <div class="col-xl-2 col-lg-2 col-md-2 col-12"></div>
                 <div class="col-xl-4 col-lg-4 col-md-4 col-12">
                   <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                    <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp; {{ "CANCEL" | translate }}
+                    <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp; {{ "CANCEL" | translate }}
                   </button>
                   <button type="submit" [disabled]="isStoreManager && !AllowManageItem"
                     class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">

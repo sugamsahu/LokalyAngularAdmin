@@ -7,7 +7,7 @@
       <div class="col-md-12 col-lg-12 col-sm-12 profile-container">
         <div class="profile-img-container">
           <div class="no-img-circle" *ngIf="role.store_logo == null || role.store_logo == ''">
-            <img src="{{ getInitials(role.store_name) }}" class="material-icons" />
+            <img src="{{ getInitials(role.store_name) }}" class="material-icons" alt="" />
           </div>
           <img class="profile-img-circle" src="{{ role.store_logo }}"
             *ngIf="role.store_logo != null && role.store_logo != ''" />
@@ -20,7 +20,7 @@
         </div>
 
         <div class="notification" *ngIf="role.pending_orders > 0">
-          <img class="w-20px" style="padding-top: 10px" src="assets/icons/ic_fab_ordersetting.png" />
+          <img class="w-20px" style="padding-top: 10px" src="assets/icons/ic_fab_ordersetting.png" alt="" />
           <span class="badge">{{
             NotificationCountReturn(role.pending_orders)
             }}</span>

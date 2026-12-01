@@ -1,7 +1,7 @@
 <section id="pos-bill" [style]="style_obj_pos_view_bill">
     <div class="modal-header">
         <h3 class="panel-title mb-0 " style="font-size: 18px; font-weight: 500">
-            <span class="head-img"><img src="assets/icons/pos.svg" /></span>
+            <span class="head-img"><img src="assets/icons/pos.svg" alt="" /></span>
             <span class="align-text-top">{{'CUSTOMER'|translate}}: {{customerdetails.name}}</span>
         </h3>
 
@@ -60,7 +60,7 @@
                     <b class="pr-6 cursor-pointer col-red" (click)="clearCart()">{{'CLEAR_CART' |
                         translate}}</b>
                     <b class="cursor-pointer" (click)="continue()"><img class="add-img"
-                            src="assets/icons/ic_add_green.svg">{{'ADD_ITEM' |
+                            src="assets/icons/ic_add_green.svg" alt="">{{'ADD_ITEM' |
                         translate}}</b>
                 </span>
             </div>
@@ -83,7 +83,7 @@
                         <tbody>
                             <tr class="gradeX">
                                 <td class="text-left w-10" style="padding-left: 10px;">
-                                    <img width="50" height="50" src="{{category_customer_icon}}">
+                                    <img width="50" height="50" src="{{category_customer_icon}}" alt="">
                                 </td>
                                 <td class="modify-dropdown w-40">
                                     <div class="col-sm-12 w-100" style="padding: 0px;">
@@ -189,7 +189,7 @@
                         <tbody>
                             <tr class="gradeX" *ngFor="let item of SelectedItems, let index = index">
                                 <td class="text-left w-10" style="padding-left: 10px;">
-                                    <img [src]="item.item_image" width="50" height="50">
+                                    <img [src]="item.item_image" width="50" height="50" alt="">
                                 </td>
                                 <td style="width: 41%;" class="text-wrap">
                                     <span class="f-12px" style="margin-bottom: 0;">{{item.item_name}}

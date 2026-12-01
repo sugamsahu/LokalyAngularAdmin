@@ -11,7 +11,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/payment_setup.svg" /></span>
+              <span class="head-img"><img src="assets/icons/payment_setup.svg" alt="" /></span>
               <span class="align-text-top">{{ help_details?.title ? help_details?.title : "MANAGE_TABLE" | translate }}
               </span>
               <img *ngIf="help_details?.is_active==1 && (help_details?.module_value || help_details?.attachment)"
@@ -78,11 +78,11 @@
                       <td class="text-center">
                         <span>
                           <a (click)="editunitDetail(item.store_table_id)"><img class="list-action-image cursor-pointer"
-                              src="./assets/icons/edit_icon.svg" title="{{ 'EDIT' | translate }}" /></a>
+                              src="./assets/icons/edit_icon.svg" title="{{ 'EDIT' | translate }}" [alt]="'EDIT' | translate" /></a>
 
                           <a (click)="deleteManageTable(item.store_table_id)"><img
                               class="list-action-image cursor-pointer" src="./assets/icons/delete_icon.svg"
-                              title="{{ 'DELETE' | translate }}" /></a>
+                              title="{{ 'DELETE' | translate }}" [alt]="'DELETE' | translate" /></a>
                         </span>
                       </td>
                     </tr>

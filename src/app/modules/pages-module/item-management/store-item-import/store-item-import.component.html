@@ -10,7 +10,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0" *ngIf="isSellerItemImport">
-              <span class="head-img"><img src="assets/icons/seller_import_item.svg" /></span>
+              <span class="head-img"><img src="assets/icons/seller_import_item.svg" alt="" /></span>
               <span class="align-text-top">
                 {{helpDetails?.title ? helpDetails?.title: "ITEM_IMPORT" | translate }}
               </span>
@@ -20,7 +20,7 @@
                 (click)="openHelpInfoModel('dashboard')" />
             </h3>
             <h3 class="panel-title mb-0" *ngIf="!isSellerItemImport">
-              <span class="head-img"><img src="assets/icons/master_item_import.svg" /></span>
+              <span class="head-img"><img src="assets/icons/master_item_import.svg" alt="" /></span>
               <span class="align-text-top">
                 {{helpDetails?.title ? helpDetails?.title: "MASTER_IMPORT_ITEMS" | translate }}
               </span>

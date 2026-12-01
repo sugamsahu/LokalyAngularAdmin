@@ -12,7 +12,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/add_edit_offers.svg" /></span>
+              <span class="head-img"><img src="assets/icons/add_edit_offers.svg" alt="" /></span>
               <span class="align-text-top" *ngIf="offerId == undefined">{{
                 "CREATE_OFFER" | translate
                 }}</span>
@@ -945,7 +945,7 @@
 
                           <td class="text-center">
                             <a (click)="deleteStore(sto.store_id)"><img class="list-action-image cursor-pointer"
-                                src="assets/icons/delete_icon.svg" /></a>
+                                src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                           </td>
                         </tr>
                       </tbody>
@@ -966,7 +966,7 @@
               <div class="col-xl-2 col-lg-2 col-md-2 col-12"></div>
               <div class="col-xl-4 col-lg-4 col-md-4 col-12">
                 <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;{{ "CANCEL" | translate }}
+                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;{{ "CANCEL" | translate }}
                 </button>
                 <button type="submit" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
                   <svg class="btn-icon-width" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"

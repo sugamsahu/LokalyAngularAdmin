@@ -2367,9 +2367,39 @@ export class SidebarComponent implements OnInit, AfterContentInit, OnDestroy {
     this.router.events.pipe(takeUntil(this.destroy$)).subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.isCollapsed = true;
+        this.updatePageTitle();
       }
     });
     this.getLanguageList();
+    this.updatePageTitle();
+  }
+
+  // Browser tab title: "<menu name of this page> | <platform title>", so tabs
+  // and screen readers say which page is open. Pages that aren't in the menu
+  // keep just the platform title.
+  private readonly defaultTitle = document.title.trim();
+  private updatePageTitle() {
+    const url = this.router.url.split("?")[0];
+    let key: string | undefined;
+    for (const item of this.menuItems || []) {
+      if (item.stateRef === url) {
+        key = item.title;
+        break;
+      }
+      const sub = (item.subMenu || []).find((m) => m.stateRef === url);
+      if (sub) {
+        key = sub.title;
+        break;
+      }
+    }
+    const platformTitle = this.generalSetting?.platform_page_title || this.defaultTitle;
+    if (!key) {
+      document.title = platformTitle;
+      return;
+    }
+    this.translate.get(key).pipe(takeUntil(this.destroy$)).subscribe((name: string) => {
+      document.title = `${name} | ${platformTitle}`;
+    });
   }
   is_order(is_order: any) {
     throw new Error("Method not implemented.");

@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/subscription_payment.svg" /></span>
+            <span class="head-img"><img src="assets/icons/subscription_payment.svg" alt="" /></span>
             {{help_details?.title ? help_details?.title: "SUBSCRIPTION_DETAILS" | translate }}
             <img *ngIf="help_details?.is_active==1 && (help_details?.module_value || help_details?.attachment)"
               class="cursor-pointer" style="padding-left: 3px;" title="{{ 'STORE_DASHBOARD_HELP' | translate }}"
@@ -24,7 +24,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="profile-media">
-                <img src="assets/icons/subscription_girl_image.svg" />
+                <img src="assets/icons/subscription_girl_image.svg" alt="" />
               </div>
             </div>
             <div class="col-md-12 justify-content-center text-center mb-2">

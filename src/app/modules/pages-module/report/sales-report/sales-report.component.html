@@ -9,7 +9,7 @@
             <div
                 class="sales-report-top-main card-header border-0 d-flex flex-wrap justify-content-between align-items-center col-md-12">
                 <h3 class="panel-title mb-0">
-                    <span class="head-img"><img src="assets/icons/sales_report.svg" /></span>
+                    <span class="head-img"><img src="assets/icons/sales_report.svg" alt="" /></span>
                     <span class="align-text-top">
                         {{helpDetails?.title ? helpDetails?.title: "SALES_REPORT" | translate }}
                     </span>
@@ -313,14 +313,14 @@
                                     <a href="javascript:void(0)">
                                         <img class="list-action-image cursor-pointer"
                                             (click)="openOrderDetailsModal(item, false)" src="assets/icons/view.svg"
-                                            title="{{'Order Detail' |translate}}">
+                                            title="{{'Order Detail' |translate}}" [alt]="'VIEW' | translate">
                                     </a>
                                 </td>
                                 <td class="text-wrap text-center">
                                     <a href="javascript:void(0)" *ngIf="item.pod_images.length > 0"
                                         (click)="viewPODImageDetail(item)">
                                         <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                                            title="{{'VIEW' |translate}}">
+                                            title="{{'VIEW' |translate}}" [alt]="'VIEW' | translate">
                                     </a>
                                 </td>
                             </tr>

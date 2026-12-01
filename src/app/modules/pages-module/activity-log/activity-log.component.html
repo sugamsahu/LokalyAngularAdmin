@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/activity_logs.svg" /></span>
+            <span class="head-img"><img src="assets/icons/activity_logs.svg" alt="" /></span>
             <span class="align-text-top">
               {{helpDetails?.title ? helpDetails?.title: "ACTIVITY_LOGS" | translate }}
             </span>
@@ -134,7 +134,7 @@
                 <td class="text-center">
                   <span class="cursor-pointer">
                     <a (click)="viewActivityLogsDetail(item)" title="{{'VIEW'|translate}}"><img
-                        class="list-action-image" src="assets/icons/view.svg" /></a>
+                        class="list-action-image" src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                   </span>
                 </td>
               </tr>

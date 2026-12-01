@@ -341,7 +341,10 @@ export class AppComponent {
             "<style>.accordion-item { box-shadow:0 5px 5px 0 rgba(0, 0, 0, 0.25) !important}</style>"
           ).appendTo("body");
           $("#favicon").attr("href", response.data.favicon_icon);
-          $("title").text(response.data.platform_page_title);
+          // Keep the default title when the platform has none set.
+          if (response.data.platform_page_title) {
+            document.title = response.data.platform_page_title;
+          }
           $(".termsOfUse").attr("href", response.data.terms_of_use_url);
           $(".copyright").children("p").text(response.data.footer_copyright);
           localStorage.setItem(

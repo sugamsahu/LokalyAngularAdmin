@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/add_cat1.svg" /></span>
+            <span class="head-img"><img src="assets/icons/add_cat1.svg" alt="" /></span>
             <span class="align-text-top" *ngIf="campaign_id == 0">{{"ADD_CAMPAIGN" | translate}}</span>
             <span class="align-text-top" *ngIf="filter_on == 1 && campaign_id != 0">{{"EDIT_CAMPAIGN" |
               translate}}</span>
@@ -240,7 +240,7 @@
               <div class="col-md-2"></div>
               <div class="col-md-4">
                 <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;{{ "CANCLE" | translate }}
+                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;{{ "CANCLE" | translate }}
                 </button>
                 <button [ngClass]="{disableddiv: campaign_id != 0 && is_active == 0}" type="submit"
                   class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">

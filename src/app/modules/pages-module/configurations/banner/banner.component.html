@@ -11,7 +11,7 @@
             <div class="card shadow">
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0">
-                        <span class="head-img"><img src="assets/icons/banner_list.svg" /></span>
+                        <span class="head-img"><img src="assets/icons/banner_list.svg" alt="" /></span>
                         <span class="align-text-top">
                             {{help_details?.title ? help_details?.title: "BANNER_LIST" | translate }}
                         </span>
@@ -114,7 +114,7 @@
                             <tr
                                 *ngFor=" let item of banner_list | paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index">
                                 <td class="text-center pl-15px">
-                                    <img [src]="item.banner" width="80" height="40">
+                                    <img [src]="item.banner" width="80" height="40" alt="">
                                 </td>
                                 <td class="text-wrap">{{item.banner_title}}</td>
                                 <td class="text-wrap">{{item.banner_alt_text}}</td>
@@ -126,11 +126,11 @@
                                     <span>
                                         <a href="javascript:void(0)" (click)="editBanner(item.global_banner_id)"><img
                                                 class="list-action-image cursor-pointer"
-                                                src="assets/icons/edit_icon.svg" /></a>
+                                                src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
 
                                         <a href="javascript:void(0)" (click)="deleteBanner(item.global_banner_id)"><img
                                                 class="list-action-image cursor-pointer"
-                                                src="assets/icons/delete_icon.svg" /></a>
+                                                src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                                     </span>
                                 </td>
                             </tr>

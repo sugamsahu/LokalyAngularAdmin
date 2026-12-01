@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/order_report.svg" /></span>
+            <span class="head-img"><img src="assets/icons/order_report.svg" alt="" /></span>
             <span class="align-text-top">
               {{helpDetails?.title ? helpDetails?.title: "CAMPAIGN" | translate }}
             </span>
@@ -90,7 +90,7 @@
                 </td>
                 <td class="text-center text-wrap">
                   <a title="{{'VIEW'|translate}}" (click)="viewCustomerOrderDetail(item, false)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/view.svg" /></a>
+                      class="list-action-image cursor-pointer" src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                 </td>
               </tr>
             </tbody>

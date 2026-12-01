@@ -1,7 +1,7 @@
 <section [style]="style_obj_order_history">
 <div class="modal-header">
   <h3 class="panel-title mb-0 " style="font-size: 18px; font-weight: 500">
-    <span class="head-img"><img src="assets/icons/ic_order_history.svg" /></span>
+    <span class="head-img"><img src="assets/icons/ic_order_history.svg" alt="" /></span>
     <span class="align-text-top">{{ "ORDER_HISTORY" | translate }} ({{"TOTAL_COUNT" | translate}}{{": "}}{{orderhistory.length}})</span>
   </h3>
 
@@ -134,7 +134,7 @@
                         </span>                       
                         <br />
                         <span *ngIf="item.item_remark != null">
-                          <img src="assets/icons/ic_add_note.svg" style="width: 3%" />
+                          <img src="assets/icons/ic_add_note.svg" style="width: 3%" alt="" />
                           <span class="text-wrap f-12px">{{
                             item.item_remark
                             }}</span>
@@ -1016,7 +1016,7 @@
                 <div class="col-md-7 p-0 ml-1">
                   <a href="javascript:void(0)" (click)="viewProofOfDeliveryImageList(history.order.pod_images)">
                     <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                      title="{{ 'VIEW' | translate }}" />
+                      title="{{ 'VIEW' | translate }}" [alt]="'VIEW' | translate" />
                   </a>
                 </div>
               </div>

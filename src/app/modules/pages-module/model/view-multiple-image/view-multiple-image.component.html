@@ -16,7 +16,7 @@
                     <ng-container *ngFor="let slide of images">
                         <ng-template carouselSlide>
                             <div style="width:80%;height: auto;margin:auto;">
-                                <img *ngIf="slide.type==1 || !slide.type" [src]="slide.image" />
+                                <img *ngIf="slide.type==1 || !slide.type" [src]="slide.image" alt="" />
                                 <video *ngIf="slide.type==2" style="height: 373px; width: 373px;" [src]="slide.image"
                                     controls></video>
                                 <iframe *ngIf="slide.type==3" style="height: 373px; width: 373px;"

@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/deliveryboy_report.svg" /></span>
+            <span class="head-img"><img src="assets/icons/deliveryboy_report.svg" alt="" /></span>
             <span class="align-text-top">{{ helpDetails?.title ? helpDetails?.title : deliveryboy_label + ' ' +
               ("PAYOUT_REPORT" | translate) }}
             </span>
@@ -281,7 +281,7 @@
                   </td>
                   <td *ngIf="item.user_picture == ''" class="text-wrap text-center">
                     <div class="item-thumb-order">
-                      <img class="item-image onScrl" src="assets/img/no_available.jpg" />
+                      <img class="item-image onScrl" src="assets/img/no_available.jpg" alt="" />
                     </div>
                   </td>
                   <td class="text-wrap">{{ item.name }}</td>

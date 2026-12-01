@@ -11,7 +11,7 @@
                     <div class="card-header border-0 justify-content-between align-items-center"
                         style="padding-bottom: 13px;">
                         <h3 class="panel-title mb-0" *ngIf="add_refund_module">
-                            <span class="head-img"><img src="assets/icons/refund.svg" /></span>
+                            <span class="head-img"><img src="assets/icons/refund.svg" alt="" /></span>
                             <span class="align-text-top">{{ helpDetails?.title ? helpDetails?.title : "GENERATE_REFUND"
                                 | translate }}
                             </span>
@@ -21,7 +21,7 @@
                                 (click)="openHelpInfoModel('dashboard')" />
                         </h3>
                         <h3 class="panel-title mb-0" *ngIf="!add_refund_module">
-                            <span class="head-img"><img src="assets/icons/refund.svg" /></span>
+                            <span class="head-img"><img src="assets/icons/refund.svg" alt="" /></span>
                             <span class="align-text-top">{{ "REFUND_LIST" | translate }}</span>
                         </h3>
                         <span *ngIf="add_refund_module" class="pull-right">
@@ -110,11 +110,11 @@
                                 <td class="text-wrap">{{Item.refund_details.length}}</td>
                                 <td class="text-center text-wrap">
                                     <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                                        (click)="viewRefund(Item)">
+                                        (click)="viewRefund(Item)" [alt]="'VIEW' | translate">
                                     <a *ngIf="add_refund_module" class="cursor-pointer"
                                         [ngClass]="((Item.order_status == 6 || Item.order_status == 7 || Item.order_status == 8 || Item.refund_allowed == 0)  ? 'disableddiv' : '' )"
                                         (click)="addRefundUsingOrder(Item.order_id,Item)"><img class="list-action-image"
-                                            src="assets/icons/add_variant.svg"></a>
+                                            src="assets/icons/add_variant.svg" [alt]="'ADD_VARIANT' | translate"></a>
                                 </td>
                             </tr>
                         </tbody>

@@ -11,7 +11,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0" *ngIf="is_super_admin == false">
-              <span class="head-img"><img src="assets/icons/manage_users.svg" /></span>
+              <span class="head-img"><img src="assets/icons/manage_users.svg" alt="" /></span>
               <span class="align-text-top">
                 {{help_details?.title ? help_details?.title: "MANAGE_USERS" | translate }}
               </span>
@@ -21,7 +21,7 @@
                 (click)="openHelpInfoModel('dashboard')" />
             </h3>
             <h3 class="panel-title mb-0" *ngIf="is_super_admin == true">
-              <span class="head-img"><img src="assets/icons/manage_users.svg" /></span>
+              <span class="head-img"><img src="assets/icons/manage_users.svg" alt="" /></span>
               <span class="align-text-top">
                 {{help_details?.title ? help_details?.title: "MANAGE" | translate }}
               </span>
@@ -131,7 +131,7 @@
                   <td class="text-center">
                     <span class="cursor-pointer" [ngClass]="{ disableddiv: user.is_confirm == 1 }">
                       <a (click)="deleteUser(user)"><img class="list-action-image cursor-pointer"
-                          src="assets/icons/delete_icon.svg" /></a>
+                          src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                     </span>
                   </td>
                 </tr>

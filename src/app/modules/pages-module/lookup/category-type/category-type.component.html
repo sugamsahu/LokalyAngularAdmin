@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/add_cat.svg" /></span>
+            <span class="head-img"><img src="assets/icons/add_cat.svg" alt="" /></span>
             <span class="align-text-top">
               {{help_details?.title ? help_details?.title: "CATEGORY_TYPE_LIST" | translate }}
             </span>
@@ -93,7 +93,7 @@
                   let i = index
                 ">
                 <td class="text-wrap">
-                  <img src="{{categoryItem.category_image}}" width="40" height="40">
+                  <img src="{{categoryItem.category_image}}" width="40" height="40" alt="">
                 </td>
                 <td class="text-wrap">
                   <span class="cursor-pointer" (click)="
@@ -108,7 +108,7 @@
                   <span>
                     <a (click)="
                         editCategoryTypeDetail(categoryItem.parent_category_id)
-                      "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                      "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                   </span>
                 </td>
               </tr>

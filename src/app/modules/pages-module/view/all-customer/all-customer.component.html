@@ -9,7 +9,7 @@
             <div class="card shadow">
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0">
-                        <span class="head-img pt-1 w-30px"><img src="assets/icons/order_report.svg" /></span>
+                        <span class="head-img pt-1 w-30px"><img src="assets/icons/order_report.svg" alt="" /></span>
                         <span class="align-text-top">
                             {{helpDetails?.title ? helpDetails?.title: "View" | translate }}
                         </span>
@@ -61,12 +61,12 @@
                                 <td class="text-center">
                                     <span>
                                         <a title="View" (click)="viewCustomerDetail(view_data)" [class]="view_data.is_published ? '' : 'disableddiv'">
-                                            <img class="list-action-image cursor-pointer" src="assets/icons/view.svg" />
+                                            <img class="list-action-image cursor-pointer" src="assets/icons/view.svg" [alt]="'VIEW' | translate" />
                                         </a>&nbsp;
                                         <a *ngIf="super_admin == 1" (click)="editView(view_data.master_view_id)"
                                             title="Edit">
                                             <img class="list-action-image cursor-pointer"
-                                                src="assets/icons/edit_icon.svg" />
+                                                src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" />
                                         </a>
                                     </span>
                                 </td>

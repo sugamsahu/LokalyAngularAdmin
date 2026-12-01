@@ -9,7 +9,7 @@
             <div class="card shadow">
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0">
-                        <span class="head-img pt-1 w-30px"><img src="assets/icons/order_report.svg" /></span>
+                        <span class="head-img pt-1 w-30px"><img src="assets/icons/order_report.svg" alt="" /></span>
                         <span class="align-text-top">
                             <span *ngIf="!View_id" class="align-text-top"> {{ "CREATE_VIEW" | translate}}</span>
                             <span *ngIf="View_id" class="align-text-top"> {{ "EDIT_VIEW" | translate}}</span>
@@ -313,15 +313,15 @@
                                                     <span>
                                                         <a title="View Details">
                                                             <img class="list-action-image cursor-pointer"
-                                                                src="assets/icons/view.svg" />
+                                                                src="assets/icons/view.svg" [alt]="'VIEW' | translate" />
                                                         </a>&nbsp;
                                                         <a title="Edit" (click)="editCardDetails(card,i)">
                                                             <img class="list-action-image cursor-pointer"
-                                                                src="assets/icons/edit_icon.svg" />
+                                                                src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" />
                                                         </a>&nbsp;
                                                         <a title="Delete" (click)="deleteCard(i)">
                                                             <img class="list-action-image cursor-pointer"
-                                                                src="assets/icons/delete_icon.svg" />
+                                                                src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" />
                                                         </a>
 
                                                     </span>
@@ -447,7 +447,7 @@
                                                     <span>
                                                         <a title="Delete" (click)="deleteUser(item, i)">
                                                             <img class="list-action-image cursor-pointer"
-                                                                src="assets/icons/delete_icon.svg" />
+                                                                src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" />
                                                         </a>
                                                     </span>
                                                 </td>
@@ -482,7 +482,7 @@
                                         </button> &nbsp;
                                         <button class="btn btn-white cancelbtn float-right mr-7px"
                                             type="button" (mousedown)="cancelClick()">
-                                            <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;{{
+                                            <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;{{
                                             "CANCEL" | translate }}
                                         </button>
                                     </div>

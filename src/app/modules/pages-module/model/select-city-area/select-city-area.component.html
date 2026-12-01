@@ -106,7 +106,7 @@
                 <div class="col-sm-2"></div>
                 <div class="col-sm-8">
                   <button class="btn btn-white cancelbtn" type="button" (click)="activeModal.dismiss('cancel click')">
-                    <img class="btn-icon-width" src="assets/icons/button/reject.svg" />
+                    <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />
                     {{ "CANCEL" | translate }}
                   </button>
                   <button type="submit" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
@@ -166,7 +166,7 @@
                           <td class="text-center">
                             <a (click)="deleteCityArea(deliveryarea)">
                               <img class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg"
-                                title="{{ 'DELETE' | translate }}" />
+                                title="{{ 'DELETE' | translate }}" [alt]="'DELETE' | translate" />
                             </a>
                           </td>
                         </tr>

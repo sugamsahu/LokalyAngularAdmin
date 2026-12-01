@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/tax_group_add.svg" /></span>
+            <span class="head-img"><img src="assets/icons/tax_group_add.svg" alt="" /></span>
             <span class="align-text-top" *ngIf="tax_group_id == 0">{{"CREATE" | translate}}{{'
               '+general_setting.store_tax_label + ' '}}{{ "GROUP" | translate }}</span>
             <span class="align-text-top" *ngIf="tax_group_id != 0">{{"EDIT" | translate}}{{'
@@ -114,10 +114,10 @@
                         <td class="text-center text-wrap">{{ item.tax_value }}</td>
                         <td class="text-center">
                           <a (click)="edittaxlist(item)"><img class="list-action-image cursor-pointer"
-                              src="assets/icons/edit_icon.svg" /></a>
+                              src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                           <a (click)="removetax(item)">
                             <img class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg"
-                              title="{{ 'DELETE' | translate }}" />
+                              title="{{ 'DELETE' | translate }}" [alt]="'DELETE' | translate" />
                           </a>
                         </td>
                       </tr>
@@ -145,7 +145,7 @@
               <div class="col-md-2"></div>
               <div class="col-md-4">
                 <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;{{ "CANCLE" | translate }}
+                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;{{ "CANCLE" | translate }}
                 </button>
                 <button type="submit" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
                   <svg class="btn-icon-width" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"

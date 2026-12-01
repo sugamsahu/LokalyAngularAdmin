@@ -12,7 +12,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/manage_cusomer.svg" /></span>
+              <span class="head-img"><img src="assets/icons/manage_cusomer.svg" alt="" /></span>
               <span class="align-text-top">
                 {{help_details?.title ? help_details?.title: "MANAGE_CUSTOMERS" | translate }}
               </span>
@@ -136,16 +136,16 @@
                             cus.overdue,
                             cus.customer_user_id
                           )
-                        "><img class="list-action-image cursor-pointer" src="assets/icons/view.svg" /></a>
+                        "><img class="list-action-image cursor-pointer" src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                     </span>
                     <span class="cu">
                       <a (click)="
                           editCustomer(is_super_admin ? cus.user_id:cus.customer_id, cus.customer_user_id)
-                        "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                        "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     </span>
                     <span *ngIf="is_super_admin == false" [ngClass]="{ disableddiv: cus.is_confirm == 1 }">
                       <a (click)="deleteCustomer(cus.customer_id, cus.overdue)"><img
-                          class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" /></a>
+                          class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                     </span>
                   </td>
                 </tr>

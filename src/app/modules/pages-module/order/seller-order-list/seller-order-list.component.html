@@ -14,7 +14,7 @@
                 <h3 class="panel-title mb-0">
                   <span class="panel-title" style="font-size: 18px; font-weight: 500">
                     <span class="head-img" style="width: 35px !important; padding-right: 5px !important">
-                      <img src="assets/icons/process_order2.svg" />
+                      <img src="assets/icons/process_order2.svg" alt="" />
                     </span>
                     <span class="align-text-top">{{ helpDetails?.title ? helpDetails?.title : "PROCESS_ORDERS" |
                       translate }}
@@ -504,14 +504,14 @@
                         <div>
                           <a href="javascript: void(0);" (click)="viewCustomerOrderDetail(item, false)"><img
                               class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                              title="View Order Details" /></a>
+                              title="View Order Details" [alt]="'VIEW' | translate" /></a>
 
                           <a href="javascript: void(0);" (click)="editOrderDetail(item.order_id)" [ngClass]="
                               item.order_status == 6 || item.order_status == 8
                                 ? 'disableddiv'
                                 : ''
                             "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg"
-                              title="Process Order" /></a>
+                              title="Process Order" [alt]="'EDIT' | translate" /></a>
 
                           <span>
                             <a title="Order History" [ngClass]="
@@ -1198,7 +1198,7 @@
               <div class="col-xlg-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <div class="panel-heading clearfix">
                   <h3 class="panel-title">
-                    <span class="head-img"><img style="width:20px;margin-right: 5px;" class="w-20px" src="assets/icons/process_order2.svg" /></span>
+                    <span class="head-img"><img style="width:20px;margin-right: 5px;" class="w-20px" src="assets/icons/process_order2.svg" alt="" /></span>
                     <span>{{ "ORDER_DETAILS" | translate }} ({{
                       "TYPE" | translate
                       }}: {{ orderdetail.DeliveryType }}) ({{
@@ -1566,7 +1566,7 @@
               <div class="col-xlg-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <div class="panel-heading clearfix">
                   <h3 class="panel-title">
-                    <span class="head-img"><img class="w-20px" src="assets/icons/process_order2.svg" /></span>
+                    <span class="head-img"><img class="w-20px" src="assets/icons/process_order2.svg" alt="" /></span>
                     <span>{{ "ORDER_DETAILS" | translate }} ({{
                       "TYPE" | translate
                       }}: {{ orderdetail.DeliveryType }}) ({{
@@ -1581,11 +1581,11 @@
                         <div class="profile-media">
                           <div class="profile-box">
                             <img *ngIf="orderdetail.customer.user_picture != ''"
-                              src="{{ orderdetail.customer.user_picture }}" />
+                              src="{{ orderdetail.customer.user_picture }}" alt="" />
                             <img *ngIf="
                                 orderdetail.customer.user_picture == null ||
                                 orderdetail.customer.user_picture == ''
-                              " src="assets/img/no_available.jpg" />
+                              " src="assets/img/no_available.jpg" alt="" />
                           </div>
                           <div class="profile-body">
                             <div class="dt-row">
@@ -1604,7 +1604,7 @@
                       <div class="col-md-6">
                         <div class="profile-media">
                           <div class="profile-box">
-                            <img src="{{ seller_details.store_logo }}" />
+                            <img src="{{ seller_details.store_logo }}" alt="" />
                           </div>
                           <div class="profile-body">
                             <div class="dt-row">
@@ -2440,7 +2440,7 @@
                           "PROOF_OF_DELIVERY" | translate
                           }}</label>
                         <div class="col-md-4">
-                          <img class="w-150px" src="{{ orderdetail.pod_image }}" />
+                          <img class="w-150px" src="{{ orderdetail.pod_image }}" alt="" />
                         </div>
                       </div>
                     </div>

@@ -12,7 +12,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/help.svg" /></span>
+            <span class="head-img"><img src="assets/icons/help.svg" alt="" /></span>
             <span class="align-text-top">
               {{help_details?.title ? help_details?.title: "HELP_MANAGEMENT" | translate }}
             </span>
@@ -93,9 +93,9 @@
                         style="color: #f15a24; font-size: 16px;padding-top: 5px;"></i>
                     </a>
                     <a title="Edit" (click)="editPage(item.id, item.module_key, item.languages)"><img
-                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     <a title="Delete" *ngIf="User.role_id != '1'" (click)="deletePage(item.module_key)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" />
+                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" />
                     </a>
   
                   </span>

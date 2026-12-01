@@ -6,7 +6,8 @@
         <div>
           <button class="navbar-toggler d-none" type="button"
             [ngClass]="loginStore.role_id == 2 && loginStore.user_role_confirm=='0'?'d-none':'d-md-block'"
-            (click)="isCollapsed = !isCollapsed;dtectChanges()" aria-controls="sidenav-collapse-main">
+            (click)="isCollapsed = !isCollapsed;dtectChanges()" aria-controls="sidenav-collapse-main"
+            aria-label="Menu" [attr.aria-expanded]="menuState.isOpen">
             <div class="humbergar"></div>
           </button>
         </div>
@@ -191,7 +192,7 @@
                       </div>
                     </div>
                     <div class="notification" *ngIf="role.pending_orders > 0">
-                      <img class="w-20px" src="assets/icons/ic_fab_ordersetting.png" />
+                      <img class="w-20px" src="assets/icons/ic_fab_ordersetting.png" alt="" />
                       <span class="badge">{{
                         NotificationCountReturn(role.pending_orders)
                         }}</span>
@@ -284,7 +285,7 @@
                         </div>
                       </div>
                       <div class="notification" *ngIf="role.pending_orders > 0">
-                        <img class="w-20px" src="assets/icons/ic_fab_ordersetting.png" />
+                        <img class="w-20px" src="assets/icons/ic_fab_ordersetting.png" alt="" />
                         <span class="badge">{{
                           NotificationCountReturn(role.pending_orders)
                           }}</span>

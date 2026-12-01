@@ -11,7 +11,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/add_group.svg" /></span>
+              <span class="head-img"><img src="assets/icons/add_group.svg" alt="" /></span>
               <span class="align-text-top" *ngIf="itemId > 0">{{ "EDIT_COMBO" | translate }}</span>
               <span class="align-text-top" *ngIf="itemId == undefined">{{ "CREATE_COMBO" | translate }}</span>
             </h3>
@@ -213,7 +213,7 @@
                               ">
                               <a (click)="removeComboItem(i)">
                                 <img class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg"
-                                  title="{{ 'DELETE' | translate }}" />
+                                  title="{{ 'DELETE' | translate }}" [alt]="'DELETE' | translate" />
                               </a>
                             </span>
                           </td>
@@ -229,7 +229,7 @@
               <div class="col-xl-2 col-lg-2 col-md-2 col-12"></div>
               <div class="col-xl-4 col-lg-4 col-md-4 col-12">
                 <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp; {{ "CANCEL" | translate }}
+                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp; {{ "CANCEL" | translate }}
                 </button>
                 <button type="submit" [disabled]="!AllowManageItem && isStoreManager"
                   class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">

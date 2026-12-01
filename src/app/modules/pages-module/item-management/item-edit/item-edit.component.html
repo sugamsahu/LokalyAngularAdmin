@@ -11,7 +11,7 @@
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
               <span class="head-img">
-                <img src="assets/icons/create_item.svg" />
+                <img src="assets/icons/create_item.svg" alt="" />
               </span>
               <span class="align-text-top" *ngIf="itemId > 0">
                 {{ "EDIT_ITEM" | translate }}
@@ -132,7 +132,7 @@
                             [cdkDropListData]="{element:element,index:i}">
                             <div class="userpic" cdkDrag>
                               <div class="userpic-wrapper" style="background-color: #ffffff">
-                                <img *ngIf="element.type==1" [src]="element.image" />
+                                <img *ngIf="element.type==1" [src]="element.image" alt="" />
                                 <video *ngIf="element.type==2" [src]="element.image" height="75%" width="100%"
                                   style="background-color: black;" controls></video>
                                 <iframe *ngIf="element.type==3" [src]="element.image" width="100%"
@@ -621,9 +621,9 @@
                                 <td class="text-center" *ngIf="stock_mgmt == 1">
                                   <img *ngIf="VarientItem.out_of_stock" class="vegImage mr-1"
                                     src="assets/icons/out_of_stock_01.svg"
-                                    title="{{iseatery == '0'? ('OUT_OF_STOCK'| translate): ('SOLD_OUT' | translate)}}" />
+                                    title="{{iseatery == '0'? ('OUT_OF_STOCK'| translate): ('SOLD_OUT' | translate)}}" [alt]="'OUT_OF_STOCK' | translate" />
                                   <img *ngIf="!VarientItem.out_of_stock" class="vegImage mr-1"
-                                    src="assets/icons/in_stock_01.svg" title="{{'IN_STOCK'| translate}}" />
+                                    src="assets/icons/in_stock_01.svg" title="{{'IN_STOCK'| translate}}" alt="" />
                                 </td>
                                 <td class="text-center item-edit-icon-mobile-space">
                                   <span style="margin-right: 10%;" *ngIf="
@@ -815,7 +815,7 @@
                     <div class="col-xl-2 col-lg-2 col-md-2 col-12"></div>
                     <div class="col-xl-6 col-lg-6 col-md-6 col-12">
                       <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" />
+                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />
                         &nbsp;{{ "CANCEL" | translate }}
                       </button>
                       <button type="submit" [disabled]="this.isStoreManager && !this.AllowManageItem"

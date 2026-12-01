@@ -11,7 +11,7 @@
             <div class="card shadow">
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0">
-                        <span class="head-img"><img src="assets/icons/region_list.svg" /></span>
+                        <span class="head-img"><img src="assets/icons/region_list.svg" alt="" /></span>
                         <span class="align-text-top">
                             {{help_details?.title ? help_details?.title: "REGION_MASTER" | translate }}
                         </span>
@@ -139,11 +139,11 @@
                                     <span>
                                         <a *ngIf="SellerFlagIndex != 5" (click)="editRegionDetail(item)"><img
                                                 class="list-action-image cursor-pointer"
-                                                src="assets/icons/edit_icon.svg" /></a>
+                                                src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                                         <a *ngIf="SellerFlagIndex != 5"
                                             [disabled]="item.method_type_val == '1' || item.method_type_val == '3'"
                                             (click)="deleteRegion(item)"><img class="list-action-image cursor-pointer"
-                                                src="assets/icons/delete_icon.svg" /></a>
+                                                src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                                     </span>
                                 </td>
                             </tr>

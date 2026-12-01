@@ -11,7 +11,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/item_collection.svg" /></span>
+              <span class="head-img"><img src="assets/icons/item_collection.svg" alt="" /></span>
               <span class="align-text-top">
                 {{help_details?.title ? help_details?.title: "ITEM_COLLECTION" | translate }}
               </span>
@@ -82,7 +82,7 @@
                   ">
                   <td style="padding-left: 21px !important;">
                     <div class="item-thumb-order" style="margin:unset;">
-                      <img *ngIf="item.collection_image != ''" class="item-image onScrl" [src]="item.collection_image">
+                      <img *ngIf="item.collection_image != ''" class="item-image onScrl" [src]="item.collection_image" alt="">
                       <img *ngIf="item.collection_image == ''" class="item-image onScrl" alt=""
                         [src]="getInitials(item.collection_name)" class="material-icons" />
                     </div>
@@ -104,10 +104,10 @@
                   <td class="text-center">
                     <span>
                       <a (click)="edititemCollectionDetail(item.item_collection_id)"><img
-                          class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" />
+                          class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" />
                       </a>
                       <a (click)="deleteItemCollection(item.item_collection_id)"><img
-                          class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" />
+                          class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" />
                       </a>
                     </span>
                   </td>

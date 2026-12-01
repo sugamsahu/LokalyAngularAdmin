@@ -11,7 +11,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img style="width: 24px" src="assets/icons/item_grouping.svg" /></span>
+              <span class="head-img"><img style="width: 24px" src="assets/icons/item_grouping.svg" alt="" /></span>
               <span class="align-text-top">{{ help_details?.title ? help_details?.title :  "PAYMENT_SET_UP" | translate }}
               </span>
                 <img *ngIf="help_details?.is_active==1 && (help_details?.module_value || help_details?.attachment)" class="help-details-img-css" title="{{ 'STORE_DASHBOARD_HELP' | translate }}"
@@ -68,9 +68,9 @@
 
                   <td>
                     <img class="list-action-image cursor-pointer" title="{{ 'EDIT' | translate }}"
-                      src="assets/icons/edit_icon.svg" (click)="editGroup(item.item_recommend_id)" />
+                      src="assets/icons/edit_icon.svg" (click)="editGroup(item.item_recommend_id)" [alt]="'EDIT' | translate" />
                     <img class="list-action-image cursor-pointer" title="{{ 'DELETE' | translate }}"
-                      src="assets/icons/delete_icon.svg" (click)="deleteGroup(item.item_recommend_id)" />
+                      src="assets/icons/delete_icon.svg" (click)="deleteGroup(item.item_recommend_id)" [alt]="'DELETE' | translate" />
                   </td>
                 </tr>
               </tbody>

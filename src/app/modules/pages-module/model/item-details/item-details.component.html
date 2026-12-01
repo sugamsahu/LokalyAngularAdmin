@@ -1,9 +1,9 @@
 <section [style]="style_obj_item_details">
   <div class="modal-header">
     <h3 class="panel-title mb-0">
-      <span *ngIf="!is_pos" class="head-img"><img class="w-30px" src="assets/icons/master_item_list.svg" /></span>
+      <span *ngIf="!is_pos" class="head-img"><img class="w-30px" src="assets/icons/master_item_list.svg" alt="" /></span>
       <span *ngIf="!is_pos" class="align-text-top">{{ viewItem.item_name }}</span>
-      <span *ngIf="is_pos" class="head-img mr-0"><img style="width: 24px;" src="assets/icons/item_list2.svg"></span>
+      <span *ngIf="is_pos" class="head-img mr-0"><img style="width: 24px;" src="assets/icons/item_list2.svg" alt=""></span>
       <span *ngIf="is_pos" class="align-text-top">{{ "ITEM_DETAILS" | translate }}</span>
     </h3>
     <span class="pull-right">
@@ -29,7 +29,7 @@
               <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                 <div class="userpic">
                   <div class="userpic-wrapper" style="background-color: #ffffff">
-                    <img [src]="element.image" />
+                    <img [src]="element.image" alt="" />
                   </div>
                   <a (click)="OpenImageInNewTab(element)" style="color: #000;">
                     <i class="fa fa-eye icons align-eye"></i>
@@ -221,7 +221,7 @@
           <label for="name" class="col-sm-4 control-label">{{ "IMAGE_LOGO" | translate }}:
           </label>
           <div class="col-md-8">
-            <img [src]="viewItem.item_image" height="100px" width="100px" />
+            <img [src]="viewItem.item_image" height="100px" width="100px" alt="" />
           </div>
         </div>
 

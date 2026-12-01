@@ -12,7 +12,7 @@
         <div class="common-card-mobile-space card shadow">
           <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="panel-title mb-0">
-              <span class="head-img"><img src="assets/icons/stock_report.svg" /></span>
+              <span class="head-img"><img src="assets/icons/stock_report.svg" alt="" /></span>
               <span class="align-text-top">
                 {{helpDetails?.title ? helpDetails?.title: "NOTIFICATIONS" | translate }}
               </span>
@@ -64,7 +64,7 @@
                     <span class="cursor-pointer">
                       <a>
                         <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                          title="{{ 'VIEW' | translate }}" />
+                          title="{{ 'VIEW' | translate }}" [alt]="'VIEW' | translate" />
                       </a>
                     </span>
                   </td>

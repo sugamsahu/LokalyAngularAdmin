@@ -49,7 +49,7 @@
             }">
             <a (click)="clearCatId();sidebarCollapse(menuItem)" class="nav-link cursor-pointer"
               (click)="expand_sub_menu(menuItem);menuItems[i].subMenu.length != 0? redirect(router.url, $event):redirect(menuItem.stateRef, $event)">
-              <img class="icon" [src]="menuItem.icon_green" />
+              <img class="icon" [src]="menuItem.icon_green" alt="" />
               {{ menuItem.title | translate }}
               <b *ngIf="menuItems[i].subMenu.length" class="fa fa-angle-down ng-scope down-arrow"
                 ui-sref-active="fa-angle-up"></b>
@@ -59,7 +59,7 @@
                 let j = index
               " class="nav-item-child list-unstyled inner-item-sidebar-new">
 
-              <span *ngFor="let menu of menuItems[i].subMenu ; let k=index">
+              <ng-container *ngFor="let menu of menuItems[i].subMenu ; let k=index">
                 <li *ngIf="menu.display != 0 && !menu.categoryid" class="nav-item"
                   [ngClass]="{ active: router.url === menu.stateRef }">
                   <a class="nav-link" [routerLink]="[menu.stateRef]"
@@ -76,7 +76,7 @@
                     {{ menu.title | translate }}
                   </a>
                 </li>
-              </span>
+              </ng-container>
             </ul>
           </div>
         </li>

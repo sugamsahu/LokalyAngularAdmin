@@ -1,7 +1,7 @@
 <section [style]="style_obj_chat_support_select_items">
 <div class="modal-header">
   <h3 class="panel-title mb-0">
-    <span class="head-img"><img style="width: 24px" src="assets/icons/add_group.svg" style="height: 34px" /></span>
+    <span class="head-img"><img style="width: 24px" src="assets/icons/add_group.svg" style="height: 34px" alt="" /></span>
     <span class="align-text-top">{{ "SELECT_ITEMS" | translate }}</span>
   </h3>
   <button type="button" class="btn-close btn btn-primary btn-with-icon save-profile" aria-label="Close"
@@ -97,13 +97,13 @@
                 <td class="text-center text-wrap">
                   <div class="vegNonvegIcon">
                     <img *ngIf="item.item_type == 1" class="vegImage" src="assets/icons/veg-01.svg"
-                      title="Veg" />
+                      title="Veg" [alt]="'VEG' | translate" />
                     <img *ngIf="item.item_type == 2" class="nonVegImage" src="assets/icons/non_veg_01.svg"
-                      style="width: 15px" title="Non Veg" />
+                      style="width: 15px" title="Non Veg" [alt]="'NON_VEG' | translate" />
                     <img *ngIf="item.item_type == 3" class="eggImage" src="assets/icons/egg_01.svg"
-                      title="Contains Egg" />
+                      title="Contains Egg" alt="Egg" />
                     <img *ngIf="item.prescription" class="prescriptionImage" src="assets/icons/prescription_01.svg"
-                      title="Prescription" />
+                      title="Prescription" [alt]="'PRESCRIPTION' | translate" />
                   </div>
                 </td>
 

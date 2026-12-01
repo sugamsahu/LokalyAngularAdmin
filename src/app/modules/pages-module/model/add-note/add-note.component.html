@@ -1,7 +1,7 @@
 <section [style]="style_obj_add_note">
     <div class="modal-header">
         <h3 *ngIf="!for_url" class="panel-title mb-0 p-0">
-            <span class="head-img"><img src="assets/icons/ic_add_note.svg" /></span>
+            <span class="head-img"><img src="assets/icons/ic_add_note.svg" alt="" /></span>
 
             <span class="align-text-top"> {{ item.item_name }} </span>
             <span class="align-text-top" *ngIf="item.unit_name != '' && item.unit_name != null">
@@ -54,7 +54,7 @@
                 <div class="col-sm-3"></div>
                 <div class="col-sm-8">
                     <button class="btn btn-white cancelbtn" type="button" (click)="clear()">
-                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;
+                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;
                         {{ "CLEAR" | translate }}
                     </button>
                     <button type="button" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage"
@@ -93,7 +93,7 @@
                 <div class="col-sm-3"></div>
                 <div class="col-sm-8">
                     <button class="btn btn-white cancelbtn" type="button" (click)="clear()">
-                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;
+                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;
                         {{ "CLEAR" | translate }}
                     </button>
                     <button type="button" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage"

@@ -32,14 +32,14 @@
                       let i = index
                     ">
                     <td class="">
-                      <img src="{{imagedetail.pod_image}}" width="40" height="40">
+                      <img src="{{imagedetail.pod_image}}" width="40" height="40" alt="">
                     </td>
                     <td class="">{{getImageName(imagedetail.pod_image)}}</td>
                     <td class="">{{imagedetail.name}} at {{imagedetail.created_on}}</td>
                     <td class="text-center">
                       <a href="javascript:void(0)" (click)="openimage(imagedetail.pod_image)">
                         <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                          title="{{'VIEW' |translate}}">
+                          title="{{'VIEW' |translate}}" [alt]="'VIEW' | translate">
                       </a>
                     </td>
                   </tr>

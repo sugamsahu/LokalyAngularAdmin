@@ -11,18 +11,18 @@
                 <!-- uppar part -->
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0">
-                        <span class="head-img"><img src="assets/icons/pos.svg" /> </span>
+                        <span class="head-img"><img src="assets/icons/pos.svg" alt="" /> </span>
                         <span class="align-text-top"> {{ "CUSTOMER" | translate}}: {{customerdetails?.name}}</span>
                         <span class="pl-3 align-text-top"><span>(</span><img class="change-cutomer"
-                                (click)="change_customer()" src="assets/icons/change_customer.svg">&nbsp;<span
+                                (click)="change_customer()" src="assets/icons/change_customer.svg" alt="">&nbsp;<span
                                 class="cursor-pointer text-underline" (click)="change_customer()">{{'CHANGE_CUSTOMER'|
                                 translate}}</span>,&nbsp;<img class="change-cutomer"
-                                src="assets/icons/save_&_exit.svg">&nbsp;<span class="cursor-pointer text-underline"
+                                src="assets/icons/save_&_exit.svg" alt="">&nbsp;<span class="cursor-pointer text-underline"
                                 (click)="savecart('save_exit')">{{'SAVE_&_EXIT' |translate}}</span>,&nbsp;<span><img
-                                    class="change-cutomer" src="assets/icons/save_&_exit.svg">&nbsp;<span
+                                    class="change-cutomer" src="assets/icons/save_&_exit.svg" alt="">&nbsp;<span
                                     class="cursor-pointer text-underline" (click)="savecart('save')">{{'SAVE'
                                     |translate}}</span>,&nbsp;<img class="change-cutomer"
-                                    src="assets/icons/add_customer1.svg">&nbsp;<span
+                                    src="assets/icons/add_customer1.svg" alt="">&nbsp;<span
                                     class="cursor-pointer text-underline" (click)="addCustomer()">{{'ADD_CUSTOMER'
                                     |translate}}</span>)</span>
                         </span>
@@ -272,7 +272,7 @@
                                         <ng-template mat-tab-label>
                                             <span>
                                                 <img class="w-40px" style="height: 40px;"
-                                                    src="{{category.image ? category.image : getInitials(category.label) }}"><br>
+                                                    src="{{category.image ? category.image : getInitials(category.label) }}" alt=""><br>
                                                 <span>&nbsp;{{category.label}}</span></span>
                                         </ng-template>
                                     </mat-tab>
@@ -349,16 +349,16 @@
                                         <!-- different icon section -->
                                         <div class="veg-nonveg-item">
                                             <img *ngIf="Cat.hide_variant" class="ml-1" src="assets/icons/mask_01.svg"
-                                                title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" />
+                                                title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" alt="" />
                                             <img *ngIf="Cat.out_of_stock" class="ml-1"
                                                 src="assets/icons/out_of_stock_01.svg"
-                                                title="{{ iseatery == '0' ? ('OUT_OF_STOCK' | translate): ('SOLD_OUT' | translate)}}" />
+                                                title="{{ iseatery == '0' ? ('OUT_OF_STOCK' | translate): ('SOLD_OUT' | translate)}}" [alt]="'OUT_OF_STOCK' | translate" />
                                             <img *ngIf="Cat.item_type == 1" class="vegImagetile ml-1"
-                                                src="assets/icons/veg-01.svg" title="Veg">
+                                                src="assets/icons/veg-01.svg" title="Veg" [alt]="'VEG' | translate">
                                             <img *ngIf="Cat.item_type == 2" class="nonVegImage ml-1"
-                                                src="assets/icons/non_veg_01.svg" title="Non Veg">
+                                                src="assets/icons/non_veg_01.svg" title="Non Veg" [alt]="'NON_VEG' | translate">
                                             <img *ngIf="Cat.item_type == 3" class="eggImage ml-1" width="110%"
-                                                src="assets/icons/egg_01.svg" title="Contains Egg">
+                                                src="assets/icons/egg_01.svg" title="Contains Egg" alt="Egg">
                                         </div>
                                     </div>
 
@@ -499,16 +499,16 @@
                                                     <div class="vegNonvegIcon">
                                                         <img *ngIf="item.item_type == 1" class="vegImage w-20px"
                                                             src="assets/icons/veg-01.svg"
-                                                            title="{{ 'VEGETARIAN' | translate }}" />
+                                                            title="{{ 'VEGETARIAN' | translate }}" [alt]="'VEG' | translate" />
                                                         <img *ngIf="item.item_type == 2" class="nonVegImage w-20px"
                                                             src="assets/icons/non_veg_01.svg"
-                                                            title="{{ 'NON_VEGETARIAN' | translate }}" />
+                                                            title="{{ 'NON_VEGETARIAN' | translate }}" [alt]="'NON_VEG' | translate" />
                                                         <img *ngIf="item.item_type == 3" class="eggImage w-20px"
                                                             src="assets/icons/egg_01.svg"
-                                                            title="{{ 'EGGITERIAN' | translate }}" />
+                                                            title="{{ 'EGGITERIAN' | translate }}" alt="Egg" />
                                                         <img *ngIf="item.prescription" class="prescriptionImage w-20px"
                                                             src="assets/icons/prescription_01.svg"
-                                                            title="{{ 'PRESCRIPTION_' | translate }}" />
+                                                            title="{{ 'PRESCRIPTION_' | translate }}" [alt]="'PRESCRIPTION' | translate" />
                                                     </div>
                                                 </td>
                                                 <!-- item_name -->
@@ -991,7 +991,7 @@
                 <div>
                     <div>
                         <span *ngIf="fullScreenDisplay == false" (click)="scrool_to_first()">
-                            <button id="scroll_top_item" (click)="scrool_to_first()"
+                            <button id="scroll_top_item" (click)="scrool_to_first()" aria-label="Back to top"
                                 class="mb-4 btn btn-with-icon save-profile">
                                 <svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 448 512">
                                     <style>

@@ -98,9 +98,9 @@
                 <td class="text-center">
                   <span>
                     <a *ngIf="SellerFlagIndex != 5" (click)="editUnitConversionDetail(item.conversation_id)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     <a *ngIf="SellerFlagIndex != 5" (click)="deleteUnitConversion(item.conversation_id)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                   </span>
                 </td>
               </tr>

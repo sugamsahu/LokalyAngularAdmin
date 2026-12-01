@@ -10,7 +10,7 @@
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center"
           style="height: 60px;">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img width="35" height="35" src="assets/icons/common_configuration.svg" /></span>
+            <span class="head-img"><img width="35" height="35" src="assets/icons/common_configuration.svg" alt="" /></span>
             <span class="align-text-top">
               {{helpDetails?.title ? helpDetails?.title: "COMMON_CONFIGURATION" | translate }}
             </span>
@@ -4918,7 +4918,7 @@
     </div>
   </div>
 
-  <button id="scroll" (click)="conformloginpassword()"
+  <button id="scroll" (click)="conformloginpassword()" [attr.aria-label]="'SAVE' | translate"
     class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
     <svg class="btn-icon-width" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 100 100">

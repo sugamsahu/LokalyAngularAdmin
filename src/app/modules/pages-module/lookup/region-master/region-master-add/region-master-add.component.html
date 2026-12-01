@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/add_region.svg" /></span>
+            <span class="head-img"><img src="assets/icons/add_region.svg" alt="" /></span>
             <span class="align-text-top" *ngIf="!regionId">{{ "ADD_REGION" | translate }}</span>
             <span class="align-text-top" *ngIf="regionId">{{ "EDIT_REGION" | translate }}</span>
           </h3>
@@ -183,7 +183,7 @@
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
                   <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                    <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;{{ "CANCEL" | translate }}
+                    <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;{{ "CANCEL" | translate }}
                   </button>
                   <button type="button" (click)="SubmitAddForm()"
                     class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
@@ -302,9 +302,9 @@
                           <td>
                             <span>
                               <a (click)="editRegionDetail(item)"><img class="list-action-image cursor-pointer"
-                                  src="assets/icons/edit_icon.svg" /></a>
+                                  src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                               <a (click)="deleteRegion(item)"><img class="list-action-image cursor-pointer"
-                                  src="assets/icons/delete_icon.svg" /></a>
+                                  src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                             </span>
                           </td>
                         </tr>
@@ -372,7 +372,7 @@
                   <div class="form-group row clearfix">
                     <div class="col-sm-9 mt-4">
                       <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" />
+                        <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />
                         {{ "CANCEL" | translate }}
                       </button>
                       <button type="submit" (click)="editRegionRecord()"

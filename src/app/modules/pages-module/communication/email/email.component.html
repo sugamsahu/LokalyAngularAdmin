@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/email.svg" /></span>
+            <span class="head-img"><img src="assets/icons/email.svg" alt="" /></span>
             <span class="align-text-top">
               {{help_details?.title ? help_details?.title: "EMAIL" | translate }}
             </span>
@@ -103,7 +103,7 @@
                   </span>
                   <span>
                     <a *ngIf="SellerFlagIndex != 5" (click)="editSmsTemplateDetail(item.email_template_id)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                   </span>
                 </td>
               </tr>

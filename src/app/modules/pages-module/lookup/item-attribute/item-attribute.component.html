@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/item_attribute.svg" /></span>
+            <span class="head-img"><img src="assets/icons/item_attribute.svg" alt="" /></span>
             <span class="align-text-top">
               {{help_details?.title ? help_details?.title: "ITEM_ATTRIBUTES" | translate }}
             </span>
@@ -97,10 +97,10 @@
                   <div class="item-thumb-order" style="margin:unset;" *ngIf="item.item_attribute_logo != ''">
                     <img
                       *ngIf="item.item_attribute_logo != '' || item.item_attribute_logo != null || item.item_attribute_logo"
-                      class="item-image onScrl" [src]="item.item_attribute_logo">
+                      class="item-image onScrl" [src]="item.item_attribute_logo" alt="">
                   </div>
                   <div class="item-thumb-order" style="margin:unset;" *ngIf="item.item_attribute_logo == ''">
-                    <img class="item-image onScrl" [src]="getInitials(item.attribute_name)">
+                    <img class="item-image onScrl" [src]="getInitials(item.attribute_name)" alt="">
                   </div>
                 </td>
                 <td class="pl-15px">
@@ -116,7 +116,7 @@
                 <td class="text-center">
                   <span>
                     <a (click)="editItemAttributeDetail(item.item_attribute_id)"><img
-                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                   </span>
                 </td>
               </tr>

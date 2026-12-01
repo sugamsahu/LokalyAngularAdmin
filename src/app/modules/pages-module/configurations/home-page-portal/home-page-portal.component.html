@@ -11,7 +11,7 @@
             <div class="card shadow">
                 <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
                     <h3 class="panel-title mb-0 col-md-4 ml--15px">
-                        <span class="head-img"><img src="assets/icons/home_configuration.svg" /></span>
+                        <span class="head-img"><img src="assets/icons/home_configuration.svg" alt="" /></span>
                         <span>
                             {{help_details?.title ? help_details?.title: "HOME_CONFIGURATION_PORTAL" | translate }}
                         </span>
@@ -91,7 +91,7 @@
                                                             <span *ngIf="item.value.type_id != 4">
                                                                 <a (click)="editMode(i)" title="Edit">
                                                                     <img class="list-action-image cursor-pointer"
-                                                                        src="assets/icons/edit_icon.svg" />
+                                                                        src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" />
                                                                 </a>
                                                             </span>
                                                         </h3>
@@ -162,7 +162,7 @@
         </div>
     </div>
 
-    <button id="scroll" (click)="onSubmit()"
+    <button id="scroll" (click)="onSubmit()" [attr.aria-label]="'SAVE' | translate"
         class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
         <svg class="btn-icon-width" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 100 100">

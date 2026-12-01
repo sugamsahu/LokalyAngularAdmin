@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/damaged_stock.svg" /></span>
+            <span class="head-img"><img src="assets/icons/damaged_stock.svg" alt="" /></span>
             <span class="align-text-top">{{ help_details?.title ? help_details?.title : "DAMAGED_STOCK" | translate }}
             </span>
             <img *ngIf="help_details?.is_active==1 && (help_details?.module_value || help_details?.attachment)"
@@ -50,13 +50,13 @@
           <div class="col-md-9">
             <div class="profile-media">
               <div class="profile-box">
-                <img *ngIf="SelectedStore && SelectedStore.store_logo != ''" [src]="SelectedStore.store_logo" />
+                <img *ngIf="SelectedStore && SelectedStore.store_logo != ''" [src]="SelectedStore.store_logo" alt="" />
                 <img *ngIf="
                     SelectedStore == undefined ||
                     (SelectedStore.store_logo == undefined &&
                       SelectedStore.store_logo == null) ||
                     SelectedStore.store_logo == ''
-                  " src="assets/img/no_available.jpg" />
+                  " src="assets/img/no_available.jpg" alt="" />
               </div>
               <div class="profile-body" *ngIf="SelectedStore">
                 <div class="dt-row">
@@ -264,7 +264,7 @@
               <div class="col-md-3"></div>
               <div class="col-md-6">
                 <button type="button" (click)="clearForm()" class="btn btn-white cancelbtn">
-                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;{{ "CANCEL" | translate }}
+                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;{{ "CANCEL" | translate }}
                 </button>
                 <button type="submit" class="btn btn-primary btn-with-icon save-profile">
                   <i class="fa fa-floppy-o"></i>&nbsp;{{ "SUBMIT" | translate }}

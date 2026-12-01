@@ -9,7 +9,7 @@
     <div class="common-card-mobile-space card shadow">
       <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
         <h3 class="panel-title mb-0 d-flex" style="min-width: 350px;">
-          <div class="head_img" style="width: 36px;"><img src="assets/icons/manage_offers.svg" /></div>
+          <div class="head_img" style="width: 36px;"><img src="assets/icons/manage_offers.svg" alt="" /></div>
           <div style="margin: 7px;">{{ help_details?.title ? help_details?.title : offer_settings == 2 ? "View Offers": "MANAGE_OFFERS" | translate }}
           </div>
           <img *ngIf="help_details?.is_active==1 && (help_details?.module_value || help_details?.attachment)"
@@ -86,7 +86,7 @@
                 let i = index
               ">
               <td class="text-center">
-                <img [src]="item.offer_image" width="40" height="40" />
+                <img [src]="item.offer_image" width="40" height="40" alt="" />
               </td>
               <td class="text-wrap">{{ item.title }}</td>
               <td class="text-wrap">{{ item.offer_type_name }}</td>
@@ -100,7 +100,7 @@
                     main.UserRole.StoreManager
                 }">
                   <a (click)="openOfferDetailsModel(item)"><img class="list-action-image cursor-pointer"
-                      src="assets/icons/view.svg" /></a>
+                      src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                 </span>
                 <span *ngIf="is_offer_setting_platform" class="cu" [ngClass]="{
                     disableddiv:
@@ -108,7 +108,7 @@
                       main.UserRole.StoreManager
                   }">
                   <a (click)="editOffer(item.offer_id)"><img class="list-action-image cursor-pointer"
-                      src="assets/icons/edit_icon.svg" /></a>
+                      src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                 </span>
                 <span *ngIf="is_offer_setting_platform" [ngClass]="{
                     disableddiv:
@@ -116,7 +116,7 @@
                       main.UserRole.StoreManager
                   }">
                   <a (click)="deleteOffer(item.offer_id)"><img class="list-action-image cursor-pointer"
-                      src="assets/icons/delete_icon.svg" /></a>
+                      src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                 </span>
               </td>
             </tr>

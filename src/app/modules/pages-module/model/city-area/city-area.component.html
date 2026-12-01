@@ -96,7 +96,7 @@
                   <div class="col-sm-3"></div>
                   <div class="col-sm-9">
                     <button class="btn btn-white cancelbtn" type="button" (click)="closemodel()">
-                      <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp; {{ "CANCEL" | translate }}
+                      <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp; {{ "CANCEL" | translate }}
                     </button>
                     <button type="submit" class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
                       <svg class="btn-icon-width" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
@@ -158,7 +158,7 @@
                                 deleteCityArea(deliveryarea)
                               ">
                                 <img class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg"
-                                  title="{{ 'DELETE' | translate }}" />
+                                  title="{{ 'DELETE' | translate }}" [alt]="'DELETE' | translate" />
                               </a>
                             </td>
                           </tr>
@@ -208,7 +208,7 @@
                                 deleteCityArea(deliveryarea)
                               ">
                                 <img class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg"
-                                  title="{{ 'DELETE' | translate }}" />
+                                  title="{{ 'DELETE' | translate }}" [alt]="'DELETE' | translate" />
                               </a>
                             </td>
                           </tr>

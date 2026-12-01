@@ -1,7 +1,7 @@
 <section [style]="style_obj_add_edit_variant">
   <div class="modal-header">
     <h3 class="panel-title mb-0">
-      <span class="head-img"><img class="w-30px" src="assets/icons/master_item_list.svg" /></span>
+      <span class="head-img"><img class="w-30px" src="assets/icons/master_item_list.svg" alt="" /></span>
       <span class="align-text-top">{{ newItem.item_name }}</span>
     </h3>
     <span class="pull-right">
@@ -52,7 +52,7 @@
                         <div class="fileinput fileinput-new input-group">
                           <div class="userpic">
                             <div class="userpic-wrapper" style="background-color: #ffffff">
-                              <img *ngIf="element.type==1" [src]="element.image" />
+                              <img *ngIf="element.type==1" [src]="element.image" alt="" />
                               <video *ngIf="element.type==2" [src]="element.image" height="75%" width="100%"
                                 style="background-color: black;" controls></video>
                               <iframe *ngIf="element.type==3" [src]="element.image" width="100%" height="75%"></iframe>
@@ -476,9 +476,9 @@
                               <td class="text-center">
                                 <img *ngIf="VarientItem.out_of_stock" class="vegImage mr-1"
                                   src="assets/icons/out_of_stock_01.svg"
-                                  title="{{iseatery == '0'? ('OUT_OF_STOCK'| translate): ('SOLD_OUT' | translate)}}" />
+                                  title="{{iseatery == '0'? ('OUT_OF_STOCK'| translate): ('SOLD_OUT' | translate)}}" [alt]="'OUT_OF_STOCK' | translate" />
                                 <img *ngIf="!VarientItem.out_of_stock" class="vegImage mr-1"
-                                  src="assets/icons/in_stock_01.svg" title="{{'IN_STOCK'| translate}}" />
+                                  src="assets/icons/in_stock_01.svg" title="{{'IN_STOCK'| translate}}" alt="" />
                               </td>
                               <td class="text-center item-edit-icon-mobile-space">
                                 <span style="margin-right: 10%; " *ngIf="
@@ -487,7 +487,7 @@
                                 main.LoggedUserInfo.role_id == 6
                               " (click)="editVariants(VarientItem)">
                                   <a title="View">
-                                    <img class="list-action-image cursor-pointer" src="assets/icons/view.svg" />
+                                    <img class="list-action-image cursor-pointer" src="assets/icons/view.svg" [alt]="'VIEW' | translate" />
                                   </a>
                                 </span>
                                 <span style="margin-right: 10%; " *ngIf="
@@ -496,7 +496,7 @@
                                 main.LoggedUserInfo.role_id != 6
                               " (click)="editVariants(VarientItem)">
                                   <a title="View">
-                                    <img class="list-action-image cursor-pointer" src="assets/icons/view.svg" />
+                                    <img class="list-action-image cursor-pointer" src="assets/icons/view.svg" [alt]="'VIEW' | translate" />
                                   </a>
                                 </span>
                               </td>

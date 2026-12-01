@@ -9,7 +9,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/process_order2.svg" /></span>
+            <span class="head-img"><img src="assets/icons/process_order2.svg" alt="" /></span>
             <span class="align-text-top" *ngIf="orderId > 0">{{ "ORDER_DETAILS" | translate }} ({{ "TYPE_" | translate
               }}:
               {{ orderdetail?.DeliveryType }}) ({{ "STATUS" | translate }}:
@@ -184,15 +184,15 @@
                           </div>
   
                           <div class="notification">
-                            <img width="100" height="100" src="{{ item.item_image }}" />
+                            <img width="100" height="100" src="{{ item.item_image }}" alt="" />
                             <span *ngIf="item.item_pickup_status == 1" class="badge"><img width="30" height="30"
-                                src="assets/icons/ic_pick_pending_filter.svg" /></span>
+                                src="assets/icons/ic_pick_pending_filter.svg" alt="" /></span>
                             <span *ngIf="item.item_pickup_status == 2" class="badge"><img width="30" height="30"
-                                src="assets/icons/ic_in_progress_pick_filter.svg" /></span>
+                                src="assets/icons/ic_in_progress_pick_filter.svg" alt="" /></span>
                             <span *ngIf="item.item_pickup_status == 4" class="badge"><img width="30" height="30"
-                                src="assets/icons/ic_new_items_filter.svg" /></span>
+                                src="assets/icons/ic_new_items_filter.svg" alt="" /></span>
                             <span *ngIf="item.item_pickup_status == 3" class="badge"><img width="30" height="30"
-                                src="assets/icons/ic_completed_pick_filter.svg" /></span>
+                                src="assets/icons/ic_completed_pick_filter.svg" alt="" /></span>
                           </div>
                           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{
                           item.item_name

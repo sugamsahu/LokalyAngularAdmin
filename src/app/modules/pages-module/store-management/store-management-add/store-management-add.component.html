@@ -11,7 +11,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/add_edit_store.svg" /></span>
+            <span class="head-img"><img src="assets/icons/add_edit_store.svg" alt="" /></span>
             <span class="align-text-top" *ngIf="sellerid == undefined">{{ sellerid }}{{ "CREATE_NEW" | translate
               }}{{ " " + store_label }}</span>
             <span class="align-text-top" *ngIf="sellerid != undefined">{{ "EDIT" | translate }}{{ " " + store_label
@@ -20,7 +20,7 @@
           <a *ngIf="sellerid !=undefined" target="" title="{{ 'SHARE' | translate }}{{ ' ' + store_label }}"
             class="ml-auto float-right" (click)="shareUrl()">
             <img class="list-action-image cursor-pointer" style="width:40px; height:40px"
-              src="assets/icons/store_share.svg" />
+              src="assets/icons/store_share.svg" [alt]="'SHARE' | translate" />
           </a>
           <a class="globleSVGColorButtonChnageReply back-btn" (mousedown)="cancelClick()" (click)="removeItem()">
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1"
@@ -710,7 +710,7 @@
               <div class="col-md-2"></div>
               <div class="col-md-4">
                 <button class="btn btn-white cancelbtn" type="button" (mousedown)="cancelClick()">
-                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;Cancel
+                  <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;Cancel
                 </button>
                 <button type="button" (click)="submitSeller()"
                   class="btn btn-primary btn-with-icon save-profile globleSVGColorButtonChnage">
@@ -809,11 +809,11 @@
                 <td class="text-center">
                   <span *ngIf="item.isFuture == true ||item.isRunning == true ||item.isExpire == true">
                     <a (click)="editSubscriptionDetail(item)" *ngIf="item.isExpire != true"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     <a (click)="
                         deleteSubscriptionDetail(item.seller_subscription_id)
                       " *ngIf="item.isFuture != false"><img class="list-action-image cursor-pointer"
-                        src="assets/icons/delete_icon.svg" /></a>
+                        src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" /></a>
                   </span>
                 </td>
               </tr>

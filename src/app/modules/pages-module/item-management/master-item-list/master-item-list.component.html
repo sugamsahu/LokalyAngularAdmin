@@ -10,7 +10,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/master_item_list.svg" /></span>
+            <span class="head-img"><img src="assets/icons/master_item_list.svg" alt="" /></span>
             <span class="align-text-top"> {{ "MASTER_ITEMS" | translate}}</span>
           </h3>
           <span class="pull-right">
@@ -165,7 +165,7 @@
                     let i = index
                   ">
                   <td class="text-center w-5">
-                    <img [src]="item.item_image" width="40" height="40" />
+                    <img [src]="item.item_image" width="40" height="40" alt="" />
                   </td>
                   <td class="text-wrap" style="white-space: inherit">
                     {{ item.default_sub_category_name }}
@@ -202,7 +202,7 @@
                   </td>
                   <td class="text-center text-wrap" style="white-space: inherit">
                     <a (click)="viewMasterItemDetail(item)"><img class="list-action-image cursor-pointer"
-                        src="assets/icons/view.svg" /></a>
+                        src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                   </td>
                   <td class="text-center text-wrap">
                     <input type="checkbox" class="cursor-pointer" [(ngModel)]="item.SelectedItem" />
@@ -263,7 +263,7 @@
                     let i = index
                   ">
                   <td class="text-center text-wrap">
-                    <img [src]="item.item_image" width="40" height="40" />
+                    <img [src]="item.item_image" width="40" height="40" alt="" />
                   </td>
                   <td class="text-wrap">
                     {{ item.default_sub_category_name }}
@@ -326,11 +326,11 @@
                   <td class="text-center text-wrap" style="width: 170px">
                     <span>
                       <a href="" title="Edit" ng-click="editMasterItem(item,0)"><img
-                          class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                          class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                       <a href="" ng-click="editMasterItem(item,1)" title="Duplicate"><img
                           class="list-action-image cursor-pointer" src="assets/icons/duplicate_icon.svg" /></a>
                       <a (click)="viewMasterItemDetail(item)"><img class="list-action-image cursor-pointer"
-                          src="assets/icons/view.svg" /></a>
+                          src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                     </span>
                   </td>
                   <td class="text-center text-wrap">

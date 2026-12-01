@@ -12,7 +12,7 @@
       <div class="card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img src="assets/icons/unit_list.svg" /></span>
+            <span class="head-img"><img src="assets/icons/unit_list.svg" alt="" /></span>
             <span class="align-text-top">
               {{help_details?.title ? help_details?.title: "PAGE_MANAGEMENT" | translate }}
             </span>
@@ -152,17 +152,17 @@
                 <td class="text-center">
                   <span>
                     <a (click)="editContent(item.page_id, item.languages,item.page_title)"><img
-                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
+                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                   </span>
                 </td>
                 <td class="text-center">
                   <span>
                     <a class="cursor-pointer" [class.disabled]="item.sequence_no?'':'d-none'"
                       (click)="editPage(item.page_id)"><img class="list-action-image"
-                        src="./assets/icons/edit_icon.svg" /></a>
+                        src="./assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                     <a class="cursor-pointer" [class.disabled]="item.sequence_no?'':'d-none'"
                       (click)="deletePage(item.page_id)"><img class="list-action-image"
-                        src="assets/icons/delete_icon.svg" />
+                        src="assets/icons/delete_icon.svg" [alt]="'DELETE' | translate" />
                     </a>
                   </span>
                 </td>

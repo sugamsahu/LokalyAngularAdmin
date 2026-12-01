@@ -3,9 +3,9 @@
     <h3 class="panel-title mb-0 pb-0">
       <span class="head-img">
         <img *ngIf="storeServiceOpen == false" class="w-30px h-28px"
-          src="assets/img/ic_incoming_order_off.png" />
+          src="assets/img/ic_incoming_order_off.png" alt="" />
         <img *ngIf="storeServiceOpen == true" class="w-30px h-28px"
-          src="assets/img/ic_incoming_order_on.png" />
+          src="assets/img/ic_incoming_order_on.png" alt="" />
       </span>
       <span *ngIf="storeServiceOpen == true">{{
         "STOP_SERVICE" | translate
@@ -45,8 +45,8 @@
         <div class="col-md-12 col-sm-12">
           <div class="profile-media">
             <div class="profile-box text-center mb-2">
-              <img *ngIf="storeServiceOpen == true" src="assets/img/ic_enable_order_service.png" />
-              <img *ngIf="storeServiceOpen == false" src="assets/img/ic_disable_order_service.png" />
+              <img *ngIf="storeServiceOpen == true" src="assets/img/ic_enable_order_service.png" alt="" />
+              <img *ngIf="storeServiceOpen == false" src="assets/img/ic_disable_order_service.png" alt="" />
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@
   <div class="form-group row clearfix">
     <div class="col-md-12 col-sm-12 text-center">
       <button class="btn btn-white cancelbtn" type="button" (click)="closemodel()">
-        <img class="btn-icon-width" src="assets/icons/button/reject.svg" />&nbsp;
+        <img class="btn-icon-width" src="assets/icons/button/reject.svg" alt="" />&nbsp;
         {{"CANCEL" | translate}}
       </button>
       <button *ngIf="storeServiceOpen == true" type="submit" (click)="submitStoreService(1)"

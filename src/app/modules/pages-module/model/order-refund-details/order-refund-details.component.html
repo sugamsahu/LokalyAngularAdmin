@@ -1,7 +1,7 @@
 <section [style]="style_obj_order_refund_details">
 <div class="modal-header mb-0 py-0" style="border: none; background-color: #f2f1f1;">
     <h3 class="modal-title mt-2" style="margin-left: 2px; font-size:18px;color:black;">
-        <span class="head-img"><img src="assets/icons/refund.svg"></span>
+        <span class="head-img"><img src="assets/icons/refund.svg" alt=""></span>
         <span class="align-text-top">{{'VIEW_REFUND'|translate}}</span>
     </h3>
 
@@ -51,7 +51,7 @@
                             <td>{{item.refund_thru_name}}</td>
                             <td>
                                 <a><img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                                        (click)="getRefundOrderDetails(item)"></a>
+                                        (click)="getRefundOrderDetails(item)" [alt]="'VIEW' | translate"></a>
                             </td>
                         </tr>
                     </tbody>

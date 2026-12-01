@@ -6,7 +6,7 @@
                     <div class="add-select-item-header-top">
                         <h3 class="panel-title mb-0 p-0">
                             <span class="head-img"><img style="width: 24px" src="assets/icons/add_group.svg"
-                                    style="height: 34px" /></span>
+                                    style="height: 34px" alt="" /></span>
                             <span class="align-text-top" *ngIf="!foritemcollectionDisplay">{{ "SELECT_ITEMS" | translate
                                 }}</span>
                             <span class="align-text-top" *ngIf="foritemcollectionDisplay">{{ "VIEW_ITEMS" | translate
@@ -195,7 +195,7 @@
                                 <ng-template mat-tab-label>
                                     <span>
                                         <img class="w-40px" style="height: 40px;"
-                                            src="{{category.image ? category.image : getInitials(category.label) }}"><br>
+                                            src="{{category.image ? category.image : getInitials(category.label) }}" alt=""><br>
                                         <span>&nbsp;{{category.label}}</span></span>
                                 </ng-template>
                             </mat-tab>
@@ -343,16 +343,16 @@
                                             <div class="vegNonvegIcon">
                                                 <img *ngIf="item.item_type == 1" class="vegImage w-20px"
                                                     src="assets/icons/veg-01.svg"
-                                                    title="{{ 'VEGETARIAN' | translate }}" />
+                                                    title="{{ 'VEGETARIAN' | translate }}" [alt]="'VEG' | translate" />
                                                 <img *ngIf="item.item_type == 2" class="nonVegImage w-20px"
                                                     src="assets/icons/non_veg_01.svg"
-                                                    title="{{ 'NON_VEGETARIAN' | translate }}" />
+                                                    title="{{ 'NON_VEGETARIAN' | translate }}" [alt]="'NON_VEG' | translate" />
                                                 <img *ngIf="item.item_type == 3" class="eggImage w-20px"
                                                     src="assets/icons/egg_01.svg"
-                                                    title="{{ 'EGGITERIAN' | translate }}" />
+                                                    title="{{ 'EGGITERIAN' | translate }}" alt="Egg" />
                                                 <img *ngIf="item.prescription" class="prescriptionImage w-20px"
                                                     src="assets/icons/prescription_01.svg"
-                                                    title="{{ 'PRESCRIPTION_' | translate }}" />
+                                                    title="{{ 'PRESCRIPTION_' | translate }}" [alt]="'PRESCRIPTION' | translate" />
                                             </div>
                                         </td>
                                         <!-- brand_name -->
@@ -534,7 +534,7 @@
 
                                             <img *ngIf="item.Selected == 1" style="cursor:pointer"
                                                 class="list-action-image" title="{{'DELETE' |translate}}"
-                                                src="assets/icons/delete_icon.svg" (click)="RemoveItem(item)">
+                                                src="assets/icons/delete_icon.svg" (click)="RemoveItem(item)" [alt]="'DELETE' | translate">
                                         </td>
                                         <!-- stuck input -->
                                         <td *ngIf="is_damage_stock" class="text-center text-wrap w-15">
@@ -631,15 +631,15 @@
                                 <!-- different icon section -->
                                 <div class="veg-nonveg-item">
                                     <img *ngIf="Cat.hide_variant" class="ml-1" src="assets/icons/mask_01.svg"
-                                        title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" />
+                                        title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" alt="" />
                                     <img *ngIf="Cat.out_of_stock" class="ml-1" src="assets/icons/out_of_stock_01.svg"
-                                        title="{{ iseatery == '0' ? ('OUT_OF_STOCK' | translate): ('SOLD_OUT' | translate)}}" />
+                                        title="{{ iseatery == '0' ? ('OUT_OF_STOCK' | translate): ('SOLD_OUT' | translate)}}" [alt]="'OUT_OF_STOCK' | translate" />
                                     <img *ngIf="Cat.item_type == 1" class="vegImagetile ml-1"
-                                        src="assets/icons/veg-01.svg" title="Veg">
+                                        src="assets/icons/veg-01.svg" title="Veg" [alt]="'VEG' | translate">
                                     <img *ngIf="Cat.item_type == 2" class="nonVegImage ml-1"
-                                        src="assets/icons/non_veg_01.svg" title="Non Veg">
+                                        src="assets/icons/non_veg_01.svg" title="Non Veg" [alt]="'NON_VEG' | translate">
                                     <img *ngIf="Cat.item_type == 3" class="eggImage ml-1" width="110%"
-                                        src="assets/icons/egg_01.svg" title="Contains Egg">
+                                        src="assets/icons/egg_01.svg" title="Contains Egg" alt="Egg">
                                 </div>
                             </div>
 

@@ -10,7 +10,7 @@
         <div class="panel-body">
           <div class="card-header border-0 justify-content-between align-items-center" style="padding-bottom: 13px">
             <h3 class="panel-title mb-0" style="font-weight: 400">
-              <span class="head-img"><img src="assets/icons/refund.svg" /></span>
+              <span class="head-img"><img src="assets/icons/refund.svg" alt="" /></span>
               <span class="align-text-top">{{ "ADD_REFUND" | translate }}</span>
             </h3>
             <a style="float: right; width: 65px; height: 55px; margin-top: -34px;"
@@ -117,7 +117,7 @@
                           <td>{{ item.refund_thru_name }}</td>
                           <td>
                             <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                              (click)="getRefundOrderDetails(item)" target="_blank" />
+                              (click)="getRefundOrderDetails(item)" target="_blank" [alt]="'VIEW' | translate" />
                           </td>
                         </tr>
                       </tbody>
@@ -137,7 +137,7 @@
         <div *ngIf="oderdetaildiplayFlag == true">
           <div class="col-sm-12" style="padding-top: 20px; margin-left: 19px">
             <h3 class="panel-title">
-              <span class="head-img"><img src="assets/icons/process_order2.svg" class="w-25px"/></span>
+              <span class="head-img"><img src="assets/icons/process_order2.svg" class="w-25px" alt="" /></span>
               <span *ngIf="orderId > 0">{{ "ORDER_DETAILS" | translate }} (Type:
                 {{ orderdetail.DeliveryType }}) ({{ "STATUS" | translate }}:
                 {{ orderdetail.OrderStatus }})</span>
@@ -158,11 +158,11 @@
                   <div class="profile-media mb-5">
                     <div class="profile-box">
                       <img *ngIf="orderdetail.customer.user_picture != ''"
-                        src="{{ orderdetail.customer.user_picture }}" />
+                        src="{{ orderdetail.customer.user_picture }}" alt="" />
                       <img *ngIf="
                           orderdetail.customer.user_picture == null ||
                           orderdetail.customer.user_picture == ''
-                        " src="assets/img/no_available.jpg" />
+                        " src="assets/img/no_available.jpg" alt="" />
                     </div>
                     <div class="profile-body" *ngIf="orderdetail.customer">
                       <div class="dt-row">
@@ -184,11 +184,11 @@
                 <div class="col-md-12">
                   <div class="profile-media mb-5">
                     <div class="profile-box">
-                      <img *ngIf="orderdetail.store.store_logo != ''" src="{{ orderdetail.store.store_logo }}" />
+                      <img *ngIf="orderdetail.store.store_logo != ''" src="{{ orderdetail.store.store_logo }}" alt="" />
                       <img *ngIf="
                           orderdetail.store.store_logo == null ||
                           orderdetail.store.store_logo == ''
-                        " src="assets/img/no_available.jpg" />
+                        " src="assets/img/no_available.jpg" alt="" />
                     </div>
                     <div class="profile-body" *ngIf="orderdetail.store">
                       <div class="dt-row">

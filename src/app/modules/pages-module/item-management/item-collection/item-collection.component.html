@@ -10,7 +10,7 @@
       <div class="common-card-mobile-space card shadow">
         <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-center">
           <h3 class="panel-title mb-0">
-            <span class="head-img"><img style="width: 24px" src="assets/icons/item_grouping.svg" /></span>
+            <span class="head-img"><img style="width: 24px" src="assets/icons/item_grouping.svg" alt="" /></span>
             <span class="align-text-top">{{ help_details?.title ? help_details?.title : "MANAGE_ITEM_COLLECTION" |
               translate }}
             </span>
@@ -107,7 +107,7 @@
                 <td class="text-wrap">
                   {{ item.collection_type == 2 ? "Automatic" : "Manual" }}
                   <img class="cursor-pointer" *ngIf="item.collection_type == 2" style="width: 15px; margin-left: 2px;"
-                    src="assets/img/newdash/information-dark.svg" (click)="openinfomodel(item)" />
+                    src="assets/img/newdash/information-dark.svg" (click)="openinfomodel(item)" alt="" />
                 </td>
                 <td class="text-wrap" *ngIf="item.item_names == null"></td>
                 <td class="text-wrap" title="{{ item.item_names }}" *ngIf="item.item_names != null">
@@ -118,15 +118,15 @@
                 <td class="text-wrap " style="width: 7% !important;">
                   <a *ngIf="item.collection_type == 2" title="View">
                     <img class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                      (click)="item.collection_type == 2 ? openSelectItemPopup(item): editCollection(item.seller_item_collection_id)" />
+                      (click)="item.collection_type == 2 ? openSelectItemPopup(item): editCollection(item.seller_item_collection_id)" [alt]="'VIEW' | translate" />
                   </a>
                   <img *ngIf="item.collection_type != 2" class="list-action-image cursor-pointer"
                     [class]="item.collection_type == 2 && (!item.item_count || item.item_count ==0) ? 'disableddiv': ''"
                     title="{{ 'EDIT' | translate }}" src="assets/icons/edit_icon.svg"
-                    (click)="item.collection_type == 2 ? openSelectItemPopup(item): editCollection(item.seller_item_collection_id)" />
+                    (click)="item.collection_type == 2 ? openSelectItemPopup(item): editCollection(item.seller_item_collection_id)" [alt]="'EDIT' | translate" />
                   <img [class]="item.collection_type == 2 ? 'disableddiv': ''" class="list-action-image cursor-pointer"
                     title="{{ 'DELETE' | translate }}" src="assets/icons/delete_icon.svg"
-                    (click)="deleteCollection(item.seller_item_collection_id)" />
+                    (click)="deleteCollection(item.seller_item_collection_id)" [alt]="'DELETE' | translate" />
                 </td>
               </tr>
             </tbody>
