@@ -62,67 +62,69 @@
         </div>
 
         <!-- table data -->
-        <table class="table">
-          <thead>
-            <tr>
-              <th>
-                {{ "LIST_NAME" | translate }}
-              </th>
-              <th>
-                {{ "TYPE" | translate }}
-              </th>
-              <th>{{ "CREATED_DATE" | translate }}</th>
-              <th class="text-center">{{ "ACTIVE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of template_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td class="break-word" style="white-space: inherit">
-                {{ item.templates_list_name }}
-              </td>
-              <td>
-                {{
-                item.templates_type == 1
-                ? "E-Mail"
-                : item.templates_type == 2
-                ? "SMS"
-                : "Notification"
-                }}
-              </td>
-              <td>
-                {{ item.created_on }}
-              </td>
-              <td class="text-center">
-                {{ item.is_active == 1 ? "Y" : "N" }}
-              </td>
-              <td class="text-center button-display-css">
-                <span>
-                  <a title="Duplicate" (click)="duplicateEditTemplateDetails(item.campaign_templates_id)">
-                    <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
-                      aria-hidden="true"></i>
-                  </a>
-                </span>
-                <span>
-                  <a *ngIf="SellerFlagIndex != 5" (click)="editTemplateDetails(item.campaign_templates_id)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                  <a [class]="item?.isExecuted == 1 ?'disableddiv':'cursor-pointer'" *ngIf="SellerFlagIndex != 5"
-                    (click)="deleteTemplate(item.campaign_templates_id)"><img class="list-action-image"
-                      src="assets/icons/delete_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>
+                  {{ "LIST_NAME" | translate }}
+                </th>
+                <th>
+                  {{ "TYPE" | translate }}
+                </th>
+                <th>{{ "CREATED_DATE" | translate }}</th>
+                <th class="text-center">{{ "ACTIVE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of template_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td class="break-word" style="white-space: inherit">
+                  {{ item.templates_list_name }}
+                </td>
+                <td>
+                  {{
+                  item.templates_type == 1
+                  ? "E-Mail"
+                  : item.templates_type == 2
+                  ? "SMS"
+                  : "Notification"
+                  }}
+                </td>
+                <td>
+                  {{ item.created_on }}
+                </td>
+                <td class="text-center">
+                  {{ item.is_active == 1 ? "Y" : "N" }}
+                </td>
+                <td class="text-center button-display-css">
+                  <span>
+                    <a title="Duplicate" (click)="duplicateEditTemplateDetails(item.campaign_templates_id)">
+                      <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
+                        aria-hidden="true"></i>
+                    </a>
+                  </span>
+                  <span>
+                    <a *ngIf="SellerFlagIndex != 5" (click)="editTemplateDetails(item.campaign_templates_id)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                    <a [class]="item?.isExecuted == 1 ?'disableddiv':'cursor-pointer'" *ngIf="SellerFlagIndex != 5"
+                      (click)="deleteTemplate(item.campaign_templates_id)"><img class="list-action-image"
+                        src="assets/icons/delete_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

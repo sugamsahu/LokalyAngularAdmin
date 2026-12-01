@@ -53,21 +53,23 @@
       </div>
     </div>
     <!-- <div class="overflow-auto"> -->
-      <table class="table mb-0" *ngIf="communicationLogDetails.type=='Email' || communicationLogDetails.type=='SMS'">
-        <thead>
-          <tr>
-            <th class="content-css">{{'Content Details'}}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="table-outer-border" id="comm-table-css" *ngIf="communicationLogDetails.content">
-              <label class="control-label" *ngIf="communicationLogDetails.type=='Email'" class="mb-2">Subject: {{communicationLogDetails.subject}}</label>
-              <div [innerHTML]="getSanitizedHtml(this.communicationLogDetails.content)"></div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="table mb-0" *ngIf="communicationLogDetails.type=='Email' || communicationLogDetails.type=='SMS'">
+          <thead>
+            <tr>
+              <th class="content-css">{{'Content Details'}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table-outer-border" id="comm-table-css" *ngIf="communicationLogDetails.content">
+                <label class="control-label" *ngIf="communicationLogDetails.type=='Email'" class="mb-2">Subject: {{communicationLogDetails.subject}}</label>
+                <div [innerHTML]="getSanitizedHtml(this.communicationLogDetails.content)"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <!-- <table class="table mb-0" *ngIf="communicationLogDetails.type=='SMS'">
         <thead>
           <tr>

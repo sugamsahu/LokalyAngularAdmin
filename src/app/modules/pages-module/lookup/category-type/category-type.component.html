@@ -62,57 +62,59 @@
           </div>
         </div>
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th class="text-wrap">{{'IMAGE'|translate}}</th>
-              <th class="text-wrap" [ngClass]="
-                  sortKey == 'parent_category_name'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('parent_category_name')">
-                {{ "CATEGORY_NAME" | translate }}
-              </th>
-              <th class="text-wrap">{{ "CATEGORY_DESCRIPTION" | translate }}</th>
-              <th class="text-wrap">{{ "STORE_TYPE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let categoryItem of category_type_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td class="text-wrap">
-                <img src="{{categoryItem.category_image}}" width="40" height="40">
-              </td>
-              <td class="text-wrap">
-                <span class="cursor-pointer" (click)="
-                    editCategoryTypeDetail(categoryItem.parent_category_id)
-                  ">{{ categoryItem.parent_category_name }}</span>
-              </td>
-              <td class="text-wrap" style="word-break: break-all;">
-                {{ categoryItem.parent_category_description }}
-              </td>
-              <td class="text-wrap w-25">{{ categoryItem.store_types }}</td>
-              <td class="text-center">
-                <span>
-                  <a (click)="
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="text-wrap">{{'IMAGE'|translate}}</th>
+                <th class="text-wrap" [ngClass]="
+                    sortKey == 'parent_category_name'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('parent_category_name')">
+                  {{ "CATEGORY_NAME" | translate }}
+                </th>
+                <th class="text-wrap">{{ "CATEGORY_DESCRIPTION" | translate }}</th>
+                <th class="text-wrap">{{ "STORE_TYPE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let categoryItem of category_type_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td class="text-wrap">
+                  <img src="{{categoryItem.category_image}}" width="40" height="40">
+                </td>
+                <td class="text-wrap">
+                  <span class="cursor-pointer" (click)="
                       editCategoryTypeDetail(categoryItem.parent_category_id)
-                    "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                    ">{{ categoryItem.parent_category_name }}</span>
+                </td>
+                <td class="text-wrap" style="word-break: break-all;">
+                  {{ categoryItem.parent_category_description }}
+                </td>
+                <td class="text-wrap w-25">{{ categoryItem.store_types }}</td>
+                <td class="text-center">
+                  <span>
+                    <a (click)="
+                        editCategoryTypeDetail(categoryItem.parent_category_id)
+                      "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

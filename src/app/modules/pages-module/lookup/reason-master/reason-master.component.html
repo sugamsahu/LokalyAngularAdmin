@@ -65,122 +65,124 @@ add reason<div class="header bg-gradient-danger pt-0 pt-md-0 header-bg-gradient-
           </div>
         </div>
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th [ngClass]="
-                  sortKey == 'reason'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('reason')" class="pl-15px">
-                {{ "REASON_NAME" | translate }}
-              </th>
-              <th>{{ "REASON_TYPE" | translate }}</th>
-              <th>{{ "Role" | translate }}</th>
-              <th>{{ "ORDER_TYPE" | translate }}</th>
-              <th class="text-center">{{ "ACTIVE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of reason_type_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td class="pl-15px">
-                <span class="cursor-pointer" (click)="editReasonMasterDetail(item.reason_id)">{{ item.reason }}</span>
-              </td>
-              <td>
-                <div *ngIf="item.reason_type == 1">
-                  {{ "ORDER_CANCELLED_BY_CUSTOMER" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 2">
-                  {{ "ORDER_CANCELLED_BY_STORE" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 3">
-                  {{ "ORDER_REJECTED_ORDER_PENDING" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 4">
-                  {{ "ORDER_REJECTED_ORDER_FOR_DELIVERYBOY" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 5">
-                  {{ "ORDER_UNDELIVERED" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 6">
-                  {{ "STOCK_DAMAGE" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 7">
-                  {{ "PROOF_OF_DELIVERY" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 8">
-                  {{ "ITEM_APPROVED" | translate }}
-                </div>
-                <div *ngIf="item.reason_type == 9">
-                  {{ "ITEM_REJECTED" | translate }}
-                </div>
-              </td>
-              <td>
-                <div *ngIf="item.role_id == 2">{{ store_label }}</div>
-                <div *ngIf="item.role_id == 3">{{ deliveryboy_label }}</div>
-                <div *ngIf="item.role_id == 4">
-                  {{ "CUSTOMER" | translate }}
-                </div>
-                <div *ngIf="item.role_id == '2,3'">
-                  {{ store_label }}, {{ deliveryboy_label }}
-                </div>
-              </td>
-              <td>
-                <div *ngIf="item.delivery_type == 1">
-                  {{ "DELIVERY" | translate }}
-                </div>
-                <div *ngIf="item.delivery_type == 2">
-                  {{ "PICK_UP" | translate }}
-                </div>
-                <div *ngIf="item.delivery_type == 4">
-                  {{ "EXPRESS_DELIVERY" | translate }}
-                </div>
-                <div *ngIf="
-                    item.delivery_type == '1,2' || item.delivery_type == '2,1'
-                  ">
-                  {{ "DELIVERy_PICK_UP" | translate }}
-                </div>
-                <div *ngIf="
-                    item.delivery_type == '1,4' || item.delivery_type == '4,1'
-                  ">
-                  {{ "DELIVERy_EXPRESS" | translate }}
-                </div>
-                <div *ngIf="
-                    item.delivery_type == '2,4' || item.delivery_type == '4,2'
-                  ">
-                  {{ "PICKUP_EXPRESS" | translate }}
-                </div>
-                <div *ngIf="item.delivery_type?.length == 5">
-                  {{ "DELIVERy_PICK_UP_EXPRESS_DELIVERY" | translate }}
-                </div>
-                <div *ngIf="
-                    item.delivery_type == 'null' || item.delivery_type == null
-                  ">
-                  {{ "NA" | translate }}
-                </div>
-              </td>
-              <td class="text-center">{{ item.is_active == "1" ? "Y" : "N" }}</td>
-              <td class="text-center">
-                <span>
-                  <a (click)="editReasonMasterDetail(item.reason_id)"><img class="list-action-image cursor-pointer"
-                      src="./assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th [ngClass]="
+                    sortKey == 'reason'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('reason')" class="pl-15px">
+                  {{ "REASON_NAME" | translate }}
+                </th>
+                <th>{{ "REASON_TYPE" | translate }}</th>
+                <th>{{ "Role" | translate }}</th>
+                <th>{{ "ORDER_TYPE" | translate }}</th>
+                <th class="text-center">{{ "ACTIVE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of reason_type_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td class="pl-15px">
+                  <span class="cursor-pointer" (click)="editReasonMasterDetail(item.reason_id)">{{ item.reason }}</span>
+                </td>
+                <td>
+                  <div *ngIf="item.reason_type == 1">
+                    {{ "ORDER_CANCELLED_BY_CUSTOMER" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 2">
+                    {{ "ORDER_CANCELLED_BY_STORE" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 3">
+                    {{ "ORDER_REJECTED_ORDER_PENDING" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 4">
+                    {{ "ORDER_REJECTED_ORDER_FOR_DELIVERYBOY" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 5">
+                    {{ "ORDER_UNDELIVERED" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 6">
+                    {{ "STOCK_DAMAGE" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 7">
+                    {{ "PROOF_OF_DELIVERY" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 8">
+                    {{ "ITEM_APPROVED" | translate }}
+                  </div>
+                  <div *ngIf="item.reason_type == 9">
+                    {{ "ITEM_REJECTED" | translate }}
+                  </div>
+                </td>
+                <td>
+                  <div *ngIf="item.role_id == 2">{{ store_label }}</div>
+                  <div *ngIf="item.role_id == 3">{{ deliveryboy_label }}</div>
+                  <div *ngIf="item.role_id == 4">
+                    {{ "CUSTOMER" | translate }}
+                  </div>
+                  <div *ngIf="item.role_id == '2,3'">
+                    {{ store_label }}, {{ deliveryboy_label }}
+                  </div>
+                </td>
+                <td>
+                  <div *ngIf="item.delivery_type == 1">
+                    {{ "DELIVERY" | translate }}
+                  </div>
+                  <div *ngIf="item.delivery_type == 2">
+                    {{ "PICK_UP" | translate }}
+                  </div>
+                  <div *ngIf="item.delivery_type == 4">
+                    {{ "EXPRESS_DELIVERY" | translate }}
+                  </div>
+                  <div *ngIf="
+                      item.delivery_type == '1,2' || item.delivery_type == '2,1'
+                    ">
+                    {{ "DELIVERy_PICK_UP" | translate }}
+                  </div>
+                  <div *ngIf="
+                      item.delivery_type == '1,4' || item.delivery_type == '4,1'
+                    ">
+                    {{ "DELIVERy_EXPRESS" | translate }}
+                  </div>
+                  <div *ngIf="
+                      item.delivery_type == '2,4' || item.delivery_type == '4,2'
+                    ">
+                    {{ "PICKUP_EXPRESS" | translate }}
+                  </div>
+                  <div *ngIf="item.delivery_type?.length == 5">
+                    {{ "DELIVERy_PICK_UP_EXPRESS_DELIVERY" | translate }}
+                  </div>
+                  <div *ngIf="
+                      item.delivery_type == 'null' || item.delivery_type == null
+                    ">
+                    {{ "NA" | translate }}
+                  </div>
+                </td>
+                <td class="text-center">{{ item.is_active == "1" ? "Y" : "N" }}</td>
+                <td class="text-center">
+                  <span>
+                    <a (click)="editReasonMasterDetail(item.reason_id)"><img class="list-action-image cursor-pointer"
+                        src="./assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

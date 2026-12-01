@@ -47,61 +47,63 @@
           </span>
         </div>
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th>
-                {{ "MODULE_NAME" | translate }}
-              </th>
-              <th>
-                {{ "TITLE" | translate }}
-              </th>
-              <th *ngIf="User.role_id != '1'">
-                {{ "ID" | translate }}
-              </th>
-              <th *ngIf="User.role_id != '1'">
-                {{ "DISPLAY_IN_SUPER_ADMIN" | translate }}
-              </th>
-              <th>
-                {{ "ACTIVE" | translate }}
-              </th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of help_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>{{ item.module_name }}</td>
-              <td class="text-wrap">{{item.title}}</td>
-              <td *ngIf="User.role_id != '1'">{{ item.module_key }}</td>
-              <td *ngIf="User.role_id != '1'">{{ item.is_super_admin==1?"Y":"N" }}</td>
-              <td>{{ item.is_active==1?"Y":"N" }}</td>
-              <td class="text-center">
-                <span>
-                  <a *ngIf="User.role_id != '1'" title="Duplicate"
-                    (click)="duplicateDetail(item.module_key, item.languages)">
-                    <i class="fa fa-files-o list-action-image cursor-pointer" aria-hidden="true"
-                      style="color: #f15a24; font-size: 16px;padding-top: 5px;"></i>
-                  </a>
-                  <a title="Edit" (click)="editPage(item.id, item.module_key, item.languages)"><img
-                      class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
-                  <a title="Delete" *ngIf="User.role_id != '1'" (click)="deletePage(item.module_key)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" />
-                  </a>
-
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>
+                  {{ "MODULE_NAME" | translate }}
+                </th>
+                <th>
+                  {{ "TITLE" | translate }}
+                </th>
+                <th *ngIf="User.role_id != '1'">
+                  {{ "ID" | translate }}
+                </th>
+                <th *ngIf="User.role_id != '1'">
+                  {{ "DISPLAY_IN_SUPER_ADMIN" | translate }}
+                </th>
+                <th>
+                  {{ "ACTIVE" | translate }}
+                </th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of help_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>{{ item.module_name }}</td>
+                <td class="text-wrap">{{item.title}}</td>
+                <td *ngIf="User.role_id != '1'">{{ item.module_key }}</td>
+                <td *ngIf="User.role_id != '1'">{{ item.is_super_admin==1?"Y":"N" }}</td>
+                <td>{{ item.is_active==1?"Y":"N" }}</td>
+                <td class="text-center">
+                  <span>
+                    <a *ngIf="User.role_id != '1'" title="Duplicate"
+                      (click)="duplicateDetail(item.module_key, item.languages)">
+                      <i class="fa fa-files-o list-action-image cursor-pointer" aria-hidden="true"
+                        style="color: #f15a24; font-size: 16px;padding-top: 5px;"></i>
+                    </a>
+                    <a title="Edit" (click)="editPage(item.id, item.module_key, item.languages)"><img
+                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
+                    <a title="Delete" *ngIf="User.role_id != '1'" (click)="deletePage(item.module_key)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" />
+                    </a>
+  
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

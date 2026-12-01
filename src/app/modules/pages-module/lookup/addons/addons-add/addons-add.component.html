@@ -93,34 +93,36 @@
             <div class="form-group row clearfix">
               <div class="col-md-2"></div>
               <div class="col-md-6">
-                <table class="table table-bordered table-striped">
-                  <thead>
-                    <tr>
-                      <th>{{ "SUB_ADDON_NAME" | translate }}</th>
-                      <th class="text-center">{{ "ACTION" | translate }}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="gradeX" *ngFor="let item of subnameItem">
-                      <td>
-                        <span>
-                          <span>{{ item.sub_addon_name }}</span>
-                        </span>
-                      </td>
-                      <td class="text-center">
-                        <span style="margin-right: 10%" (click)="editSubname(item)">
-                          <a href="javascript:void(0)">
-                            <i class="fa fa-edit" aria-hidden="true" style="color: #24c9fc; font-size:20px;"></i></a>
-                        </span>
-                        <span>
-                          <a [ngClass]="{ disableddiv: item.is_used == true }" (click)="removeSubname(item)">
-                            <i class="fa fa-minus-circle cursor-pointer" aria-hidden="true"
-                              style="color: #ea5353e8; font-size:20px;"></i></a>
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="table-responsive">
+                  <table class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th>{{ "SUB_ADDON_NAME" | translate }}</th>
+                        <th class="text-center">{{ "ACTION" | translate }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="gradeX" *ngFor="let item of subnameItem">
+                        <td>
+                          <span>
+                            <span>{{ item.sub_addon_name }}</span>
+                          </span>
+                        </td>
+                        <td class="text-center">
+                          <span style="margin-right: 10%" (click)="editSubname(item)">
+                            <a href="javascript:void(0)">
+                              <i class="fa fa-edit" aria-hidden="true" style="color: #24c9fc; font-size:20px;"></i></a>
+                          </span>
+                          <span>
+                            <a [ngClass]="{ disableddiv: item.is_used == true }" (click)="removeSubname(item)">
+                              <i class="fa fa-minus-circle cursor-pointer" aria-hidden="true"
+                                style="color: #ea5353e8; font-size:20px;"></i></a>
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>

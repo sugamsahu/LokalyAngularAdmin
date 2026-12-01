@@ -261,145 +261,147 @@
                                 <ng-template ngbPanelContent class="">
                                     <div class="col-md-12 disable">
                                         <div class="form-group row">
-                                            <table class="table table-bordered text-center w-100">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="text-center">{{ "PACKAGEING" | translate }}</th>
-                                                        <th class="text-center">{{ "UNIT" | translate }}</th>
-                                                        <th class="text-center">{{ "PRICE" | translate }}</th>
-                                                        <th class="text-center">{{ "DISCOUNT_PRICE" | translate }}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody *ngFor="let VarientItem of varientItem; let i = index">
-                                                    <tr class="gradeX">
-                                                        <td>
-                                                            <span *ngIf="VarientItem.packaging_name != undefined">
-                                                                {{ VarientItem.packaging_name}}
-                                                            </span>
-                                                            <span
-                                                                *ngIf="VarientItem.packaging_name == undefined">-</span>
-                                                        </td>
-
-                                                        <td>
-                                                            <span
-                                                                *ngIf="VarientItem.unit_name != undefined || VarientItem.unit_name != '' || VarientItem.unit_name != null">
-                                                                <span *ngIf="VarientItem.unit_quantity > 0">
-                                                                    {{ VarientItem.unit_quantity }}
-                                                                </span>
-                                                                {{ VarientItem.unit_name }}
-                                                            </span>
-                                                        </td>
-
-                                                        <td>
-                                                            <span>
-                                                                {{ global_currency }}
-                                                                <span *ngIf="show_price_same_font == 0">
-                                                                    {{
-                                                                    commonService.itemPrice(VarientItem.item_price)[0]
-                                                                    }}
-                                                                    .<small>{{
-                                                                        commonService.itemPrice(VarientItem.item_price)[1]
-                                                                        ?
-                                                                        commonService.itemPrice(VarientItem.item_price)[1]
-                                                                        : "00"
-                                                                        }}</small>
-                                                                </span>
-                                                                <span *ngIf="show_price_same_font == 1">
-                                                                    {{
-                                                                    commonService.itemPrice(VarientItem.item_price)[0]
-                                                                    }}
-                                                                    .<span>{{
-                                                                        commonService.itemPrice(VarientItem.item_price)[1]
-                                                                        ?
-                                                                        commonService.itemPrice(VarientItem.item_price)[1]
-                                                                        : "00"
-                                                                        }}</span>
-                                                                </span>
-                                                            </span>
-                                                        </td>
-
-                                                        <td>
-                                                            <span
-                                                                *ngIf="VarientItem.discounted_price != '' && VarientItem.discounted_price != 0">
-                                                                {{ global_currency }}
-                                                                <span *ngIf="show_price_same_font == 0">
-                                                                    {{
-                                                                    commonService.itemPrice(VarientItem.discounted_price)[0]
-                                                                    }}
-                                                                    .<small>{{
-                                                                        commonService.itemPrice(VarientItem.discounted_price)[1]
-                                                                        ?
-                                                                        commonService.itemPrice(VarientItem.discounted_price)[1]
-                                                                        : "00"
-                                                                        }}</small>
-                                                                </span>
-                                                                <span *ngIf="show_price_same_font == 1">
-                                                                    {{
-                                                                    commonService.itemPrice(VarientItem.discounted_price)[0]
-                                                                    }}
-                                                                    .<span>{{
-                                                                        commonService.itemPrice(VarientItem.discounted_price)[1]
-                                                                        ?
-                                                                        commonService.itemPrice(VarientItem.discounted_price)[1]
-                                                                        : "00"
-                                                                        }}</span>
-                                                                </span>
-                                                            </span>
-                                                            <span
-                                                                *ngIf="VarientItem.discounted_price == '' || VarientItem.discounted_price == 0">
-                                                                -
-                                                            </span>
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr class="gradeX" *ngFor="let choice of CheckChoices(VarientItem)">
-                                                        <td>{{ choice.variant_choice_name }}</td>
-                                                        <td>{{ choice.variant_sub_choice_name }}</td>
-                                                        <td>
-                                                            {{ global_currency }}
-                                                            <span *ngIf="show_price_same_font == 0">
-                                                                {{ commonService.itemPrice(choice.price)[0] }}
-                                                                .<small>{{ commonService.itemPrice(choice.price)[1] ?
-                                                                    commonService.itemPrice(choice.price)[1] : "00"
-                                                                    }}</small>
-                                                            </span>
-                                                            <span *ngIf="show_price_same_font == 1">
-                                                                {{ commonService.itemPrice(choice.price)[0] }}
-                                                                .<span>{{ commonService.itemPrice(choice.price)[1] ?
-                                                                    commonService.itemPrice(choice.price)[1] : "00"
-                                                                    }}</span>
-                                                            </span>
-                                                        </td>
-                                                    </tr>
-
-                                                    <tr class="gradeX" *ngFor="let addon of CheckAddons(VarientItem)">
-                                                        <td>{{ addon.variant_addon_name }}</td>
-                                                        <td>{{ addon.variant_sub_addon_name }}</td>
-                                                        <td>
-                                                            {{ global_currency }}
-                                                            <span *ngIf="show_price_same_font == 0">
-                                                                {{ commonService.itemPrice(addon.price)[0] }}.
-                                                                <small>{{ commonService.itemPrice(addon.price)[1] ?
-                                                                    commonService.itemPrice(addon.price)[1]
-                                                                    : "00"}}</small>
-                                                            </span>
-                                                            <span *ngIf="show_price_same_font == 1">
-                                                                {{ commonService.itemPrice(addon.price)[0] }}.
-                                                                <span>{{ commonService.itemPrice(addon.price)[1] ?
-                                                                    commonService.itemPrice(addon.price)[1] :
-                                                                    "00"}}</span>
-                                                            </span>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                                <tbody *ngIf="varientItem.length == 0">
-                                                    <tr>
-                                                        <td colspan="5">
-                                                            {{ "NO_RECORDS_FOUND" | translate }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                            <div class="table-responsive">
+                                              <table class="table table-bordered text-center w-100">
+                                                  <thead>
+                                                      <tr>
+                                                          <th class="text-center">{{ "PACKAGEING" | translate }}</th>
+                                                          <th class="text-center">{{ "UNIT" | translate }}</th>
+                                                          <th class="text-center">{{ "PRICE" | translate }}</th>
+                                                          <th class="text-center">{{ "DISCOUNT_PRICE" | translate }}</th>
+                                                      </tr>
+                                                  </thead>
+                                                  <tbody *ngFor="let VarientItem of varientItem; let i = index">
+                                                      <tr class="gradeX">
+                                                          <td>
+                                                              <span *ngIf="VarientItem.packaging_name != undefined">
+                                                                  {{ VarientItem.packaging_name}}
+                                                              </span>
+                                                              <span
+                                                                  *ngIf="VarientItem.packaging_name == undefined">-</span>
+                                                          </td>
+  
+                                                          <td>
+                                                              <span
+                                                                  *ngIf="VarientItem.unit_name != undefined || VarientItem.unit_name != '' || VarientItem.unit_name != null">
+                                                                  <span *ngIf="VarientItem.unit_quantity > 0">
+                                                                      {{ VarientItem.unit_quantity }}
+                                                                  </span>
+                                                                  {{ VarientItem.unit_name }}
+                                                              </span>
+                                                          </td>
+  
+                                                          <td>
+                                                              <span>
+                                                                  {{ global_currency }}
+                                                                  <span *ngIf="show_price_same_font == 0">
+                                                                      {{
+                                                                      commonService.itemPrice(VarientItem.item_price)[0]
+                                                                      }}
+                                                                      .<small>{{
+                                                                          commonService.itemPrice(VarientItem.item_price)[1]
+                                                                          ?
+                                                                          commonService.itemPrice(VarientItem.item_price)[1]
+                                                                          : "00"
+                                                                          }}</small>
+                                                                  </span>
+                                                                  <span *ngIf="show_price_same_font == 1">
+                                                                      {{
+                                                                      commonService.itemPrice(VarientItem.item_price)[0]
+                                                                      }}
+                                                                      .<span>{{
+                                                                          commonService.itemPrice(VarientItem.item_price)[1]
+                                                                          ?
+                                                                          commonService.itemPrice(VarientItem.item_price)[1]
+                                                                          : "00"
+                                                                          }}</span>
+                                                                  </span>
+                                                              </span>
+                                                          </td>
+  
+                                                          <td>
+                                                              <span
+                                                                  *ngIf="VarientItem.discounted_price != '' && VarientItem.discounted_price != 0">
+                                                                  {{ global_currency }}
+                                                                  <span *ngIf="show_price_same_font == 0">
+                                                                      {{
+                                                                      commonService.itemPrice(VarientItem.discounted_price)[0]
+                                                                      }}
+                                                                      .<small>{{
+                                                                          commonService.itemPrice(VarientItem.discounted_price)[1]
+                                                                          ?
+                                                                          commonService.itemPrice(VarientItem.discounted_price)[1]
+                                                                          : "00"
+                                                                          }}</small>
+                                                                  </span>
+                                                                  <span *ngIf="show_price_same_font == 1">
+                                                                      {{
+                                                                      commonService.itemPrice(VarientItem.discounted_price)[0]
+                                                                      }}
+                                                                      .<span>{{
+                                                                          commonService.itemPrice(VarientItem.discounted_price)[1]
+                                                                          ?
+                                                                          commonService.itemPrice(VarientItem.discounted_price)[1]
+                                                                          : "00"
+                                                                          }}</span>
+                                                                  </span>
+                                                              </span>
+                                                              <span
+                                                                  *ngIf="VarientItem.discounted_price == '' || VarientItem.discounted_price == 0">
+                                                                  -
+                                                              </span>
+                                                          </td>
+                                                      </tr>
+  
+                                                      <tr class="gradeX" *ngFor="let choice of CheckChoices(VarientItem)">
+                                                          <td>{{ choice.variant_choice_name }}</td>
+                                                          <td>{{ choice.variant_sub_choice_name }}</td>
+                                                          <td>
+                                                              {{ global_currency }}
+                                                              <span *ngIf="show_price_same_font == 0">
+                                                                  {{ commonService.itemPrice(choice.price)[0] }}
+                                                                  .<small>{{ commonService.itemPrice(choice.price)[1] ?
+                                                                      commonService.itemPrice(choice.price)[1] : "00"
+                                                                      }}</small>
+                                                              </span>
+                                                              <span *ngIf="show_price_same_font == 1">
+                                                                  {{ commonService.itemPrice(choice.price)[0] }}
+                                                                  .<span>{{ commonService.itemPrice(choice.price)[1] ?
+                                                                      commonService.itemPrice(choice.price)[1] : "00"
+                                                                      }}</span>
+                                                              </span>
+                                                          </td>
+                                                      </tr>
+  
+                                                      <tr class="gradeX" *ngFor="let addon of CheckAddons(VarientItem)">
+                                                          <td>{{ addon.variant_addon_name }}</td>
+                                                          <td>{{ addon.variant_sub_addon_name }}</td>
+                                                          <td>
+                                                              {{ global_currency }}
+                                                              <span *ngIf="show_price_same_font == 0">
+                                                                  {{ commonService.itemPrice(addon.price)[0] }}.
+                                                                  <small>{{ commonService.itemPrice(addon.price)[1] ?
+                                                                      commonService.itemPrice(addon.price)[1]
+                                                                      : "00"}}</small>
+                                                              </span>
+                                                              <span *ngIf="show_price_same_font == 1">
+                                                                  {{ commonService.itemPrice(addon.price)[0] }}.
+                                                                  <span>{{ commonService.itemPrice(addon.price)[1] ?
+                                                                      commonService.itemPrice(addon.price)[1] :
+                                                                      "00"}}</span>
+                                                              </span>
+                                                          </td>
+                                                      </tr>
+                                                  </tbody>
+                                                  <tbody *ngIf="varientItem.length == 0">
+                                                      <tr>
+                                                          <td colspan="5">
+                                                              {{ "NO_RECORDS_FOUND" | translate }}
+                                                          </td>
+                                                      </tr>
+                                                  </tbody>
+                                              </table>
+                                            </div>
                                         </div>
                                     </div>
                                 </ng-template>
@@ -440,54 +442,56 @@
                                                 <h2>{{ "ITEM_PRICE" | translate }}</h2>
                                             </div>
 
-                                            <table class="table common-table table-bordered text-center w-100">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="w-60">{{ "VARIANT_NAME" | translate }}</th>
-                                                        <th class="w-20">{{ "PRICE" | translate
-                                                            }}({{global_currency}})
-                                                        </th>
-                                                        <th class="w-20">{{ "DISCOUNT" | translate
-                                                            }}({{global_currency}})
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            {{ SelectedVariant.unit_quantity == 0 ? "" :
-                                                            SelectedVariant.unit_quantity }}
-                                                            {{ SelectedVariant.unit_name }}
-                                                            {{ SelectedVariant.packaging_name }}
-                                                            {{ SelectedVariant.max_qty != 0 && SelectedVariant.min_qty
-                                                            != 0
-                                                            ?
-                                                            "(Min:" + SelectedVariant.min_qty +" - Max:" +
-                                                            SelectedVariant.max_qty +
-                                                            ")" : SelectedVariant.max_qty != 0 ? "(Max:" +
-                                                            SelectedVariant.max_qty + ")" : SelectedVariant.min_qty != 0
-                                                            ?
-                                                            "(Min:" +
-                                                            SelectedVariant.min_qty + ")" : ""
-                                                            }}
-                                                        </td>
-                                                        <td>
-                                                            <input type="text" name="price"
-                                                                (keypress)="commonService.validateDecimal($event)"
-                                                                [(ngModel)]="SelectedVariant.item_price"
-                                                                appTwoDigitDecimaNumber
-                                                                class="form-control form-control-alternative" />
-                                                        </td>
-                                                        <td>
-                                                            <input type="text" name="discountPrice"
-                                                                (keypress)="commonService.validateDecimal($event)"
-                                                                [(ngModel)]="SelectedVariant.discounted_price"
-                                                                appTwoDigitDecimaNumber
-                                                                class="form-control form-control-alternative" />
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                            <div class="table-responsive">
+                                              <table class="table common-table table-bordered text-center w-100">
+                                                  <thead>
+                                                      <tr>
+                                                          <th class="w-60">{{ "VARIANT_NAME" | translate }}</th>
+                                                          <th class="w-20">{{ "PRICE" | translate
+                                                              }}({{global_currency}})
+                                                          </th>
+                                                          <th class="w-20">{{ "DISCOUNT" | translate
+                                                              }}({{global_currency}})
+                                                          </th>
+                                                      </tr>
+                                                  </thead>
+                                                  <tbody>
+                                                      <tr>
+                                                          <td>
+                                                              {{ SelectedVariant.unit_quantity == 0 ? "" :
+                                                              SelectedVariant.unit_quantity }}
+                                                              {{ SelectedVariant.unit_name }}
+                                                              {{ SelectedVariant.packaging_name }}
+                                                              {{ SelectedVariant.max_qty != 0 && SelectedVariant.min_qty
+                                                              != 0
+                                                              ?
+                                                              "(Min:" + SelectedVariant.min_qty +" - Max:" +
+                                                              SelectedVariant.max_qty +
+                                                              ")" : SelectedVariant.max_qty != 0 ? "(Max:" +
+                                                              SelectedVariant.max_qty + ")" : SelectedVariant.min_qty != 0
+                                                              ?
+                                                              "(Min:" +
+                                                              SelectedVariant.min_qty + ")" : ""
+                                                              }}
+                                                          </td>
+                                                          <td>
+                                                              <input type="text" name="price"
+                                                                  (keypress)="commonService.validateDecimal($event)"
+                                                                  [(ngModel)]="SelectedVariant.item_price"
+                                                                  appTwoDigitDecimaNumber
+                                                                  class="form-control form-control-alternative" />
+                                                          </td>
+                                                          <td>
+                                                              <input type="text" name="discountPrice"
+                                                                  (keypress)="commonService.validateDecimal($event)"
+                                                                  [(ngModel)]="SelectedVariant.discounted_price"
+                                                                  appTwoDigitDecimaNumber
+                                                                  class="form-control form-control-alternative" />
+                                                          </td>
+                                                      </tr>
+                                                  </tbody>
+                                              </table>
+                                            </div>
                                         </div>
 
                                         <div class="form-group" *ngIf="SelectedVariant.choices != null">

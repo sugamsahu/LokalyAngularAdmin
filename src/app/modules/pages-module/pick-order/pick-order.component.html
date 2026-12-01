@@ -213,138 +213,140 @@
           </div>
 
           <div class="col-12 p-0">
-            <table class="table" style="font-size: 13px">
-              <thead>
-                <tr>
-                  <th class="text-wrap cursor-pointer" [ngClass]="
-                      sortKey == 'order_no'
-                        ? isOrderBy == false
-                          ? 'aescending'
-                          : 'descending'
-                        : ''
-                    " (click)="sortAPISide('order_no')" style="white-space: inherit">
-                    {{ "ORDER_" | translate }}
-                  </th>
-                  <th class="text-wrap cursor-pointer" [ngClass]="
-                      sortKey == 'delivery_type_val'
-                        ? isOrderBy == false
-                          ? 'aescending'
-                          : 'descending'
-                        : ''
-                    " (click)="sortAPISide('delivery_type_val')" style="white-space: inherit">
-                    {{ "ORDER_TYPE" | translate }}
-                  </th>
-                  <th class="text-wrap cursor-pointer" [ngClass]="
-                      sortKey == 'delivery_type_val'
-                        ? isOrderBy == false
-                          ? 'aescending'
-                          : 'descending'
-                        : ''
-                    " (click)="sortAPISide('delivery_type_val')" style="white-space: inherit">
-                    {{ "STATUS" | translate }}
-                  </th>
-                  <th class="" style="white-space: inherit">
-                    {{ "COMPLETED_" | translate }}
-                  </th>
-                  <th class="" style="white-space: inherit">
-                    {{ "TIMEREMAINING" | translate }}
-                  </th>
-                  <th class="" style="white-space: inherit">
-                    {{ "COUNT" | translate }}
-                  </th>
-                  <th class="text-wrap cursor-pointer" [ngClass]="
-                      sortKey == 'driver_name'
-                        ? isOrderBy == false
-                          ? 'aescending'
-                          : 'descending'
-                        : ''
-                    " (click)="sortAPISide('driver_name')" style="white-space: inherit">
-                    {{ "PICKER_DETAILS" | translate }}
-                  </th>
-                  <th class="text-center w-150px" style="min-width: 150px">
-                    {{ "ACTION" | translate }}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="gradeX" *ngFor="
-                    let item of orderList
-                      | paginate
-                        : {
-                            itemsPerPage: selectedPerPage,
-                            currentPage: page,
-                            totalItems: total_count
-                          }; trackByKey: 'order_id'">
-                  <td class="">
-                    <span>{{ item.order_no }}</span> <br />
-                  </td>
-                  <td class="">
-                    <span>{{ item.delivery_type_val }}</span>
-                  </td>
-                  <td class="">
-                    <span class="lk-status" [attr.data-status]="item.order_status">{{ item.order_status_val }}</span>
-                  </td>
-                  <td class="">
-                    {{ item.order_packed_percentage }}
-                  </td>
-                  <td class="">
-                    {{ item.time_interval }}
-                  </td>
-                  <td class="">
-                    {{ item.item_category_count }}/{{ item.items }}/{{
-                    item.item_total_quantity | number : 0
-                    }}
-                  </td>
-
-                  <td class="text-left">
-                    <span *ngIf="item?.picked_by == null || item?.picked_by == ''">-</span>
-                    <span *ngIf="item?.picked_by != null">{{
-                      item.picked_by
-                      }}</span><br />
-                  </td>
-                  <td class="text-center w-150px" style="line-height: 28px;">
-                    <span class="cursor-pointer">
-                      <a href="javascript: void(0);" (click)="viewCustomerOrderDetail(item)"><img
-                          class="list-action-image cursor-pointer" src="assets/icons/view.svg"
-                          title="{{ 'VIEW_ORDER_DETAILS' | translate }}" /></a>
-
-                      <a (click)="editOrderDetail(item.order_id)" [ngClass]="
-                          item.order_status == 6 || item.order_status == 8
-                            ? 'disableddiv'
-                            : ''
-                        "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg"
-                          title="{{ 'PICK_ORDER' | translate }}" /></a>
-                    </span>
-                    <br />
-
-                    <span>
-                      <a href="javascript: void(0);" title="{{
-                          item.iseatery == 0
-                            ? 'Print Packing Slip'
-                            : 'Print KOT'
-                        }}" [ngClass]="
-                          item.order_status == 6 || item.order_status == 8
-                            ? 'disableddiv'
-                            : ''
-                        " class="list-action-image cursor-pointer" src="assets/icons/print_packing_slip.svg"
-                        (click)="printPackingOrderSummaryDetail(item, 0)">
-                        <img src="assets/icons/print_packing_slip.svg" width="22px" height="22px" />
-                      </a>
-
-                      <a href="javascript: void(0);" title="{{ 'PRINT_PICK_LIST' | translate }}" [ngClass]="
-                          item.order_status == 6 || item.order_status == 8
-                            ? 'disableddiv'
-                            : ''
-                        " class="list-action-image cursor-pointer" src="assets/icons/print_pick_list.svg"
-                        (click)="printPackingOrderSummaryDetail(item, 3)">
-                        <img src="assets/icons/print_pick_list.svg" width="22px" height="22px" />
-                      </a>
-                    </span>
-                    <br />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table" style="font-size: 13px">
+                <thead>
+                  <tr>
+                    <th class="text-wrap cursor-pointer" [ngClass]="
+                        sortKey == 'order_no'
+                          ? isOrderBy == false
+                            ? 'aescending'
+                            : 'descending'
+                          : ''
+                      " (click)="sortAPISide('order_no')" style="white-space: inherit">
+                      {{ "ORDER_" | translate }}
+                    </th>
+                    <th class="text-wrap cursor-pointer" [ngClass]="
+                        sortKey == 'delivery_type_val'
+                          ? isOrderBy == false
+                            ? 'aescending'
+                            : 'descending'
+                          : ''
+                      " (click)="sortAPISide('delivery_type_val')" style="white-space: inherit">
+                      {{ "ORDER_TYPE" | translate }}
+                    </th>
+                    <th class="text-wrap cursor-pointer" [ngClass]="
+                        sortKey == 'delivery_type_val'
+                          ? isOrderBy == false
+                            ? 'aescending'
+                            : 'descending'
+                          : ''
+                      " (click)="sortAPISide('delivery_type_val')" style="white-space: inherit">
+                      {{ "STATUS" | translate }}
+                    </th>
+                    <th class="" style="white-space: inherit">
+                      {{ "COMPLETED_" | translate }}
+                    </th>
+                    <th class="" style="white-space: inherit">
+                      {{ "TIMEREMAINING" | translate }}
+                    </th>
+                    <th class="" style="white-space: inherit">
+                      {{ "COUNT" | translate }}
+                    </th>
+                    <th class="text-wrap cursor-pointer" [ngClass]="
+                        sortKey == 'driver_name'
+                          ? isOrderBy == false
+                            ? 'aescending'
+                            : 'descending'
+                          : ''
+                      " (click)="sortAPISide('driver_name')" style="white-space: inherit">
+                      {{ "PICKER_DETAILS" | translate }}
+                    </th>
+                    <th class="text-center w-150px" style="min-width: 150px">
+                      {{ "ACTION" | translate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="gradeX" *ngFor="
+                      let item of orderList
+                        | paginate
+                          : {
+                              itemsPerPage: selectedPerPage,
+                              currentPage: page,
+                              totalItems: total_count
+                            }; trackByKey: 'order_id'">
+                    <td class="">
+                      <span>{{ item.order_no }}</span> <br />
+                    </td>
+                    <td class="">
+                      <span>{{ item.delivery_type_val }}</span>
+                    </td>
+                    <td class="">
+                      <span class="lk-status" [attr.data-status]="item.order_status">{{ item.order_status_val }}</span>
+                    </td>
+                    <td class="">
+                      {{ item.order_packed_percentage }}
+                    </td>
+                    <td class="">
+                      {{ item.time_interval }}
+                    </td>
+                    <td class="">
+                      {{ item.item_category_count }}/{{ item.items }}/{{
+                      item.item_total_quantity | number : 0
+                      }}
+                    </td>
+  
+                    <td class="text-left">
+                      <span *ngIf="item?.picked_by == null || item?.picked_by == ''">-</span>
+                      <span *ngIf="item?.picked_by != null">{{
+                        item.picked_by
+                        }}</span><br />
+                    </td>
+                    <td class="text-center w-150px" style="line-height: 28px;">
+                      <span class="cursor-pointer">
+                        <a href="javascript: void(0);" (click)="viewCustomerOrderDetail(item)"><img
+                            class="list-action-image cursor-pointer" src="assets/icons/view.svg"
+                            title="{{ 'VIEW_ORDER_DETAILS' | translate }}" /></a>
+  
+                        <a (click)="editOrderDetail(item.order_id)" [ngClass]="
+                            item.order_status == 6 || item.order_status == 8
+                              ? 'disableddiv'
+                              : ''
+                          "><img class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg"
+                            title="{{ 'PICK_ORDER' | translate }}" /></a>
+                      </span>
+                      <br />
+  
+                      <span>
+                        <a href="javascript: void(0);" title="{{
+                            item.iseatery == 0
+                              ? 'Print Packing Slip'
+                              : 'Print KOT'
+                          }}" [ngClass]="
+                            item.order_status == 6 || item.order_status == 8
+                              ? 'disableddiv'
+                              : ''
+                          " class="list-action-image cursor-pointer" src="assets/icons/print_packing_slip.svg"
+                          (click)="printPackingOrderSummaryDetail(item, 0)">
+                          <img src="assets/icons/print_packing_slip.svg" width="22px" height="22px" />
+                        </a>
+  
+                        <a href="javascript: void(0);" title="{{ 'PRINT_PICK_LIST' | translate }}" [ngClass]="
+                            item.order_status == 6 || item.order_status == 8
+                              ? 'disableddiv'
+                              : ''
+                          " class="list-action-image cursor-pointer" src="assets/icons/print_pick_list.svg"
+                          (click)="printPackingOrderSummaryDetail(item, 3)">
+                          <img src="assets/icons/print_pick_list.svg" width="22px" height="22px" />
+                        </a>
+                      </span>
+                      <br />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div *ngIf="no_data">
               <h3 class="no-record-found">

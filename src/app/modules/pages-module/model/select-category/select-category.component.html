@@ -176,38 +176,40 @@
           <div class="col-md-12">
             <div class="form-group row clearfix">
               <div *ngIf="on_item_type == 1" class="table table-striped">
-                <table
-                  *ngIf="categories.length > 0"
-                  class="table f-14px"
-                  id="tblItemDetails">
-                  <thead>
-                    <tr>
-                      <th>{{ "CATEGORY" | translate }}</th>
-                      <th class="text-center" colspan="2">
-                        {{ "ACTION" | translate }}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="gradeX" *ngFor="let item of categories">
-                      <td class="text-wrap">
-                        {{ item.category_name }}
-                      </td>
-                      <td class="text-center">
-                        <a
-                          href="javascript:void(0);"
-                          (click)="removeValue(item)"
-                        >
-                          <img
-                            class="list-action-image cursor-pointer"
-                            src="assets/icons/delete_icon.svg"
-                            title="{{ 'DELETE' | translate }}"
-                          />
-                        </a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="table-responsive">
+                  <table
+                    *ngIf="categories.length > 0"
+                    class="table f-14px"
+                    id="tblItemDetails">
+                    <thead>
+                      <tr>
+                        <th>{{ "CATEGORY" | translate }}</th>
+                        <th class="text-center" colspan="2">
+                          {{ "ACTION" | translate }}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="gradeX" *ngFor="let item of categories">
+                        <td class="text-wrap">
+                          {{ item.category_name }}
+                        </td>
+                        <td class="text-center">
+                          <a
+                            href="javascript:void(0);"
+                            (click)="removeValue(item)"
+                          >
+                            <img
+                              class="list-action-image cursor-pointer"
+                              src="assets/icons/delete_icon.svg"
+                              title="{{ 'DELETE' | translate }}"
+                            />
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
                 <div *ngIf="categories.length == 0">
                   <h3 class="no-record-found">
                     {{ "NO_RECORD_FOUNDS" | translate }}
@@ -222,38 +224,40 @@
               </div>
 
               <div *ngIf="on_item_type == 2" class="table table-striped">
-                <table
-                  *ngIf="sub_categories.length > 0"
-                  class="table f-14px"
-                  id="tblItemDetails">
-                  <thead>
-                    <tr>
-                      <th>{{ "Sub Category Name" | translate }}</th>
-                      <th class="text-center" colspan="2">
-                        {{ "ACTION" | translate }}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="gradeX" *ngFor="let item of sub_categories">
-                      <td class="text-wrap">
-                        {{ item.sub_category_name }}
-                      </td>
-                      <td class="text-center">
-                        <a
-                          href="javascript:void(0);"
-                          (click)="removeSubCat(item)"
-                        >
-                          <img
-                            class="list-action-image cursor-pointer"
-                            src="assets/icons/delete_icon.svg"
-                            title="{{ 'DELETE' | translate }}"
-                          />
-                        </a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="table-responsive">
+                  <table
+                    *ngIf="sub_categories.length > 0"
+                    class="table f-14px"
+                    id="tblItemDetails">
+                    <thead>
+                      <tr>
+                        <th>{{ "Sub Category Name" | translate }}</th>
+                        <th class="text-center" colspan="2">
+                          {{ "ACTION" | translate }}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="gradeX" *ngFor="let item of sub_categories">
+                        <td class="text-wrap">
+                          {{ item.sub_category_name }}
+                        </td>
+                        <td class="text-center">
+                          <a
+                            href="javascript:void(0);"
+                            (click)="removeSubCat(item)"
+                          >
+                            <img
+                              class="list-action-image cursor-pointer"
+                              src="assets/icons/delete_icon.svg"
+                              title="{{ 'DELETE' | translate }}"
+                            />
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
                 <div *ngIf="sub_categories.length == 0">
                   <h3 class="no-record-found">
                     {{ "NO_RECORD_FOUNDS" | translate }}

@@ -103,67 +103,69 @@
                       </div>
                     </div>
                     <!-- table data -->
-                    <table class="table">
-                      <thead>
-                        <tr>
-                          <th>
-                            {{ "NAME" | translate }}
-                          </th>
-                          <th>{{ "MOBILE_NUMBER" | translate }}</th>
-                          <th>{{ "EMAIL" | translate }}</th>
-                          <th>{{ "TYPE" | translate }}</th>
-                          <th class="text-center">
-                            {{ "ACTION" | translate }}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr *ngFor="
-                            let item of contact_list_record
-                              | searchFilter : formGroup.value.searchText
-                              | paginate
-                                : {
-                                    itemsPerPage: table_size,
-                                    currentPage: page
-                                  };
-                            let i = index
-                          ">
-                          <td>
-                            <span *ngIf="item.user_type == '1'">{{
-                              item.name
-                              }}</span>
-                            <span *ngIf="
-                                item.user_type == '2' || item.user_type == '3'
-                              ">{{ item.store_name }}</span>
-                          </td>
-                          <td>
-                            {{ item.phone }}
-                          </td>
-                          <td>
-                            {{ item.email }}
-                          </td>
-                          <td>
-                            <span *ngIf="item.user_type == '1'">{{
-                              "CUSTOMER" | translate
-                              }}</span>
-
-                            <span *ngIf="item.user_type == '2'">{{ platform_name }}{{ " "
-                              }}{{ khata_label }}</span>
-
-                            <span *ngIf="item.user_type == '3'">{{ platform_name }} {{ " " }}
-                              {{ "BUSINESS" | translate }}</span>
-                          </td>
-                          <td class="text-center">
-                            <span>
-                              <a (click)="
-                                  deleteContact(item.contacts_users_list_id)
-                                "><img class="list-action-image cursor-pointer"
-                                  src="assets/icons/delete_icon.svg" /></a>
-                            </span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>
+                              {{ "NAME" | translate }}
+                            </th>
+                            <th>{{ "MOBILE_NUMBER" | translate }}</th>
+                            <th>{{ "EMAIL" | translate }}</th>
+                            <th>{{ "TYPE" | translate }}</th>
+                            <th class="text-center">
+                              {{ "ACTION" | translate }}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="
+                              let item of contact_list_record
+                                | searchFilter : formGroup.value.searchText
+                                | paginate
+                                  : {
+                                      itemsPerPage: table_size,
+                                      currentPage: page
+                                    };
+                              let i = index
+                            ">
+                            <td>
+                              <span *ngIf="item.user_type == '1'">{{
+                                item.name
+                                }}</span>
+                              <span *ngIf="
+                                  item.user_type == '2' || item.user_type == '3'
+                                ">{{ item.store_name }}</span>
+                            </td>
+                            <td>
+                              {{ item.phone }}
+                            </td>
+                            <td>
+                              {{ item.email }}
+                            </td>
+                            <td>
+                              <span *ngIf="item.user_type == '1'">{{
+                                "CUSTOMER" | translate
+                                }}</span>
+  
+                              <span *ngIf="item.user_type == '2'">{{ platform_name }}{{ " "
+                                }}{{ khata_label }}</span>
+  
+                              <span *ngIf="item.user_type == '3'">{{ platform_name }} {{ " " }}
+                                {{ "BUSINESS" | translate }}</span>
+                            </td>
+                            <td class="text-center">
+                              <span>
+                                <a (click)="
+                                    deleteContact(item.contacts_users_list_id)
+                                  "><img class="list-action-image cursor-pointer"
+                                    src="assets/icons/delete_icon.svg" /></a>
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                     <div *ngIf="no_data">
                       <h3 class="d-flex justify-content-center pt-4">
                         {{ "NO_RECORD_FOUNDS" | translate }}

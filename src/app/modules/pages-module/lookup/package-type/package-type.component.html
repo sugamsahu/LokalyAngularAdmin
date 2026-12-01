@@ -48,47 +48,49 @@
             </div>
           </div>
         </div>
-        <table class="table">
-          <thead>
-            <tr>
-              <th [ngClass]="
-                  sortKey == 'packaging_name'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('packaging_name')">
-                {{ "PACK_NAME" | translate }}
-              </th>
-              <th>{{ "DESCRIPTION" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let packItem of pack_type_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>
-                <span class="cursor-pointer" (click)="editPackageTypeDetail(packItem.packaging_id)">{{
-                  packItem.packaging_name }}</span>
-              </td>
-              <td class="text-wrap">{{ packItem.description }}</td>
-              <td class="text-center">
-                <span>
-                  <a (click)="editPackageTypeDetail(packItem.packaging_id)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th [ngClass]="
+                    sortKey == 'packaging_name'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('packaging_name')">
+                  {{ "PACK_NAME" | translate }}
+                </th>
+                <th>{{ "DESCRIPTION" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let packItem of pack_type_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>
+                  <span class="cursor-pointer" (click)="editPackageTypeDetail(packItem.packaging_id)">{{
+                    packItem.packaging_name }}</span>
+                </td>
+                <td class="text-wrap">{{ packItem.description }}</td>
+                <td class="text-center">
+                  <span>
+                    <a (click)="editPackageTypeDetail(packItem.packaging_id)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

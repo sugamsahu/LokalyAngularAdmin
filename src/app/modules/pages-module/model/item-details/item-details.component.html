@@ -225,73 +225,75 @@
           </div>
         </div>
 
-        <table class="table table-bordered table-striped text-center">
-          <thead>
-            <tr>
-              <th class="text-center">{{ "PACKAGEING" | translate }}</th>
-              <th class="text-center">{{ "SELECT_UNIT" | translate }}</th>
-              <th class="text-center">{{ "PRICE" | translate }}</th>
-              <th class="text-center">{{ "DISCOUNT_PRICE" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody *ngIf="varientItem.length > 0">
-            <tr *ngFor="let VarientItem of varientItem">
-              <td>
-                <span *ngIf="
-                  VarientItem.packaging_name != '' ||
-                  VarientItem.packaging_name != null
-                ">{{ VarientItem.packaging_name }}</span>
-                <span *ngIf="
-                  VarientItem.packaging_name == '' ||
-                  VarientItem.packaging_name == null
-                ">{{ "-" | translate }}</span>
-              </td>
-              <td>
-                <span>{{ VarientItem.unit_quantity }}
-                  {{ VarientItem.unit_name }}</span>
-              </td>
-              <td>
-                <span *ngIf="show_price_same_font == 0">{{ commonService.itemPrice(VarientItem.item_price)[0] }}.
-                  <small *ngIf="commonService.itemPrice(VarientItem.item_price)[1] != null">{{
-                    commonService.itemPrice(VarientItem.item_price)[1]
-                    }}</small>
-                  <small *ngIf="commonService.itemPrice(VarientItem.item_price)[1] == null">00</small>
-                </span>
-                <span *ngIf="show_price_same_font == 1">{{ commonService.itemPrice(VarientItem.item_price)[0] }}.
-                  <span *ngIf="commonService.itemPrice(VarientItem.item_price)[1] != null">{{
-                    commonService.itemPrice(VarientItem.item_price)[1]
-                    }}</span>
-                  <span *ngIf="commonService.itemPrice(VarientItem.item_price)[1] == null">00</span>
-                </span>
-              </td>
-              <td>
-                <span *ngIf="show_price_same_font == 0">{{ commonService.itemPrice(VarientItem.discounted_price)[0] }}.
-                  <small *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] != null">
-                    {{ commonService.itemPrice(VarientItem.discounted_price)[1] }}
-                  </small>
-                  <small *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] == null">
-                    00
-                  </small>
-                </span>
-                <span *ngIf="show_price_same_font == 1">{{ commonService.itemPrice(VarientItem.discounted_price)[0] }}.
-                  <span *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] != null">
-                    {{ commonService.itemPrice(VarientItem.discounted_price)[1] }}
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead>
+              <tr>
+                <th class="text-center">{{ "PACKAGEING" | translate }}</th>
+                <th class="text-center">{{ "SELECT_UNIT" | translate }}</th>
+                <th class="text-center">{{ "PRICE" | translate }}</th>
+                <th class="text-center">{{ "DISCOUNT_PRICE" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="varientItem.length > 0">
+              <tr *ngFor="let VarientItem of varientItem">
+                <td>
+                  <span *ngIf="
+                    VarientItem.packaging_name != '' ||
+                    VarientItem.packaging_name != null
+                  ">{{ VarientItem.packaging_name }}</span>
+                  <span *ngIf="
+                    VarientItem.packaging_name == '' ||
+                    VarientItem.packaging_name == null
+                  ">{{ "-" | translate }}</span>
+                </td>
+                <td>
+                  <span>{{ VarientItem.unit_quantity }}
+                    {{ VarientItem.unit_name }}</span>
+                </td>
+                <td>
+                  <span *ngIf="show_price_same_font == 0">{{ commonService.itemPrice(VarientItem.item_price)[0] }}.
+                    <small *ngIf="commonService.itemPrice(VarientItem.item_price)[1] != null">{{
+                      commonService.itemPrice(VarientItem.item_price)[1]
+                      }}</small>
+                    <small *ngIf="commonService.itemPrice(VarientItem.item_price)[1] == null">00</small>
                   </span>
-                  <span *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] == null">
-                    00
+                  <span *ngIf="show_price_same_font == 1">{{ commonService.itemPrice(VarientItem.item_price)[0] }}.
+                    <span *ngIf="commonService.itemPrice(VarientItem.item_price)[1] != null">{{
+                      commonService.itemPrice(VarientItem.item_price)[1]
+                      }}</span>
+                    <span *ngIf="commonService.itemPrice(VarientItem.item_price)[1] == null">00</span>
                   </span>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-          <tbody *ngIf="varientItem.length == 0">
-            <tr>
-              <td colspan="5">
-                {{ "NO_RECORD_FOUNDS" | translate }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                </td>
+                <td>
+                  <span *ngIf="show_price_same_font == 0">{{ commonService.itemPrice(VarientItem.discounted_price)[0] }}.
+                    <small *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] != null">
+                      {{ commonService.itemPrice(VarientItem.discounted_price)[1] }}
+                    </small>
+                    <small *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] == null">
+                      00
+                    </small>
+                  </span>
+                  <span *ngIf="show_price_same_font == 1">{{ commonService.itemPrice(VarientItem.discounted_price)[0] }}.
+                    <span *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] != null">
+                      {{ commonService.itemPrice(VarientItem.discounted_price)[1] }}
+                    </span>
+                    <span *ngIf="commonService.itemPrice(VarientItem.discounted_price)[1] == null">
+                      00
+                    </span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="varientItem.length == 0">
+              <tr>
+                <td colspan="5">
+                  {{ "NO_RECORD_FOUNDS" | translate }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 

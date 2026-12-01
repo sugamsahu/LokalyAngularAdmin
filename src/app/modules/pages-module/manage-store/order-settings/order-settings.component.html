@@ -1573,257 +1573,7 @@
                           </div>
                           <div class="row" *ngIf=" delivery_form.controls.payment_methods.value.length > 0 ">
                             <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                              <table class="table os-table" id="tblItemDetails">
-                                <tbody formArrayName="payment_methods">
-                                  <tr *ngFor="
-                                        let itemrow of delivery_form.controls
-                                          .payment_methods.controls;
-                                        let i = index
-                                      " [formGroupName]="i">
-                                    <td>
-                                      <div class="row">
-                                        <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                          <label class="radio-inline custom-checkbox nowrap">
-                                            <input type="checkbox" class="cursor-pointer" formControlName="is_added" />
-                                            <span class="a-label">{{
-                                              itemrow.value.method_name
-                                              }}</span>
-                                          </label>
-                                          <span *ngIf="
-                                                subscription_model == 1 &&
-                                                itemrow.value.display_key != null
-                                              " class="f-12px" style="
-                                                padding-left: 25px;
-                                              ">{{ display_key }}</span>
-                                        </div>
-                                      </div>
-                                      <div class="row" *ngIf="itemrow.value.payment_method_id == 0" [ngClass]="
-                                            itemrow.value.is_added == false
-                                              ? 'disableddiv'
-                                              : ''
-                                          ">
-                                        <div class="col-xl-5 col-lg-5 col-md-5 col-12 padding-left-30px">
-                                          <label class="radio-inline custom-checkbox nowrap">
-                                            <input type="checkbox" class="cursor-pointer" formControlName="allow_order_above_khata_limit" />
-                                            <span class="a-label">{{
-                                              "ALLOW_ORDER_VALUE_ABOVE_KHATA_LIMIT"
-                                              | translate
-                                              }}
-                                              {{ itemrow.value.khata_label }}
-                                              {{ "LIMIT" | translate }}</span>
-                                          </label>
-                                        </div>
-                                      </div>
-                                      <div class="row padding-left-30px  payment-setting-tab-mobile-class"
-                                        *ngIf="itemrow.value.payment_method_id != 0">
-                                        <div class="col-xl-5 col-lg-5 col-md-5 col-12">
-                                          <label for="inputmaxordervalcash" class="control-label"
-                                            style="margin-top: unset !important">
-                                            {{ "MAX_ORDER_VALUE" | translate }}
-                                            <h5>
-                                              {{
-                                              "LEAVE_BLANK_IF_NOT_APPLICABLE"
-                                              | translate
-                                              }}
-                                            </h5>
-                                          </label>
-                                        </div>
-                                        <div class="col-xl-4 col-lg-4 col-md-4 col-10" [ngClass]="
-                                              itemrow.value.is_added == false
-                                                ? 'disableddiv'
-                                                : ''
-                                            ">
-                                          <input type="text" class="form-control" placeholder="{{
-                                                'MAX_ORDER_VALUE' | translate
-                                              }}" name="paymentmethodscashmaxorderval"
-                                            formControlName="max_order_value" />
-                                        </div>
-                                        <div class="col-xl-1 col-lg-1 col-md-1 col-2">
-                                          {{ global_currency }}
-                                        </div>
-                                      </div>
-                                      <div class="row" *ngIf="itemrow.value.payment_method_id == 3">
-                                        <div class="col-xl-12 col-lg-12 col-md-12 col-12" [ngClass]="
-                                              itemrow.value.is_added == false
-                                                ? 'disableddiv'
-                                                : ''
-                                            ">
-                                          <label class="radio-inline custom-checkbox nowrap">
-                                            <input type="checkbox" class="cursor-pointer" formControlName="is_agree" />
-                                            <span class="a-label text-wrap">{{ seller_details.store_name }}
-                                              {{
-                                              "REFUND_ORDER_TEXT" | translate
-                                              }}</span>
-                                          </label>
-                                        </div>
-                                      </div>
-                                    </td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                          </div>
-                        </div>
-                        <div *ngIf="isSuperAdmin == true">
-                          <div *ngIf="isFullAccessSetting == false" [ngClass]="
-                              this.delivery_form.value.isDelivery == false &&
-                              this.delivery_form.value.isPickUp == false &&
-                              this.delivery_form.value.isExpressDelivery == false &&
-                              isSuperAdmin == false
-                                ? 'disableddiv'
-                                : ''
-                            ">
-                            <div class="row" *ngIf="isSuperAdmin == true && orderModeShow == false">
-                              <div class="col-xl-2 col-lg-2 col-md-2 col-12">
-                                <label for="inputradius" class="control-label">
-                                  {{ "SETTING_NAME" | translate }}
-                                </label>
-                              </div>
-                              <div class="col-xl-4 col-lg-4 col-md-4 col-12">
-                                <input type="text" placeholder="{{ 'SETTING_NAME' | translate }}"
-                                  formControlName="order_setting_name" class="form-control" />
-                              </div>
-                            </div>
-                            <div class="row">
-                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                <h4>{{ "PAYMENT_SETTINGS" | translate }}</h4>
-                              </div>
-                            </div>
-                            <div class="row">
-                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                {{ "ALLOWED_PAYMENT_MODE" | translate }}
-                              </div>
-                            </div>
-                            <div class="row" *ngIf="
-                                delivery_form.controls.payment_methods.value.length > 0
-                              ">
-                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                <table class="table os-table" id="tblItemDetails">
-                                  <tbody formArrayName="payment_methods">
-                                    <tr *ngFor="
-                                          let itemrow of delivery_form.controls
-                                            .payment_methods.controls;
-                                          let i = index
-                                        " [formGroupName]="i">
-                                      <td>
-                                        <div class="row" style="margin-bottom: unset !important">
-                                          <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                            <label class="radio-inline custom-checkbox nowrap">
-                                              <input type="checkbox" class="cursor-pointer" formControlName="is_added" />
-                                              <span class="a-label">{{
-                                                itemrow.value.method_name
-                                                }}</span>
-                                            </label>
-                                            <span *ngIf="
-                                                  subscription_model == 1 &&
-                                                  itemrow.value.display_key != null
-                                                " class="f-12px" style="
-                                                  padding-left: 25px;
-                                                ">{{ display_key }}</span>
-                                          </div>
-                                        </div>
-                                        <div class="row" *ngIf="itemrow.value.payment_method_id == 0" [ngClass]="
-                                              itemrow.value.is_added == false
-                                                ? 'disableddiv'
-                                                : ''
-                                            ">
-                                          <div class="col-xl-5 col-lg-5 col-md-5 col-5 padding-left-30px">
-                                            <label class="radio-inline custom-checkbox nowrap">
-                                              <input type="checkbox" class="cursor-pointer" formControlName="allow_order_above_khata_limit" />
-                                              <span class="a-label">{{
-                                                "ALLOW_ORDER_VALUE_ABOVE_KHATA_LIMIT"
-                                                | translate
-                                                }}
-                                                {{ itemrow.value.khata_label }}
-                                                {{ "LIMIT" | translate }}</span>
-                                            </label>
-                                          </div>
-                                        </div>
-                                        <div class="row padding-left-30px payment-setting-tab-mobile-class"
-                                          *ngIf="itemrow.value.payment_method_id != 0">
-                                          <div class="col-xl-5 col-lg-5 col-md-5 col-12">
-                                            <label for="inputmaxordervalcash" class="control-label" style="
-                                                  margin-top: unset !important;
-                                                ">
-                                              {{
-                                              "MAX_ORDER_VALUE" | translate
-                                              }}
-                                              <h5>
-                                                {{
-                                                "LEAVE_BLANK_IF_NOT_APPLICABLE"
-                                                | translate
-                                                }}
-                                              </h5>
-                                            </label>
-                                          </div>
-                                          <div class="col-xl-4 col-lg-4 col-md-4 col-10" [ngClass]="
-                                                itemrow.value.is_added == false
-                                                  ? 'disableddiv'
-                                                  : ''
-                                              ">
-                                            <input type="text" class="form-control" placeholder="{{
-                                                  'MAX_ORDER_VALUE' | translate
-                                                }}" name="paymentmethodscashmaxorderval"
-                                              formControlName="max_order_value" />
-                                          </div>
-                                          <div class="col-xl-1 col-lg-1 col-md-1 col-2">
-                                            {{ global_currency }}
-                                          </div>
-                                        </div>
-                                        <div class="row" *ngIf="itemrow.value.payment_method_id == 3">
-                                          <div class="col-xl-12 col-lg-12 col-md-12 col-12" [ngClass]="
-                                                itemrow.value.is_added == false
-                                                  ? 'disableddiv'
-                                                  : ''
-                                              ">
-                                            <label class="radio-inline custom-checkbox nowrap">
-                                              <input type="checkbox" class="cursor-pointer" formControlName="is_agree" />
-                                              <span class="a-label text-wrap">{{ seller_details.store_name }}
-                                                {{
-                                                "REFUND_ORDER_TEXT" | translate
-                                                }}</span>
-                                            </label>
-                                          </div>
-                                        </div>
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </div>
-                            </div>
-                          </div>
-                          <div *ngIf="isFullAccessSetting == true" [ngclass]="
-                              this.delivery_form.value.isDelivery == false &&
-                              this.delivery_form.value.isPickUp == false &&
-                              this.delivery_form.value.isExpressDelivery == false
-                                ? 'disableddiv'
-                                : ''
-                            ">
-                            <div class="row" *ngIf="isSuperAdmin == true && orderModeShow == false">
-                              <div class="col-xl-2 col-lg-2 col-md-2 col-12">
-                                <label for="inputradius" class="control-label">
-                                  {{ "SETTING_NAME" | translate }}
-                                </label>
-                              </div>
-                              <div class="col-xl-4 col-lg-4 col-md-4 col-12">
-                                <input type="text" placeholder="{{ 'SETTING_NAME' | translate }}"
-                                  formControlName="order_setting_name" class="form-control" />
-                              </div>
-                            </div>
-                            <div class="row">
-                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                <h4>{{ "PAYMENT_SETTINGS" | translate }}</h4>
-                              </div>
-                            </div>
-                            <div class="row">
-                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
-                                {{ "ALLOWED_PAYMENT_MODE" | translate }}
-                              </div>
-                            </div>
-                            <div class="row" *ngIf="
-                                delivery_form.controls.payment_methods.value.length > 0
-                              ">
-                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                              <div class="table-responsive">
                                 <table class="table os-table" id="tblItemDetails">
                                   <tbody formArrayName="payment_methods">
                                     <tr *ngFor="
@@ -1865,15 +1615,12 @@
                                             </label>
                                           </div>
                                         </div>
-                                        <div class="row padding-left-30px payment-setting-tab-mobile-class"
+                                        <div class="row padding-left-30px  payment-setting-tab-mobile-class"
                                           *ngIf="itemrow.value.payment_method_id != 0">
                                           <div class="col-xl-5 col-lg-5 col-md-5 col-12">
-                                            <label for="inputmaxordervalcash" class="control-label" style="
-                                                  margin-top: unset !important;
-                                                ">
-                                              {{
-                                              "MAX_ORDER_VALUE" | translate
-                                              }}
+                                            <label for="inputmaxordervalcash" class="control-label"
+                                              style="margin-top: unset !important">
+                                              {{ "MAX_ORDER_VALUE" | translate }}
                                               <h5>
                                                 {{
                                                 "LEAVE_BLANK_IF_NOT_APPLICABLE"
@@ -1915,6 +1662,265 @@
                                     </tr>
                                   </tbody>
                                 </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div *ngIf="isSuperAdmin == true">
+                          <div *ngIf="isFullAccessSetting == false" [ngClass]="
+                              this.delivery_form.value.isDelivery == false &&
+                              this.delivery_form.value.isPickUp == false &&
+                              this.delivery_form.value.isExpressDelivery == false &&
+                              isSuperAdmin == false
+                                ? 'disableddiv'
+                                : ''
+                            ">
+                            <div class="row" *ngIf="isSuperAdmin == true && orderModeShow == false">
+                              <div class="col-xl-2 col-lg-2 col-md-2 col-12">
+                                <label for="inputradius" class="control-label">
+                                  {{ "SETTING_NAME" | translate }}
+                                </label>
+                              </div>
+                              <div class="col-xl-4 col-lg-4 col-md-4 col-12">
+                                <input type="text" placeholder="{{ 'SETTING_NAME' | translate }}"
+                                  formControlName="order_setting_name" class="form-control" />
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                <h4>{{ "PAYMENT_SETTINGS" | translate }}</h4>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                {{ "ALLOWED_PAYMENT_MODE" | translate }}
+                              </div>
+                            </div>
+                            <div class="row" *ngIf="
+                                delivery_form.controls.payment_methods.value.length > 0
+                              ">
+                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                <div class="table-responsive">
+                                  <table class="table os-table" id="tblItemDetails">
+                                    <tbody formArrayName="payment_methods">
+                                      <tr *ngFor="
+                                            let itemrow of delivery_form.controls
+                                              .payment_methods.controls;
+                                            let i = index
+                                          " [formGroupName]="i">
+                                        <td>
+                                          <div class="row" style="margin-bottom: unset !important">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                              <label class="radio-inline custom-checkbox nowrap">
+                                                <input type="checkbox" class="cursor-pointer" formControlName="is_added" />
+                                                <span class="a-label">{{
+                                                  itemrow.value.method_name
+                                                  }}</span>
+                                              </label>
+                                              <span *ngIf="
+                                                    subscription_model == 1 &&
+                                                    itemrow.value.display_key != null
+                                                  " class="f-12px" style="
+                                                    padding-left: 25px;
+                                                  ">{{ display_key }}</span>
+                                            </div>
+                                          </div>
+                                          <div class="row" *ngIf="itemrow.value.payment_method_id == 0" [ngClass]="
+                                                itemrow.value.is_added == false
+                                                  ? 'disableddiv'
+                                                  : ''
+                                              ">
+                                            <div class="col-xl-5 col-lg-5 col-md-5 col-5 padding-left-30px">
+                                              <label class="radio-inline custom-checkbox nowrap">
+                                                <input type="checkbox" class="cursor-pointer" formControlName="allow_order_above_khata_limit" />
+                                                <span class="a-label">{{
+                                                  "ALLOW_ORDER_VALUE_ABOVE_KHATA_LIMIT"
+                                                  | translate
+                                                  }}
+                                                  {{ itemrow.value.khata_label }}
+                                                  {{ "LIMIT" | translate }}</span>
+                                              </label>
+                                            </div>
+                                          </div>
+                                          <div class="row padding-left-30px payment-setting-tab-mobile-class"
+                                            *ngIf="itemrow.value.payment_method_id != 0">
+                                            <div class="col-xl-5 col-lg-5 col-md-5 col-12">
+                                              <label for="inputmaxordervalcash" class="control-label" style="
+                                                    margin-top: unset !important;
+                                                  ">
+                                                {{
+                                                "MAX_ORDER_VALUE" | translate
+                                                }}
+                                                <h5>
+                                                  {{
+                                                  "LEAVE_BLANK_IF_NOT_APPLICABLE"
+                                                  | translate
+                                                  }}
+                                                </h5>
+                                              </label>
+                                            </div>
+                                            <div class="col-xl-4 col-lg-4 col-md-4 col-10" [ngClass]="
+                                                  itemrow.value.is_added == false
+                                                    ? 'disableddiv'
+                                                    : ''
+                                                ">
+                                              <input type="text" class="form-control" placeholder="{{
+                                                    'MAX_ORDER_VALUE' | translate
+                                                  }}" name="paymentmethodscashmaxorderval"
+                                                formControlName="max_order_value" />
+                                            </div>
+                                            <div class="col-xl-1 col-lg-1 col-md-1 col-2">
+                                              {{ global_currency }}
+                                            </div>
+                                          </div>
+                                          <div class="row" *ngIf="itemrow.value.payment_method_id == 3">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-12" [ngClass]="
+                                                  itemrow.value.is_added == false
+                                                    ? 'disableddiv'
+                                                    : ''
+                                                ">
+                                              <label class="radio-inline custom-checkbox nowrap">
+                                                <input type="checkbox" class="cursor-pointer" formControlName="is_agree" />
+                                                <span class="a-label text-wrap">{{ seller_details.store_name }}
+                                                  {{
+                                                  "REFUND_ORDER_TEXT" | translate
+                                                  }}</span>
+                                              </label>
+                                            </div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div *ngIf="isFullAccessSetting == true" [ngclass]="
+                              this.delivery_form.value.isDelivery == false &&
+                              this.delivery_form.value.isPickUp == false &&
+                              this.delivery_form.value.isExpressDelivery == false
+                                ? 'disableddiv'
+                                : ''
+                            ">
+                            <div class="row" *ngIf="isSuperAdmin == true && orderModeShow == false">
+                              <div class="col-xl-2 col-lg-2 col-md-2 col-12">
+                                <label for="inputradius" class="control-label">
+                                  {{ "SETTING_NAME" | translate }}
+                                </label>
+                              </div>
+                              <div class="col-xl-4 col-lg-4 col-md-4 col-12">
+                                <input type="text" placeholder="{{ 'SETTING_NAME' | translate }}"
+                                  formControlName="order_setting_name" class="form-control" />
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                <h4>{{ "PAYMENT_SETTINGS" | translate }}</h4>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                {{ "ALLOWED_PAYMENT_MODE" | translate }}
+                              </div>
+                            </div>
+                            <div class="row" *ngIf="
+                                delivery_form.controls.payment_methods.value.length > 0
+                              ">
+                              <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                <div class="table-responsive">
+                                  <table class="table os-table" id="tblItemDetails">
+                                    <tbody formArrayName="payment_methods">
+                                      <tr *ngFor="
+                                            let itemrow of delivery_form.controls
+                                              .payment_methods.controls;
+                                            let i = index
+                                          " [formGroupName]="i">
+                                        <td>
+                                          <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                                              <label class="radio-inline custom-checkbox nowrap">
+                                                <input type="checkbox" class="cursor-pointer" formControlName="is_added" />
+                                                <span class="a-label">{{
+                                                  itemrow.value.method_name
+                                                  }}</span>
+                                              </label>
+                                              <span *ngIf="
+                                                    subscription_model == 1 &&
+                                                    itemrow.value.display_key != null
+                                                  " class="f-12px" style="
+                                                    padding-left: 25px;
+                                                  ">{{ display_key }}</span>
+                                            </div>
+                                          </div>
+                                          <div class="row" *ngIf="itemrow.value.payment_method_id == 0" [ngClass]="
+                                                itemrow.value.is_added == false
+                                                  ? 'disableddiv'
+                                                  : ''
+                                              ">
+                                            <div class="col-xl-5 col-lg-5 col-md-5 col-12 padding-left-30px">
+                                              <label class="radio-inline custom-checkbox nowrap">
+                                                <input type="checkbox" class="cursor-pointer" formControlName="allow_order_above_khata_limit" />
+                                                <span class="a-label">{{
+                                                  "ALLOW_ORDER_VALUE_ABOVE_KHATA_LIMIT"
+                                                  | translate
+                                                  }}
+                                                  {{ itemrow.value.khata_label }}
+                                                  {{ "LIMIT" | translate }}</span>
+                                              </label>
+                                            </div>
+                                          </div>
+                                          <div class="row padding-left-30px payment-setting-tab-mobile-class"
+                                            *ngIf="itemrow.value.payment_method_id != 0">
+                                            <div class="col-xl-5 col-lg-5 col-md-5 col-12">
+                                              <label for="inputmaxordervalcash" class="control-label" style="
+                                                    margin-top: unset !important;
+                                                  ">
+                                                {{
+                                                "MAX_ORDER_VALUE" | translate
+                                                }}
+                                                <h5>
+                                                  {{
+                                                  "LEAVE_BLANK_IF_NOT_APPLICABLE"
+                                                  | translate
+                                                  }}
+                                                </h5>
+                                              </label>
+                                            </div>
+                                            <div class="col-xl-4 col-lg-4 col-md-4 col-10" [ngClass]="
+                                                  itemrow.value.is_added == false
+                                                    ? 'disableddiv'
+                                                    : ''
+                                                ">
+                                              <input type="text" class="form-control" placeholder="{{
+                                                    'MAX_ORDER_VALUE' | translate
+                                                  }}" name="paymentmethodscashmaxorderval"
+                                                formControlName="max_order_value" />
+                                            </div>
+                                            <div class="col-xl-1 col-lg-1 col-md-1 col-2">
+                                              {{ global_currency }}
+                                            </div>
+                                          </div>
+                                          <div class="row" *ngIf="itemrow.value.payment_method_id == 3">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-12" [ngClass]="
+                                                  itemrow.value.is_added == false
+                                                    ? 'disableddiv'
+                                                    : ''
+                                                ">
+                                              <label class="radio-inline custom-checkbox nowrap">
+                                                <input type="checkbox" class="cursor-pointer" formControlName="is_agree" />
+                                                <span class="a-label text-wrap">{{ seller_details.store_name }}
+                                                  {{
+                                                  "REFUND_ORDER_TEXT" | translate
+                                                  }}</span>
+                                              </label>
+                                            </div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
                               </div>
                             </div>
                           </div>

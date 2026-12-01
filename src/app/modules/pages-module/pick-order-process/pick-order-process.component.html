@@ -138,169 +138,171 @@
           <!-- table -->
           <div class="col-md-12">
             <div class="table set p-0">
-              <table class="table">
-                <thead>
-                  <tr style="display: none">
-                    <th class="text-left" style="width: 70%">
-                      {{ "Item Image" | translate }}
-                    </th>
-                    <th class="text-right w-5" colspan="2" style="padding-right: 5%;">
-                      {{ "ACTUAL_QTY" | translate }}
-                    </th>
-                    <th *ngIf="serverSideEditButton != true" class="text-right w-15" style="padding-right: 5%;">
-                      {{ "PICK_QTY" | translate }}
-                    </th>
-                    <th *ngIf="serverSideEditButton != true" class="text-right" style="padding-right: 5%; width: 10%">
-                      {{ "ADD_SUB" | translate }}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody *ngIf="selecteditems.length > 0">
-                  <tr class="gradeX" *ngFor="
-                      let item of selecteditems | searchFilter : searchText;
-                      let i = index
-                    ">
-                    <span *ngIf="retunShowItems(item)">
-                      <td style="width: 70%">
-                        <div *ngIf="picker_order_categories == 1" class="col-md-12 p-0">
-                          <span *ngIf="item.category_name">
-                            <h3 *ngIf="selecteditems[i]?.category_id !=
-                                selecteditems[i - 1]?.category_id" style="padding: 10px;background: #f7f7f7;" class="w-50">
-                              {{ item.category_name }}
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr style="display: none">
+                      <th class="text-left" style="width: 70%">
+                        {{ "Item Image" | translate }}
+                      </th>
+                      <th class="text-right w-5" colspan="2" style="padding-right: 5%;">
+                        {{ "ACTUAL_QTY" | translate }}
+                      </th>
+                      <th *ngIf="serverSideEditButton != true" class="text-right w-15" style="padding-right: 5%;">
+                        {{ "PICK_QTY" | translate }}
+                      </th>
+                      <th *ngIf="serverSideEditButton != true" class="text-right" style="padding-right: 5%; width: 10%">
+                        {{ "ADD_SUB" | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="selecteditems.length > 0">
+                    <tr class="gradeX" *ngFor="
+                        let item of selecteditems | searchFilter : searchText;
+                        let i = index
+                      ">
+                      <span *ngIf="retunShowItems(item)">
+                        <td style="width: 70%">
+                          <div *ngIf="picker_order_categories == 1" class="col-md-12 p-0">
+                            <span *ngIf="item.category_name">
+                              <h3 *ngIf="selecteditems[i]?.category_id !=
+                                  selecteditems[i - 1]?.category_id" style="padding: 10px;background: #f7f7f7;" class="w-50">
+                                {{ item.category_name }}
+                              </h3>
+                            </span>
+                          </div>
+  
+                          <div *ngIf="picker_order_categories == 2" class="col-md-12 p-0">
+                            <h3 style="padding: 10px;
+                                background: #f7f7f7;" *ngIf="
+                                selecteditems[i].location !=
+                                selecteditems[i - count].location"  class="w-50">
+                              {{
+                              item.location == "" ? "undefined" : item.location
+                              }}
                             </h3>
+                          </div>
+  
+                          <div class="notification">
+                            <img width="100" height="100" src="{{ item.item_image }}" />
+                            <span *ngIf="item.item_pickup_status == 1" class="badge"><img width="30" height="30"
+                                src="assets/icons/ic_pick_pending_filter.svg" /></span>
+                            <span *ngIf="item.item_pickup_status == 2" class="badge"><img width="30" height="30"
+                                src="assets/icons/ic_in_progress_pick_filter.svg" /></span>
+                            <span *ngIf="item.item_pickup_status == 4" class="badge"><img width="30" height="30"
+                                src="assets/icons/ic_new_items_filter.svg" /></span>
+                            <span *ngIf="item.item_pickup_status == 3" class="badge"><img width="30" height="30"
+                                src="assets/icons/ic_completed_pick_filter.svg" /></span>
+                          </div>
+                          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{
+                          item.item_name
+                          }}
+                          <span *ngIf="item.unit_name != '' && item.unit_name != null">
+                            ({{ item.unit_quantity }}-{{ item.unit_name }})
                           </span>
-                        </div>
-
-                        <div *ngIf="picker_order_categories == 2" class="col-md-12 p-0">
-                          <h3 style="padding: 10px;
-                              background: #f7f7f7;" *ngIf="
-                              selecteditems[i].location !=
-                              selecteditems[i - count].location"  class="w-50">
-                            {{
-                            item.location == "" ? "undefined" : item.location
-                            }}
-                          </h3>
-                        </div>
-
-                        <div class="notification">
-                          <img width="100" height="100" src="{{ item.item_image }}" />
-                          <span *ngIf="item.item_pickup_status == 1" class="badge"><img width="30" height="30"
-                              src="assets/icons/ic_pick_pending_filter.svg" /></span>
-                          <span *ngIf="item.item_pickup_status == 2" class="badge"><img width="30" height="30"
-                              src="assets/icons/ic_in_progress_pick_filter.svg" /></span>
-                          <span *ngIf="item.item_pickup_status == 4" class="badge"><img width="30" height="30"
-                              src="assets/icons/ic_new_items_filter.svg" /></span>
-                          <span *ngIf="item.item_pickup_status == 3" class="badge"><img width="30" height="30"
-                              src="assets/icons/ic_completed_pick_filter.svg" /></span>
-                        </div>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{
-                        item.item_name
-                        }}
-                        <span *ngIf="item.unit_name != '' && item.unit_name != null">
-                          ({{ item.unit_quantity }}-{{ item.unit_name }})
-                        </span>
-                        <span *ngIf="
-                            item.packaging_name != '' &&
-                            item.packaging_name != null
-                          ">
-                          ({{ item.packaging_name }})
-                        </span>
-
-                        <table class="addon-choice" style="border-collapse: collapse">
-                          <tbody *ngIf="item.combo_variants != null">
-                            <tr style="border-style: hidden" *ngFor="let ch1 of item.combo_variants">
-                              <td>
-                                <!-- <table> -->
-                            <tr>
-                              <td>{{ ch1.combo_variant_name }}</td>
-                            </tr>
-                            <tr>
-                              <td>
-                                <span>{{
-                                  ch1.unit_quantity > 0
-                                  ? ch1.unit_quantity
-                                  : ""
-                                  }}
-                                  {{ ch1.unit_name }}
-                                  {{ ch1.packaging_name }}</span>
-                              </td>
-                            </tr>
-                            <tr style="border-style: hidden" *ngFor="
-                                    let choice_addon of ch1.choices_addons
-                                  ">
-                              <td>{{ choice_addon }}</td>
-                            </tr>
-                            <!-- </table> -->
-                      </td>
-                  </tr>
-                  <tr style="border-style: hidden" *ngFor="let choice_addon of item.choices_addons">
-                    <td colspan="4">{{ choice_addon }}</td>
-                  </tr>
-                  <tr style="border-style: hidden" *ngIf="item.packaging != null"></tr>
-                </tbody>
-              </table>
-              <table class="addon-choice" style="border-collapse: collapse">
-                <tbody *ngIf="item.choices_addons != null">
-                  <tr style="border-style: hidden" *ngFor="let choice_addon of item.choices_addons">
-                    <td colspan="4">{{ choice_addon }}</td>
-                  </tr>
-                  <tr style="border-style: hidden" *ngIf="item.packaging != null"></tr>
-                </tbody>
-              </table>
-              </td>
-
-              <td class="text-left w-5" style="padding-top: 90px">
-                <input type="text" class="text-center w-40px" [(ngModel)]="item.quantity"
-                  [disabled]="true" />
-              </td>
-
-              <td class="text-center w-15" style="padding-top: 90px" *ngIf="serverSideEditButton != true">
-                <button type="button" *ngIf="serverSideEditButton != true"
-                  class="btn btn-primary btn-with-icon decrement-increment-btn"
-                  (click)="decrementValue(item, item.addons, item.choices)" style="margin-right: 5px;">
-                  <i class="fa fa-minus"></i>
-                </button>
-                <input type="text" class="text-center w-40px" [(ngModel)]="item.picker_quantity"
-                  [disabled]="true" />
-                <button type="button" *ngIf="serverSideEditButton != true"
-                  class="btn btn-primary btn-with-icon decrement-increment-btn"
-                  (click)="incrementValue(item, item.addons, item.choices)" style="margin-left: 5px;">
-                  <i class="fa fa-plus"></i>
-                </button>
-              </td>
-
-              <td class="text-center w-10" style="padding-top: 80px" (click)="openSelectItemlist(i, true, item)"
-                *ngIf="serverSideEditButton != true">
-                <button style="
-                            background-color: #43a047;
-                            border: none;
-                            height: 50px;
-                          ">
-                  <i style="color: white" class="fa fa-plus"></i><br /><span style="color: white">{{
-                    "ADD_SUB" | translate
-                    }}</span>
-                </button>
-              </td>
-              </span>
-              <hr *ngIf="retunShowItems(item)" class="text-start" style="
-                        width: 98%;
-                        margin-left: 0;
-                        border-top: 1px solid #100f0f;
-                      " />
-              </tr>
-              </tbody>
-              <tbody *ngIf="
-                    (selecteditems | searchFilter : searchText).length == 0
-                  ">
-                <tr class="gradeX">
-                  <td colspan="3">
-                    <h3 class="no-record-found">
-                      {{ "NO_RECORD_FOUNDS" | translate }}
-                    </h3>
-                  </td>
+                          <span *ngIf="
+                              item.packaging_name != '' &&
+                              item.packaging_name != null
+                            ">
+                            ({{ item.packaging_name }})
+                          </span>
+  
+                          <table class="addon-choice" style="border-collapse: collapse">
+                            <tbody *ngIf="item.combo_variants != null">
+                              <tr style="border-style: hidden" *ngFor="let ch1 of item.combo_variants">
+                                <td>
+                                  <!-- <table> -->
+                              <tr>
+                                <td>{{ ch1.combo_variant_name }}</td>
+                              </tr>
+                              <tr>
+                                <td>
+                                  <span>{{
+                                    ch1.unit_quantity > 0
+                                    ? ch1.unit_quantity
+                                    : ""
+                                    }}
+                                    {{ ch1.unit_name }}
+                                    {{ ch1.packaging_name }}</span>
+                                </td>
+                              </tr>
+                              <tr style="border-style: hidden" *ngFor="
+                                      let choice_addon of ch1.choices_addons
+                                    ">
+                                <td>{{ choice_addon }}</td>
+                              </tr>
+                              <!-- </table> -->
+                        </td>
+                    </tr>
+                    <tr style="border-style: hidden" *ngFor="let choice_addon of item.choices_addons">
+                      <td colspan="4">{{ choice_addon }}</td>
+                    </tr>
+                    <tr style="border-style: hidden" *ngIf="item.packaging != null"></tr>
+                  </tbody>
+                </table>
+                <table class="addon-choice" style="border-collapse: collapse">
+                  <tbody *ngIf="item.choices_addons != null">
+                    <tr style="border-style: hidden" *ngFor="let choice_addon of item.choices_addons">
+                      <td colspan="4">{{ choice_addon }}</td>
+                    </tr>
+                    <tr style="border-style: hidden" *ngIf="item.packaging != null"></tr>
+                  </tbody>
+                </table>
+                </td>
+  
+                <td class="text-left w-5" style="padding-top: 90px">
+                  <input type="text" class="text-center w-40px" [(ngModel)]="item.quantity"
+                    [disabled]="true" />
+                </td>
+  
+                <td class="text-center w-15" style="padding-top: 90px" *ngIf="serverSideEditButton != true">
+                  <button type="button" *ngIf="serverSideEditButton != true"
+                    class="btn btn-primary btn-with-icon decrement-increment-btn"
+                    (click)="decrementValue(item, item.addons, item.choices)" style="margin-right: 5px;">
+                    <i class="fa fa-minus"></i>
+                  </button>
+                  <input type="text" class="text-center w-40px" [(ngModel)]="item.picker_quantity"
+                    [disabled]="true" />
+                  <button type="button" *ngIf="serverSideEditButton != true"
+                    class="btn btn-primary btn-with-icon decrement-increment-btn"
+                    (click)="incrementValue(item, item.addons, item.choices)" style="margin-left: 5px;">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </td>
+  
+                <td class="text-center w-10" style="padding-top: 80px" (click)="openSelectItemlist(i, true, item)"
+                  *ngIf="serverSideEditButton != true">
+                  <button style="
+                              background-color: #43a047;
+                              border: none;
+                              height: 50px;
+                            ">
+                    <i style="color: white" class="fa fa-plus"></i><br /><span style="color: white">{{
+                      "ADD_SUB" | translate
+                      }}</span>
+                  </button>
+                </td>
+                </span>
+                <hr *ngIf="retunShowItems(item)" class="text-start" style="
+                          width: 98%;
+                          margin-left: 0;
+                          border-top: 1px solid #100f0f;
+                        " />
                 </tr>
-              </tbody>
-              </table>
+                </tbody>
+                <tbody *ngIf="
+                      (selecteditems | searchFilter : searchText).length == 0
+                    ">
+                  <tr class="gradeX">
+                    <td colspan="3">
+                      <h3 class="no-record-found">
+                        {{ "NO_RECORD_FOUNDS" | translate }}
+                      </h3>
+                    </td>
+                  </tr>
+                </tbody>
+                </table>
+              </div>
             </div>
           </div>
           <!-- Packing Note -->

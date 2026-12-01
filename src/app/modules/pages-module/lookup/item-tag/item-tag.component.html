@@ -63,64 +63,66 @@
           </div>
         </div>
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th>{{ "IMAGE" | translate }}</th>
-              <th [ngClass]="
-                  sortKey == 'item_tag_name'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('item_tag_name')" class="pl-15px">
-                {{ "TAG_NAME" | translate }}
-              </th>
-              <th class="break-word">{{ "TAG_DESCRIPTION" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of item_tag_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-
-              <td>
-                <div class="">
-                  <img width="40" height="40" *ngIf="
-                  item.item_tag_image != null &&
-                      item.item_tag_image.length > 0
-                    " alt="" [src]="item.item_tag_image" />
-                  <img class="item-image onScrl" *ngIf="
-                      item.item_tag_image == null ||
-                      item.item_tag_image.length == 0
-                    " alt="" [src]="getInitials(item.item_tag_name)" class="material-icons" />
-                </div>
-              </td>
-              <td class="pl-15px">
-                <span class="cursor-pointer" (click)="editItemTagDetail(item.item_tag_id)">{{ item.item_tag_name
-                  }}</span>
-              </td>
-              <td>
-                <span [title]= "item.item_tag_description" class="onelinedots">{{ item.item_tag_description }}</span>
-              </td>
-
-              <td class="text-center">
-                <span>
-                  <a (click)="editItemTagDetail(item.item_tag_id)"><img class="list-action-image cursor-pointer"
-                      src="./assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ "IMAGE" | translate }}</th>
+                <th [ngClass]="
+                    sortKey == 'item_tag_name'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('item_tag_name')" class="pl-15px">
+                  {{ "TAG_NAME" | translate }}
+                </th>
+                <th class="break-word">{{ "TAG_DESCRIPTION" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of item_tag_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+  
+                <td>
+                  <div class="">
+                    <img width="40" height="40" *ngIf="
+                    item.item_tag_image != null &&
+                        item.item_tag_image.length > 0
+                      " alt="" [src]="item.item_tag_image" />
+                    <img class="item-image onScrl" *ngIf="
+                        item.item_tag_image == null ||
+                        item.item_tag_image.length == 0
+                      " alt="" [src]="getInitials(item.item_tag_name)" class="material-icons" />
+                  </div>
+                </td>
+                <td class="pl-15px">
+                  <span class="cursor-pointer" (click)="editItemTagDetail(item.item_tag_id)">{{ item.item_tag_name
+                    }}</span>
+                </td>
+                <td>
+                  <span [title]= "item.item_tag_description" class="onelinedots">{{ item.item_tag_description }}</span>
+                </td>
+  
+                <td class="text-center">
+                  <span>
+                    <a (click)="editItemTagDetail(item.item_tag_id)"><img class="list-action-image cursor-pointer"
+                        src="./assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

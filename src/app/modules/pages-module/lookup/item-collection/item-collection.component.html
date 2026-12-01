@@ -49,70 +49,72 @@
               </div>
             </div>
           </div>
-          <table class="table">
-            <thead>
-              <tr>
-                <th class="pl-15px" style="width: 1% !important">{{'IMAGE'|translate}}</th>
-                <th [ngClass]="
-                    sortKey == 'collection_name'
-                      ? isOrderBy == false
-                        ? 'aescending'
-                        : 'descending'
-                      : ''
-                  " (click)="sortAPISide('collection_name')" class="pl-15px">
-                  {{ "COLLECTION_NAME" | translate }}
-                </th>
-                <th>{{general_setting.store_label}} {{ "TYPE" | translate }}</th>
-                <th>{{ "COLLECTION_TYPE" | translate }}</th>
-                <th class="text-center">{{ "ACTIVE" | translate }}</th>
-                <th class="text-center">{{ "ACTION" | translate }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="
-                  let item of item_collection_list
-                    | paginate
-                      : {
-                          itemsPerPage: table_size,
-                          currentPage: page,
-                          totalItems: count
-                        };
-                  let i = index
-                ">
-                <td style="padding-left: 21px !important;">
-                  <div class="item-thumb-order" style="margin:unset;">
-                    <img *ngIf="item.collection_image != ''" class="item-image onScrl" [src]="item.collection_image">
-                    <img *ngIf="item.collection_image == ''" class="item-image onScrl" alt=""
-                      [src]="getInitials(item.collection_name)" class="material-icons" />
-                  </div>
-                </td>
-                <td class="pl-15px">
-                  <span class="cursor-pointer" (click)="edititemCollectionDetail(item.item_collection_id)">{{
-                    item.collection_name }}</span>
-                </td>
-                <td class="text-wrap">
-                  {{ item.store_type_names }}
-                </td>
-                <td><span *ngIf="item.collection_type==1">{{"MANUAL"| translate}}</span>
-                  <span *ngIf="item.collection_type==2">{{"AUTOMATIC"| translate}}</span>
-                </td>
-                <td class="text-center">
-                  {{ item.is_active == 1 ? "Y" : "N" }}
-                </td>
-
-                <td class="text-center">
-                  <span>
-                    <a (click)="edititemCollectionDetail(item.item_collection_id)"><img
-                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" />
-                    </a>
-                    <a (click)="deleteItemCollection(item.item_collection_id)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" />
-                    </a>
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="pl-15px" style="width: 1% !important">{{'IMAGE'|translate}}</th>
+                  <th [ngClass]="
+                      sortKey == 'collection_name'
+                        ? isOrderBy == false
+                          ? 'aescending'
+                          : 'descending'
+                        : ''
+                    " (click)="sortAPISide('collection_name')" class="pl-15px">
+                    {{ "COLLECTION_NAME" | translate }}
+                  </th>
+                  <th>{{general_setting.store_label}} {{ "TYPE" | translate }}</th>
+                  <th>{{ "COLLECTION_TYPE" | translate }}</th>
+                  <th class="text-center">{{ "ACTIVE" | translate }}</th>
+                  <th class="text-center">{{ "ACTION" | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="
+                    let item of item_collection_list
+                      | paginate
+                        : {
+                            itemsPerPage: table_size,
+                            currentPage: page,
+                            totalItems: count
+                          };
+                    let i = index
+                  ">
+                  <td style="padding-left: 21px !important;">
+                    <div class="item-thumb-order" style="margin:unset;">
+                      <img *ngIf="item.collection_image != ''" class="item-image onScrl" [src]="item.collection_image">
+                      <img *ngIf="item.collection_image == ''" class="item-image onScrl" alt=""
+                        [src]="getInitials(item.collection_name)" class="material-icons" />
+                    </div>
+                  </td>
+                  <td class="pl-15px">
+                    <span class="cursor-pointer" (click)="edititemCollectionDetail(item.item_collection_id)">{{
+                      item.collection_name }}</span>
+                  </td>
+                  <td class="text-wrap">
+                    {{ item.store_type_names }}
+                  </td>
+                  <td><span *ngIf="item.collection_type==1">{{"MANUAL"| translate}}</span>
+                    <span *ngIf="item.collection_type==2">{{"AUTOMATIC"| translate}}</span>
+                  </td>
+                  <td class="text-center">
+                    {{ item.is_active == 1 ? "Y" : "N" }}
+                  </td>
+  
+                  <td class="text-center">
+                    <span>
+                      <a (click)="edititemCollectionDetail(item.item_collection_id)"><img
+                          class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" />
+                      </a>
+                      <a (click)="deleteItemCollection(item.item_collection_id)"><img
+                          class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" />
+                      </a>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <div *ngIf="no_data">
             <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
           </div>

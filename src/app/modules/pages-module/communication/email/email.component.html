@@ -56,58 +56,60 @@
               placeholder="{{ 'SEARCH' | translate }}" #searchevt />
           </div>
         </div>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>
-                {{ "TITLE" | translate }}
-              </th>
-              <th>{{ "SUBJECT_COMPANY" | translate }}</th>
-              <th class="text-center">{{ "CATEGORY" | translate }}</th>
-              <th class="text-center">{{ "EVENT" | translate }}</th>
-              <th class="text-center">{{ "ACTIVE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of email_template_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>
-                <span class="cursor-pointer" (click)="editSmsTemplateDetail(item.email_template_id)">
-                  {{ item.title }}</span>
-              </td>
-              <td>
-                <span class="cursor-pointer" title="{{item.msg_subject}}"
-                  (click)="editSmsTemplateDetail(item.email_template_id)">
-                  {{ item.msg_subject.length > 20 ? item.msg_subject.slice(0, 20) + '...' : item.msg_subject }}
-                </span>
-              </td>
-              <td class="text-center">{{ item.category_name}}</td>
-              <td class="text-center">{{ item.event}}</td>
-              <td class="text-center">{{ item.is_active == 0 ? "N" : "Y" }}</td>
-              <td class="text-center d-flex button-display-css">
-                <span *ngIf="main.LoggedUserInfo.role_id !=1">
-                  <a title="Duplicate" (click)="duplicateEditSmsTemplateDetail(item.email_template_id)">
-                    <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
-                      aria-hidden="true"></i>
-                  </a>
-                </span>
-                <span>
-                  <a *ngIf="SellerFlagIndex != 5" (click)="editSmsTemplateDetail(item.email_template_id)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>
+                  {{ "TITLE" | translate }}
+                </th>
+                <th>{{ "SUBJECT_COMPANY" | translate }}</th>
+                <th class="text-center">{{ "CATEGORY" | translate }}</th>
+                <th class="text-center">{{ "EVENT" | translate }}</th>
+                <th class="text-center">{{ "ACTIVE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of email_template_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>
+                  <span class="cursor-pointer" (click)="editSmsTemplateDetail(item.email_template_id)">
+                    {{ item.title }}</span>
+                </td>
+                <td>
+                  <span class="cursor-pointer" title="{{item.msg_subject}}"
+                    (click)="editSmsTemplateDetail(item.email_template_id)">
+                    {{ item.msg_subject.length > 20 ? item.msg_subject.slice(0, 20) + '...' : item.msg_subject }}
+                  </span>
+                </td>
+                <td class="text-center">{{ item.category_name}}</td>
+                <td class="text-center">{{ item.event}}</td>
+                <td class="text-center">{{ item.is_active == 0 ? "N" : "Y" }}</td>
+                <td class="text-center d-flex button-display-css">
+                  <span *ngIf="main.LoggedUserInfo.role_id !=1">
+                    <a title="Duplicate" (click)="duplicateEditSmsTemplateDetail(item.email_template_id)">
+                      <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
+                        aria-hidden="true"></i>
+                    </a>
+                  </span>
+                  <span>
+                    <a *ngIf="SellerFlagIndex != 5" (click)="editSmsTemplateDetail(item.email_template_id)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

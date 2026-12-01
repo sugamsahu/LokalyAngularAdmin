@@ -59,63 +59,65 @@
                 placeholder="{{ 'SEARCH' | translate }}" #searchevt />
             </div>
           </div>
-          <table class="table" style="table-layout: fixed;">
-            <thead>
-              <tr>
-                <th class="w-20" [ngClass]="
-                    sortKey == 'name'
-                      ? isOrderBy == false
-                        ? 'aescending'
-                        : 'descending'
-                      : ''
-                  " (click)="sortAPISide('name')">
-                  {{ "NAME" | translate }}
-                </th>
-                <th class="text-center w-30">{{ "TITLE" | translate }}</th>
-                <th class="text-center w-15">{{ "CATEGORY" | translate }}</th>
-                <th class="text-center w-15">{{ "EVENT" | translate }}</th>
-                <th class="text-center w-10">{{ "ACTIVE" | translate }}</th>
-                <th class="text-center w-10">{{ "ACTION" | translate }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="
-                  let item of notification_template_list
-                    | paginate
-                      : {
-                          itemsPerPage: table_size,
-                          currentPage: page,
-                          totalItems: count
-                        };
-                  let i = index
-                ">
-                <td class="w-20">
-                  <span style="text-wrap: balance;" class="cursor-pointer"
-                    (click)="editNotificationTemplateDetail(item.notification_id)">
-                    {{ item.name }}</span>
-                </td>
-                <td class="text-center w-30"><span style="text-wrap: balance;">{{
-                    item.notification_title}}</span>
-                </td>
-                <td class="text-center w-15">{{ item.category_name}}</td>
-                <td class="text-center w-15">{{ item.event}}</td>
-                <td class="text-center w-10">{{ item.is_active == 0 ? "N" : "Y" }}</td>
-                <td class="text-center button-display-css w-10">
-                  <span *ngIf="main.LoggedUserInfo.role_id !=1">
-                    <a title="Duplicate" (click)="duplicateEditNotificationTemplateDetail(item.notification_id)">
-                      <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
-                        aria-hidden="true"></i>
-                    </a>
-                  </span>
-                  <span>
-                    <a *ngIf="SellerFlagIndex != 5" (click)="editNotificationTemplateDetail(item.notification_id)"><img
-                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                  </span>
-
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table" style="table-layout: fixed;">
+              <thead>
+                <tr>
+                  <th class="w-20" [ngClass]="
+                      sortKey == 'name'
+                        ? isOrderBy == false
+                          ? 'aescending'
+                          : 'descending'
+                        : ''
+                    " (click)="sortAPISide('name')">
+                    {{ "NAME" | translate }}
+                  </th>
+                  <th class="text-center w-30">{{ "TITLE" | translate }}</th>
+                  <th class="text-center w-15">{{ "CATEGORY" | translate }}</th>
+                  <th class="text-center w-15">{{ "EVENT" | translate }}</th>
+                  <th class="text-center w-10">{{ "ACTIVE" | translate }}</th>
+                  <th class="text-center w-10">{{ "ACTION" | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="
+                    let item of notification_template_list
+                      | paginate
+                        : {
+                            itemsPerPage: table_size,
+                            currentPage: page,
+                            totalItems: count
+                          };
+                    let i = index
+                  ">
+                  <td class="w-20">
+                    <span style="text-wrap: balance;" class="cursor-pointer"
+                      (click)="editNotificationTemplateDetail(item.notification_id)">
+                      {{ item.name }}</span>
+                  </td>
+                  <td class="text-center w-30"><span style="text-wrap: balance;">{{
+                      item.notification_title}}</span>
+                  </td>
+                  <td class="text-center w-15">{{ item.category_name}}</td>
+                  <td class="text-center w-15">{{ item.event}}</td>
+                  <td class="text-center w-10">{{ item.is_active == 0 ? "N" : "Y" }}</td>
+                  <td class="text-center button-display-css w-10">
+                    <span *ngIf="main.LoggedUserInfo.role_id !=1">
+                      <a title="Duplicate" (click)="duplicateEditNotificationTemplateDetail(item.notification_id)">
+                        <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
+                          aria-hidden="true"></i>
+                      </a>
+                    </span>
+                    <span>
+                      <a *ngIf="SellerFlagIndex != 5" (click)="editNotificationTemplateDetail(item.notification_id)"><img
+                          class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                    </span>
+  
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div *ngIf="no_data">
             <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

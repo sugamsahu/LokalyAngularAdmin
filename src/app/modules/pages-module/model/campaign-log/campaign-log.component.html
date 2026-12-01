@@ -10,29 +10,31 @@
 <div class="modal-body">
  
   <div class="cusDetail">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>{{ "DATE" | translate }}</th>
-          <th>{{ "TIME" | translate }}</th>
-          <th>{{ "COUNT" | translate }}</th>
-          <th>{{ "ACTION" | translate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let log of logList">
-          <td>{{ log.date }}</td>
-          <td>{{ log.time }}</td>
-          <td>{{ log.count }}</td>
-          <td>
-            <span class="cursor-pointer">
-              <a (click)="DownloadLog(log)"><i style="font-size: 20px;line-height: 2;"
-                  class="fa fa-download" aria-hidden="true"></i></a>
-            </span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ "DATE" | translate }}</th>
+            <th>{{ "TIME" | translate }}</th>
+            <th>{{ "COUNT" | translate }}</th>
+            <th>{{ "ACTION" | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of logList">
+            <td>{{ log.date }}</td>
+            <td>{{ log.time }}</td>
+            <td>{{ log.count }}</td>
+            <td>
+              <span class="cursor-pointer">
+                <a (click)="DownloadLog(log)"><i style="font-size: 20px;line-height: 2;"
+                    class="fa fa-download" aria-hidden="true"></i></a>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
   </div>
  

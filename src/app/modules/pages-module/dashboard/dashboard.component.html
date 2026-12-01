@@ -275,59 +275,61 @@
           </ul>
 
           <div class="card-body delievery-table" *ngIf="adminDashboard.metrix_details">
-            <table class="table table-fixed f-14px" *ngIf="metrix_type != 4">
-              <thead>
-                <tr>
-                  <th class="text-left w-35" *ngIf="metrix_type == 1 || metrix_type == 2">
-                    {{ store_label }}
-                  </th>
-                  <th class="text-left w-35" *ngIf="metrix_type == 1 || metrix_type == 2">
-                    {{ "PRODUCTNAME" | translate }}
-                  </th>
-                  <th class="text-left w-35" *ngIf="metrix_type == 3">
-                    {{ "CATEGORY_TYPE" | translate }}
-                  </th>
-                  <th class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2" style="width: 45%">
-                    {{ "VARIENT" | translate }}
-                  </th>
-                  <th class="text-left" *ngIf="metrix_type == 3" style="width: 45%">
-                    {{ "SHOP_TYPE" | translate }}
-                  </th>
-                  <th class="text-left w-10" *ngIf="
-                      metrix_type == 1 || metrix_type == 2 || metrix_type == 3">
-                    {{ "COUNT" | translate }}
-                  </th>
-                  <th class="w-10"></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of adminDashboard.metrix_details">
-                  <td class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2">
-                    {{ item.store_name }}
-                  </td>
-                  <td class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2">
-                    {{ item.item_name }}
-                  </td>
-                  <td class="text-left" *ngIf="metrix_type == 3">
-                    {{ item.category_name }}
-                  </td>
-                  <td class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2">
-                    {{ commonService.itemPrice(item.unit_quantity)[0] }}&nbsp;{{
-                    item.unit_name
-                    }}
-                  </td>
-                  <td class="text-left" *ngIf="metrix_type == 3">
-                    {{ item.shop_type }}
-                  </td>
-                  <td class="text-left" *ngIf="
-                      metrix_type == 1 || metrix_type == 2 || metrix_type == 3
-                    ">
-                    {{ commonService.itemPrice(item.total_qty)[0] }}
-                  </td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table table-fixed f-14px" *ngIf="metrix_type != 4">
+                <thead>
+                  <tr>
+                    <th class="text-left w-35" *ngIf="metrix_type == 1 || metrix_type == 2">
+                      {{ store_label }}
+                    </th>
+                    <th class="text-left w-35" *ngIf="metrix_type == 1 || metrix_type == 2">
+                      {{ "PRODUCTNAME" | translate }}
+                    </th>
+                    <th class="text-left w-35" *ngIf="metrix_type == 3">
+                      {{ "CATEGORY_TYPE" | translate }}
+                    </th>
+                    <th class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2" style="width: 45%">
+                      {{ "VARIENT" | translate }}
+                    </th>
+                    <th class="text-left" *ngIf="metrix_type == 3" style="width: 45%">
+                      {{ "SHOP_TYPE" | translate }}
+                    </th>
+                    <th class="text-left w-10" *ngIf="
+                        metrix_type == 1 || metrix_type == 2 || metrix_type == 3">
+                      {{ "COUNT" | translate }}
+                    </th>
+                    <th class="w-10"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of adminDashboard.metrix_details">
+                    <td class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2">
+                      {{ item.store_name }}
+                    </td>
+                    <td class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2">
+                      {{ item.item_name }}
+                    </td>
+                    <td class="text-left" *ngIf="metrix_type == 3">
+                      {{ item.category_name }}
+                    </td>
+                    <td class="text-left" *ngIf="metrix_type == 1 || metrix_type == 2">
+                      {{ commonService.itemPrice(item.unit_quantity)[0] }}&nbsp;{{
+                      item.unit_name
+                      }}
+                    </td>
+                    <td class="text-left" *ngIf="metrix_type == 3">
+                      {{ item.shop_type }}
+                    </td>
+                    <td class="text-left" *ngIf="
+                        metrix_type == 1 || metrix_type == 2 || metrix_type == 3
+                      ">
+                      {{ commonService.itemPrice(item.total_qty)[0] }}
+                    </td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div *ngIf="metrix_type == 4 && adminDashboard.metrix_details">
               <div class="form-group row clearfix f-14px">
@@ -394,54 +396,56 @@
         </div>
 
         <div class="card-body delievery-table" *ngIf="adminDashboard.store_orders">
-          <table class="table table-fixed f-14px">
-            <thead>
-              <tr>
-                <th scope="col">{{ "NAME" | translate }}</th>
-                <th scope="col"># {{ "OF_ORDERS" | translate }}</th>
-                <th scope="col">{{ "AMOUNT" | translate }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let deliver of adminDashboard.store_orders">
-                <td>{{ deliver.store_name }}</td>
-                <td>{{ deliver.total_orders }}</td>
-                <td>
-                  <span class="mr-1">{{ global_currency }}</span>
-                  <span *ngIf="show_price_same_font == 0 && amount_seperator=='.'">
-                    {{
-                    commonService.itemPrice(deliver.total_amount.toString())[0]
-                    | number : fractionSize
-                    }}{{amount_seperator}}<small class="color-inherit">{{
-                      commonService.itemPrice(deliver.total_amount.toString())[1]
-                      }}</small>
-                  </span>
-                  <span *ngIf="show_price_same_font == 1 && amount_seperator=='.'">
-                    {{
-                    commonService.itemPrice(deliver.total_amount.toString())[0]
-                    | number : fractionSize
-                    }}{{amount_seperator}}<span class="color-inherit">{{
-                      commonService.itemPrice(deliver.total_amount.toString())[1]
-                      }}</span>
-                  </span>
-                  <span *ngIf="show_price_same_font == 0 && amount_seperator==','">
-                    {{
-                    commonService.itemPrice(deliver.total_amount.toString())[0]
-                    }}{{amount_seperator}}<small class="color-inherit">{{
-                      commonService.itemPrice(deliver.total_amount.toString())[1]
-                      }}</small>
-                  </span>
-                  <span *ngIf="show_price_same_font == 1 && amount_seperator==','">
-                    {{
-                    commonService.itemPrice(deliver.total_amount.toString())[0]
-                    }}{{amount_seperator}}<span class="color-inherit">{{
-                      commonService.itemPrice(deliver.total_amount.toString())[1]
-                      }}</span>
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table table-fixed f-14px">
+              <thead>
+                <tr>
+                  <th scope="col">{{ "NAME" | translate }}</th>
+                  <th scope="col"># {{ "OF_ORDERS" | translate }}</th>
+                  <th scope="col">{{ "AMOUNT" | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let deliver of adminDashboard.store_orders">
+                  <td>{{ deliver.store_name }}</td>
+                  <td>{{ deliver.total_orders }}</td>
+                  <td>
+                    <span class="mr-1">{{ global_currency }}</span>
+                    <span *ngIf="show_price_same_font == 0 && amount_seperator=='.'">
+                      {{
+                      commonService.itemPrice(deliver.total_amount.toString())[0]
+                      | number : fractionSize
+                      }}{{amount_seperator}}<small class="color-inherit">{{
+                        commonService.itemPrice(deliver.total_amount.toString())[1]
+                        }}</small>
+                    </span>
+                    <span *ngIf="show_price_same_font == 1 && amount_seperator=='.'">
+                      {{
+                      commonService.itemPrice(deliver.total_amount.toString())[0]
+                      | number : fractionSize
+                      }}{{amount_seperator}}<span class="color-inherit">{{
+                        commonService.itemPrice(deliver.total_amount.toString())[1]
+                        }}</span>
+                    </span>
+                    <span *ngIf="show_price_same_font == 0 && amount_seperator==','">
+                      {{
+                      commonService.itemPrice(deliver.total_amount.toString())[0]
+                      }}{{amount_seperator}}<small class="color-inherit">{{
+                        commonService.itemPrice(deliver.total_amount.toString())[1]
+                        }}</small>
+                    </span>
+                    <span *ngIf="show_price_same_font == 1 && amount_seperator==','">
+                      {{
+                      commonService.itemPrice(deliver.total_amount.toString())[0]
+                      }}{{amount_seperator}}<span class="color-inherit">{{
+                        commonService.itemPrice(deliver.total_amount.toString())[1]
+                        }}</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div *ngIf="!adminDashboard.store_orders" class="card-body delievery-table">
           <h3 class="no-record-found">
@@ -755,184 +759,186 @@
             <input type="search" class="form-control" placeholder="{{ 'SEARCH' | translate }}"
               [(ngModel)]="searchText" />
           </div>
-          <table class="table table-fixed">
-            <thead>
-              <tr>
-                <th scope="col">{{ "ORDER" | translate }} #</th>
-                <th scope="col" class="text-wrap">{{general_setting.store_label}} {{ "NAME" | translate }}</th>
-                <th scope="col">{{ "CUSTOMER" | translate }}</th>
-                <th scope="col">{{ "TYPE" | translate }}</th>
-                <th scope="col">{{ "AREA" | translate }}</th>
-                <th scope="col">{{ "ITEMS" | translate }}</th>
-                <th scope="col" colspan="2">
-                  {{ "AMOUNT" | translate }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="
-                  let order of adminDashboard.last_orders
-                    | searchFilter : searchText;
-                  let i = index
-                ">
-                <td>{{ order.order_no }}</td>
-                <td class="text-wrap">{{ order.store_name }}</td>
-                <td>
-                  <span *ngIf="order.name">{{ order.name }}</span>
-                  <span *ngIf="!order.name">
-                    {{ " " }}
-                  </span>
-                </td>
-                <td>
-                  <span *ngIf="order.delivery_type == 2">
-                    {{ "PICKUP" | translate }}
-                  </span>
-                  <span *ngIf="order.delivery_type == 1">
-                    {{ "DELIVERY" | translate }}
-                  </span>
-                  <span *ngIf="order.delivery_type == 3">
-                    {{ "POS" | translate }}
-                  </span>
-                  <span *ngIf="order.delivery_type == 5">
-                    {{ "DINE_IN" | translate }}
-                  </span>
-                  <span *ngIf="
-                      order.delivery_type != 1 &&
-                      order.delivery_type != 2 &&
-                      order.delivery_type != 3 &&
-                      order.delivery_type != 5
-                    ">
-                    {{ " " }}
-                  </span>
-                </td>
-                <td>
-                  <span *ngIf="order.pincode">{{ order.pincode }}</span>
-                  <span *ngIf="!order.pincode">{{ " " }}</span>
-                </td>
-                <td>
-                  <span *ngIf="order.item_count">{{ order.item_count }}</span>
-                  <span *ngIf="!order.item_count">{{ " " }}</span>
-                </td>
-                <td>
-                  <span class="mr-1">{{ global_currency }}</span>
-                  <span *ngIf="show_price_same_font == 0 && amount_seperator=='.'">
-                    {{ commonService.itemPrice(order.amount)[0] | number : fractionSize }}{{amount_seperator}}<small
-                      class="color-inherit">{{
-                      commonService.itemPrice(order.amount)[1] | number : fractionSize
-                      }}</small>
-                  </span>
-                  <span *ngIf="show_price_same_font == 1 && amount_seperator=='.'">
-                    {{ commonService.itemPrice(order.amount)[0] | number : fractionSize }}{{amount_seperator}}<span
-                      class="color-inherit">{{
-                      commonService.itemPrice(order.amount)[1] | number : fractionSize }}</span>
-                  </span>
-                  <span *ngIf="show_price_same_font == 0 && amount_seperator==','">
-                    {{ commonService.itemPrice(order.amount)[0] }}{{amount_seperator}}<small class="color-inherit">{{
-                      commonService.itemPrice(order.amount)[1]
-                      }}</small>
-                  </span>
-                  <span *ngIf="show_price_same_font == 1 && amount_seperator==','">
-                    {{ commonService.itemPrice(order.amount)[0] }}{{amount_seperator}}<span class="color-inherit">{{
-                      commonService.itemPrice(order.amount)[1] }}</span>
-                  </span>
-                </td>
-                <td>
-                  <span *ngIf="order.current_status == 1">
-                    <span class="image">
-                      <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
-                      <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
-                        src="assets/img/newdash/time.png" alt="time" />
+          <div class="table-responsive">
+            <table class="table table-fixed">
+              <thead>
+                <tr>
+                  <th scope="col">{{ "ORDER" | translate }} #</th>
+                  <th scope="col" class="text-wrap">{{general_setting.store_label}} {{ "NAME" | translate }}</th>
+                  <th scope="col">{{ "CUSTOMER" | translate }}</th>
+                  <th scope="col">{{ "TYPE" | translate }}</th>
+                  <th scope="col">{{ "AREA" | translate }}</th>
+                  <th scope="col">{{ "ITEMS" | translate }}</th>
+                  <th scope="col" colspan="2">
+                    {{ "AMOUNT" | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="
+                    let order of adminDashboard.last_orders
+                      | searchFilter : searchText;
+                    let i = index
+                  ">
+                  <td>{{ order.order_no }}</td>
+                  <td class="text-wrap">{{ order.store_name }}</td>
+                  <td>
+                    <span *ngIf="order.name">{{ order.name }}</span>
+                    <span *ngIf="!order.name">
+                      {{ " " }}
                     </span>
-                  </span>
-
-                  <span *ngIf="order.current_status == 2">
-                    <span class="image">
-                      <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
-                      <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
-                        src="assets/img/newdash/delivery.png" alt="delivery" />
+                  </td>
+                  <td>
+                    <span *ngIf="order.delivery_type == 2">
+                      {{ "PICKUP" | translate }}
                     </span>
-                  </span>
-
-                  <span *ngIf="order.current_status == 3">
-                    <span class="image">
-                      <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
-                      <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
-                        src="assets/img/newdash/cart.png" alt="cart" />
+                    <span *ngIf="order.delivery_type == 1">
+                      {{ "DELIVERY" | translate }}
                     </span>
-                  </span>
-
-                  <span *ngIf="order.current_status == 4">
-                    <span class="image">
-                      <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
-                      <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
-                        src="assets/img/newdash/cros.png" alt="cros" />
+                    <span *ngIf="order.delivery_type == 3">
+                      {{ "POS" | translate }}
                     </span>
-                  </span>
-
-                  <span *ngIf="
-                      order.current_status != 1 &&
-                      order.current_status != 2 &&
-                      order.current_status != 3 &&
-                      order.current_status != 4
-                    ">
-                    {{ " " }}
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                    <span *ngIf="order.delivery_type == 5">
+                      {{ "DINE_IN" | translate }}
+                    </span>
+                    <span *ngIf="
+                        order.delivery_type != 1 &&
+                        order.delivery_type != 2 &&
+                        order.delivery_type != 3 &&
+                        order.delivery_type != 5
+                      ">
+                      {{ " " }}
+                    </span>
+                  </td>
+                  <td>
+                    <span *ngIf="order.pincode">{{ order.pincode }}</span>
+                    <span *ngIf="!order.pincode">{{ " " }}</span>
+                  </td>
+                  <td>
+                    <span *ngIf="order.item_count">{{ order.item_count }}</span>
+                    <span *ngIf="!order.item_count">{{ " " }}</span>
+                  </td>
+                  <td>
+                    <span class="mr-1">{{ global_currency }}</span>
+                    <span *ngIf="show_price_same_font == 0 && amount_seperator=='.'">
+                      {{ commonService.itemPrice(order.amount)[0] | number : fractionSize }}{{amount_seperator}}<small
+                        class="color-inherit">{{
+                        commonService.itemPrice(order.amount)[1] | number : fractionSize
+                        }}</small>
+                    </span>
+                    <span *ngIf="show_price_same_font == 1 && amount_seperator=='.'">
+                      {{ commonService.itemPrice(order.amount)[0] | number : fractionSize }}{{amount_seperator}}<span
+                        class="color-inherit">{{
+                        commonService.itemPrice(order.amount)[1] | number : fractionSize }}</span>
+                    </span>
+                    <span *ngIf="show_price_same_font == 0 && amount_seperator==','">
+                      {{ commonService.itemPrice(order.amount)[0] }}{{amount_seperator}}<small class="color-inherit">{{
+                        commonService.itemPrice(order.amount)[1]
+                        }}</small>
+                    </span>
+                    <span *ngIf="show_price_same_font == 1 && amount_seperator==','">
+                      {{ commonService.itemPrice(order.amount)[0] }}{{amount_seperator}}<span class="color-inherit">{{
+                        commonService.itemPrice(order.amount)[1] }}</span>
+                    </span>
+                  </td>
+                  <td>
+                    <span *ngIf="order.current_status == 1">
+                      <span class="image">
+                        <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                        <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
+                          src="assets/img/newdash/time.png" alt="time" />
+                      </span>
+                    </span>
+  
+                    <span *ngIf="order.current_status == 2">
+                      <span class="image">
+                        <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                        <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
+                          src="assets/img/newdash/delivery.png" alt="delivery" />
+                      </span>
+                    </span>
+  
+                    <span *ngIf="order.current_status == 3">
+                      <span class="image">
+                        <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                        <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
+                          src="assets/img/newdash/cart.png" alt="cart" />
+                      </span>
+                    </span>
+  
+                    <span *ngIf="order.current_status == 4">
+                      <span class="image">
+                        <img *ngIf="order.order_status == 1" title="{{ 'ORDER_PENDING' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 2" title="{{ 'ORDER_ACCEPTED' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 3" title="{{ 'ORDER_READY_FOR_PICKUP' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 4" title="{{ 'ORDER_OUT_FOR_DELIVERY' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 5" title="{{ 'ORDER_DELIVERED' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 6" title="{{ 'ORDER_REJECTED' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 7" title="{{ 'ORDER_UNDELIVEREDED' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                        <img *ngIf="order.order_status == 8" title="{{ 'CANCLE' | translate }}"
+                          src="assets/img/newdash/cros.png" alt="cros" />
+                      </span>
+                    </span>
+  
+                    <span *ngIf="
+                        order.current_status != 1 &&
+                        order.current_status != 2 &&
+                        order.current_status != 3 &&
+                        order.current_status != 4
+                      ">
+                      {{ " " }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div *ngIf="!adminDashboard.last_orders" class="card-body delievery-table last-order">
           <h3 class="no-record-found">

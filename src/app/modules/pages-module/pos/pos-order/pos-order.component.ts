@@ -196,6 +196,13 @@ export class PosOrderComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // This screen works on the customer picked on the POS screen. Opened
+    // directly (refresh, bookmark, after logging in) there is none, so go back
+    // and pick one first.
+    if (!this.customerdetails) {
+      this.router.navigate(["/pos"]);
+      return;
+    }
     this.superAdmin = this.main.LoggedUserInfo.role_id == 1 || this.main.LoggedUserInfo.role_id == 6 ? true : false
     if (this.superAdmin) {
       this.router.navigate(['/dashboard']);

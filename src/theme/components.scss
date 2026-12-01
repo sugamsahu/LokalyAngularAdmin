@@ -197,9 +197,11 @@ a:hover > .list-action-image,
 // Phones and tablets: tables wider than the screen scroll sideways inside their
 // card. A soft shadow on the edge that has more columns shows that it scrolls;
 // the white "local" layers move with the content and cover the shadow once
-// that edge is reached.
+// that edge is reached. Only inside white cards and popups, since the white
+// layers would show as strips on a grey background.
 @media (max-width: 991px) {
-  .table-responsive {
+  .card .table-responsive,
+  .modal-content .table-responsive {
     background:
       linear-gradient(to right, var(--lk-surface) 30%, transparent) left center / 40px 100% no-repeat local,
       linear-gradient(to left, var(--lk-surface) 30%, transparent) right center / 40px 100% no-repeat local,

@@ -362,52 +362,54 @@
                           data-ng-trim="false" formControlName="pincode_list" />
                       </div>
                       <div class="col-xl-12 col-lg-12 col-md-12 col-12" *ngIf="formGroup.value.pincode_type == '2'">
-                        <table style="
-                            border-spacing: 0;
-                            border-width: 0;
-                            border-width: 0;
-                          " class="table p-0" id="tblpinrangeDetails">
-                          <tbody formArrayName="pincode_range">
-                            <tr *ngFor="
-                                let itemrow of formGroup.controls.pincode_range
-                                  .controls;
-                                let i = index;
-                                let l = last
-                              " [formGroupName]="i">
-                              <td style="padding-left: 0px" class="pr-0">
-                                <input type="text" (keypress)="restrictNumeric($event)"
-                                  *ngIf="allow_alphanumeric_pincode == 0" placeholder="{{ 'From ' }}{{ pincode_label }}"
-                                  name="frompincode" class="form-control" data-ng-trim="false"
-                                  maxlength="{{ pincode_length }}" formControlName="from_pincode" />
-                                <input type="text" *ngIf="allow_alphanumeric_pincode == 1"
-                                  placeholder="{{ 'From ' }}{{ pincode_label }}" name="frompincode" class="form-control"
-                                  data-ng-trim="false" maxlength="{{ pincode_length }}" formControlName="from_pincode" />
-                              </td>
-                              <td style="vertical-align: middle;" class="pr-0">
-                                <div class="control-label">TO</div>
-                              </td>
-                              <td class="pr-0">
-                                <input type="text" (keypress)="restrictNumeric($event)"
-                                  *ngIf="allow_alphanumeric_pincode == 0" placeholder="{{ 'To ' }}{{ pincode_label }}"
-                                  name="topincode" class="form-control" data-ng-trim="false"
-                                  maxlength="{{ pincode_length }}" formControlName="to_pincode" />
-                                <input type="text" *ngIf="allow_alphanumeric_pincode == 1"
-                                  placeholder="{{ 'To ' }}{{ pincode_label }}" name="topincode" class="form-control"
-                                  data-ng-trim="false" maxlength="{{ pincode_length }}" formControlName="to_pincode" />
-                              </td>
-                              <td style="vertical-align: middle;" class="pr-0">
-                                <div class="control-label">
-                                  <span [hidden]="formArr.length == 1">
-                                    <i class="fa fa-minus-circle fa-lg" (click)="deleteRow(i)" aria-hidden="true"></i>
-                                  </span>
-                                  <span *ngIf="l">
-                                    <i class="fa fa-plus-circle fa-lg" (click)="newPinRange()" aria-hidden="true"></i>
-                                  </span>
-                                </div>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
+                        <div class="table-responsive">
+                          <table style="
+                              border-spacing: 0;
+                              border-width: 0;
+                              border-width: 0;
+                            " class="table p-0" id="tblpinrangeDetails">
+                            <tbody formArrayName="pincode_range">
+                              <tr *ngFor="
+                                  let itemrow of formGroup.controls.pincode_range
+                                    .controls;
+                                  let i = index;
+                                  let l = last
+                                " [formGroupName]="i">
+                                <td style="padding-left: 0px" class="pr-0">
+                                  <input type="text" (keypress)="restrictNumeric($event)"
+                                    *ngIf="allow_alphanumeric_pincode == 0" placeholder="{{ 'From ' }}{{ pincode_label }}"
+                                    name="frompincode" class="form-control" data-ng-trim="false"
+                                    maxlength="{{ pincode_length }}" formControlName="from_pincode" />
+                                  <input type="text" *ngIf="allow_alphanumeric_pincode == 1"
+                                    placeholder="{{ 'From ' }}{{ pincode_label }}" name="frompincode" class="form-control"
+                                    data-ng-trim="false" maxlength="{{ pincode_length }}" formControlName="from_pincode" />
+                                </td>
+                                <td style="vertical-align: middle;" class="pr-0">
+                                  <div class="control-label">TO</div>
+                                </td>
+                                <td class="pr-0">
+                                  <input type="text" (keypress)="restrictNumeric($event)"
+                                    *ngIf="allow_alphanumeric_pincode == 0" placeholder="{{ 'To ' }}{{ pincode_label }}"
+                                    name="topincode" class="form-control" data-ng-trim="false"
+                                    maxlength="{{ pincode_length }}" formControlName="to_pincode" />
+                                  <input type="text" *ngIf="allow_alphanumeric_pincode == 1"
+                                    placeholder="{{ 'To ' }}{{ pincode_label }}" name="topincode" class="form-control"
+                                    data-ng-trim="false" maxlength="{{ pincode_length }}" formControlName="to_pincode" />
+                                </td>
+                                <td style="vertical-align: middle;" class="pr-0">
+                                  <div class="control-label">
+                                    <span [hidden]="formArr.length == 1">
+                                      <i class="fa fa-minus-circle fa-lg" (click)="deleteRow(i)" aria-hidden="true"></i>
+                                    </span>
+                                    <span *ngIf="l">
+                                      <i class="fa fa-plus-circle fa-lg" (click)="newPinRange()" aria-hidden="true"></i>
+                                    </span>
+                                  </div>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
                       </div>
                     </label>
                   </div>

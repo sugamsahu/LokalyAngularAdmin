@@ -31,83 +31,87 @@
     </div>
   </div>
   <div class="cusDetail">
-    <table class="table" *ngIf="isdetails == 1">
-      <thead>
-        <tr>
-          <th>{{ "ORDER_ID" | translate }}</th>
-          <th>{{ "ITMES" | translate }}</th>
-          <th>{{ "DATE" | translate }}</th>
-          <th>{{ "AMOUNT" | translate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="
-          let order of khataList
-        ">
-          <td *ngIf="order.is_credit == 0" (click)="viewCustomerOrderDetail(order, false)" class="cursor-pointer">{{ order.order_name }}</td>
-          <td *ngIf="order.is_credit == 1" (click)="viewPaymentDetail(order)" class="cursor-pointer">{{ order.order_name }}</td>
-          <td>{{ order.item_count }}</td>
-          <td>{{ order.date }}</td>
-          <td>
-            <span *ngIf="show_price_same_font == 0">
-              {{ commonService.itemPrice(order.amount)[0]}}{{amount_seperator}}<small>{{
-                commonService.itemPrice(order.amount)[1]
-                }}</small>
-            </span>
-            <span pan *ngIf="show_price_same_font == 1">
-              {{ commonService.itemPrice(order.amount)[0]}}{{amount_seperator}}<span>{{
-                commonService.itemPrice(order.amount)[1]
-                }}</span>
-            </span>
-          </td>
-        </tr>
-      </tbody>
-
-
-    </table>
+    <div class="table-responsive">
+      <table class="table" *ngIf="isdetails == 1">
+        <thead>
+          <tr>
+            <th>{{ "ORDER_ID" | translate }}</th>
+            <th>{{ "ITMES" | translate }}</th>
+            <th>{{ "DATE" | translate }}</th>
+            <th>{{ "AMOUNT" | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="
+            let order of khataList
+          ">
+            <td *ngIf="order.is_credit == 0" (click)="viewCustomerOrderDetail(order, false)" class="cursor-pointer">{{ order.order_name }}</td>
+            <td *ngIf="order.is_credit == 1" (click)="viewPaymentDetail(order)" class="cursor-pointer">{{ order.order_name }}</td>
+            <td>{{ order.item_count }}</td>
+            <td>{{ order.date }}</td>
+            <td>
+              <span *ngIf="show_price_same_font == 0">
+                {{ commonService.itemPrice(order.amount)[0]}}{{amount_seperator}}<small>{{
+                  commonService.itemPrice(order.amount)[1]
+                  }}</small>
+              </span>
+              <span pan *ngIf="show_price_same_font == 1">
+                {{ commonService.itemPrice(order.amount)[0]}}{{amount_seperator}}<span>{{
+                  commonService.itemPrice(order.amount)[1]
+                  }}</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+  
+  
+      </table>
+    </div>
 
   </div>
   <div class="cusDetail">
-    <table class="table" *ngIf="isdetails == 2">
-      <thead>
-        <tr>
-          <th>{{ "MONTHLY" | translate }}</th>
-          <th>{{ "DEBITS" | translate }}</th>
-          <th>{{ "CREDITS" | translate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="
-          let mon of monthlyList
-        ">
-          <td>{{ mon.month_year }}</td>
-          <td>
-            <span *ngIf="show_price_same_font == 0">
-              {{ commonService.itemPrice(mon.debits)[0]}}{{amount_seperator}}<small>{{
-                commonService.itemPrice(mon.debits)[1]
-                }}</small>
-            </span>
-            <span pan *ngIf="show_price_same_font == 1">
-              {{ commonService.itemPrice(mon.debits)[0]}}{{amount_seperator}}<span>{{
-                commonService.itemPrice(mon.debits)[1]
-                }}</span>
-            </span>
-          </td>
-          <td>
-            <span *ngIf="show_price_same_font == 0">
-              {{ commonService.itemPrice(mon.credits)[0]}}{{amount_seperator}}<small>{{
-                commonService.itemPrice(mon.credits)[1]
-                }}</small>
-            </span>
-            <span pan *ngIf="show_price_same_font == 1">
-              {{ commonService.itemPrice(mon.credits)[0]}}{{amount_seperator}}<span>{{
-                commonService.itemPrice(mon.credits)[1]
-                }}</span>
-            </span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-responsive">
+      <table class="table" *ngIf="isdetails == 2">
+        <thead>
+          <tr>
+            <th>{{ "MONTHLY" | translate }}</th>
+            <th>{{ "DEBITS" | translate }}</th>
+            <th>{{ "CREDITS" | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="
+            let mon of monthlyList
+          ">
+            <td>{{ mon.month_year }}</td>
+            <td>
+              <span *ngIf="show_price_same_font == 0">
+                {{ commonService.itemPrice(mon.debits)[0]}}{{amount_seperator}}<small>{{
+                  commonService.itemPrice(mon.debits)[1]
+                  }}</small>
+              </span>
+              <span pan *ngIf="show_price_same_font == 1">
+                {{ commonService.itemPrice(mon.debits)[0]}}{{amount_seperator}}<span>{{
+                  commonService.itemPrice(mon.debits)[1]
+                  }}</span>
+              </span>
+            </td>
+            <td>
+              <span *ngIf="show_price_same_font == 0">
+                {{ commonService.itemPrice(mon.credits)[0]}}{{amount_seperator}}<small>{{
+                  commonService.itemPrice(mon.credits)[1]
+                  }}</small>
+              </span>
+              <span pan *ngIf="show_price_same_font == 1">
+                {{ commonService.itemPrice(mon.credits)[0]}}{{amount_seperator}}<span>{{
+                  commonService.itemPrice(mon.credits)[1]
+                  }}</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
   <div *ngIf="!no_data && isdetails == 2" class="d-flex justify-content-center">
     <div class="item-count" [hidden]="monthlyListCount==0">

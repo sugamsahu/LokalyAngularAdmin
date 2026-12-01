@@ -36,14 +36,16 @@
         </label>
       </div>
     </div>
-    <table class="table mb-0">
-      <thead>
-        <tr>
-          <th>{{'Pre Data'}}</th>
-          <th>{{'Post Data'}}</th>
-        </tr>
-      </thead>
-    </table>
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th>{{'Pre Data'}}</th>
+            <th>{{'Post Data'}}</th>
+          </tr>
+        </thead>
+      </table>
+    </div>
     <div class="d2h-files-diff" *ngIf="areObjectsEqual">
       <div class="d2h-file-side-diff table-border-1">
           <pre>{{ data.pre_data | json }}</pre>

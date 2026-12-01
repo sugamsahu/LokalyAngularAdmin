@@ -62,77 +62,79 @@
         </div>
 
         <!-- table data -->
-        <table class="table">
-          <thead>
-            <tr>
-              <th class="text-wrap">
-                {{ "CAMPAIGN_NAME" | translate }}
-              </th>
-              <th class="text-wrap">
-                {{ "TYPE" | translate }}
-              </th>
-              <th class="text-wrap">{{ "TEMPLATE" | translate }}</th>
-              <th class="text-wrap">{{ "CONTACT" | translate }}</th>
-              <th class="text-wrap">{{ "SEND_TYPE" | translate }}</th>
-              <th class="text-wrap">{{ "LAST_SEND_DATE_TIME" | translate }}</th>
-              <th class="text-wrap">
-                {{ "ACTIVE" | translate }}
-              </th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of campaign_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td class="text-wrap break-word">
-                {{ item.campaign_name }}
-              </td>
-              <td class="text-wrap">
-
-                {{item.campaign_type == 1 ? 'E-Mail' : item.campaign_type == 2 ? 'SMS' : 'Notification'}}
-              </td>
-              <td class="text-wrap break-word">
-                {{ item.templates_list_name }}
-              </td>
-              <td class="text-wrap break-word">
-                {{ item.contact_list_name }}
-              </td>
-              <td class="text-wrap">
-                {{ item.send_type_name }}
-              </td>
-              <td class="text-wrap">
-                {{ item.last_campaign_date }}
-              </td>
-              <td class="text-wrap text-center">
-                {{ item.is_active == 1 ? "Y" : "N" }}
-              </td>
-              <td class="text-center d-flex justify-content-center">
-                <a title="View Log" (click)="viewLog(item.campaign_id)"><img class="list-action-image cursor-pointer"
-                    src="assets/icons/view.svg" /></a>
-                <span>
-                  <a title="Duplicate" (click)="duplicateEditCampaignDetails(item.campaign_id)">
-                    <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
-                      aria-hidden="true"></i>
-                  </a>
-                </span>
-                <span>
-                  <a (click)="editCampaignDetails(item.campaign_id)"><img class="list-action-image cursor-pointer"
-                      src="assets/icons/edit_icon.svg" /></a>
-                  <a [class]="item?.isExecuted == 1 ?'disableddiv':''" (click)="deleteCampaign(item.campaign_id)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="text-wrap">
+                  {{ "CAMPAIGN_NAME" | translate }}
+                </th>
+                <th class="text-wrap">
+                  {{ "TYPE" | translate }}
+                </th>
+                <th class="text-wrap">{{ "TEMPLATE" | translate }}</th>
+                <th class="text-wrap">{{ "CONTACT" | translate }}</th>
+                <th class="text-wrap">{{ "SEND_TYPE" | translate }}</th>
+                <th class="text-wrap">{{ "LAST_SEND_DATE_TIME" | translate }}</th>
+                <th class="text-wrap">
+                  {{ "ACTIVE" | translate }}
+                </th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of campaign_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td class="text-wrap break-word">
+                  {{ item.campaign_name }}
+                </td>
+                <td class="text-wrap">
+  
+                  {{item.campaign_type == 1 ? 'E-Mail' : item.campaign_type == 2 ? 'SMS' : 'Notification'}}
+                </td>
+                <td class="text-wrap break-word">
+                  {{ item.templates_list_name }}
+                </td>
+                <td class="text-wrap break-word">
+                  {{ item.contact_list_name }}
+                </td>
+                <td class="text-wrap">
+                  {{ item.send_type_name }}
+                </td>
+                <td class="text-wrap">
+                  {{ item.last_campaign_date }}
+                </td>
+                <td class="text-wrap text-center">
+                  {{ item.is_active == 1 ? "Y" : "N" }}
+                </td>
+                <td class="text-center d-flex justify-content-center">
+                  <a title="View Log" (click)="viewLog(item.campaign_id)"><img class="list-action-image cursor-pointer"
+                      src="assets/icons/view.svg" /></a>
+                  <span>
+                    <a title="Duplicate" (click)="duplicateEditCampaignDetails(item.campaign_id)">
+                      <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-icon"
+                        aria-hidden="true"></i>
+                    </a>
+                  </span>
+                  <span>
+                    <a (click)="editCampaignDetails(item.campaign_id)"><img class="list-action-image cursor-pointer"
+                        src="assets/icons/edit_icon.svg" /></a>
+                    <a [class]="item?.isExecuted == 1 ?'disableddiv':''" (click)="deleteCampaign(item.campaign_id)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/delete_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

@@ -60,58 +60,60 @@
           </div>
         </div>
         <!-- table data -->
-        <table class="table">
-          <thead>
-            <tr>
-              <th>
-                {{ "LIST_NAME" | translate }}
-              </th>
-              <th>{{ "CREATED_DATE" | translate }}</th>
-              <th class="text-center">{{ "NUMBER_OF_LIST" | translate }}</th>
-              <th class="text-center">{{ "ACTIVE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of contact_list
-                  | searchFilter : search_text
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>
-                <span class="break-word">{{item.contact_list_name}}</span>
-              </td>
-              <td>
-                {{ item.created_on }}
-              </td>
-              <td class="text-center">
-                {{ item.user_count }}
-              </td>
-              <td class="text-center">
-                {{ item.is_active == 1 ? "Y" : "N" }}
-              </td>
-              <td class="text-center">
-                <span>
-                  <a *ngIf="SellerFlagIndex != 5" title="Duplicate"
-                    (click)="duplicateEditContactDetail(item.campaign_contacts_id)">
-                    <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-css" aria-hidden="true"></i>
-                  </a>
-                  <a *ngIf="SellerFlagIndex != 5" (click)="editContactDetail(item.campaign_contacts_id)"><img
-                      class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
-                  <a [class]="item?.isExecuted == 1 ?'disableddiv':''" *ngIf="SellerFlagIndex != 5"
-                    (click)="deleteContact(item.campaign_contacts_id)"><img class="list-action-image cursor-pointer"
-                      src="assets/icons/delete_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>
+                  {{ "LIST_NAME" | translate }}
+                </th>
+                <th>{{ "CREATED_DATE" | translate }}</th>
+                <th class="text-center">{{ "NUMBER_OF_LIST" | translate }}</th>
+                <th class="text-center">{{ "ACTIVE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of contact_list
+                    | searchFilter : search_text
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>
+                  <span class="break-word">{{item.contact_list_name}}</span>
+                </td>
+                <td>
+                  {{ item.created_on }}
+                </td>
+                <td class="text-center">
+                  {{ item.user_count }}
+                </td>
+                <td class="text-center">
+                  {{ item.is_active == 1 ? "Y" : "N" }}
+                </td>
+                <td class="text-center">
+                  <span>
+                    <a *ngIf="SellerFlagIndex != 5" title="Duplicate"
+                      (click)="duplicateEditContactDetail(item.campaign_contacts_id)">
+                      <i class="fa fa-files-o list-action-image cursor-pointer duplicate-edit-css" aria-hidden="true"></i>
+                    </a>
+                    <a *ngIf="SellerFlagIndex != 5" (click)="editContactDetail(item.campaign_contacts_id)"><img
+                        class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" /></a>
+                    <a [class]="item?.isExecuted == 1 ?'disableddiv':''" *ngIf="SellerFlagIndex != 5"
+                      (click)="deleteContact(item.campaign_contacts_id)"><img class="list-action-image cursor-pointer"
+                        src="assets/icons/delete_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>

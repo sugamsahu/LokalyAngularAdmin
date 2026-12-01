@@ -46,42 +46,44 @@
             </div>
           </div>
         </div>
-        <table class="table">
-          <thead>
-            <tr>
-              <th [ngClass]="
-                  sortKey == 'name'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('name')">
-                {{ "UNIT_NAME" | translate }}
-              </th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of unit_type_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td>{{ item.name }}</td>
-              <td class="text-center">
-                <span>
-                  <a (click)="editunitDetail(item.unit_id)"><img class="list-action-image cursor-pointer"
-                      src="./assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th [ngClass]="
+                    sortKey == 'name'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('name')">
+                  {{ "UNIT_NAME" | translate }}
+                </th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of unit_type_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td>{{ item.name }}</td>
+                <td class="text-center">
+                  <span>
+                    <a (click)="editunitDetail(item.unit_id)"><img class="list-action-image cursor-pointer"
+                        src="./assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

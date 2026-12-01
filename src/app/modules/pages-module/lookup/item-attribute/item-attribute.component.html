@@ -63,64 +63,66 @@
           </div>
         </div>
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th class="pl-15px" style="width: 1% !important">{{'IMAGE'|translate}}</th>
-              <th [ngClass]="
-                  sortKey == 'attribute_name'
-                    ? isOrderBy == false
-                      ? 'aescending'
-                      : 'descending'
-                    : ''
-                " (click)="sortAPISide('attribute_name')" class="pl-15px">
-                {{ "ATTRIBUTE_NAME" | translate }}
-              </th>
-              <th>{{ "SUB_CATEGORY" | translate }}</th>
-              <th class="text-center">{{ "ACTIVE" | translate }}</th>
-              <th class="text-center">{{ "ACTION" | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="
-                let item of item_attribute_list
-                  | paginate
-                    : {
-                        itemsPerPage: table_size,
-                        currentPage: page,
-                        totalItems: count
-                      };
-                let i = index
-              ">
-              <td style="padding-left: 21px !important;">
-                <div class="item-thumb-order" style="margin:unset;" *ngIf="item.item_attribute_logo != ''">
-                  <img
-                    *ngIf="item.item_attribute_logo != '' || item.item_attribute_logo != null || item.item_attribute_logo"
-                    class="item-image onScrl" [src]="item.item_attribute_logo">
-                </div>
-                <div class="item-thumb-order" style="margin:unset;" *ngIf="item.item_attribute_logo == ''">
-                  <img class="item-image onScrl" [src]="getInitials(item.attribute_name)">
-                </div>
-              </td>
-              <td class="pl-15px">
-                <span class="cursor-pointer" (click)="editItemAttributeDetail(item.item_attribute_id)">{{
-                  item.attribute_name }}</span>
-              </td>
-              <td class="text-wrap">
-                {{ item.category_names }}
-              </td>
-              <td class="text-center">
-                {{ item.is_active == 1 ? "Y" : "N" }}
-              </td>
-              <td class="text-center">
-                <span>
-                  <a (click)="editItemAttributeDetail(item.item_attribute_id)"><img
-                      class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="pl-15px" style="width: 1% !important">{{'IMAGE'|translate}}</th>
+                <th [ngClass]="
+                    sortKey == 'attribute_name'
+                      ? isOrderBy == false
+                        ? 'aescending'
+                        : 'descending'
+                      : ''
+                  " (click)="sortAPISide('attribute_name')" class="pl-15px">
+                  {{ "ATTRIBUTE_NAME" | translate }}
+                </th>
+                <th>{{ "SUB_CATEGORY" | translate }}</th>
+                <th class="text-center">{{ "ACTIVE" | translate }}</th>
+                <th class="text-center">{{ "ACTION" | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="
+                  let item of item_attribute_list
+                    | paginate
+                      : {
+                          itemsPerPage: table_size,
+                          currentPage: page,
+                          totalItems: count
+                        };
+                  let i = index
+                ">
+                <td style="padding-left: 21px !important;">
+                  <div class="item-thumb-order" style="margin:unset;" *ngIf="item.item_attribute_logo != ''">
+                    <img
+                      *ngIf="item.item_attribute_logo != '' || item.item_attribute_logo != null || item.item_attribute_logo"
+                      class="item-image onScrl" [src]="item.item_attribute_logo">
+                  </div>
+                  <div class="item-thumb-order" style="margin:unset;" *ngIf="item.item_attribute_logo == ''">
+                    <img class="item-image onScrl" [src]="getInitials(item.attribute_name)">
+                  </div>
+                </td>
+                <td class="pl-15px">
+                  <span class="cursor-pointer" (click)="editItemAttributeDetail(item.item_attribute_id)">{{
+                    item.attribute_name }}</span>
+                </td>
+                <td class="text-wrap">
+                  {{ item.category_names }}
+                </td>
+                <td class="text-center">
+                  {{ item.is_active == 1 ? "Y" : "N" }}
+                </td>
+                <td class="text-center">
+                  <span>
+                    <a (click)="editItemAttributeDetail(item.item_attribute_id)"><img
+                        class="list-action-image cursor-pointer" src="./assets/icons/edit_icon.svg" /></a>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div *ngIf="no_data">
           <h3 class="no-record-found">{{ "NO_RECORD_FOUNDS" | translate }}</h3>
         </div>

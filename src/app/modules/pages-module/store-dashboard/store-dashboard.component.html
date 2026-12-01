@@ -275,67 +275,69 @@
         </div>
 
         <div class="card-body delievery-table" *ngIf="StoreDashboard.deliveryboy_orders?.length > 0">
-          <table class="table table-fixed f-14px">
-            <thead>
-              <tr>
-                <th scope="col">{{ "NAME" | translate }}</th>
-                <th scope="col"># {{ "OF_ORDERS" | translate }}</th>
-                <th scope="col">{{ "CASH_ON_HAND" | translate }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="
-                  let deliver of StoreDashboard.deliveryboy_orders;
-                  let i = index
-                ">
-                <td>{{ deliver.deliveryboy_name }}</td>
-                <td>{{ deliver.order_count }}</td>
-                <td *ngIf="deliver.cash_in_hand > 0">
-                  <span class="mr-1">{{ global_currency }}</span>
-
-                  <span *ngIf="show_price_same_font == 0 && amount_seperator=='.'">
-                    {{
-                    commonService.itemPrice(deliver.cash_in_hand)[0]
-                    | number : fractionSize
-                    }}{{amount_seperator}}<small class="color-inherit">{{
-                      commonService.itemPrice(deliver.cash_in_hand)[1]
-                      }}</small>
-                  </span>
-                  <span *ngIf="show_price_same_font == 1 && amount_seperator=='.'">
-                    {{
-                    commonService.itemPrice(deliver.cash_in_hand)[0]
-                    | number : fractionSize
-                    }}{{amount_seperator}}<span class="color-inherit">{{
-                      commonService.itemPrice(deliver.cash_in_hand)[1]
-                      }}</span>
-                  </span>
-                  <span *ngIf="show_price_same_font == 0 && amount_seperator==','">
-                    {{
-                    commonService.itemPrice(deliver.cash_in_hand)[0]
-                    }}{{amount_seperator}}<small class="color-inherit">{{
-                      commonService.itemPrice(deliver.cash_in_hand)[1]
-                      }}</small>
-                  </span>
-                  <span *ngIf="show_price_same_font == 1 && amount_seperator==','">
-                    {{
-                    commonService.itemPrice(deliver.cash_in_hand)[0]
-                    }}{{amount_seperator}}<span class="color-inherit">{{
-                      commonService.itemPrice(deliver.cash_in_hand)[1]
-                      }}</span>
-                  </span>
-                </td>
-
-                <td *ngIf="deliver.cash_in_hand <= 0">
-                  <span class="mr-1">{{ global_currency }}</span>
-
-                  <span *ngIf="show_price_same_font == 0">
-                    00{{amount_seperator}}<small class="color-inherit">00</small></span>
-                  <span *ngIf="show_price_same_font == 1">
-                    00{{amount_seperator}}<span class="color-inherit">00</span></span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table table-fixed f-14px">
+              <thead>
+                <tr>
+                  <th scope="col">{{ "NAME" | translate }}</th>
+                  <th scope="col"># {{ "OF_ORDERS" | translate }}</th>
+                  <th scope="col">{{ "CASH_ON_HAND" | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="
+                    let deliver of StoreDashboard.deliveryboy_orders;
+                    let i = index
+                  ">
+                  <td>{{ deliver.deliveryboy_name }}</td>
+                  <td>{{ deliver.order_count }}</td>
+                  <td *ngIf="deliver.cash_in_hand > 0">
+                    <span class="mr-1">{{ global_currency }}</span>
+  
+                    <span *ngIf="show_price_same_font == 0 && amount_seperator=='.'">
+                      {{
+                      commonService.itemPrice(deliver.cash_in_hand)[0]
+                      | number : fractionSize
+                      }}{{amount_seperator}}<small class="color-inherit">{{
+                        commonService.itemPrice(deliver.cash_in_hand)[1]
+                        }}</small>
+                    </span>
+                    <span *ngIf="show_price_same_font == 1 && amount_seperator=='.'">
+                      {{
+                      commonService.itemPrice(deliver.cash_in_hand)[0]
+                      | number : fractionSize
+                      }}{{amount_seperator}}<span class="color-inherit">{{
+                        commonService.itemPrice(deliver.cash_in_hand)[1]
+                        }}</span>
+                    </span>
+                    <span *ngIf="show_price_same_font == 0 && amount_seperator==','">
+                      {{
+                      commonService.itemPrice(deliver.cash_in_hand)[0]
+                      }}{{amount_seperator}}<small class="color-inherit">{{
+                        commonService.itemPrice(deliver.cash_in_hand)[1]
+                        }}</small>
+                    </span>
+                    <span *ngIf="show_price_same_font == 1 && amount_seperator==','">
+                      {{
+                      commonService.itemPrice(deliver.cash_in_hand)[0]
+                      }}{{amount_seperator}}<span class="color-inherit">{{
+                        commonService.itemPrice(deliver.cash_in_hand)[1]
+                        }}</span>
+                    </span>
+                  </td>
+  
+                  <td *ngIf="deliver.cash_in_hand <= 0">
+                    <span class="mr-1">{{ global_currency }}</span>
+  
+                    <span *ngIf="show_price_same_font == 0">
+                      00{{amount_seperator}}<small class="color-inherit">00</small></span>
+                    <span *ngIf="show_price_same_font == 1">
+                      00{{amount_seperator}}<span class="color-inherit">00</span></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div *ngIf="
             StoreDashboard.deliveryboy_orders == null ||
