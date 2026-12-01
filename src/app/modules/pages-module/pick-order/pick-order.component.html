@@ -329,7 +329,11 @@
                               : ''
                           " class="list-action-image cursor-pointer" src="assets/icons/print_packing_slip.svg"
                           (click)="printPackingOrderSummaryDetail(item, 0)">
-                          <img src="assets/icons/print_packing_slip.svg" width="22px" height="22px" />
+                          <img src="assets/icons/print_packing_slip.svg" width="22px" height="22px" alt="{{
+                            item.iseatery == 0
+                              ? 'Print Packing Slip'
+                              : 'Print KOT'
+                          }}" />
                         </a>
   
                         <a href="javascript: void(0);" title="{{ 'PRINT_PICK_LIST' | translate }}" [ngClass]="
@@ -338,7 +342,7 @@
                               : ''
                           " class="list-action-image cursor-pointer" src="assets/icons/print_pick_list.svg"
                           (click)="printPackingOrderSummaryDetail(item, 3)">
-                          <img src="assets/icons/print_pick_list.svg" width="22px" height="22px" />
+                          <img src="assets/icons/print_pick_list.svg" width="22px" height="22px" alt="{{ 'PRINT_PICK_LIST' | translate }}" />
                         </a>
                       </span>
                       <br />
@@ -2104,7 +2108,7 @@
                           {{ orderdetail.refund.refund_amount }}</label>
                         <!-- <a href="" ng-click="viewRefund(orderdetail.refund.refund_details)"><img
                                                       class="list-action-image viewImage" src="assets/icons/view.svg" [alt]="'VIEW' | translate"></a> -->
-                        <!-- <a ng-href="{{orderdetail.pod_image}}" target="_blank"><img class="w-150px" src="{{orderdetail.pod_image}}"></a> -->
+                        <!-- <a ng-href="{{orderdetail.pod_image}}" target="_blank"><img class="w-150px" src="{{orderdetail.pod_image}}" [alt]="'PROOF_OF_DELIVERY' | translate"></a> -->
                       </div>
                     </div>
                   </div>

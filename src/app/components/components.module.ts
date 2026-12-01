@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from '../utils/ng-select-label.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -18,6 +19,7 @@ import { NgEventBus } from 'ng-event-bus';
     CommonModule,
     RouterModule,
     NgbModule,
+    AccordionRolesDirective,
     NgSelectModule,
     NgSelectLabelDirective,
     FormsModule,

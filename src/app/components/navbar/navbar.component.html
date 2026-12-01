@@ -112,7 +112,7 @@
                   <span>
                     <a class="nav-link cursor-pointer float-left d-block">
                       <img src="assets/icons/asklokaly_line-icon.svg" (click)="redirectToNewComponent()"
-                        class="cursor-pointer" />
+                        class="cursor-pointer" alt="Ask Lokaly" />
                     </a>
                   </span>
                 </ng-container>
@@ -128,9 +128,9 @@
                   <a class="nav-link cursor-pointer float-left d-block" style="margin-right: 5px"
                     (click)="serviceModule()">
                     <img *ngIf="storeServiceOpen == false" class="cursor-pointer"
-                      src="assets/img/ic_incoming_order_off.png" />
+                      src="assets/img/ic_incoming_order_off.png" alt="Incoming orders off" />
                     <img *ngIf="storeServiceOpen == true" class="cursor-pointer"
-                      src="assets/img/ic_incoming_order_on.png" />
+                      src="assets/img/ic_incoming_order_on.png" alt="Incoming orders on" />
                   </a>
                 </span>
               </li>
@@ -178,9 +178,9 @@
                   <a *ngFor="let role of storeUserRoles" class="dropdown-item item-list-css nav-media"
                     (click)="submitChangeUser(role)" href="javascript:void(0);">
                     <img src="{{ getInitials(role.store_name) }}" class="avatar avatar-sm rounded-circle mr-10px"
-                      *ngIf="role.store_logo == null || role.store_logo == ''" />
+                      *ngIf="role.store_logo == null || role.store_logo == ''" alt="" />
                     <img class="avatar avatar-sm rounded-circle mr-10px" src="{{ role.store_logo }}"
-                      *ngIf="role.store_logo != null && role.store_logo != ''" />
+                      *ngIf="role.store_logo != null && role.store_logo != ''" alt="" />
                     <div style="flex: 0 0 calc(100% - 85px)">
                       {{ role.store_name }} (<span *ngIf="role.role_id == 2">{{ store_label }} {{ "OWNER" | translate
                         }}</span><span *ngIf="role.role_id != 2">{{ role.role_name }}</span>)
@@ -202,7 +202,7 @@
                     (click)="editSellerDetail()" class="dropdown-item item-list-css nav-media pb-10px"
                     href="javascript:void(0);">
                     <img class="avatar avatar-sm rounded-circle mr-10px" style="border-radius: unset !important"
-                      src="./assets/icons/add_store.svg" />
+                      src="./assets/icons/add_store.svg" alt="" />
                     <div style="flex: 0 0 calc(100% - 85px)">
                       {{ "Create " }} {{ platform_name }}
                       {{
@@ -271,9 +271,9 @@
                     <a *ngFor="let role of storeUserRoles" class="dropdown-item item-list-css nav-media"
                       (click)="submitChangeUser(role)" href="javascript:void(0);">
                       <img src="{{ getInitials(role.store_name) }}" class="avatar avatar-sm rounded-circle mr-10px"
-                        *ngIf="role.store_logo == null || role.store_logo == ''" />
+                        *ngIf="role.store_logo == null || role.store_logo == ''" alt="" />
                       <img class="avatar avatar-sm rounded-circle mr-10px" src="{{ role.store_logo }}"
-                        *ngIf="role.store_logo != null && role.store_logo != ''" />
+                        *ngIf="role.store_logo != null && role.store_logo != ''" alt="" />
                       <div style="flex: 0 0 calc(100% - 85px)">
                         {{ role.store_name }} (<span *ngIf="role.role_id == 2">{{ store_label }} {{ "OWNER" | translate
                           }}</span><span *ngIf="role.role_id != 2">{{ role.role_name }}</span>)
@@ -295,7 +295,7 @@
                       (click)="editSellerDetail()" class="dropdown-item item-list-css nav-media pb-10px"
                       href="javascript:void(0);">
                       <img class="avatar avatar-sm rounded-circle mr-10px" style="border-radius: unset !important"
-                        src="./assets/icons/add_store.svg" />
+                        src="./assets/icons/add_store.svg" alt="" />
                       <div style="flex: 0 0 calc(100% - 85px)">
                         {{ "Create " }} {{ platform_name }}
                         {{
@@ -375,9 +375,9 @@
                   <a class="nav-link cursor-pointer float-left d-none" style="margin-right: 5px"
                     (click)="serviceModule()">
                     <img *ngIf="storeServiceOpen == false" class="cursor-pointer w-30px h-28px"
-                      src="assets/img/ic_incoming_order_off.png" />
+                      src="assets/img/ic_incoming_order_off.png" alt="Incoming orders off" />
                     <img *ngIf="storeServiceOpen == true" class="cursor-pointer w-30px h-28px"
-                      src="assets/img/ic_incoming_order_on.png" />
+                      src="assets/img/ic_incoming_order_on.png" alt="Incoming orders on" />
                   </a>
                 </span>
               </div>

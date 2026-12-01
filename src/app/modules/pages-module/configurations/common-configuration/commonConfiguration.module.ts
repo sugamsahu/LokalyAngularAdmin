@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../../../../utils/accordion-roles.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CommonConfigurationComponent } from './common-configuration.component';
@@ -20,6 +21,7 @@ import { CKEditorModule } from 'ckeditor4-angular';
             { path: "", component: CommonConfigurationComponent },
         ]),
         NgbModule,
+        AccordionRolesDirective,
         CommonModule,
         AngularEditorModule,
         MatDatepickerModule,

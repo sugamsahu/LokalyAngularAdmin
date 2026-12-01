@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../../../../utils/accordion-roles.directive';
 import { NgModule } from '@angular/core';
 import { BlockManagementComponent } from './block-management.component';
 import { RouterModule } from '@angular/router';
@@ -14,6 +15,7 @@ imports: [
         { path: "", component: BlockManagementComponent },
     ]),
     NgbModule,
+    AccordionRolesDirective,
     CommonModule,
     CommonApplicationModule,
 ],

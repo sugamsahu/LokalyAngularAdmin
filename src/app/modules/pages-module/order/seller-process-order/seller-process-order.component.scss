@@ -98,8 +98,14 @@
     font-size: 12px;
 }
 
+// Totals: a light band; the last row (order amount) in bold.
 tfoot tr {
-    background: var(--lk-gray-150);
+    background: var(--lk-gray-50, #f8f9fb);
+}
+tfoot tr:last-child th,
+tfoot tr:last-child th * {
+    font-weight: 600 !important;
+    color: var(--lk-text, #1f2937);
 }
 
 ul {
@@ -186,8 +192,18 @@ mat-icon {
     margin-left: 10px;
 }
 
+// Overlap the coloured header band on wide screens. On phones the band has no
+// height, so pulling up would hide the title under the fixed top bar.
 #seller-process-order-main {
     margin-top: -60px;
+}
+#seller-process-order-main.od-embedded {
+    margin-top: 0;
+}
+@media only screen and (max-width: 700px) {
+    #seller-process-order-main {
+        margin-top: 0;
+    }
 }
 
 @media only screen and (max-width: 700px) {
@@ -213,4 +229,82 @@ mat-icon {
 .container-fluid-seller-list {
     padding-left: 15px !important;
     padding-right: 15px !important;
+}
+
+// Title badges: delivery type (neutral) and order status (coloured, shared .lk-status).
+.od-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+.od-type {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--lk-text-muted, #475467);
+    background: var(--lk-gray-100, #f2f4f7);
+}
+.od-badges .lk-status {
+    margin-top: 0;
+}
+
+// "84,00 x 2": unit price, multiplication sign, quantity controls.
+.od-times {
+    margin: 0 6px 0 3px;
+    color: var(--lk-text-muted, #667085);
+}
+
+// Remove item: calm outline button, red only on hover/focus.
+.btn.od-remove {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin-left: 10px;
+    border: 1px solid var(--lk-line-strong, #d0d5dd);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--lk-text-muted, #667085);
+    box-shadow: none;
+}
+.btn.od-remove:hover,
+.btn.od-remove:focus-visible {
+    color: #d92d20;
+    border-color: #d92d20;
+    background: #fff;
+}
+
+// Phones: stack each item row (name on top, quantity and price below) so the
+// quantity buttons, prices and totals fit without sideways scrolling.
+@media only screen and (max-width: 700px) {
+    .process-order-item-table table thead {
+        display: none;
+    }
+    .process-order-item-table tbody tr.gradeX {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--lk-line, #eaecf0);
+    }
+    .process-order-item-table tbody tr.gradeX > td {
+        display: block;
+        width: auto !important;
+        border: 0;
+        padding: 4px 6px !important;
+    }
+    .process-order-item-table tbody tr.gradeX > td:first-child {
+        flex: 0 0 100%;
+    }
+    .process-order-item-table tfoot tr {
+        display: flex;
+        justify-content: space-between;
+    }
+    .process-order-item-table tfoot th:empty {
+        display: none;
+    }
 }

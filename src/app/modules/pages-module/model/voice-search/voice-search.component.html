@@ -7,9 +7,9 @@
                     voiceSearchstr ? voiceSearchstr : "Listening..."
                     }}&nbsp;&nbsp;</span>
                 <img *ngIf="!voiceNotAllow" (click)="voiceSearch()" src="assets/icons/voice_mic.gif"
-                    class="cursor-pointer" />
+                    class="cursor-pointer" alt="Voice search" />
                 <img *ngIf="voiceNotAllow" width="40%" (click)="voiceSearch()" src="assets/icons/mic_off.gif"
-                    class="cursor-pointer" />
+                    class="cursor-pointer" alt="Voice search" />
             </div>
         </form>
     </div>

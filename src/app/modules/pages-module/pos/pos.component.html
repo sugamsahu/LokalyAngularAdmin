@@ -67,7 +67,7 @@
                                     <div class="itemThemb">
 
                                         <img *ngIf="item.user_picture != null && item.user_picture.length > 0"
-                                            class="item-image onScrl" [src]="item.user_picture">
+                                            class="item-image onScrl" [src]="item.user_picture" alt="">
                                         <img class="item-image onScrl material-icons"
                                             *ngIf="item.user_picture == null || item.user_picture.length == 0" alt=""
                                             [src]="getInitials(item.name)">

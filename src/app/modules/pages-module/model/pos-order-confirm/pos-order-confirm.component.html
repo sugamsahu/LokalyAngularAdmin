@@ -155,7 +155,7 @@
         <div class="col-md-12" *ngIf="paymentMethod">
             <div class="form-group row clearfix" *ngIf="paymentMethod.name == 'Multiple'">
                 <div class="col-sm-12">
-                    <div class="table  p-0">
+                    <div class="table table-responsive p-0">
                         <table class="table">
                             <thead>
                                 <tr>
@@ -169,7 +169,7 @@
                                 <tr class="gradeX"
                                     *ngFor="let item of multipaymentList; let index = index;let l = last">
                                     <td class="w-40">
-                                        <ng-select style="max-width: 13rem;" [searchable]="true" required
+                                        <ng-select appendTo="body" style="max-width: 13rem;" [searchable]="true" required
                                             name="paymentMethod" [(ngModel)]="item.paymentMethod"
                                             placeholder="{{ 'PAYMENT_METHOD' | translate }}"
                                             (click)="on_slect_payment(item)">

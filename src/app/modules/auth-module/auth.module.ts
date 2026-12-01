@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../../utils/accordion-roles.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
@@ -22,6 +23,7 @@ import { ResetPasswordComponent } from './login/reset-password/reset-password.co
     ReactiveFormsModule,
     ToastrModule.forRoot(),
     NgbModule,
+    AccordionRolesDirective,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

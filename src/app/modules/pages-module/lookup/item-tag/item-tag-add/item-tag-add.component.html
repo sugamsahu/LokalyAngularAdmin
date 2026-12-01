@@ -117,8 +117,8 @@
                   <div class="col-sm-4">
                     <div class="userpic">
                       <div class="userpic-wrapper bg-666666">
-                        <img *ngIf="!is_cropped_image" [src]="itemTagForm.value.item_tag_image" (click)="openUpdateTagImageModal()"/>
-                          <img *ngIf="is_cropped_image" [src]="cropped_store_logo" (click)="openUpdateTagImageModal()"/>
+                        <img *ngIf="!is_cropped_image" [src]="itemTagForm.value.item_tag_image" (click)="openUpdateTagImageModal()" [alt]="'CHANGE_IMAGE' | translate" />
+                          <img *ngIf="is_cropped_image" [src]="cropped_store_logo" (click)="openUpdateTagImageModal()" [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage()"></i>

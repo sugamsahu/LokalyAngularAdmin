@@ -277,7 +277,7 @@
                     <ng-template mat-tab-label (click)="Test(category)">
                       <span>
                         <img class="w-40px" style="height: 40px;"
-                          src="{{category.image ? category.image : getInitials(category.label) }}"><br>
+                          src="{{category.image ? category.image : getInitials(category.label) }}" alt=""><br>
                         <span>&nbsp;{{is_variant_display ? category.label : category.variantLabel}}</span></span>
                     </ng-template>
                   </mat-tab>
@@ -498,7 +498,7 @@
 
                     <div class="varientDropdown" *ngIf="categoryItem.item_variants?.length > 1"
                       (click)="$event.stopPropagation()">
-                      <ng-select [clearable]="false" [searchable]="false" [(ngModel)]="categoryItem.SelectedItemVarient"
+                      <ng-select appendTo="body" [clearable]="false" [searchable]="false" [(ngModel)]="categoryItem.SelectedItemVarient"
                         [items]="categoryItem.item_variants" bindLabel="item_price"
                         placeholder="{{ 'PLEASE_SELECT_VARIENT' | translate }}" (change)="changeVariantType($event)">
                         <ng-template ng-label-tmp let-item="item">
@@ -624,7 +624,7 @@
                       <img *ngIf="categoryItem.prescription==1" class="prescriptionImage1"
                         src="assets/icons/prescription_01.svg" title="Prescription" [alt]="'PRESCRIPTION' | translate" />
                       <img *ngIf="categoryItem.SelectedItemVarient.hide_variant" class="vegImage mr-1"
-                        src="assets/icons/mask_01.svg" title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" />
+                        src="assets/icons/mask_01.svg" title="{{ 'HIDDEN_ITEM_PRICE' | translate }}" alt="{{ 'HIDDEN_ITEM_PRICE' | translate }}" />
                       <img *ngIf="categoryItem.SelectedItemVarient.out_of_stock" class="vegImage mr-1"
                         src="assets/icons/out_of_stock_01.svg" title="{{
                         iseatery == '0'
@@ -658,7 +658,7 @@
 
                     <div class="varientDropdown 1" *ngIf="categoryItem.item_variants?.length > 1 && !lst"
                       (click)="$event.stopPropagation()">
-                      <ng-select [clearable]="false" [searchable]="false" [(ngModel)]="categoryItem.SelectedItemVarient"
+                      <ng-select appendTo="body" [clearable]="false" [searchable]="false" [(ngModel)]="categoryItem.SelectedItemVarient"
                         [items]="categoryItem.item_variants" bindLabel="item_price"
                         placeholder="{{ 'PLEASE_SELECT_VARIENT' | translate }}" (change)="changeVariantType($event)">
                         <ng-template ng-label-tmp let-item="item">
@@ -763,7 +763,7 @@
 
                     <div class="varientDropdown 1" *ngIf="categoryItem.item_variants?.length > 1 && lst"
                       (click)="$event.stopPropagation()">
-                      <ng-select dropdownPosition={{dropdown_position}} [clearable]="false" [searchable]="false"
+                      <ng-select appendTo="body" dropdownPosition={{dropdown_position}} [clearable]="false" [searchable]="false"
                         [(ngModel)]="categoryItem.SelectedItemVarient" [items]="categoryItem.item_variants"
                         bindLabel="item_price" placeholder="{{ 'PLEASE_SELECT_VARIENT' | translate }}"
                         (change)="changeVariantType($event)">

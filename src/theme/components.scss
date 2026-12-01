@@ -224,12 +224,18 @@ label.lk-check {
   margin: 0;
   font: inherit;
   color: inherit;
-  text-transform: none;
-  letter-spacing: normal;
+  text-transform: inherit;
+  letter-spacing: inherit;
   cursor: pointer;
 }
 // The checkbox is locked (store managers): the text must not tick it either.
 label.lk-check.lk-check-locked {
   pointer-events: none;
   cursor: default;
+}
+
+// Drop-downs inside tables open their menu on <body> (appendTo="body") so a
+// scrolling table doesn't cut it off; keep that menu above pop-up windows.
+body > .ng-dropdown-panel {
+  z-index: 1060;
 }

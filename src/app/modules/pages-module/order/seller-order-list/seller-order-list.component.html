@@ -582,7 +582,7 @@
                                 : ''
                             " class="list-action-image cursor-pointer" src="assets/icons/print_order_summary.svg"
                             (click)="printPackingOrderSummaryDetail(item, 1)">
-                            <img src="assets/icons/print_order_summary.svg" width="22px" height="22px" />
+                            <img src="assets/icons/print_order_summary.svg" width="22px" height="22px" alt="Print order summary" />
                           </a>
 
                           <a href="javascript: void(0);" title="Print Bill" [ngClass]="
@@ -593,7 +593,7 @@
                                 : ''
                             " class="list-action-image cursor-pointer" src="assets/icons/print_order_summary.svg"
                             (click)="printPackingOrderSummaryDetail(item, 2)">
-                            <img src="assets/icons/print_mini_bill.svg" width="22px" height="22px" />
+                            <img src="assets/icons/print_mini_bill.svg" width="22px" height="22px" alt="Print Bill" />
                           </a>
 
                           <a href="javascript: void(0);" *ngIf="item.iseatery == 1" title="{{
@@ -606,7 +606,11 @@
                                 : ''
                             " class="list-action-image cursor-pointer" src="assets/icons/print_packing_slip.svg"
                             (click)="printPackingOrderSummaryDetail(item, 0)">
-                            <img src="assets/icons/print_packing_slip.svg" width="22px" height="22px" />
+                            <img src="assets/icons/print_packing_slip.svg" width="22px" height="22px" alt="{{
+                              item.iseatery == 0
+                                ? 'Print Packing Slip'
+                                : 'Print KOT'
+                            }}" />
                           </a>
 
                           <a href="javascript: void(0);" *ngIf="item.iseatery != 1" title="Print Pick List" [ngClass]="
@@ -615,7 +619,7 @@
                                 : ''
                             " class="list-action-image cursor-pointer" src="assets/icons/print_pick_list.svg"
                             (click)="printPackingOrderSummaryDetail(item, 3)">
-                            <img src="assets/icons/print_pick_list.svg" width="22px" height="22px" />
+                            <img src="assets/icons/print_pick_list.svg" width="22px" height="22px" alt="Print Pick List" />
                           </a>
                         </div>
 
@@ -627,7 +631,7 @@
                                 : ''
                             " class="list-action-image cursor-pointer" src="assets/icons/menu/chat_support_list.svg"
                             (click)="chatSupport(item.order_id)">
-                            <img src="assets/icons/chat_support_list.svg" width="22px" height="22px" />
+                            <img src="assets/icons/chat_support_list.svg" width="22px" height="22px" alt="Chat Support" />
                           </a>
                           <a href="javascript: void(0);" *ngIf="add_refund_module" [ngClass]="
                               item.order_status == 6 ||
@@ -637,7 +641,7 @@
                                 ? 'disableddiv'
                                 : ''
                             " (click)="generate_refund(item.order_id)"><img class="list-action-image cursor-pointer"
-                              src="assets/icons/view_refund.svg" title="Generate Refund" /></a>
+                              src="assets/icons/view_refund.svg" title="Generate Refund" alt="Generate Refund" /></a>
                         </div>
                       </td>
                     </tr>

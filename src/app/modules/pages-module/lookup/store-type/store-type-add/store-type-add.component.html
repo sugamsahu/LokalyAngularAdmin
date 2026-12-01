@@ -184,7 +184,7 @@
                     <div class="userpic">
                       <div class="userpic-wrapper bg-666666">
                         <img [src]="storeTypeForm.value.category_images" (change)="onFileChange($event, 'Store_banner')"
-                          (click)="triggerSelectFile(fileInput, 'Store_banner')" />
+                          (click)="triggerSelectFile(fileInput, 'Store_banner')" [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage('Store_banner')"></i>
@@ -212,7 +212,7 @@
                         <img [src]="storeTypeForm.value.category_icon" (change)="onFileChange($event, 'small_white')"
                           (click)="
                             triggerSelectFile(small_white, 'small_white')
-                          " />
+                          " [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage('small_white')"></i>
@@ -240,7 +240,7 @@
                         <img [src]="storeTypeForm.value.category_black_icon"
                           (change)="onFileChange($event, 'small_black')" (click)="
                             triggerSelectFile(small_black, 'small_black')
-                          " />
+                          " [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage('small_black')"></i>
@@ -268,7 +268,7 @@
                         <img [src]="storeTypeForm.value.category_big_icon"
                           (change)="onFileChange($event, 'edge_to_edge')" (click)="
                             triggerSelectFile(edge_to_edge, 'edge_to_edge')
-                          " />
+                          " [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage('edge_to_edge')"></i>
@@ -294,7 +294,7 @@
                     <div class="userpic">
                       <div class="userpic-wrapper bg-666666">
                         <img [src]="storeTypeForm.value.category_customer_icon"
-                          (change)="onFileChange($event, 'logo_with_margin')" (click)="triggerSelectFile(logo_with_margin,'logo_with_margin')" />
+                          (change)="onFileChange($event, 'logo_with_margin')" (click)="triggerSelectFile(logo_with_margin,'logo_with_margin')" [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage('logo_with_margin')"></i>

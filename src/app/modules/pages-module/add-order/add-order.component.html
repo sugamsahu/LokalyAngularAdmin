@@ -200,12 +200,12 @@
                             <span *ngIf="item.item_remark==null">
                               <a href="javascript: void(0);" (click)="addNote(item,i)"><img
                                   class="list-action-image cursor-pointer" src="assets/icons/ic_add_note.svg"
-                                  title="Add Note" /></a>
+                                  title="Add Note" alt="Add Note" /></a>
                             </span>
                             <span *ngIf="item.item_remark!=null" class="text-wrap break-word f-12px">
                               <a href="javascript: void(0);" (click)="addNote(item,i)"><img
                                   class="list-action-image cursor-pointer" src="assets/icons/ic_edit_dinein.svg"
-                                  title="Edit Note" /></a>
+                                  title="Edit Note" alt="Edit Note" /></a>
                               {{item.item_remark}}
                             </span>
                             <br>

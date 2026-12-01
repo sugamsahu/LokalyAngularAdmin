@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../../../utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from '../../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
@@ -29,6 +30,7 @@ import { DashboardSearch } from "../dashboard-search/dashboard-search";
     ReactiveFormsModule,
     RouterModule.forChild([{ path: "", component: DashComponent }]),
     NgbModule,
+    AccordionRolesDirective,
     NgSelectModule,
     NgSelectLabelDirective,
     TranslateModule,

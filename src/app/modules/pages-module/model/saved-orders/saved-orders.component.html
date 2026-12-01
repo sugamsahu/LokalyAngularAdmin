@@ -44,7 +44,7 @@
                         <td (click)="vieworderdetails(item)" class="text-left">
                             <img style="width: 50px;height:50px"
                                 *ngIf="item.customer.user_picture != null && item.customer.user_picture.length > 0"
-                                class="onScrl ml-0" [src]="item.customer.user_picture">
+                                class="onScrl ml-0" [src]="item.customer.user_picture" alt="">
                             <img style="width: 50px;height: 50px;" class="onScrl ml-0 material-icons"
                                 *ngIf="item.customer.user_picture == null || item.customer.user_picture.length == 0"
                                 alt="" [src]="getInitials(item.customer.name)">

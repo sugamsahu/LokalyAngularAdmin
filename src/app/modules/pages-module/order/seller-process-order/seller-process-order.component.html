@@ -3,7 +3,7 @@
     <div class="header-body"></div>
   </div>
 </div>
-<section id="seller-process-order-main" [ngStyle]="{ 'margin-top': from_seller_list ? '0px' : '-60px' }">
+<section id="seller-process-order-main" [class.od-embedded]="from_seller_list">
   <div [class]="from_seller_list ? 'container-fluid-seller-list' : 'container-fluid'">
     <div class="row">
       <div class="col-xl-12 col-lg-12 col-md-12 col-12" [class]="from_seller_list ? 'p-0' : ''">
@@ -14,9 +14,12 @@
                 <span class="head-img" style="width: 35px !important; padding-right: 5px !important">
                   <img src="assets/icons/process_order2.svg" alt="" />
                 </span>
-                <span class="align-text-top" *ngIf="orderId > 0">{{ "ORDER_DETAILS" | translate }} (Type:
-                  {{ orderdetail?.DeliveryType }}) (Status:
-                  {{ orderdetail?.OrderStatus }})</span>
+                <span class="align-text-top" *ngIf="orderId > 0">{{ "ORDER_DETAILS" | translate }}
+                  <span class="od-badges">
+                    <span class="od-type" *ngIf="orderdetail?.DeliveryType">{{ orderdetail?.DeliveryType }}</span>
+                    <span class="lk-status" *ngIf="orderdetail?.OrderStatus"
+                      [attr.data-status]="orderdetail?.order_status">{{ orderdetail?.OrderStatus }}</span>
+                  </span></span>
                 <span class="align-text-top" *ngIf="orderId == undefined">{{
                   "ORDER_DETAIL" | translate
                   }}</span>
@@ -179,6 +182,7 @@
                             <div class="item-name-new-class">
                               <div class="p-1">
                                 <img (click)="open_img_view(item.item_image,item.item_name)" class="item-image onScrl"
+                                  (error)="$any($event.target).src = 'assets/img/restaurant04.png'"
                                   style="width: 50px; height: 50px;border-radius: 5px;" *ngIf="
                           item.item_image
                             " alt="" src="{{ item.item_image }}" />
@@ -289,12 +293,12 @@
                             <span *ngIf="show_price_same_font == 0">
                               {{ commonService.itemPrice(item.price)[0] }}{{amount_seperator}}<small>{{
                                 commonService.itemPrice(item.price)[1]
-                                }}</small>X
+                                }}</small><span class="od-times">&times;</span>
                             </span>
                             <span *ngIf="show_price_same_font == 1">
                               {{ commonService.itemPrice(item.price)[0] }}{{amount_seperator}}<span>{{
                                 commonService.itemPrice(item.price)[1]
-                                }}X</span>
+                                }}</span><span class="od-times">&times;</span>
                             </span>
                             <button type="button" *ngIf="serverSideEditButton != true"
                               class="btn btn-primary btn-with-icon decrement-increment-btn" (click)="
@@ -329,10 +333,10 @@
                                 }}</span>
                             </span>
 
-                            <button type="button" class="btn btn-light decrement-increment-btn"
-                              (click)="removeItemOnOrder(item)"
-                              style="border: 0.1px solid gray !important; margin-right: -10px; margin-left:10px">
-                              <i class="fa fa-times col-red"></i>
+                            <button type="button" class="btn od-remove" (click)="removeItemOnOrder(item)"
+                              [attr.aria-label]="('REMOVE' | translate) + ' ' + item.item_name"
+                              [title]="'REMOVE' | translate">
+                              <i class="fa fa-times" aria-hidden="true"></i>
                             </button>
                           </td>
                           <td class="text-right" *ngIf="serverSideEditButton == true" style="padding-right: 2%">
@@ -1251,7 +1255,7 @@
                   <div
                     [ngClass]="from_seller_list ? 'col-xl-7 col-lg-7 col-md-12 col-12': 'col-xl-8 col-lg-8 col-md-8 col-12'">
                     <a ng-href="{{ orderdetail.pod_image }}" target="_blank"><img class="w-150px"
-                        src="{{ orderdetail.pod_image }}" /></a>
+                        src="{{ orderdetail.pod_image }}" [alt]="'PROOF_OF_DELIVERY' | translate" /></a>
                   </div>
                 </div>
               </div>

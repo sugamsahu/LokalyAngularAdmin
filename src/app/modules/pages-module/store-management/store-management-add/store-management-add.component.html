@@ -154,8 +154,8 @@
                   <div class="userpic">
                     <div class="userpic-wrapper bg-666666">
                       <img *ngIf="!isCroppedImage" [src]="store_mgmt.value.store_logo"
-                        (click)="openUpdateUserProfPicModal()" />
-                      <img (click)="openUpdateUserProfPicModal()" *ngIf="isCroppedImage" [src]="cropped_store_logo" />
+                        (click)="openUpdateUserProfPicModal()" [alt]="'CHANGE_IMAGE' | translate" />
+                      <img (click)="openUpdateUserProfPicModal()" *ngIf="isCroppedImage" [src]="cropped_store_logo" [alt]="'CHANGE_IMAGE' | translate" />
                     </div>
                     <i class="fa fa-times-circle-o" (click)="removeLogoImage()"></i>
                     <a class="change-userpic" (click)="openUpdateUserProfPicModal()">

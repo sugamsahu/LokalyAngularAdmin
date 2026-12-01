@@ -302,7 +302,7 @@
                       </label>
                     </div>
                     <div class="varientDropdown" *ngIf="item.item_variants.length > 1">
-                      <ng-select [searchable]="true" [clearable]="false" [(ngModel)]="item.item_variants[0]"
+                      <ng-select appendTo="body" [searchable]="true" [clearable]="false" [(ngModel)]="item.item_variants[0]"
                         placeholder="{{ 'PLEASE_SELECT_VARIENT' | translate }}" name="item_varients">
                         <ng-option *ngFor="let element of item.item_variants" [value]="element">{{ element.unit_quantity
                           }} {{ element.unit_name }} -
@@ -328,7 +328,7 @@
                       <a href="" title="Edit" ng-click="editMasterItem(item,0)"><img
                           class="list-action-image cursor-pointer" src="assets/icons/edit_icon.svg" [alt]="'EDIT' | translate" /></a>
                       <a href="" ng-click="editMasterItem(item,1)" title="Duplicate"><img
-                          class="list-action-image cursor-pointer" src="assets/icons/duplicate_icon.svg" /></a>
+                          class="list-action-image cursor-pointer" src="assets/icons/duplicate_icon.svg" alt="Duplicate" /></a>
                       <a (click)="viewMasterItemDetail(item)"><img class="list-action-image cursor-pointer"
                           src="assets/icons/view.svg" [alt]="'VIEW' | translate" /></a>
                     </span>

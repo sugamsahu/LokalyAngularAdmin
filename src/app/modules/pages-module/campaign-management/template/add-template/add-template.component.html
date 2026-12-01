@@ -168,9 +168,9 @@
                     <div class="userpic">
                       <div class="userpic-wrapper bg-666666">
                         <img *ngIf="!is_cropped_thumb_image" [src]="formGroup.value.notification_thumb"
-                          (click)="openUpdateThumbPicModal()" />
+                          (click)="openUpdateThumbPicModal()" [alt]="'CHANGE_IMAGE' | translate" />
                         <img (click)="openUpdateThumbPicModal()" *ngIf="is_cropped_thumb_image"
-                          [src]="cropped_store_logoThumb" />
+                          [src]="cropped_store_logoThumb" [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
                       <i class="fa fa-times-circle-o" (click)="removeImageThumb()"></i>
                       <a class="change-userpic" (click)="openUpdateThumbPicModal()">{{ "CHANGE_IMAGE" | translate
@@ -258,9 +258,9 @@
                       <div class="userpic">
                         <div class="userpic-wrapper bg-666666">
                           <img *ngIf="!is_cropped_image" [src]="formGroup.value.user_picture"
-                            (click)="openUpdateUserProfPicModal()" />
+                            (click)="openUpdateUserProfPicModal()" [alt]="'CHANGE_IMAGE' | translate" />
                           <img (click)="openUpdateUserProfPicModal()" *ngIf="is_cropped_image"
-                            [src]="cropped_store_logo" />
+                            [src]="cropped_store_logo" [alt]="'CHANGE_IMAGE' | translate" />
                         </div>
                         <i class="fa fa-times-circle-o" (click)="removeImage()"></i>
                         <a class="change-userpic" (click)="openUpdateUserProfPicModal()">{{ "CHANGE_IMAGE" | translate

@@ -103,9 +103,9 @@
                       <div class="userpic">
                         <div class="userpic-wrapper bg-666666">
                           <img *ngIf="!is_cropped_image" [src]="formGroup.value.user_picture"
-                            (click)="openUpdateUserProfPicModal()" />
+                            (click)="openUpdateUserProfPicModal()" [alt]="'CHANGE_IMAGE' | translate" />
                           <img (click)="openUpdateUserProfPicModal()" *ngIf="is_cropped_image"
-                            [src]="cropped_store_logo" />
+                            [src]="cropped_store_logo" [alt]="'CHANGE_IMAGE' | translate" />
                         </div>
                         <i class="fa fa-times-circle-o" (click)="removeLogoImage()"></i>
                         <a class="change-userpic" (click)="openUpdateUserProfPicModal()">{{ "CHANGE_IMAGE" | translate

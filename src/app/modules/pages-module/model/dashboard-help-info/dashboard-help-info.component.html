@@ -49,9 +49,9 @@
           <div class="col-md-9">
             <label for="name" class="control-label">
               <img *ngIf="collection_info.collection_image" style="width: 175px;"
-                [src]="collection_info.collection_image" />
+                [src]="collection_info.collection_image" alt="" />
               <img *ngIf="!collection_info.collection_image" style="width: 175px;"
-                [src]="generalSetting.collection_category_image" />
+                [src]="generalSetting.collection_category_image" alt="" />
             </label>
           </div>
         </div>

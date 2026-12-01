@@ -134,9 +134,9 @@
                                     <div class="userpic" style="height: 120px;">
                                         <div class="userpic-wrapper" style="background-color: #f3f4f4;height: 117px;">
                                             <img *ngIf="!isCroppedImage" [src]="modalEasyScriptForm.value.item_image"
-                                                (click)="openUpdateUserProfPicModal()" />
+                                                (click)="openUpdateUserProfPicModal()" [alt]="'CHANGE_IMAGE' | translate" />
                                             <img (click)="openUpdateUserProfPicModal()" *ngIf="isCroppedImage"
-                                                [src]="cropped_item_image" />
+                                                [src]="cropped_item_image" [alt]="'CHANGE_IMAGE' | translate" />
                                         </div>
                                         <i class="fa fa-times-circle-o" (click)="removeImage()"></i>
                                         <a class="change-userpic" (click)="openUpdateUserProfPicModal()">

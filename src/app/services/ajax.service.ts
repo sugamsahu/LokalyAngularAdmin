@@ -140,18 +140,16 @@ export class AjaxService {
     });
   }
 
+  // Each value is URL-encoded, so a search like "tea & coffee" stays one value.
   paginationStringReturn(data: any ) {
+    const v = (x: any) => encodeURIComponent(String(x));
     return (
-      "page=" +
-      data.page +
-      "&search_string=" +
-      data.search_string +
-      "&sort_by=" +
-      data.sort_by +
-      "&sort_direction=" +
-      data.sort_direction + '&size=' + data.size +
-      "&query_status=" +
-      data.query_status
+      "page=" + v(data.page) +
+      "&search_string=" + v(data.search_string) +
+      "&sort_by=" + v(data.sort_by) +
+      "&sort_direction=" + v(data.sort_direction) +
+      "&size=" + v(data.size) +
+      "&query_status=" + v(data.query_status)
     );
   }
 

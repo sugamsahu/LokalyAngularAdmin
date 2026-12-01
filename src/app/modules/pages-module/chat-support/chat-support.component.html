@@ -340,7 +340,7 @@
                       <div class="media-body">
                         <div class="message my-message" style="margin-left: 15px; margin-top: 10px">
                           <a (click)="open_img_view(element.message)" class="msg-img">
-                            <img [src]="element.message" />
+                            <img [src]="element.message" [alt]="'ATTACHMENT' | translate" />
                           </a>
                           <div class="message-data">
                             <span class="message-data-time" style="text-align: start">{{ element.messageTime }}</span>
@@ -382,7 +382,7 @@
                           <div class="text-center" style="margin-bottom: 5px">
                             <a href="{{ element.message }}" target="_blank" style="align-items: center">
                               <img src="assets/icons/ic_pdf.svg" type="file" class="cursor-pointer"
-                                style="width: 50px; height: 50px; align-items: center;" />
+                                style="width: 50px; height: 50px; align-items: center;" [alt]="'ATTACHMENT' | translate" />
                             </a>
                           </div>
                           {{ element.message_name}}
@@ -655,7 +655,7 @@
                             {{ element.title }}
                           </h5>
                           <a (click)="open_img_view(element.message)" class="msg-img">
-                            <img src="{{ element.message }}" />
+                            <img src="{{ element.message }}" [alt]="'ATTACHMENT' | translate" />
                           </a>
 
                           <div class="message-data">
@@ -740,7 +740,7 @@
                           </h5>
                           <div class="text-center" style="margin-bottom: 5px">
                             <a href="{{ element.message }}" target="_blank">
-                              <img src="assets/icons/ic_pdf.svg" type="file" class="cursor-pointer" style="width: 50px; height: 50px" />
+                              <img src="assets/icons/ic_pdf.svg" type="file" class="cursor-pointer" style="width: 50px; height: 50px" [alt]="'ATTACHMENT' | translate" />
                             </a>
                           </div>
                           {{ element.message.slice(74, 102) }}
@@ -796,7 +796,7 @@
 
                     <div class="form-group chat-gallary">
                       <span class="media-btn" type="file" class="cursor-pointer">
-                        <img href src="assets/icons/gallary.svg" (click)="triggerSelectFile(fileInput)" />
+                        <img href src="assets/icons/gallary.svg" (click)="triggerSelectFile(fileInput)" [alt]="'SELECT_IMAGE' | translate" />
                         <input type="file" class="cursor-pointer" [hidden]="true" id="iamge" #fileInput (change)="getFile($event)"
                           (click)="fileInput.click()" src="assets/icons/gallary.svg" alt="gallary"
                           [ngModelOptions]="{standalone: true}" />

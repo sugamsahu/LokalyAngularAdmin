@@ -44,8 +44,8 @@
                     <div class="userpic">
                       <div class="userpic-wrapper bg-666666">
                         <img *ngIf="!isCroppedImage" [src]="formGroup.value.picture"
-                          (click)="openImageCropModal()" />
-                        <img (click)="openImageCropModal()" *ngIf="isCroppedImage" [src]="cropped_item_image" />
+                          (click)="openImageCropModal()" [alt]="'CHANGE_IMAGE' | translate" />
+                        <img (click)="openImageCropModal()" *ngIf="isCroppedImage" [src]="cropped_item_image" [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
                       <i class="fa fa-times" (click)="removeLogoImage()"></i>
                       <a class="change-userpic" (click)="openImageCropModal()">{{ "CHANGE_COMBO_IMAGE" | translate

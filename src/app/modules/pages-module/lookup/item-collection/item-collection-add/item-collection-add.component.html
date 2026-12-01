@@ -123,9 +123,9 @@
                     <div class="userpic">
                       <div class="userpic-wrapper bg-666666">
                         <img *ngIf="!is_cropped_image" [src]="itemCollectionForm.value.collection_image"
-                          (click)="openUpdateCollectionImageModal()" />
+                          (click)="openUpdateCollectionImageModal()" [alt]="'CHANGE_IMAGE' | translate" />
                         <img *ngIf="is_cropped_image" [src]="cropped_store_logo"
-                          (click)="openUpdateCollectionImageModal()" />
+                          (click)="openUpdateCollectionImageModal()" [alt]="'CHANGE_IMAGE' | translate" />
                       </div>
 
                       <i class="fa fa-times-circle-o" (click)="removeImage()"></i>

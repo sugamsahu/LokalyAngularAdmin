@@ -29,9 +29,9 @@
                     </h3>
 
                     <img *ngIf="screenfull" (click)="fullScreen()" class="cursor-pointer full-screen-css"
-                        src="assets/icons/arrow_expand_icon.png">
+                        src="assets/icons/arrow_expand_icon.png" alt="Full screen">
                     <img *ngIf="!screenfull" (click)="exitFullScreen()" class="cursor-pointer full-screen-css"
-                        src="assets/icons/arrow_shrink_icon.png">
+                        src="assets/icons/arrow_shrink_icon.png" alt="Exit full screen">
 
                     <a class="globleSVGColorButtonChnageReply back-btn" (click)="back()">
                         <svg class="adj" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"

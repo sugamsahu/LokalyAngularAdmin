@@ -88,7 +88,7 @@
                 <div class="userpic">
                   <div class="userpic-wrapper bg-666666">
                     <img [src]="formGroup.value.page_icon_mob" class="w-100" style="height: 100%;"
-                      (change)="onFileChange($event)" (click)="triggerSelectFile(fileInput)" />
+                      (change)="onFileChange($event)" (click)="triggerSelectFile(fileInput)" [alt]="'SELECT_IMAGE' | translate" />
                   </div>
 
                   <!-- <i class="fa fa-times-circle-o" (click)="removeImage()"></i> -->

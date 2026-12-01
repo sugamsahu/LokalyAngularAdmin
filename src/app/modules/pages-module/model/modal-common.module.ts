@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../../../utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from '../../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
@@ -20,6 +21,7 @@ const COMMON = [
   FormsModule,
   ReactiveFormsModule,
   NgbModule,
+  AccordionRolesDirective,
   NgSelectModule,
   NgSelectLabelDirective,
   TranslateModule,

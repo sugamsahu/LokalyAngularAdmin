@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from './utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from './utils/ng-select-label.directive';
 import { LoaderIntercepterService } from "./interceptor/loader-intercepter.service";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
@@ -35,6 +36,7 @@ import { NgImageSliderModule } from "ng-image-slider";
     FormsModule,
     HttpClientModule,
     NgbModule,
+    AccordionRolesDirective,
     ReactiveFormsModule,
     RouterModule,
     NgSelectModule,

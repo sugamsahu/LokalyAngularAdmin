@@ -252,24 +252,24 @@
             <li [ngStyle]="{'width' : wishlist == 1 ? '25%' : '33.3%' }" class="nav-item active w-25"
               role="presentation" id="liCancelled">
               <a class="nav-link" id="pills-Cancelled-tab" data-toggle="pill" href="javascript:void(0);"
-                (click)="topProductCancelled('1')" role="tab" aria-controls="pills-Cancelled" aria-selected="true">{{
+                (click)="topProductCancelled('1')" role="tab" aria-selected="true">{{
                 "TOP_PRODUCT_CANCELLED" | translate }}</a>
             </li>
             <li class="nav-item w-25" *ngIf="wishlist == 1" role="presentation" id="liWishlist">
               <a class="nav-link" id="pills-Wishlist-tab" data-toggle="pill" href="javascript:void(0);"
-                (click)="topProductWishlist('2')" role="tab" aria-controls="pills-Wishlist" aria-selected="false">{{
+                (click)="topProductWishlist('2')" role="tab" aria-selected="false">{{
                 "TOP_PRODUCT_WICHLIST" | translate }}</a>
             </li>
             <li [ngStyle]="{'width' : wishlist == 1 ? '25%' : '33.3%' }" class="nav-item" role="presentation"
               id="liCategories">
               <a class="nav-link" id="pills-Categories-tab" data-toggle="pill" href="javascript:void(0);"
-                (click)="topProductCategory('3')" role="tab" aria-controls="pills-Categories" aria-selected="false">{{
+                (click)="topProductCategory('3')" role="tab" aria-selected="false">{{
                 "TOP_PRODUCT_CATEGORIES" | translate }}</a>
             </li>
             <li [ngStyle]="{'width' : wishlist == 1 ? '25%' : '33.3%' }" class="nav-item" role="presentation"
               id="liRate">
               <a class="nav-link" id="pills-Rate-tab" data-toggle="pill" href="javascript:void(0);"
-                (click)="repeatRate('4')" role="tab" aria-controls="pills-Rate" aria-selected="false">{{
+                (click)="repeatRate('4')" role="tab" aria-selected="false">{{
                 "REPEAT_CUSTOMER_RATE" | translate }}</a>
             </li>
           </ul>

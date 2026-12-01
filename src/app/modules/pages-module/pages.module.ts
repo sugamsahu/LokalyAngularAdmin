@@ -1,3 +1,4 @@
+import { AccordionRolesDirective } from '../../utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from '../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
@@ -104,6 +105,7 @@ import { ColumnsToViewSequenceComponent } from './model/columns-to-view-sequence
     RouterModule.forChild(PagesRoutes),
     FormsModule,
     NgbModule,
+    AccordionRolesDirective,
     NgSelectModule,
     NgSelectLabelDirective,
     ReactiveFormsModule,
