@@ -64,8 +64,7 @@
                               currentPage: page,
                               totalItems: count
                             };
-                      let i = index
-                    ">
+                      let i = index; trackByKey: 'payment_type_id'">
 
                   <td>{{item.payment_type_name}}</td>
                   <td *ngIf="item.payment_type_id == 1" class="">{{item.upi_id}}</td>

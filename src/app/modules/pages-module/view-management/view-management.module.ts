@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../utils/track-by-key.directive';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonApplicationModule } from 'src/app/common-application.module';
@@ -8,6 +9,7 @@ import { Search } from './edit-search';
 @NgModule({
   declarations: [ViewManagementComponent, EditViewComponent, Search],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: ViewManagementComponent },
       { path: "add", component: EditViewComponent },

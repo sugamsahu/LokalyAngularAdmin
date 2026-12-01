@@ -5,6 +5,7 @@ import { CarouselModule } from "ngx-owl-carousel-o";
 import { NgImageSliderModule } from "ng-image-slider";
 import { TabGroupGestureModule } from "src/app/utils/tab-group-gesture.module"; // swipe tabs on the legacy tab group
 import { ModalCommonModule } from "../modal-common.module";
+import { TrackByKeyDirective } from "src/app/utils/track-by-key.directive";
 import { AddSelectItemComponent } from "./add-select-item.component";
 import { ItemFilterComponent } from "../item-filter/item-filter.component";
 import { WebCamComponent } from "../web-cam/web-cam.component";
@@ -33,6 +34,7 @@ const COMPONENTS = [
     CarouselModule,
     NgImageSliderModule,
     TabGroupGestureModule,
+    TrackByKeyDirective,
   ],
   declarations: COMPONENTS,
   exports: COMPONENTS,

@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { SubscriptionPackagesComponent } from "./subscription-packages.component";
@@ -13,6 +14,7 @@ import { SearchFilterPipe } from "./search-filter.pipe";
     SearchFilterPipe,
   ],
   imports: [
+    TrackByKeyDirective,
     CommonApplicationModule,
     RouterModule.forChild([
       { path: "", component: SubscriptionPackagesComponent },

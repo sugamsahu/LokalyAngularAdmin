@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 import { CommonApplicationModule } from "src/app/common-application.module";
@@ -7,6 +8,7 @@ import { BannerSettingAddComponent } from './banner-setting-add/banner-setting-a
 @NgModule({
   declarations: [BannerSettingComponent, BannerSettingAddComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: BannerSettingComponent },
       { path: "add", component: BannerSettingAddComponent },

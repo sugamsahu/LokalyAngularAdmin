@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { UnitConversionComponent } from "./unit-conversion.component";
@@ -7,6 +8,7 @@ import { UnitConversionAddComponent } from "./unit-conversion-add/unit-conversio
 @NgModule({
   declarations: [UnitConversionComponent, UnitConversionAddComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: UnitConversionComponent },
       { path: "add", component: UnitConversionAddComponent },

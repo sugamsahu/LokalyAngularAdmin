@@ -62,7 +62,7 @@
                         </thead>
                         <tbody>
                             <tr
-                                *ngFor="let Item of refundList | paginate: { itemsPerPage: tableSize, currentPage: page, totalItems: count }; let i = index">
+                                *ngFor="let Item of refundList | paginate: { itemsPerPage: tableSize, currentPage: page, totalItems: count }; let i = index; trackByKey: 'order_id'">
                                 <td class="text-wrap">
                                     <span>{{Item?.name}}</span> <br />
                                     <span>{{Item?.phone}}</span>

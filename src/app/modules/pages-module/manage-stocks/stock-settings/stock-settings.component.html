@@ -107,7 +107,7 @@
                         </thead>
                         <tbody>
                             <tr
-                                *ngFor=" let item of category_grid | paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index">
+                                *ngFor=" let item of category_grid | paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index; trackByKey: 'item_variants_id'">
                                 <!-- IMAGE -->
                                 <td style="padding-left: 21px !important;">
                                     <div class="item-thumb-order" style="margin:unset;">

@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SubCategoryTypeComponent } from './sub-category-type.component';
@@ -11,6 +12,7 @@ import { CommonApplicationModule } from "src/app/common-application.module";
     SubCategoryTypeAddComponent, SubCategoryTypeComponent,
   ],
   imports: [
+    TrackByKeyDirective,
     CommonModule, CommonApplicationModule,
     RouterModule.forChild([
       { path: "", component: SubCategoryTypeComponent },

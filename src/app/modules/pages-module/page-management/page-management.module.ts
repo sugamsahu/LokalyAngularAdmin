@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../utils/track-by-key.directive';
 import { AccordionRolesDirective } from '../../../utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from '../../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
@@ -18,6 +19,7 @@ import { NgSelectModule } from "@ng-select/ng-select";
 import { CKEditorModule } from 'ckeditor4-angular';
 @NgModule({
   imports: [
+    TrackByKeyDirective,
     CommonModule,
     TranslateModule,
     FormsModule,

@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OrderSettingsListComponent } from './order-settings-list.component';
@@ -11,6 +12,7 @@ import { Search } from './searchOrderSetting';
     Search
   ],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: OrderSettingsListComponent },
     ]),

@@ -138,8 +138,7 @@
                         <tbody>
                           <tr class="gradeX" *ngFor="
                             let deliveryarea of deliveryareas;
-                            let i = index
-                          ">
+                            let i = index; trackByKey: 'area_id'">
                             <td>
                               {{
                               deliveryarea.area_id > 0
@@ -189,7 +188,7 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <tr class="gradeX" *ngFor="let deliveryarea of expressDeliveryAreas">
+                          <tr class="gradeX" *ngFor="let deliveryarea of expressDeliveryAreas; trackByKey: 'area_id'">
                             <td>
                               {{
                               deliveryarea.area_id > 0

@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { TaxGroupComponent } from "./tax-group.component";
@@ -7,6 +8,7 @@ import { TaxGroupAddComponent } from "./tax-group-add/tax-group-add.component";
 @NgModule({
   declarations: [TaxGroupComponent, TaxGroupAddComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: TaxGroupComponent },
       { path: "add", component: TaxGroupAddComponent },

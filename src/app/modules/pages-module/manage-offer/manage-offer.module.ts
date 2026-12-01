@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../utils/track-by-key.directive';
 import { ItemPickerModalsModule } from "src/app/modules/pages-module/model/add-select-item/item-picker-modals.module";
 import { CustomerDetailsModalModule } from "src/app/modules/pages-module/model/customer-details/customer-details-modal.module";
 import { NgModule } from '@angular/core';
@@ -11,6 +12,7 @@ import { ManageOfferComponent } from './manage-offer.component';
     ManageOfferComponent, ManageOfferAddComponent
   ],
   imports: [
+    TrackByKeyDirective,
     ItemPickerModalsModule,
     CustomerDetailsModalModule,
     RouterModule.forChild([

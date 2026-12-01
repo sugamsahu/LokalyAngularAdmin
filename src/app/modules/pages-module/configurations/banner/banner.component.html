@@ -112,7 +112,7 @@
                         </thead>
                         <tbody>
                             <tr
-                                *ngFor=" let item of banner_list | paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index">
+                                *ngFor=" let item of banner_list | paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index; trackByKey: 'global_banner_id'">
                                 <td class="text-center pl-15px">
                                     <img [src]="item.banner" width="80" height="40" alt="">
                                 </td>

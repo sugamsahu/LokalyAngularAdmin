@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../utils/track-by-key.directive';
 import { AccordionRolesDirective } from '../../utils/accordion-roles.directive';
 import { NgSelectLabelDirective } from '../../utils/ng-select-label.directive';
 import { NgModule } from "@angular/core";
@@ -100,6 +101,7 @@ import { ColumnsToViewSequenceComponent } from './model/columns-to-view-sequence
 
 @NgModule({
   imports: [
+    TrackByKeyDirective,
     MaterialModule,
     CommonModule,
     RouterModule.forChild(PagesRoutes),

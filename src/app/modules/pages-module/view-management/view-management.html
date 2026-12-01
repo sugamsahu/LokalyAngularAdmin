@@ -60,7 +60,7 @@
                             <tr *ngFor="let view_data of view_list | paginate : {
                                 itemsPerPage: tableSize,
                                 currentPage: page,
-                                totalItems: view_count};  let i = index">
+                                totalItems: view_count};  let i = index; trackByKey: 'master_view_id'">
                                 <td class="view-name text-wrap" style="padding-left: 18px !important">
                                     {{view_data.view_name}}
                                 </td>                                

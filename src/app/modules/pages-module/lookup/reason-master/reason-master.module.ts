@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { ReasonMasterComponent } from './reason-master.component';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
@@ -7,6 +8,7 @@ import { ReasonMasterAddComponent } from './reason-master-add/reason-master-add.
 @NgModule({
   declarations: [ReasonMasterComponent, ReasonMasterAddComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: ReasonMasterComponent },
       { path: "add", component: ReasonMasterAddComponent },

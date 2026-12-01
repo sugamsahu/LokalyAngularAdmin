@@ -100,7 +100,7 @@
             </thead>
             <tbody>
               <tr class="gradeX"
-                *ngFor="let item of item_collection_list | paginate: {itemsPerPage: table_size, currentPage: page, totalItems: count}">
+                *ngFor="let item of item_collection_list | paginate: {itemsPerPage: table_size, currentPage: page, totalItems: count}; trackByKey: 'seller_item_collection_id'">
                 <td class="text-wrap" *ngIf="main.LoggedUserInfo.role_id == 1 || main.LoggedUserInfo.role_id == 6">{{
                   item.store_name }}</td>
                 <td class="text-wrap">{{ item.collection_name }}</td>

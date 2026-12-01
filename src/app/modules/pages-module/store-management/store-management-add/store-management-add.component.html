@@ -778,8 +778,7 @@
                           currentPage: page,
                           totalItems: count
                         };
-                  let i = index
-                ">
+                  let i = index; trackByKey: 'seller_subscription_id'">
                 <td class="">{{ item.package_name }}</td>
                 <td class="" *ngIf="item.subscription_duration == 1">
                   {{ "MONTHLY" | translate }}

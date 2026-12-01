@@ -931,7 +931,7 @@
                         </tr>
                       </thead>
                       <tbody>
-                        <tr *ngFor="let sto of stores">
+                        <tr *ngFor="let sto of stores; trackByKey: 'store_id'">
                           <td>
                             {{ sto.store_name }}
                           </td>

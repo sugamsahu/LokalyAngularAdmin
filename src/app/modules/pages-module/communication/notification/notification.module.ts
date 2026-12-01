@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from '@angular/core';
 import { NotificationComponent } from './notification.component';
 import { CommonApplicationModule } from 'src/app/common-application.module';
@@ -7,6 +8,7 @@ import { AddEditNotificationComponent } from './add-edit-notification/add-edit-n
 @NgModule({
   declarations: [NotificationComponent, AddEditNotificationComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: NotificationComponent },
       { path: "add", component: AddEditNotificationComponent },

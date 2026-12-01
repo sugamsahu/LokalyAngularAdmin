@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { CommonApplicationModule } from "src/app/common-application.module";
 import { RouterModule } from "@angular/router";
@@ -12,6 +13,7 @@ import { CampaignSearch } from "./campaignsearch";
     CampaignSearch,
   ],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: EmailCampaigComponent },
       { path: "add", component: AddEmaiCampaignComponent },

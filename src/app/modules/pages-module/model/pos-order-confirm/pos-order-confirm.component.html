@@ -167,7 +167,7 @@
                             </thead>
                             <tbody>
                                 <tr class="gradeX"
-                                    *ngFor="let item of multipaymentList; let index = index;let l = last">
+                                    *ngFor="let item of multipaymentList; let index = index;let l = last; trackByKey: 'payment_transaction_id'">
                                     <td class="w-40">
                                         <ng-select appendTo="body" style="max-width: 13rem;" [searchable]="true" required
                                             name="paymentMethod" [(ngModel)]="item.paymentMethod"

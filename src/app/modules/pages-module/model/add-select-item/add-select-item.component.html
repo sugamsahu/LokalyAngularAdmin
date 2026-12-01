@@ -301,7 +301,7 @@
                                 </thead>
 
                                 <tbody>
-                                    <tr *ngFor="let item of gridDataPage let i = index">
+                                    <tr *ngFor="let item of gridDataPage let i = index; trackByKey: 'item_variants_id'">
 
                                         <td class="text-center">
                                             <div fxLayout="row" style="margin-top: 20px;width: 38px;height: 38px;">

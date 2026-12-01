@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 import { PaymentSettingComponent } from './payment-setting.component';
@@ -8,6 +9,7 @@ import { PaymentSettingAddComponent } from './payment-setting-add/payment-settin
 @NgModule({
   declarations: [PaymentSettingComponent, PaymentSettingAddComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: PaymentSettingComponent },
       { path: "add", component: PaymentSettingAddComponent },

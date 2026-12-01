@@ -60,7 +60,7 @@
               </thead>
               <tbody>
                 <tr class="gradeX"
-                  *ngFor="let item of item_group_list | paginate: {itemsPerPage: table_size, currentPage: page, totalItems: count}">
+                  *ngFor="let item of item_group_list | paginate: {itemsPerPage: table_size, currentPage: page, totalItems: count}; trackByKey: 'item_recommend_id'">
                   <td class="text-wrap pl-15px">{{ item.group_name }}</td>
                   <td>{{ item.item_count }}</td>
                   <td class="text-wrap">{{ item.item_names }}</td>

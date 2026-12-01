@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { CommonApplicationModule } from "src/app/common-application.module";
 import { RouterModule } from "@angular/router";
@@ -10,6 +11,7 @@ import { CKEditorModule } from 'ckeditor4-angular';
 @NgModule({
   declarations: [TemplateComponent, AddTemplateComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: TemplateComponent },
       { path: "add", component: AddTemplateComponent },

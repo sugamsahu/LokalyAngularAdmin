@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonApplicationModule } from "src/app/common-application.module";
@@ -8,6 +9,7 @@ import { CKEditorModule } from 'ckeditor4-angular';
 @NgModule({
   declarations: [EmailComponent, EditEmailComponent],
   imports: [
+    TrackByKeyDirective,
     RouterModule.forChild([
       { path: "", component: EmailComponent },
       { path: "edit", component: EditEmailComponent },

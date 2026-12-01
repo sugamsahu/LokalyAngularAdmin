@@ -89,7 +89,7 @@
   
                       <tbody>
                           <tr
-                              *ngFor=" let Item of wholesale_type_list|paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index">
+                              *ngFor=" let Item of wholesale_type_list|paginate: { itemsPerPage: table_size, currentPage: page, totalItems: count }; let i = index; trackByKey: 'customer_business_id'">
                               <td class="text-wrap">{{Item.user_name}}</td>
                               <td class=""> {{Item.user_phone}}</td>
                               <td class="text-wrap">{{Item.user_email}}</td>

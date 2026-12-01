@@ -1,3 +1,4 @@
+import { TrackByKeyDirective } from '../../../../utils/track-by-key.directive';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonApplicationModule } from "src/app/common-application.module";
@@ -10,6 +11,7 @@ import { Search } from "./search";
 @NgModule({
   declarations: [ContactListComponent, AddContactListComponent, Search],
   imports: [
+    TrackByKeyDirective,
     CommonApplicationModule,
     RouterModule.forChild([
       { path: "", component: ContactListComponent },
