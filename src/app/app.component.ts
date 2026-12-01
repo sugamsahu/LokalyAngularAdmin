@@ -1,3 +1,4 @@
+import { readableBrandColour } from './utils/brand-colour';
 import { Component } from "@angular/core";
 import * as CryptoJS from "crypto-js";
 import { UsersService } from "src/app/services/users.service";
@@ -324,8 +325,13 @@ export class AppComponent {
           // to the built-in default, so buttons never end up without a colour.
           const colourOr = (value: any, fallback: string) =>
             value != null && String(value).trim() !== "" ? value : fallback;
-          const brandColour = colourOr(response.data.css_button_business_default, "#24C9FC");
+          // The configured brand colour stays as-is for the top bar gradient
+          // (brandLight). Buttons, tabs, badges and brand-coloured text use a
+          // shade darkened just enough to be readable (WCAG AA, 4.5 : 1) with
+          // the button text colour, whatever colour the platform sets.
+          const brandLight = colourOr(response.data.css_button_business_default, "#24C9FC");
           const brandFont = colourOr(response.data.css_button_business_font, "#ffffff");
+          const brandColour = readableBrandColour(brandLight, brandFont);
           const brandAlternative = colourOr(response.data.css_button_business_alternative, "#AEDEFF");
           this.styleObj = {
             "--css_button_business_default": brandColour,
@@ -408,14 +414,14 @@ export class AppComponent {
           ).appendTo("body");
           $(
             "<style>.header.bg-gradient-danger { background: linear-gradient(87deg," +
-            brandColour +
+            brandLight +
             " 0," +
             brandAlternative +
             " 100%)!important;}</style>"
           ).appendTo("body");
           $(
             "<style>.top-nav { background: linear-gradient(87deg," +
-            brandColour +
+            brandLight +
             " 0," +
             brandAlternative +
             " 100%)!important;}</style>"
@@ -452,6 +458,8 @@ export class AppComponent {
             brandColour +
             " !important;border-color: " +
             brandColour +
+            " !important; color: " +
+            brandFont +
             " !important; }</style>"
           ).appendTo("body");
           $(".defaultRatingColor svg path").css({
