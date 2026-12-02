@@ -1,10 +1,10 @@
 import * as Highcharts from "highcharts";
 
-// Highcharts 8.1.1's ES-module build refers to a global `Highcharts` when it
-// draws an empty pie chart (PieSeries.drawEmpty), which throws
-// "Highcharts is not defined" whenever a dashboard pie has no data. Exposing the
-// same instance the app imports fixes that until Highcharts is upgraded.
-const w = window as any;
-if (!w.Highcharts) {
-  w.Highcharts = Highcharts;
-}
+// Highcharts 11 changed its default colours. Keep the ones the panel's charts
+// have always used (the Highcharts 8 palette).
+Highcharts.setOptions({
+  colors: [
+    "#7cb5ec", "#434348", "#90ed7d", "#f7a35c", "#8085e9",
+    "#f15c80", "#e4d354", "#2b908f", "#f45b5b", "#91e8e1",
+  ],
+});

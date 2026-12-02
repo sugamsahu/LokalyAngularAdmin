@@ -932,6 +932,12 @@ a.nav-link {
   color: var(--css_button_business_font) !important;
 }
 
+// Tabs that aren't selected sit on white, so the (white) button font would be
+// invisible there; only the selected tab has the brand background.
+.nav-pills .nav-item:not(.active) > a.nav-link {
+  color: var(--lk-text) !important;
+}
+
 span.mb-0.text-sm {
   color: var(--css_button_business_font) !important;
 }
