@@ -165,7 +165,7 @@ export class AppComponent {
       allow_alphanumeric_pincode: 0,
       fcm_key:
         "***REMOVED_FCM_SERVER_KEY***",
-      payment_gateway_id: "5V6phAIIUJ9aBlNaxtuNTVMb",
+      payment_gateway_id: "",
       payment_gateway_key: "rzp_test_exL9YiGT4kVoiE",
       terms_of_use_url: "https://business.lokaly.in/terms-of-use/",
       store_tax_label: "GST",
