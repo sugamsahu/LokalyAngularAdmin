@@ -117,8 +117,8 @@
 
     <!-- Deferred so it no longer blocks first paint. Deferred scripts run in document order,
          so this still runs before the Angular bundles; settings are applied when it loads. -->
-    <script defer src="https://cdn.ckeditor.com/4.9.2/full-all/ckeditor.js"
-        onload="CKEDITOR.config.forcePasteAsPlainText = true; CKEDITOR.addCss('.cke_editable{cursor:text; font-size: 16px; font-family: Celias-Light;}');"></script>
+    <script defer src="https://cdn.ckeditor.com/4.22.1/full-all/ckeditor.js"
+        onload="CKEDITOR.config.versionCheck = false; CKEDITOR.config.forcePasteAsPlainText = true; CKEDITOR.addCss('.cke_editable{cursor:text; font-size: 16px; font-family: Celias-Light;}');"></script>
 </head>
 
 <body class="mat-typography">
