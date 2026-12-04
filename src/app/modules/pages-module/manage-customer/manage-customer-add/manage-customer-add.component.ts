@@ -28,6 +28,7 @@ import { ManageStoreService } from "src/app/services/manage-store.service";
 import { SpinnerService } from "src/app/services/custom/spinner.service";
 import { AddressBookComponent } from "../../model/address-book/address-book.component";
 import { ToastrService } from "ngx-toastr";
+import { pickCountries } from "../../../../utils/country-list";
 
 declare let google: any;
 
@@ -199,29 +200,7 @@ export class ManageCustomerAddComponent implements OnInit, AfterViewInit {
         if (response.status == 1) {
           this.spinner.hide();
           this.country_list = [];
-          const commonCountry =
-            this.general_setting.country != undefined
-              ? this.general_setting.country.split(",")
-              : null;
-          if (commonCountry) {
-            commonCountry.forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.country_list.push(objCountry[0]);
-              }
-            });
-          } else {
-            this.main.country.split(",").forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.country_list.push(objCountry);
-              }
-            });
-          }
+          this.country_list = pickCountries(response.data, this.general_setting.country || this.main?.country);
         }
         if (this.customerId == undefined) {
           if (this.isSuperAdmin) {

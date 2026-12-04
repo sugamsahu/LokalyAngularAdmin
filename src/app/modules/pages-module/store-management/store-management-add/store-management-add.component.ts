@@ -28,6 +28,7 @@ import { CryptoService } from "src/app/services/custom/crypto.service";
 import { ToastrService } from "ngx-toastr";
 import { ItemService } from "src/app/services/item.service";
 import { NgxSpinnerService } from "ngx-spinner";
+import { pickCountries } from "../../../../utils/country-list";
 declare let google: any;
 
 @Component({
@@ -835,29 +836,7 @@ export class StoreManagementAddComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          const commonCountry =
-            this.generalSetting.country != undefined
-              ? this.generalSetting.country.split(",")
-              : null;
-          if (commonCountry) {
-            commonCountry.forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry[0]);
-              }
-            });
-          } else {
-            this.main.country.split(",").forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry);
-              }
-            });
-          }
+          this.countryList = pickCountries(response.data, this.generalSetting.country || this.main?.country);
         }
       },
       error: () => {

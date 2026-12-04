@@ -3,6 +3,7 @@ import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } 
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CommonService } from 'src/app/services/common.service';
+import { pickCountries } from "../../../../../utils/country-list";
 
 @Component({
   selector: 'app-add-edit-city-area',
@@ -58,28 +59,7 @@ export class AddEditCityAreaComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          const commonCountry = this.general_setting.country != undefined ? this.general_setting.country.split(",") : null;
-          if (commonCountry) {
-            commonCountry.forEach((country) => {
-
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry[0]);
-              }
-            });
-          } else {
-            this.main.country.split(",").forEach((country) => {
-
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry);
-              }
-            });
-          }
+          this.countryList = pickCountries(response.data, this.general_setting.country || this.main?.country);
         }
       },
       error: (error) => {

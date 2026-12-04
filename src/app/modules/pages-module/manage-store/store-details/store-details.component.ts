@@ -15,6 +15,7 @@ import { BannerService } from "src/app/services/configuration/banner.service";
 import { ReveiwRatingComponent } from "../../model/reveiw-rating/reveiw-rating.component";
 import { StoreSetupModelComponent } from "../../model/store-setup-model/store-setup-model.component";
 import { ToastrService } from "ngx-toastr";
+import { pickCountries } from "../../../../utils/country-list";
 declare let google: any;
 
 @Component({
@@ -583,29 +584,7 @@ export class StoreDetailsComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          const commonCountry =
-            this.general_setting.country != undefined
-              ? this.general_setting.country.split(",")
-              : null;
-          if (commonCountry) {
-            commonCountry.forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry[0]);
-              }
-            });
-          } else {
-            this.main.country.split(",").forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry);
-              }
-            });
-          }
+          this.countryList = pickCountries(response.data, this.general_setting.country || this.main?.country);
         }
       },
       error: (error) => { },

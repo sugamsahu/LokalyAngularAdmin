@@ -7,6 +7,7 @@ import { CommonService } from "src/app/services/common.service";
 import Swal from "sweetalert2";
 import { ManageStoreService } from "src/app/services/manage-store.service";
 import { ToastrService } from "ngx-toastr";
+import { pickCountries } from "../../../../utils/country-list";
 
 @Component({
   selector: "app-city-area",
@@ -82,26 +83,7 @@ export class CityAreaModelComponent implements OnInit {
       next: (response: any) => {
         if (response.status == 1) {
           this.countryList = [];
-          const commonCountry = this.generalSetting.country != undefined ? this.generalSetting.country.split(",") : null;
-          if (commonCountry) {
-            commonCountry.forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry[0]);
-              }
-            });
-          } else {
-            this.main.country.split(",").forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry);
-              }
-            });
-          }
+          this.countryList = pickCountries(response.data, this.generalSetting.country || this.main?.country);
         }
       },
       error: (error) => {

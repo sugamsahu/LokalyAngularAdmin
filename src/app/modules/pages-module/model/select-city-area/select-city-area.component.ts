@@ -12,6 +12,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { CommonService } from "src/app/services/common.service";
 import Swal from "sweetalert2";
 import { ToastrService } from "ngx-toastr";
+import { pickCountries } from "../../../../utils/country-list";
 
 @Component({
   selector: "app-select-city-area",
@@ -128,36 +129,11 @@ export class SelectCityAreaComponent implements OnInit {
         if (response.status == 1) {
           this.spinner.hide();
           this.countryList = [];
-          const commonCountry =
-            this.generalSetting.country != undefined
-              ? this.generalSetting.country.split(",")
-              : null;
-          if (commonCountry) {
-            commonCountry.forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country)
-              )[0];
-              if (this.offerZone == 2) {
-                if (country == "101") {
-                  this.countryList.push(objCountry);
-                }
-              } else {
-                if (objCountry) {
-                  this.countryList.push(objCountry);
-                }
-              }
-            });
-          } else {
-            this.main.country.split(",").forEach((country) => {
-              const objCountry = response.data.filter((s) =>
-                s.id.includes(country.toString())
-              );
-              if (objCountry) {
-                this.countryList.push(objCountry);
-              }
-            });
+          this.countryList = pickCountries(response.data, this.generalSetting.country || this.main?.country);
+          if (this.offerZone == 2) {
+            this.countryList = this.countryList.filter((country) => String(country.id) === "101");
           }
-          this.formGroup.controls["country"].setValue(this.countryList[0].id);
+          this.formGroup.controls["country"].setValue(this.countryList[0]?.id);
           if (this.formGroup.value.country) {
             this.stateListRecord();
           }
